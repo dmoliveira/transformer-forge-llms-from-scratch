@@ -34,7 +34,7 @@ function pattern(mode) {
   const notes = {
     dense:"Each row is one query. It can read its own position and every earlier token.",
     local:"Each query sees the last three positions, including itself. Earlier facts can fall outside this window.",
-    sparse:"Orange marks selected distant tokens. This example omits search cost. It shows connections, not timing."
+    sparse:"Orange marks selected distant tokens. This illustration omits the time spent finding distant tokens."
   };
   const svg = diagram("pattern",192,192,mode+" attention over 12 positions. "+n+" visible query-key pairs.");
   const rects = svg.selectAll("rect").data(tiles).join("rect").attr("x",t=>t.j*16)
@@ -96,8 +96,8 @@ function refresh() {
     const scope = get("scope").value;
     if (scope && (scope==="existing")!==key.startsWith("B")) return;
     if (state && v.status!==state || area && v.area!==area || priority && group?.priority!==priority) return false;
-    const refs = v.papers.map(id=>atlas.references[id].name+" "+id).join(" ");
-    return [key,v.name,v.area,v.explanation,v.check,refs,group?.title,group?.issue?"#"+group.issue:""].join(" ").toLowerCase().includes(needle);
+    const refs = v.papers.map(id=>atlas.references[id].name+" "+(atlas.references[id].title||"")+" "+id).join(" ");
+    return [key,v.name,v.area,v.explanation,v.check,v.scope,refs,group?.title,group?.issue?"#"+group.issue:""].join(" ").toLowerCase().includes(needle);
   });
   selectSwitch("areas",area);
   activePage=0;
@@ -112,7 +112,9 @@ function method([key,v]) {
     tag("span","subtle",titleCase(v.area)),state,tag("span",g?.priority||"mono",g?.priority||"—"));
   const detail = tag("div","detail",tag("p","",v.explanation),
     tag("p","",tag("strong","",g?"What to test. ":"How to read it. "),v.check));
+  if (v.scope) detail.append(tag("p","fine",tag("strong","","Evidence limits · "),v.scope));
   const sources = tag("div","links",...v.papers.map(paper));
+  sources.append(link("references.html#watch-"+v.lesson,"Related video & exercise →","watch-lesson"));
   const actions = tag("div","links");
   if (v.code) {
     actions.append(link(v.evidence,"Open evidence →"));
@@ -120,7 +122,7 @@ function method([key,v]) {
   }
   if (g) actions.append(issue(v.work),link("#work-"+v.work,"Plan & prerequisites"));
   if (v.basis) actions.append(link("#t-"+v.basis,"Related · "+atlas.techniques[v.basis].name));
-  actions.append(link("#t-"+key,"Permalink"));
+  actions.append(link("references.html#ref-"+v.papers[0],"Find related work"),link("#t-"+key,"Permalink"));
   detail.append(sources,actions);
   row.append(topline,detail);
   return row;
@@ -132,6 +134,7 @@ function showRows() {
     id:id.startsWith("B")?id:"T"+id,name:item.name,stage:statuses[item.status][0],topic:item.area,
     priority:groupOf(item)?.priority || "",issue:item.work ? github+"/issues/"+groupOf(item).issue : "",
     explanation:item.explanation,check:item.check,reading:item.papers.map(p=>atlas.references[p].url).join(" "),
+    video_guide:new URL("references.html#watch-"+item.lesson,location.href).href,limits:item.scope || "",
     evidence:item.evidence ? new URL(item.evidence,location.href).href : ""
   })));
   const subset=matches.slice(start,start+perPage);
@@ -238,9 +241,10 @@ function plotResult() {
   table("measurements","Loss and change from the preceding iteration",["Iteration","Python","Δ Python","Rust","Δ Rust","Rust − Python"],
     series.map((v,i)=>[(i+1)+" · "+label(v.name),decimal(v.py),delta(i,"py"),decimal(v.rs),delta(i,"rs"),d3.format("+.2e")(v.rs-v.py)]));
   get("budget").textContent=int(meta.settings.steps)+" updates and "+int(runs[series[0].name+"-python"].train_tokens)+
-    " training targets per run. The y-axis is fitted to this experiment. Nearly identical scores overlap. The table uses unrounded values for changes.";
-  csv("trial-csv",reportData.id+"-loss",series.map((v,i)=>({
-    suite:reportData.id,iteration:v.name,steps:meta.settings.steps,training_targets:runs[v.name+"-python"].train_tokens,
+    " training targets per run. "+int(runs[series[0].name+"-python"].test.tokens)+" test targets · "+reportData.sample+
+    " windows · "+reportData.aggregate.toLowerCase()+". The y-axis is fitted to this experiment. Nearly identical scores overlap. The table uses unrounded values for changes.";
+  csv("trial-csv",reportData.id+"-"+reportData.sample+"-loss",series.map((v,i)=>({
+    suite:reportData.id,windows:reportData.sample,aggregation:reportData.aggregate,iteration:v.name,steps:meta.settings.steps,training_targets:runs[v.name+"-python"].train_tokens,
     python_loss:v.py,rust_loss:v.rs,python_change:i?v.py-series[i-1].py:"",
     rust_change:i?v.rs-series[i-1].rs:"",rust_minus_python:v.rs-v.py
   })));
@@ -251,19 +255,27 @@ function plotResult() {
     "paired-002":"Both continuations start from the same TinyStories checkpoint.",
     "paired-003":"Compare the rotary step with the original GPT-1 control. The two-pass loop performs extra work.",
     "paired-004":"The pre-norm and rotary steps both lower test loss here. Repeating the stack raises it slightly.",
-    "paired-005":"The 12-source mixture improves average loss, but the four original sources regress and frozen decisions stay at 50%.",
+    "paired-005":"Average loss fell on the 12-source mixture. All four original sources regressed and frozen decisions stayed at 50%.",
     "paired-006":"All four stages start from the GPT-2 rotary parent. This suite has a different training history from GPT-1."
   };
   get("finding").textContent="First to last · "+loss[0]+" nats/token in Python and "+loss[1]+" in Rust. "+(note[reportData.id]||"");
 }
 async function loadReport() {
   const suite=get("suite").value;
-  const path="experiments/"+suite+"/report";
-  const data=await json(path);
-  if(get("suite").value!==suite)return;
+  const sample=get("sample").value;
+  get("which-rows").hidden=!hasScreen(suite);
+  reportData=null;
+  for (const el of ["raw","report","trial-csv"]) get(el).hidden=true;
+  for (const el of ["trajectory","measurements","finding"]) get(el).replaceChildren();
+  get("budget").textContent="Loading results…";
+  const data=await scoreView(suite,sample);
+  if(get("suite").value!==suite || get("sample").value!==sample)return;
   reportData=data;
-  get("raw").href=path+".json";
-  get("report").href="benchmarks.html?experiment="+suite;
+  get("measurements").dataset.suite=suite;
+  get("measurements").dataset.sample=data.sample;
+  get("raw").href=data.raw;
+  get("report").href=data.report;
+  for (const el of ["raw","report","trial-csv"]) get(el).hidden=false;
   plotResult();
 }
 function sketch(kind) {
@@ -332,7 +344,7 @@ async function init() {
   get("default").onclick=()=>{get("vocab").value="40478";get("rank").value="16";calculate();};
   calculate();
   options("suite",atlas.suites.map(k=>[k,names[k]||k]),"paired-004");
-  get("suite").onchange=()=>loadReport().catch(showError);
+  get("suite").onchange=get("sample").onchange=()=>loadReport().catch(showError);
   await loadReport();
   onWidth("trajectory",plotResult);
   get("notice").hidden=true;

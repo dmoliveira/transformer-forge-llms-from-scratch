@@ -12,12 +12,13 @@
   <script defer src="decisions.js"></script>
 </head>
 <body>
+  <a class="skip-reading" href="#main">Skip to main content</a>
   <nav aria-label="Main">
     <a href="index.html">Transformer Forge</a><a href="data.html">Datasets</a>
     <a href="benchmarks.html">Language benchmarks</a><a href="decisions.html" aria-current="page">Decisions</a>
     <a href="playground.html">Playground</a>
   </nav>
-  <main>
+  <main id="main">
     <header class="lab-hero">
       <div>
         <p class="label">GPT-2 Mini / Decision lab</p>
@@ -113,6 +114,10 @@
         <div class="jump-links"><a id="export" download>Summary JSON</a><a href="https://github.com/dmoliveira/transformer-forge-llms-from-scratch/blob/main/BENCHMARKS.md">Reproduce</a><a href="references.html">Research</a></div>
       </section>
     </div>
+    <aside class="study-next" aria-label="Practice and related material">
+      <div><strong>Test the shortcut</strong><p>Swap the names in a premise while preserving the answer. Then reverse the claim. Which change should preserve the prediction, and which should flip it?</p></div>
+      <div><a href="references.html#watch-evaluation">Evaluation lecture →</a><a href="techniques.html#t-75">Counterfactual tests →</a></div>
+    </aside>
   </main>
   <footer><a href="https://github.com/dmoliveira/transformer-forge-llms-from-scratch">Source on GitHub</a><a href="data.html">Training library</a></footer>
 </body>

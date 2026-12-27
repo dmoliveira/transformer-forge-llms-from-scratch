@@ -1,0 +1,37 @@
+WEBVTT
+
+00:00:00.000 --> 00:00:04.000 line:5%
+Treat each word as one example token.
+
+00:00:04.000 --> 00:00:08.000 line:5%
+Each input predicts the next token. The target for “cat” is “sat”.
+
+00:00:08.000 --> 00:00:12.000 line:5%
+The query at “cat” can read “the” and “cat”.
+
+00:00:12.000 --> 00:00:16.000 line:5%
+Mask the future before softmax so “sat” gets zero attention.
+
+00:00:16.000 --> 00:00:20.000 line:5%
+Use illustrative scaled scores of 0 and ln 3.
+
+00:00:20.000 --> 00:00:24.000 line:5%
+Exponentiating gives 1 and 3. Divide each by their sum, 4.
+
+00:00:24.000 --> 00:00:28.000 line:5%
+Follow one channel. Its values are 2 and 6.
+
+00:00:28.000 --> 00:00:32.000 line:5%
+The weighted sum is 5. Later layers turn features into predictions.
+
+00:00:32.000 --> 00:00:36.000 line:5%
+Suppose the output head assigns “sat” a probability of 0.25.
+
+00:00:36.000 --> 00:00:40.000 line:5%
+The loss for this target is −ln 0.25, or about 1.386 nats.
+
+00:00:40.000 --> 00:00:44.000 line:5%
+Cached keys and values let us process only the new token.
+
+00:00:44.000 --> 00:00:48.000 line:5%
+After 32 positions, Forge Mini rebuilds the sliding window.

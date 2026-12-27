@@ -13,12 +13,13 @@
   <script defer src="devices.js"></script>
 </head>
 <body>
+  <a class="skip-reading" href="#main">Skip to main content</a>
   <nav aria-label="Main">
     <a href="index.html">Transformer Forge</a><a href="data.html#combined">Training data</a>
     <a href="benchmarks.html">Benchmarks</a><a href="devices.html" aria-current="page">Training speed</a>
     <a href="speed.html">Inference speed</a>
   </nav>
-  <main>
+  <main id="main">
     <header class="lab-hero">
       <div>
         <p class="label">Systems / Apple Silicon</p>
@@ -93,6 +94,10 @@
         </div>
       </section>
     </div>
+    <aside class="study-next" aria-label="Practice and related material">
+      <div><strong>Keep the batch fixed</strong><p>Change the microbatch while keeping the same windows per optimizer update. Look at the time for a completed update and the loss together. Process RSS cannot tell you the accelerator’s peak allocation.</p></div>
+      <div><a href="references.html#watch-systems">Compute lecture →</a><a href="references.html#reading-hardware">Measurement notes →</a></div>
+    </aside>
   </main>
   <footer><a href="speed.html">Generation speed</a><a href="https://github.com/dmoliveira/transformer-forge-llms-from-scratch">Code on GitHub</a></footer>
 </body>

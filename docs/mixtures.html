@@ -14,12 +14,13 @@
   <script defer src="mixtures.js"></script>
 </head>
 <body>
+  <a class="skip-reading" href="#main">Skip to main content</a>
   <nav aria-label="Main">
     <a href="index.html">Transformer Forge</a><a href="data.html">Training data</a>
     <a href="mixtures.html" aria-current="page">Data mixtures</a><a href="benchmarks.html">Benchmarks</a>
     <a href="playground.html">Playground</a>
   </nav>
-  <main>
+  <main id="main">
     <header class="lab-hero">
       <div>
         <p class="label">Data / Four sources to twelve</p>
@@ -90,6 +91,10 @@
         </div>
       </section>
     </div>
+    <aside class="study-next" aria-label="Practice and related material">
+      <div><strong>Check the denominator</strong><p>Choose a source with worse test loss. Compare the number of training targets it received before and after the change. An aggregate gain can hide a loss on that source.</p></div>
+      <div><a href="workshop.html#evidence">Read an example →</a><a href="references.html#watch-data">Training data lecture →</a></div>
+    </aside>
   </main>
   <footer><a href="devices.html">Training speed</a><a href="https://github.com/dmoliveira/transformer-forge-llms-from-scratch">Code on GitHub</a></footer>
 </body>

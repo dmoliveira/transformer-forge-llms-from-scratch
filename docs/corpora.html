@@ -9,6 +9,7 @@
   <link rel="icon" href="assets/mini.png">
   <link rel="stylesheet" href="style.css">
   <link rel="stylesheet" href="research/atlas.css">
+  <script defer src="research/scores.js"></script>
   <script defer src="assets/d3.v7.min.js"></script>
   <script defer src="research/shared.js"></script>
   <script defer src="research/corpora.js"></script>
@@ -21,7 +22,7 @@
     <a href="corpora.html" aria-current="page">Data atlas</a>
     <a href="data.html">Datasets</a>
     <a href="benchmarks.html">Benchmarks</a>
-    <a href="references.html">References</a>
+    <a href="references.html">Media &amp; papers</a>
   </nav>
   <main id="main">
     <header class="mast">
@@ -29,7 +30,7 @@
         <p class="label">Research atlas / Training data</p>
         <h1>What the<br>model reads</h1>
         <p>Explore the available training streams, inspect the effect of each mixture and find data for a new test. A planned allocation, a packed token and a training draw answer different questions.</p>
-        <div class="shortcuts"><a class="cta" href="#inventory">Browse the data ↓</a><a href="#impact">Test results</a><a href="#plan">10B plan</a><a href="#candidates">Suggestions</a><a href="data.html#combined">Build a command</a></div>
+        <div class="shortcuts"><a class="cta" href="#inventory">Browse the data ↓</a><a href="#impact">Test results</a><a href="#plan">10B plan</a><a href="#candidates">Suggestions</a><a href="data.html#combined">Build a command</a><a href="references.html#watch-data">Data lecture</a></div>
       </div>
       <div class="instrument">
         <div class="line"><h2 id="mix-title">Training mix</h2><span class="stamp">Available</span></div>
@@ -41,7 +42,7 @@
     <section id="inventory">
       <p class="label">01 / Available streams</p>
       <h2>What’s ready for training?</h2>
-      <p>Counts come from the <a href="combined.json">combined inventory</a>. A record can be a passage, question or article. Two English-PD samples and the two ARC configurations use separate streams. Source names link to their upstream cards.</p>
+      <p>Counts come from the <a href="combined.json">combined inventory</a>. A record can be a passage, question or article. These counts measure availability. The <a href="mixtures.html#draws">exposure table</a> shows what the model actually read. Two English-PD samples and the two ARC configurations use separate streams. Source names link to their upstream cards.</p>
       <div class="toolbox">
         <label>Domain<select id="domain"></select></label>
         <label>Rank by<select id="sort"><option value="tokens">Training tokens</option><option value="documents">Training records</option><option value="average">Tokens per record</option><option value="name">Source name</option></select></label>
@@ -62,11 +63,12 @@
     </section>
     <section id="impact">
       <p class="label">03 / Held-out evidence</p>
-      <h2>Who gained from the new mix?</h2>
-      <p>The original 12-source experiments include 115 overlapping or repeated test windows. <a href="holdouts.html#sensitivity">Compare their screened results</a> on 1,421 distinct windows.</p>
-      <p>Each row measures a fixed set of test windows from one source. The colors compare a later mixture with an earlier one. Both implementations see the same evaluation data. The selected training budgets are much smaller than the library.</p>
+      <h2>Which sources improved with the new mix?</h2>
+      <p>The 12-source comparisons default to a screen that excludes 115 overlapping or repeated test windows. <a href="holdouts.html#sensitivity">Compare their screened results</a> on 1,421 distinct windows.</p>
+      <p>Each row measures a fixed set of test windows from one source. The colors compare a later mixture with an earlier one. Both implementations see the same evaluation data. The selected training budgets are much smaller than the library. Try the <a href="workshop.html#evidence">worked example</a> before interpreting the aggregate loss.</p>
       <div class="toolbox">
         <label>Model<select id="family"></select></label>
+        <label id="which-rows">Test windows<select id="sample"><option value="screened">1,421 · screened</option><option value="original">1,536 · original</option></select></label>
         <label>From<select id="from"></select></label>
         <label>To<select id="to"></select></label>
         <a id="full">Full experiment ↗</a><a id="impact-csv">Change CSV ↓</a>
@@ -78,7 +80,7 @@
     <section id="plan">
       <p class="label">04 / Proposed allocation</p>
       <h2>Where would 10 billion tokens go?</h2>
-      <p>These targets belong to a separate expansion plan. Some sources overlap the current library. The selected shards have known download sizes, but the number of tokens surviving filtering is unknown.</p>
+      <p>These targets belong to a separate expansion plan. Some sources overlap the current library. Packed IDs count the completed shards in the dated snapshot. The full yield after filtering is still unknown. Adding these IDs to the available inventory could count the same text twice.</p>
       <div id="planned" class="scroll"></div>
       <p id="allocation"></p>
       <div class="shortcuts"><a href="data.html#next-steps">Dated progress snapshot →</a><a href="mix-10b.json" download>Shard manifest ↓</a></div>
@@ -86,7 +88,7 @@
     <section id="candidates">
       <p class="label">05 / Recommendations</p>
       <h2>Which dataset fits the next test?</h2>
-      <p>These are upstream suggestions. Their sizes use the publisher’s units and are excluded from both totals above. Keep evaluation sets out of training, review permissions on the linked source cards and screen for overlapping tasks before importing training samples.</p>
+      <p>These are upstream suggestions. The source links document the counts. Related reading explains a research question and can describe a different corpus. Their sizes use the publisher’s units and are excluded from both totals above. Keep evaluation sets out of training, review permissions on the linked source cards and screen for overlapping tasks before importing training samples.</p>
       <div id="uses" class="switch" role="group" aria-label="Recommendation type"></div>
       <p class="fine" id="candidate-count" role="status"></p>
       <div id="ideas"></div>

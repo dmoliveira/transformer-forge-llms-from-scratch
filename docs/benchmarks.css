@@ -167,3 +167,8 @@ body:not([data-view=compare]) .stage { grid-template-columns:1fr 1fr; }
 #intervals label { display:inline-flex; max-width:100%; flex-wrap:wrap; margin:.5rem 0; gap:.5rem }
 #loss-pair { max-width:100%; min-width:0 }
 #loss-bounds tbody tr:nth-child(-n+5) td { color:#c4f7ee; font-weight:650 }
+
+/* The offline report also switches these prompts when its runtime view changes. */
+body[data-view="compare"] .study-next:not([data-for="compare"]),
+body[data-view="python"] .study-next:not([data-for="python"]),
+body[data-view="rust"] .study-next:not([data-for="rust"]) { display:none }

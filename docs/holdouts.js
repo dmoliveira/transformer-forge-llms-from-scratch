@@ -118,6 +118,8 @@ async function init(){
     for(const id of ["source","inspect-source"])el(id).add(new Option(titles[s],s));
     audit.sources[s].fixed=audit.mixture_fixed_matches.map(i=>i-j*audit.source_size).filter(i=>i>=0&&i<audit.source_size);
   });
+  const requested=new URLSearchParams(location.search).get("family");
+  if (requested==="gpt1" || requested==="gpt2") el("family").value=requested;
   el("inspect-source").value="books";
   el("row-number").value=audit.sources.books.fixed[0];
   el("row-number").addEventListener("input",inspect);

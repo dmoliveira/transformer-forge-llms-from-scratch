@@ -38,7 +38,7 @@ function describe() {
   get("detail").replaceChildren(receipt,tag("p","",item.note),tag("p","fine","Card terms · "+item.source.license),
     tag("div","links",link(upstream,"Dataset card ↗"),
       link(upstream+"/tree/"+item.source.revision,"Revision "+item.source.revision.slice(0,9)+" ↗"),
-      link("data.html#combined","Training command →")),
+      link("data.html#combined","Training command →"),link("#source-"+item.id,"Permalink")),
     tag("p","",link(atlas.references[item.paper].url,"Read alongside · "+atlas.references[item.paper].name+" ↗")),
     tag("p","label","Related experiments"),sourceLinks(item.steps));
 }
@@ -101,7 +101,7 @@ function paintLoss() {
       const stats=stage=>id==="all"?runs[stage+"-"+engine].test:runs[stage+"-"+engine].datasets[id];
       return [stats(a).loss,stats(b).loss,stats(b).loss-stats(a).loss];
     });
-    return {name:id==="all"?"All test targets":atlas.sources.streams[id].name,values};
+    return {name:id==="all"?report.aggregate:atlas.sources.streams[id].name,values};
   });
   const peak=d3.max(data.flatMap(d=>d.values.map(vals=>Math.abs(vals[2]))))||1;
   const deltaCell=v=>{
@@ -114,8 +114,8 @@ function paintLoss() {
   table("heatmap","Earlier and later test loss per source in nats per token",
     ["Test source","Python · before","After","Δ Python","Rust · before","After","Δ Rust"],
     data.map(d=>[d.name,...d.values.flatMap(([start,end,diff])=>[decimal(start),decimal(end),deltaCell(diff)])]));
-  csv("impact-csv",report.id+"-"+a+"-"+b,data.map(({name,values:[py,rs]})=>({
-    suite:report.id,source:name,from:a,to:b,python_before:py[0],python_after:py[1],
+  csv("impact-csv",report.id+"-"+report.sample+"-"+a+"-"+b,data.map(({name,values:[py,rs]})=>({
+    suite:report.id,windows:report.sample,aggregation:report.aggregate,source:name,from:a,to:b,python_before:py[0],python_after:py[1],
     python_change:py[2],rust_before:rs[0],rust_after:rs[1],rust_change:rs[2]
   })));
   const pool=d3.sum(Object.values(report.metadata.pools[b].tokens));
@@ -123,13 +123,22 @@ function paintLoss() {
   const better=data.slice(0,-1).filter(r=>r.values.every(vals=>vals[2]<0)).length;
   get("summary").textContent=better+" of "+ids.length+" sources improved in both implementations. Each later run sampled "+
     int(run.train_tokens)+" targets from a "+int(pool)+"-token pool and scored "+int(run.test.tokens)+
-    " test targets. Colors scale to this comparison. The decision probes in the report measure a separate skill.";
-  get("full").href="benchmarks.html?experiment="+report.id;
+    " test targets. "+report.aggregate+". Colors scale to this comparison. The decision probes in the report measure a separate skill.";
+  get("full").href=report.report;
+  get("full").textContent=report.sample==="screened"?"Screened report ↗":"Original report ↗";
+  get("heatmap").dataset.suite=report.id;
+  get("heatmap").dataset.sample=report.sample;
 }
 async function loadLoss() {
   const name=get("family").value;
-  const data=await json("experiments/"+name+"/report");
-  if (name!==get("family").value) return;
+  const sample=get("sample").value;
+  report=null;
+  get("impact-csv").hidden=get("full").hidden=true;
+  get("heatmap").replaceChildren();
+  get("summary").textContent="Loading test windows…";
+  const data=await scoreView(name,sample);
+  if (name!==get("family").value || sample!==get("sample").value) return;
+  get("impact-csv").hidden=get("full").hidden=false;
   report=data;
   paintLoss();
 }
@@ -173,10 +182,34 @@ function candidates(role) {
   get("ideas").replaceChildren(...ideas.map(s=>{
     const badge=tag("span","stamp"+(s.role==="Evaluation only"?" test":""),s.role);
     const source=s.source===s.url?[]:[link(s.source,"Count source ↗")];
-    return tag("article","card",badge,tag("h3","",link(s.url,s.name+" ↗")),tag("strong","",s.scope),
+    const card=tag("article","card",badge,tag("h3","",link(s.url,s.name+" ↗")),tag("strong","",s.scope),
       tag("p","",s.note),tag("div","links",...source,link(atlas.references[s.paper].url,"Related reading · "+atlas.references[s.paper].name+" ↗")),
-      sourceLinks(s.steps),tag("div","links",...Array.from(new Set(s.steps.map(id=>atlas.techniques[id].work)),issue)));
+      sourceLinks(s.steps),tag("div","links",...Array.from(new Set(s.steps.map(id=>atlas.techniques[id].work)),issue),
+        link("#"+candidateId(s),"Permalink")));
+    card.id=candidateId(s);
+    return card;
   }));
+}
+function showSource() {
+  const hash=location.hash.slice(1);
+  if(hash.startsWith("source-")){
+    const key=hash.slice(7);
+    const item=streams.find(s=>s.id===key);
+    if(!item)return;
+    if(!Array.from(get("inspect").options).some(option=>option.value===key)){
+      get("domain").value="";
+      listSources();
+    }
+    get("inspect").value=key;
+    describe();
+    scrollHere(get("inspect").closest(".toolbox"));
+    return;
+  }
+  if(hash.startsWith("candidate-") && !get(hash) && atlas.sources.candidates.some(s=>candidateId(s)===hash)) {
+    selectSwitch("uses","All");
+    candidates("All");
+  }
+  scrollHere(get(hash));
 }
 async function init() {
   await loadAtlas();
@@ -193,7 +226,7 @@ async function init() {
   onWidth("depths",proofs);
   const suites=atlas.suites.filter(s=>["paired-005","paired-006"].includes(s));
   options("family",suites.map(s=>[s,s==="paired-005"?"GPT-1 Mini":"GPT-2 Mini"]));
-  get("family").onchange=()=>loadLoss().catch(showError);
+  get("family").onchange=get("sample").onchange=()=>loadLoss().catch(showError);
   options("from",stages.slice(0,-1).map((k,i)=>[k,stagesText[i]]));
   get("from").onchange=stageOptions;
   get("to").onchange=paintLoss;
@@ -203,6 +236,7 @@ async function init() {
   wireSwitch("uses",candidates,"All");
   await loadLoss();
   get("notice").hidden=true;
-  scrollHere(get(location.hash.slice(1)));
+  window.addEventListener("hashchange",showSource);
+  showSource();
 }
 init().catch(showError);

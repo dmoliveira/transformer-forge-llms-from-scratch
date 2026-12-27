@@ -9,6 +9,7 @@
   <link rel="icon" href="assets/mini.png">
   <link rel="stylesheet" href="style.css">
   <link rel="stylesheet" href="research/atlas.css">
+  <script defer src="research/scores.js"></script>
   <script defer src="assets/d3.v7.min.js"></script>
   <script defer src="research/shared.js"></script>
   <script defer src="research/techniques.js"></script>
@@ -21,7 +22,7 @@
     <a href="corpora.html">Data atlas</a>
     <a href="data.html">Datasets</a>
     <a href="benchmarks.html">Benchmarks</a>
-    <a href="references.html">References</a>
+    <a href="references.html">Media &amp; papers</a>
   </nav>
   <main id="main">
     <header class="mast">
@@ -32,7 +33,7 @@
         <div class="shortcuts">
           <a class="cta" href="#catalog">Explore techniques ↓</a>
           <a href="#queue">Priorities</a><a href="#results">Results</a>
-          <a href="#diagrams">Diagrams</a><a href="#capacity">Calculator</a>
+          <a href="#diagrams">Diagrams</a><a href="#capacity">Calculator</a><a href="workshop.html">Visual workshop</a>
         </div>
       </div>
       <div class="instrument">
@@ -55,7 +56,7 @@
     <section id="catalog">
       <p class="label">01 / Field guide</p>
       <h2>What’s in the model?</h2>
-      <p>Choose a topic or search for a paper. Open a row for the mechanism, a concrete test and the supporting links. Codes starting with B describe existing work. Numbers 01–80 identify the proposed experiments.</p>
+      <p>Search a method, paper title or arXiv identifier. Open a row for the mechanism, a concrete test, a companion video and the supporting evidence. Codes starting with B describe existing work. Numbers 01–80 identify the proposed experiments.</p>
       <div class="shortcuts paths"><strong>Quick paths</strong><a href="#t-B33">First byte model</a><a href="#t-B01">GPT-1</a><a href="#t-B02">GPT-2</a><a href="#t-37">GPT-3 Mini</a><a href="#t-28">SubQ</a><a href="#t-31">JEPA</a><a href="#t-57">Arithmetic</a></div>
       <div class="twocol">
         <div id="areas" aria-label="Filter by topic"></div>
@@ -76,9 +77,9 @@
     <section id="results">
       <p class="label">02 / Measured evidence</p>
       <h2>Which change lowered test loss?</h2>
-      <p>The original 12-source experiments include 115 overlapping or repeated test windows. <a href="holdouts.html#sensitivity">Compare their screened results</a> on 1,421 distinct windows.</p>
+      <p>The 12-source comparisons default to a screen that excludes 115 overlapping or repeated test windows. <a href="holdouts.html#sensitivity">Compare their screened results</a> on 1,421 distinct windows.</p>
       <p>Follow one experiment from left to right. Each step shows the change from its immediate predecessor. Compare implementations within a suite because starting checkpoints, training budgets and tests vary across suites.</p>
-      <div class="toolbox"><label>Experiment<select id="suite"></select></label><a id="report">Full comparison ↗</a><a id="raw">Run JSON ↓</a><a id="trial-csv">Results CSV ↓</a></div>
+      <div class="toolbox"><label>Experiment<select id="suite"></select></label><label id="which-rows" hidden>Test windows<select id="sample"><option value="screened">1,421 · screened</option><option value="original">1,536 · original</option></select></label><a id="report">Full comparison ↗</a><a id="raw">Run JSON ↓</a><a id="trial-csv">Results CSV ↓</a></div>
       <div class="instrument">
         <div class="line legend"><strong>Test loss · nats per token ↓</strong><span><i class="py">●</i> Python &nbsp; <i class="rs">◆</i> Rust</span></div>
         <div id="trajectory"></div>
@@ -105,6 +106,7 @@
     <section id="diagrams">
       <p class="label">04 / Architecture sketches</p>
       <h2>Three ways to spend computation</h2>
+      <p>These sketches show proposals. Read how to test <a href="references.html#routing">routing cost</a> and <a href="references.html#latent">latent prediction</a>, or compare the fixed two-pass baseline with <a href="#t-34">adaptive depth</a>.</p>
       <div id="sketches" class="switch" role="group" aria-label="Architecture diagrams"><button data-value="subq" aria-pressed="true">Sparse routing</button><button data-value="jepa" aria-pressed="false">JEPA</button><button data-value="depth" aria-pressed="false">Recurrent depth</button></div>
       <div class="instrument architecture" id="sketch"></div>
     </section>
@@ -116,7 +118,7 @@
       <p id="tier-intro" aria-live="polite"></p>
       <p><a id="tier-link"></a></p>
       <div class="rows" id="work"></div>
-      <div class="shortcuts"><a href="corpora.html">Match a dataset →</a><a href="research/work.json" download>Work list ↓</a><a href="research/references.json" download>Reading list ↓</a></div>
+      <div class="shortcuts"><a href="corpora.html">Match a dataset →</a><a href="research/work.json" download>Work list ↓</a><a href="references.html#bibliography">Search papers →</a><a href="research/references.json" download>Reading list ↓</a></div>
     </section>
     <p role="status" id="notice">Loading the local research tables…</p>
     <noscript>Use JavaScript to explore the charts. The <a href="research/techniques.json">technique catalog</a>, <a href="research/sources.json">source notes</a> and <a href="research/work.json">work list</a> are also available as JSON.</noscript>

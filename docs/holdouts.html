@@ -15,12 +15,14 @@
   <script defer src="holdouts.js"></script>
 </head>
 <body>
+  <a class="skip-reading" href="#main">Skip to main content</a>
   <nav aria-label="Main">
     <a href="index.html">Transformer Forge</a><a href="mixtures.html">Data mixtures</a>
     <a href="holdouts.html" aria-current="page">Test audit</a>
     <a href="benchmarks.html">Benchmarks</a>
+    <a href="references.html#reading-evaluation">Reading notes</a>
   </nav>
-  <main>
+  <main id="main">
     <header class="lab-hero">
       <div>
         <p class="label">Evaluation / Exact matches</p>
@@ -112,6 +114,10 @@
       <a href="studies/rescore-001/report.json" download>Per-source scores and settings</a>
       <a href="https://github.com/dmoliveira/transformer-forge-llms-from-scratch/blob/main/BENCHMARKS.md">Reproduce on GitHub</a>
     </div>
+    <aside class="study-next" aria-label="Practice and related material">
+      <div><strong>What does the screen rule out?</strong><p>Move between the exclusion reasons. An exact match in available text and an exact match in the windows actually drawn are different findings. Reworded examples can escape either check.</p></div>
+      <div><a href="workshop.html#evidence">Compare both evaluations →</a><a href="references.html#watch-evaluation">Evaluation lecture →</a></div>
+    </aside>
   </main>
   <footer><a href="data.html">Training library</a><a href="playground.html">Try a model</a><a href="references.html">Reading guide</a></footer>
 </body>

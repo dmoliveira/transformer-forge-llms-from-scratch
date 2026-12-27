@@ -20,9 +20,15 @@
 
 Build a Transformer language model from scratch in **Python and Rust**. Start with a short byte-level lesson, then pretrain a GPT-1 decoder using the published BPE vocabulary and your own randomly initialized weights.
 
-[📊 Benchmarks](https://dmoliveira.github.io/transformer-forge-llms-from-scratch/benchmarks.html) · [📖 Training guide](https://dmoliveira.github.io/transformer-forge-llms-from-scratch/guide.html) · [🧠 Attention lab](https://dmoliveira.github.io/transformer-forge-llms-from-scratch/) · [📚 References](https://dmoliveira.github.io/transformer-forge-llms-from-scratch/references.html) · [🗃️ Datasets](datasets/README.md) · [📝 Release notes](CHANGELOG.md)
+[📊 Benchmarks](https://dmoliveira.github.io/transformer-forge-llms-from-scratch/benchmarks.html) · [📖 Training guide](https://dmoliveira.github.io/transformer-forge-llms-from-scratch/guide.html) · [🧠 Attention lab](https://dmoliveira.github.io/transformer-forge-llms-from-scratch/#mask) · [📚 References](https://dmoliveira.github.io/transformer-forge-llms-from-scratch/references.html) · [🗃️ Datasets](datasets/README.md) · [📝 Release notes](CHANGELOG.md)
 
 [🧪 Experiment sequence](EXPERIMENTS.md) · [📏 Measurement protocol](BENCHMARKS.md)
+
+### 🎬 Learn with a worked example
+
+[Inside one prediction](https://dmoliveira.github.io/transformer-forge-llms-from-scratch/workshop.html) follows a single word through masking, attention, loss and cache reuse. Watch the [48-second animation](docs/lessons/one-prediction.mp4), try the four exercises, then [check the benchmark](https://dmoliveira.github.io/transformer-forge-llms-from-scratch/workshop.html#evidence) where better average loss hides a regression on stories.
+
+[15 video lessons](https://dmoliveira.github.io/transformer-forge-llms-from-scratch/references.html#watch) · [Search papers and documentation](https://dmoliveira.github.io/transformer-forge-llms-from-scratch/references.html#bibliography) · [Animation source](media/README.md)
 
 ## 📚 Books, math and reasoning
 
@@ -276,6 +282,8 @@ python -m http.server 8000 --bind 127.0.0.1 --directory docs
 Read [Attention Is All You Need](https://arxiv.org/abs/1706.03762), [Improving Language Understanding by Generative Pre-Training](https://cdn.openai.com/research-covers/language-unsupervised/language_understanding_paper.pdf) and [OpenAI's original GPT-1 code](https://github.com/openai/finetune-transformer-lm). The [research guide](https://dmoliveira.github.io/transformer-forge-llms-from-scratch/references.html) links the relevant sections, tokenizer, optimization papers and dataset sources.
 
 ### 🎥 Video walkthroughs
+
+The [learning library](https://dmoliveira.github.io/transformer-forge-llms-from-scratch/references.html) connects lessons to experiments. Start with a visual explanation or dive into the [sparse attention](https://dmoliveira.github.io/transformer-forge-llms-from-scratch/references.html#routing) and [JEPA](https://dmoliveira.github.io/transformer-forge-llms-from-scratch/references.html#latent) reading notes.
 
 - [Transformers explained visually](https://www.youtube.com/watch?v=wjZofJX0v4M) and [Attention step by step](https://www.youtube.com/watch?v=eMlx5fFNoYc) by 3Blue1Brown. Follow a token through the network, then work through the attention weights.
 - [Let’s build GPT from scratch](https://www.youtube.com/watch?v=kCc8FmEb1nY) by Andrej Karpathy. Build the decoder in Python and compare it with the first lesson.

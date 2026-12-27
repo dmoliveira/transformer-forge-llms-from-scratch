@@ -1,5 +1,7 @@
 # Transformer Forge experiment sequence
 
+Start with the [worked comparison](https://dmoliveira.github.io/transformer-forge-llms-from-scratch/workshop.html#evidence) for a source-by-source reading. The [research index](https://dmoliveira.github.io/transformer-forge-llms-from-scratch/references.html#bibliography) links the methods to the code and the [measurement protocol](BENCHMARKS.md) defines each metric.
+
 Run these from the root after installing the benchmark requirements and sourcing `rust/env.sh`. Use fresh output IDs. Each paired suite retains the original logs and test IDs locally. Only publish reviewed summaries, configs and measurements. All reported model choices use validation, including when test rankings disagree.
 
 ## 1 · GPT-1 Mini continued training

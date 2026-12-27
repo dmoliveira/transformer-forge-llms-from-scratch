@@ -14,15 +14,16 @@
   <meta name="twitter:card" content="summary_large_image">
 </head>
 <body data-view="python">
+  <a class="skip-reading" href="#main">Skip to main content</a>
   <nav aria-label="Main">
     <a href="index.html">Transformer Forge</a>
     <a href="guide.html">Training guide</a>
     <a href="data.html">Datasets</a>
-    <a href="references.html">References</a>
+    <a href="references.html">Media &amp; papers</a>
     <a href="benchmarks.html" aria-current="page">Benchmarks</a>
     <a href="playground.html">Playground</a>
   </nav>
-  <main>
+  <main id="main">
     <div class="toolbar">
       <div class="views" aria-label="Benchmark views">
         <a href="benchmarks.html" data-view="compare">Compare</a>
@@ -126,6 +127,9 @@
         <p>Times are milliseconds per update, validation pass, test batch or warmed generation request. Each heatmap row uses its own color scale. Brighter cells show higher latency.</p>
         <div class="scroll" id="heat"></div>
         <h3>Response times by phase</h3>
+        <details><summary>Why can p99 equal the slowest observation?</summary>
+          <p>Sort a phase’s timings from fastest to slowest. The nearest-rank rule takes the observation at rank ⌈p × n⌉. With 20 observations, p50 uses rank 10, p95 uses rank 19 and p99 uses rank 20. A single slow observation can determine p99, so check the count before comparing tails.</p>
+        </details>
         <div class="scroll" id="timing"></div>
         <h3>Peak resident memory</h3>
         <p>Sampled worker RSS includes the runtime and model. Training includes validation. Test memory is the larger of the per-source peaks.</p>
@@ -149,6 +153,18 @@
         <a href="experiments/history.json">Historical validation curves and configurations</a>
       </section>
     </div>
+    <aside class="study-next" data-for="compare" aria-label="Practice and related material">
+      <div><strong>Separate quality from speed</strong><p>Pick an experiment and read its training budget. Compare the two runtimes for one recipe, then compare adjacent recipes within one runtime. Check the sample count before interpreting p99.</p></div>
+      <div><a href="workshop.html#evidence">A worked comparison →</a><a href="references.html#watch-evaluation">Evaluation lecture →</a></div>
+    </aside>
+    <aside class="study-next" data-for="python" aria-label="Practice and related material">
+      <div><strong>Trace the Python result</strong><p>Find a step where training loss falls. Check whether validation agrees. Then compare the two runtimes on the same iteration before drawing a timing conclusion.</p></div>
+      <div><a href="workshop.html#loss">Cross-entropy exercise →</a><a href="references.html#watch-systems">Tensor shapes and compute →</a></div>
+    </aside>
+    <aside class="study-next" data-for="rust" aria-label="Practice and related material">
+      <div><strong>Trace the Rust result</strong><p>Use one checkpoint for the forward check. Matching logits on a fixed input tests numerical agreement. A training comparison also needs identical updates and validation windows.</p></div>
+      <div><a href="guide.html#compare">Compare one checkpoint →</a><a href="references.html#reading-hardware">Numerical accuracy notes →</a></div>
+    </aside>
   </main>
   <footer><a href="https://github.com/dmoliveira/transformer-forge-llms-from-scratch">Source on GitHub</a><a href="references.html">Research and videos</a></footer>
 </body>
