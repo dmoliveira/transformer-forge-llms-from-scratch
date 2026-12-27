@@ -24,9 +24,9 @@ Build a Transformer language model from scratch in **Python and Rust**. Start wi
 
 ## 📚 Books, math and reasoning
 
-[Explore the data](https://dmoliveira.github.io/transformer-forge-llms-from-scratch/data.html) · [Decision lab](https://dmoliveira.github.io/transformer-forge-llms-from-scratch/decisions.html) · [Prepare a local copy](datasets/README.md) · [Source pins](datasets/extension.json)
+[Build a training command](https://dmoliveira.github.io/transformer-forge-llms-from-scratch/data.html#combined) · [Decision lab](https://dmoliveira.github.io/transformer-forge-llms-from-scratch/decisions.html) · [Prepare a local copy](datasets/README.md) · [Source pins](datasets/extension.json)
 
-- **214,308,279 new training tokens.** Eight collections contribute 174,134,748 tokens. A separate RuleTaker supplement adds 40,173,531. The original four sources are excluded from this count.
+- **214,308,279 new training tokens.** Eight collections contribute 174,134,748 tokens. A separate RuleTaker supplement adds 40,173,531. The original four 3M-token samples bring the [combined training directory](datasets/README.md#train-on-all-13-sources) to **226,308,279** tokens. Its links point to the mounted drive and its validation files exclude the test records.
 - **Faster yes/no decisions.** Computing two output scores and batching 32 prompts delivered 5.18× the ordinary single-prompt rate in Python and 5.37× in Rust. The same frozen checkpoint made zero different choices on 1,024 questions. These are median CPU throughputs over three trials under variable load. Open-ended generation has a different cost.
 - **An ordering shortcut.** Renaming the entities in order of appearance collapsed the familiar questions to four strings. All six trained replicas scored 100% on the usual wording and 0% when the premises were reversed. The decision page reports each seed and backend separately.
 

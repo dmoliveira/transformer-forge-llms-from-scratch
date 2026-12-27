@@ -1,0 +1,17 @@
+#source-list { display:grid; gap:.55rem; grid-template-columns:repeat(auto-fit,minmax(min(100%,275px),1fr)); margin:1.3rem 0 }
+#source-list label { display:flex; gap:.7rem; align-items:center; position:relative; padding:.72rem .82rem; background:#101b29; border-radius:10px; border:1px solid #25384b; overflow:hidden; cursor:pointer }
+#source-list label.chosen { background:#132735; border-color:#255064 }
+#source-list label::after { content:""; position:absolute; height:3px; width:var(--coverage); left:0; bottom:0; background:#5be1bb }
+#source-list label:hover { border-color:#66d9ea }
+#source-list :is(strong,small) { display:block }
+#source-list strong { font-size:.9rem; font-weight:600 }
+#source-list small { color:#adbfce; font-size:.8rem }
+#source-list b { margin-left:auto; font-size:.82rem; color:#61dec1; font-variant-numeric:tabular-nums }
+#source-list input { width:1rem; height:1rem; accent-color:#64dfbf; margin:0; flex-shrink:0 }
+#recipe .filters input { padding:.57rem .8rem; border:1px solid #42546a; background:#142131; color:#eff6fc; border-radius:8px; font:.98rem system-ui; width:100%; min-width:0 }
+#recipe pre { white-space:pre-wrap; overflow-wrap:anywhere; padding:1rem; background:#09121b }
+#recipe .jump-links { align-items:center }
+#recipe button:disabled { cursor:not-allowed; opacity:.55 }
+#recipe p { margin-bottom:0 }
+@media (prefers-reduced-motion:no-preference) { #source-list label::after { transition:width .25s ease-out } }
+@media(max-width:560px){ #selection-totals strong { font-size:1.12rem } #presets-data button { font-size:.9rem } }

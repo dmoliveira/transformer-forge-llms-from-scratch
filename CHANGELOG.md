@@ -3,6 +3,7 @@
 ## Unreleased · Data and reasoning
 
 - Add an eight-source extension and a separate RuleTaker supplement. The inventories record 214,308,279 training IDs and explain split boundaries and filtering.
+- Link all 13 training streams from one local directory. Verify 226,308,279 available training tokens and reserve the benchmark test records. Build Python and Rust commands from the source picker.
 - Publish 18 matched binary fine-tuning runs and 18 frozen timing trials with decision margins, memory, latency percentiles and three seeds. The closed-choice speed study preserved every prediction.
 - Show a failure case in which renamed ordering accuracy drops from 100% to 0% after reversing the premises. Keep task learning and language prediction scores separate.
 

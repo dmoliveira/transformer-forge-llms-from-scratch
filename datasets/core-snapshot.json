@@ -1,0 +1,46 @@
+{
+  "tinystories": {
+    "file": "data/train-00000-of-00004-2d5a1467fff1081b.parquet",
+    "sha256": "77cf780cebe52b6e83e3a2ac84bc56d8059363113e41d17a023f1d8b2ed0fc0b",
+    "revision": "f54c09fd23315a6f9c86f9dc80f725de7d8f9c64",
+    "train_tokens": 3000000,
+    "train_documents": 14021,
+    "packed_sha256": "2d3b175cbc1639b4f6a5165d26472eeab5cb66aee3a74cefa76ce35245988ef6",
+    "held_out_sha256": "793e6208c1da21dae848f416d833cddf980002ab1e4bd871b0fc7a78d0ef567c",
+    "validation_documents": 128,
+    "test_documents": 128
+  },
+  "wiki": {
+    "file": "20231101.en/train-00000-of-00041.parquet",
+    "sha256": "382e7f6f09e488b24793a7f7cfc659879d5a22da2cf2efec6491665f0c019677",
+    "revision": "b04c8d1ceb2f5cd4588862100d08de323dccfbaa",
+    "train_tokens": 3000000,
+    "train_documents": 549,
+    "packed_sha256": "4d2e63d1945dab60e8247b792d845fa52fa3fc787bae3fc645b33df74f3c4ff1",
+    "held_out_sha256": "89fc3c933c1da038de5d35fd8f428e0cf55288c2cbcbcc9a1990e54d7f21711c",
+    "validation_documents": 128,
+    "test_documents": 128
+  },
+  "books": {
+    "file": "english_pd_0.parquet",
+    "sha256": "a0c9171a25eedbd966ab2550322e87661c7e0ad7f4dda1f7a180e8464b570240",
+    "revision": "0d451478c7d517a72298431f47bf57aa9c4e0e1e",
+    "train_tokens": 3000000,
+    "train_documents": 529,
+    "packed_sha256": "01c9a84cebbb93842cc2ce4e3ead688cd339e785acab46406be5cdf6cc102bef",
+    "held_out_sha256": "daf23510a197bcd39ef83584f1b4cc4382ea013cd9806e9e6c897f46108d1d69",
+    "validation_documents": 128,
+    "test_documents": 128
+  },
+  "edu": {
+    "file": "sample/10BT/000_00000.parquet",
+    "sha256": "b1ba7b2ce4cb5ea6ef42dca40263eabb85f37700d01693a68e9b30a31d78e871",
+    "revision": "87f09149ef4734204d70ed1d046ddc9ca3f2b8f9",
+    "train_tokens": 3000000,
+    "train_documents": 3115,
+    "packed_sha256": "d6eca50a79d170919f64ddcd7fec30e58fed1cca79c6380b39f4bc2718fdaf19",
+    "held_out_sha256": "611012a862ea0ef5e25c9b81b99fae9cc685cd53ac98bfc7315726b31e360d92",
+    "validation_documents": 128,
+    "test_documents": 128
+  }
+}

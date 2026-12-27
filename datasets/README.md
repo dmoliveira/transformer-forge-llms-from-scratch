@@ -48,7 +48,7 @@ The [extension manifest](extension.json) fixes 16 training shards by revision, p
 | Key | Collection | Shards | Training IDs | Terms listed by the source |
 |---|---|---:|---:|---|
 | openbooks | [PleIAs English-PD](https://huggingface.co/datasets/PleIAs/English-PD) | 4 | 26,042,173 | Public domain per provider |
-| pg19 | [PG-19](https://github.com/google-deepmind/pg19) via [FLA](https://huggingface.co/datasets/fla-hub/pg19) | 1 | 17,518,179 | [Project Gutenberg terms](https://www.gutenberg.org/policy/license.html). Check the work and jurisdiction |
+| pg19 | [PG-19](https://github.com/google-deepmind/pg19) via [FLA](https://huggingface.co/datasets/fla-hub/pg19) | 2 | 17,518,179 | [Project Gutenberg terms](https://www.gutenberg.org/policy/license.html). Check the work and jurisdiction |
 | finemath | [FineMath 4+](https://huggingface.co/datasets/HuggingFaceTB/finemath) | 4 | 64,388,393 | ODC-By 1.0 |
 | openmath | [NVIDIA OpenMathInstruct-2](https://huggingface.co/datasets/nvidia/OpenMathInstruct-2) | 2 | 64,011,523 | CC BY 4.0 |
 | gsm8k | [OpenAI GSM8K](https://huggingface.co/datasets/openai/gsm8k) | 1 | 1,167,093 | MIT |
@@ -71,13 +71,7 @@ ln -s "$FORGE_LIBRARY" datasets/extended
 
 Open `datasets/extended/index.html` offline. The raw Parquet files, packed data, task tensors, tokenizer, checksums and per-source manifests stay on the drive. Use `--sources gsm8k arc_easy` for a smaller partial cache. OpenMath packing also needs the GSM8K training shard for deduplication. The full index requires all the sources.
 
-```sh
-python -m gpt.train --root datasets/extended --sources finemath openmath gsm8k --steps 100 --output runs/math-python
-source rust/env.sh
-rust/target/debug/transformer-forge --config configs/gpt1-smoke.json train --root datasets/extended --sources finemath openmath gsm8k --steps 100 --output runs/math-rust
-```
-
-These commands are independent training examples. Use the paired protocol in [BENCHMARKS.md](../BENCHMARKS.md) for comparisons. The plain trainer uses the entire validation file. For a study, make the split with `gpt.blend` before inspecting validation losses and reserve test records throughout.
+The ordinary trainer reads a source’s entire validation file. The extension stores test records in the second half of those files. Use [the combined directory](#train-on-all-13-sources) for ordinary training or use the paired protocol in [BENCHMARKS.md](../BENCHMARKS.md) to split them before evaluating.
 
 ### How the extension is packed
 
@@ -108,3 +102,33 @@ We group normalized facts and rules by sorted sentence set. Case, whitespace and
 | 512 | 326,883 | 100% |
 
 Counts include the facts, claim and question prefix before predicting the answer. Windowed language-model training can still sample partial examples. Use [GPT-1 Mini 256](../configs/gpt1-256.json) or [GPT-2 Mini 256](../configs/gpt2-256.json) for a longer context from scratch. A longer context changes the positional table shape. Avoid loading the 32-token weights directly with these recipes. See the [split receipt](../docs/deduction.json).
+
+
+## Train on all 13 sources
+
+[Choose sources and build a command](https://dmoliveira.github.io/transformer-forge-llms-from-scratch/data.html#combined) · [Combined inventory](../docs/combined.json) · [Core hashes](core-snapshot.json)
+
+Prepare TinyStories and Wikipedia with the original recipe, then prepare the extension and RuleTaker as above. Use the same mounted library for both. Build the bounded four-source snapshot once. If you already have this snapshot, reuse it.
+
+```sh
+python -m gpt.mix --output runs/mix-extended --budget 3000000
+python -m gpt.link_data --add-base runs/mix-extended
+(cd datasets/extended/core && shasum -a 256 -c SHA256SUMS)
+```
+
+The last four samples add 12,000,000 IDs from TinyStories, Wikipedia, the original English-PD shard and FineWeb-Edu. The three directories on the drive hold 82 inventory files, including the checksum lists. They use 4,573,308,259 bytes in the verified snapshot, excluding filesystem metadata.
+
+- **On the drive**, keep the extension under the library root, RuleTaker under `deduction/` and the smaller four-source samples under `core/`. Their three checksum lists are independent. The original files remain unchanged.
+- **In the checkout**, open `datasets/combined/index.html`. The command links 13 training binaries and stores a local manifest and validation file per source. It verifies the tokenizer, source revisions, sizes and checksums. The local inventory lists 226,308,279 training IDs from 582,288 records. A token count measures available data. The number of updates controls how much the model sees.
+- **For evaluation**, the first half of each 256-record holdout supplies 128 validation records per source. RuleTaker contributes 6,362 validation claims grouped by theory. That makes 7,898 validation records. There are no test files in the linked directory. Use the original benchmark recipe for its fixed scoring windows.
+- **On a second computer**, link the existing mounted library at `datasets/extended` and run `python -m gpt.link_data`. Keep the drive mounted during training. Use a fresh `--output` directory to rebuild the links. Existing outputs are never replaced.
+
+Run from the repository root, with the environment active and the Rust binary built. Both commands below sample the same three sources. Change the space-separated keys after `--sources` to include others. The source picker lists all 13 keys.
+
+```sh
+python -m gpt.train --config configs/gpt2-256.json --threads 1 --seed 73 --root datasets/combined --sources pg19 finemath ruletaker --step-seed 73 --steps 50 --micro-batch 1 --eval-windows 4 --metrics --output runs/combined-gpt2-python
+source rust/env.sh
+rust/target/debug/transformer-forge --config configs/gpt2-256.json --threads 1 --seed 73 train --root datasets/combined --sources pg19 finemath ruletaker --step-seed 73 --steps 50 --micro-batch 1 --eval-windows 4 --metrics --output runs/combined-gpt2-rust
+```
+
+These examples initialize independently. To compare implementations, use the same initial weights with `--weights` and follow [the paired protocol](../BENCHMARKS.md). For a shard with N tokens the sampler has N − 256 possible starts. Sampling across all starts favors large sources. Small sources such as ARC contribute few examples at that weighting.

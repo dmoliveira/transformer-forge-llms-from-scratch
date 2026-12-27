@@ -3,12 +3,14 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <meta name="description" content="Explore eight new datasets for books, mathematics, science and logic. Reproduce a 214 million token library and compare the learning curves.">
+  <meta name="description" content="Explore training datasets for books, mathematics, science and logic. Reproduce a 214 million token library and compare the learning curves.">
   <title>Datasets · Transformer Forge</title>
   <link rel="stylesheet" href="style.css">
   <link rel="stylesheet" href="studies.css">
   <script src="assets/d3.v7.min.js" defer></script>
   <script src="library.js" defer></script>
+  <script src="recipe.js" defer></script>
+  <link rel="stylesheet" href="recipe.css">
   <link rel="icon" href="assets/mini.png">
   <meta property="og:image" content="https://dmoliveira.github.io/transformer-forge-llms-from-scratch/assets/forge.png">
   <meta name="twitter:card" content="summary_large_image">
@@ -28,7 +30,7 @@
         <p class="label">Training data / 02</p>
         <h1>Books, math<br>&amp; reasoning</h1>
         <p>Follow the data from a book or a worked example to a training window. The eight-source extension and a separate RuleTaker supplement add 214,308,279 training tokens. The counts below the chart cover the extension alone.</p>
-        <div class="jump-links"><a href="#collections">Browse the library ↓</a><a href="#deduction">RuleTaker</a><a href="#prepare">Prepare locally</a><a href="library.json" download>Save inventory</a></div>
+        <div class="jump-links"><a href="#collections">Browse the library ↓</a><a href="#combined">Build a training command</a><a href="#deduction">RuleTaker</a><a href="#prepare">Prepare locally</a><a href="library.json" download>Save inventory</a></div>
       </div>
       <div id="composition" role="img" aria-label="Training tokens by subject"></div>
     </header>
@@ -40,6 +42,35 @@
       <div class="controls" id="filters" aria-label="Filter by subject"></div>
       <div id="collections-list" class="collection-grid"><p>Loading the local inventory…</p></div>
       <p>English-PD and PG-19 may include the same titles. Rights vary by work and jurisdiction. Web pages and generated solutions can contain errors. The <a href="https://github.com/dmoliveira/transformer-forge-llms-from-scratch/blob/main/datasets/extension.json">pinned manifest</a> lists the upstream files and checksums.</p>
+    </section>
+    <section id="combined">
+      <p class="label">13 sources / Local training</p>
+      <h2>Build a training command</h2>
+      <p>Add the four original 3M-token samples to the nine new streams. Choose a subset and see how often each source should appear when the trainer picks a random 256-token window. The selected languages and models use the same files.</p>
+      <div class="panel" id="recipe">
+        <p id="recipe-status" role="status">Reading the combined inventory…</p>
+        <div hidden id="builder">
+          <div id="presets-data" class="controls" aria-label="Select sources by topic"></div>
+          <div id="source-list"></div>
+          <div id="selection-totals" class="figures"></div>
+          <div class="filters">
+            <label>Implementation <select id="engine"><option value="python">Python</option><option value="rust">Rust</option></select></label>
+            <label>Model <select id="architecture"><option value="gpt2">GPT-2 Mini · 256</option><option value="gpt1">GPT-1 Mini · 256</option></select></label>
+            <label>Training updates <input type="number" id="steps" min="1" max="1000000" step="1" value="50" required></label>
+          </div>
+          <pre id="training-command" aria-live="polite"></pre>
+          <div class="jump-links"><button type="button" id="copy-recipe">Copy command</button><span id="copy-status" role="status"></span></div>
+          <p>These commands start with random weights and one CPU thread. Activate the environment first. Build the Rust binary before using it. Choose a fresh output path for each repeat.</p>
+        </div>
+      </div>
+      <details>
+        <summary>Prepare the combined directory once</summary>
+        <p>Prepare TinyStories and Wikipedia with the <a href="#original">original recipe</a>, then build the <a href="#prepare">extension</a> and <a href="#deduction">RuleTaker supplement</a>. Use a single mounted library for both.</p>
+        <pre>python -m gpt.mix --output runs/mix-extended --budget 3000000
+python -m gpt.link_data --add-base runs/mix-extended</pre>
+        <p>The second command checks the four samples and copies them to the library’s core directory. It links training files into <code>datasets/combined</code> and copies only the validation split. On a second computer, link the mounted library at <code>datasets/extended</code> and run <code>python -m gpt.link_data</code>.</p>
+        <p>Open <code>datasets/combined/index.html</code> offline. The <a href="combined.json">combined inventory</a> has source revisions, sizes and checksums. Keep the drive connected throughout training.</p>
+      </details>
     </section>
     <section id="deduction">
       <p class="label">Supplement / Deduction</p>
