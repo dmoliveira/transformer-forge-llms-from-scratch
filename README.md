@@ -78,6 +78,14 @@ The [dataset catalog](datasets/catalog.json) also includes English public-domain
 
 The [interactive report](https://dmoliveira.github.io/transformer-forge-llms-from-scratch/benchmarks.html) compares both backends and successive iterations on identical training budgets and test documents. Explore learning curves, token accuracy, perplexity, latency percentiles and resident memory. Each run links its configuration and raw observations.
 
+[Compare Python and Rust](https://dmoliveira.github.io/transformer-forge-llms-from-scratch/benchmarks.html) · [Python report](https://dmoliveira.github.io/transformer-forge-llms-from-scratch/benchmarks-python.html) · [Rust report](https://dmoliveira.github.io/transformer-forge-llms-from-scratch/benchmarks-rust.html)
+
+Export a standalone HTML report with the Rust tool after building the workspace. The file opens directly in a browser and includes the charts and summary data.
+
+```sh
+rust/target/debug/benchmark-report --experiment paired-001 --view rust --output runs/paired-001/rust.html
+```
+
 The first suite used a 2.69M-parameter GPT-1 model, 300 updates and 32,768 held-out target tokens per run. Both backends reached the same test scores to the precision shown.
 
 | Iteration | Backend | Peak LR | Final validation loss | Test loss | Top-1 | Top-5 |

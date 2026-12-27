@@ -1,0 +1,99 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Python · GPT-1 benchmarks · Transformer Forge</title>
+  <meta name="description" content="Explore Python training, test quality, response times and memory on matched GPT-1 experiments.">
+  <link rel="stylesheet" href="style.css">
+  <link rel="stylesheet" href="benchmarks.css">
+  <script src="assets/d3.v7.min.js" defer></script>
+  <script src="benchmarks.js" defer></script>
+</head>
+<body data-view="python">
+  <nav aria-label="Main">
+    <a href="index.html">Transformer Forge</a>
+    <a href="guide.html">Training guide</a>
+    <a href="data.html">Datasets</a>
+    <a href="references.html">References</a>
+    <a href="benchmarks.html" aria-current="page">Benchmarks</a>
+  </nav>
+  <main>
+    <div class="toolbar">
+      <div class="views" aria-label="Benchmark views">
+        <a href="benchmarks.html" data-view="compare">Compare</a>
+        <a href="benchmarks-python.html" data-view="python">Python</a>
+        <a href="benchmarks-rust.html" data-view="rust">Rust</a>
+      </div>
+      <label>Experiment <select id="experiment"></select></label>
+    </div>
+    <p id="status" role="status">Loading experiment data…</p>
+    <div id="results" hidden>
+      <header class="hero">
+        <p class="label" id="context"></p>
+        <h1>GPT-1 benchmarks</h1>
+        <p id="finding"></p>
+        <div class="stats" id="summary"></div>
+      </header>
+      <ul id="highlights"></ul>
+      <div class="jump"><a href="#learning">Learning curves</a><a href="#data">Datasets</a><a href="#test">Test quality</a><a href="#performance">Latency &amp; memory</a><a href="#changes">Comparisons</a><a href="#logs">Logs &amp; settings</a></div>
+      <section id="data">
+        <h2>Training data</h2>
+        <div class="split">
+          <div id="mix"></div>
+          <div><p>Sampling follows the number of available training windows. Each source contributes the same number of test windows.</p>
+            <div class="scroll" id="datasets"></div>
+          </div>
+        </div>
+      </section>
+      <section id="learning">
+        <div class="heading">
+          <h2>Learning curves</h2>
+          <label>Loss <select id="curve"><option value="validation">Validation</option><option value="train">Training</option></select></label>
+        </div>
+        <p id="curve-note"></p>
+        <div class="legend" id="legend"></div>
+        <div id="lines"></div>
+        <div class="scroll" id="training"></div>
+      </section>
+      <section id="test">
+        <div class="heading">
+          <h2>Held-out test</h2>
+          <label>Metric <select id="metric"><option value="loss">Loss</option><option value="perplexity">Perplexity</option><option value="top1">Top-1 accuracy</option><option value="top5">Top-5 accuracy</option></select></label>
+        </div>
+        <p>One window per selected document. Loss is in nats per token. Top-k accuracy measures whether the true token appeared among the k highest scores.</p>
+        <div id="bars"></div>
+        <div class="scroll" id="quality"></div>
+      </section>
+      <section id="performance">
+        <h2>Latency and memory</h2>
+        <p>Times are milliseconds per update, validation pass, test batch or warmed generation request. Each heatmap row uses its own color scale. Darker cells show higher latency.</p>
+        <div class="scroll" id="heat"></div>
+        <h3>Response times by phase</h3>
+        <div class="scroll" id="timing"></div>
+        <h3>Peak resident memory</h3>
+        <p>Sampled worker RSS includes the runtime and model. Training includes validation. Test memory is the larger of the per-source peaks.</p>
+        <div class="scroll" id="memory"></div>
+      </section>
+      <section id="changes">
+        <h2>What changed?</h2>
+        <p>Each row compares a candidate with its reference. Negative loss and latency deltas indicate lower values. Accuracy changes are percentage points.</p>
+        <div class="scroll" id="comparisons"></div>
+        <h3 id="logs">Run settings and raw observations</h3>
+        <p id="setup"></p>
+        <p id="build-note"></p>
+        <div class="scroll" id="files"></div>
+        <details><summary>Full experiment configuration and provenance</summary><pre id="config"></pre></details>
+        <p><a id="json">Download summary JSON</a> · <a href="https://github.com/dmoliveira/transformer-forge-llms-from-scratch/blob/main/BENCHMARKS.md">Measurement protocol</a></p>
+      </section>
+      <section>
+        <h2>Earlier experiments</h2>
+        <p>These runs used different data, budgets and evaluation windows. The full-size Rust model matched Python on 323,824 logits. Historical test scores, memory and latency percentiles are unavailable.</p>
+        <div class="scroll" id="history"></div>
+        <a href="experiments/history.json">Historical validation curves and configurations</a>
+      </section>
+    </div>
+  </main>
+  <footer><a href="https://github.com/dmoliveira/transformer-forge-llms-from-scratch">Source on GitHub</a><a href="references.html">Research and videos</a></footer>
+</body>
+</html>

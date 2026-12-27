@@ -10,7 +10,7 @@
   <script src="assets/d3.v7.min.js" defer></script>
   <script src="benchmarks.js" defer></script>
 </head>
-<body>
+<body data-view="compare">
   <nav aria-label="Main">
     <a href="index.html">Transformer Forge</a>
     <a href="guide.html">Training guide</a>
@@ -19,15 +19,25 @@
     <a href="benchmarks.html" aria-current="page">Benchmarks</a>
   </nav>
   <main>
-    <div class="heading">
-      <div><p class="label">GPT-1 · Python and Rust</p><h1>Experiment results</h1></div>
+    <div class="toolbar">
+      <div class="views" aria-label="Benchmark views">
+        <a href="benchmarks.html" data-view="compare">Compare</a>
+        <a href="benchmarks-python.html" data-view="python">Python</a>
+        <a href="benchmarks-rust.html" data-view="rust">Rust</a>
+      </div>
       <label>Experiment <select id="experiment"></select></label>
     </div>
     <p id="status" role="status">Loading experiment data…</p>
     <div id="results" hidden>
+      <header class="hero">
+        <p class="label" id="context"></p>
+        <h1>GPT-1 benchmarks</h1>
+        <p id="finding"></p>
+        <div class="stats" id="summary"></div>
+      </header>
       <ul id="highlights"></ul>
-      <div class="legend" id="legend"></div>
-      <section>
+      <div class="jump"><a href="#learning">Learning curves</a><a href="#data">Datasets</a><a href="#test">Test quality</a><a href="#performance">Latency &amp; memory</a><a href="#changes">Comparisons</a><a href="#logs">Logs &amp; settings</a></div>
+      <section id="data">
         <h2>Training data</h2>
         <div class="split">
           <div id="mix"></div>
@@ -36,16 +46,17 @@
           </div>
         </div>
       </section>
-      <section>
+      <section id="learning">
         <div class="heading">
           <h2>Learning curves</h2>
           <label>Loss <select id="curve"><option value="validation">Validation</option><option value="train">Training</option></select></label>
         </div>
         <p id="curve-note"></p>
+        <div class="legend" id="legend"></div>
         <div id="lines"></div>
         <div class="scroll" id="training"></div>
       </section>
-      <section>
+      <section id="test">
         <div class="heading">
           <h2>Held-out test</h2>
           <label>Metric <select id="metric"><option value="loss">Loss</option><option value="perplexity">Perplexity</option><option value="top1">Top-1 accuracy</option><option value="top5">Top-5 accuracy</option></select></label>
@@ -54,20 +65,21 @@
         <div id="bars"></div>
         <div class="scroll" id="quality"></div>
       </section>
-      <section>
+      <section id="performance">
         <h2>Latency and memory</h2>
         <p>Times are milliseconds per update, validation pass, test batch or warmed generation request. Each heatmap row uses its own color scale. Darker cells show higher latency.</p>
         <div class="scroll" id="heat"></div>
+        <h3>Response times by phase</h3>
         <div class="scroll" id="timing"></div>
         <h3>Peak resident memory</h3>
         <p>Sampled worker RSS includes the runtime and model. Training includes validation. Test memory is the larger of the per-source peaks.</p>
         <div class="scroll" id="memory"></div>
       </section>
-      <section>
+      <section id="changes">
         <h2>What changed?</h2>
         <p>Each row compares a candidate with its reference. Negative loss and latency deltas indicate lower values. Accuracy changes are percentage points.</p>
         <div class="scroll" id="comparisons"></div>
-        <h3>Run settings and raw observations</h3>
+        <h3 id="logs">Run settings and raw observations</h3>
         <p id="setup"></p>
         <p id="build-note"></p>
         <div class="scroll" id="files"></div>

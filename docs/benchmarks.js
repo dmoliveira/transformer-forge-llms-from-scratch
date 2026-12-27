@@ -6,8 +6,33 @@ const signed = d3.format("+.2f");
 const colors = ["#7addec", "#ffab60", "#a6db92", "#d4a1fb"];
 const label = key => key.replace(/-python$/, " · Python").replace(/-rust$/, " · Rust");
 const title = name => ({tinystories: "TinyStories", wiki: "Wikipedia", all: "All sources"}[name] || name);
-const file = path => d3.json("experiments/" + path);
+const embedded = document.getElementById("embedded-data");
+const snapshot = embedded && JSON.parse(embedded.textContent);
+const params = new URLSearchParams(location.search);
+const view = snapshot && ["compare", "rust", "python"].includes(params.get("view"))
+  ? params.get("view") : document.body.dataset.view;
+document.body.dataset.view = view;
+const isComparison = view === "compare";
+const visible = key => isComparison || key.endsWith("-" + view);
+const selectedRuns = () => Object.entries(report.runs).filter(([key]) => visible(key));
+const color = key => colors[Object.keys(report.runs).indexOf(key) % colors.length];
+const file = path => snapshot ? Promise.resolve(snapshot[path]) : d3.json("experiments/" + path);
 let report;
+document.querySelector('.views a[data-view="' + view + '"]').setAttribute("aria-current", "page");
+const publicSite = "https://dmoliveira.github.io/transformer-forge-llms-from-scratch/";
+function setLinks() {
+  for (const link of document.querySelectorAll(".views a")) {
+    if (snapshot) link.href = "?view=" + link.dataset.view;
+    else if ($("experiment").options.length > 1) link.search = "?experiment=" + encodeURIComponent(report.id);
+  }
+  if (snapshot) {
+    for (const link of document.querySelectorAll("a[href]")) {
+      if (!link.closest(".views") && !link.getAttribute("href").startsWith("#")) {
+        link.href = new URL(link.getAttribute("href"), publicSite);
+      }
+    }
+  }
+}
 
 function table(id, headers, rows) {
   const parent = $(id);
@@ -31,7 +56,7 @@ function table(id, headers, rows) {
 function plot(id, height, description) {
   const root = $(id);
   root.replaceChildren();
-  const width = Math.max(300, root.clientWidth);
+  const width = Math.max(260, root.clientWidth - 2 * parseFloat(getComputedStyle(root).paddingLeft));
   const svg = d3.select(root).append("svg").attr("viewBox", [0, 0, width, height])
     .attr("role", "img").attr("aria-label", description);
   return {width, svg};
@@ -58,7 +83,7 @@ function mix() {
 
 function curves() {
   const kind = $("curve").value;
-  const runs = Object.entries(report.runs);
+  const runs = selectedRuns();
   const series = runs.map(([, run]) => run[kind + "_series"]);
   $("curve-note").textContent = kind === "validation"
     ? "Cross-entropy on the same fixed windows. Matching lines can overlap. Hover or focus a marker for exact values."
@@ -73,11 +98,15 @@ function curves() {
   const line = d3.line().x(d => x(d.step)).y(d => y(d.loss));
   series.forEach((values, i) => {
     const group = svg.append("g");
-    group.append("path").attr("d", line(values)).attr("stroke", colors[i % 4])
-      .attr("stroke-width", 2.5).attr("fill", "none").attr("stroke-dasharray", i % 2 ? "6 5" : null);
+    const rust = runs[i][0].endsWith("-rust");
+    const stroke = color(runs[i][0]);
+    const path = group.append("path").attr("d", line(values)).attr("stroke", stroke)
+      .attr("stroke-width", isComparison && !rust ? 4 : 2.5).attr("fill", "none");
+    if (rust && isComparison) path.attr("stroke-dasharray", "6 5");
+    else path.attr("class", "series").attr("pathLength", 1);
     group.selectAll("circle").data(values).join("circle").attr("class", "data-point")
-      .attr("cx", d => x(d.step)).attr("cy", d => y(d.loss)).attr("r", i % 2 ? 3 : 5)
-      .attr("fill", colors[i % 4]).attr("tabindex", 0).append("title")
+      .attr("cx", d => x(d.step)).attr("cy", d => y(d.loss)).attr("r", rust && isComparison ? 3 : 5)
+      .attr("fill", stroke).attr("tabindex", 0).append("title")
       .text(d => label(runs[i][0]) + " · step " + d.step + " · " + loss(d.loss));
   });
 }
@@ -85,28 +114,36 @@ function curves() {
 function bars() {
   const metric = $("metric").value;
   const unit = metric.startsWith("top") ? "%" : "";
-  const runs = Object.entries(report.runs);
+  const runs = selectedRuns();
   const sources = [...report.metadata.settings.sources, "all"];
   const rows = sources.map(name => runs.map(([, run]) => (name === "all" ? run.test : run.datasets[name])[metric]));
-  const block = runs.length * 28 + 54;
+  const block = runs.length * 34 + 52;
   const {width, svg} = plot("bars", block * rows.length, "Test " + metric + " by source and run");
-  const x = d3.scaleLinear().domain([0, d3.max(rows.flat())]).range([0, width - 92]);
+  const x = d3.scaleLinear().domain([0, d3.max(rows.flat())]).range([0, width - 88]);
   rows.forEach((row, j) => {
     const group = svg.append("g").attr("transform", "translate(0," + (j * block) + ")");
     group.append("text").attr("y", 16).attr("font-weight", 700).text(title(sources[j]));
     row.forEach((value, i) => {
-      const y = 28 + 28 * i;
-      group.append("rect").attr("x", 0).attr("y", y).attr("height", 18).attr("rx", 3)
-        .attr("width", x(value)).attr("fill", colors[i % 4]).attr("tabindex", 0).attr("class", "data-point")
+      const y = 28 + 34 * i;
+      const key = runs[i][0];
+      const name = label(key);
+      const short = name.replace(" · Python", " · Py").replace(" · Rust", " · Rs");
+      const barLabel = width < 520 ? short : name;
+      group.append("rect").attr("x", 0).attr("y", y).attr("height", 25).attr("rx", 4)
+        .attr("width", x(value)).attr("fill", color(key)).attr("tabindex", 0).attr("class", "data-point")
         .append("title").text(label(runs[i][0]) + " · " + fixed(value) + unit);
-      group.append("text").attr("x", x(value)+8).attr("y", y+14)
+      if (x(value) > barLabel.length * 7 + 16) {
+        group.append("text").attr("x", 9).attr("y", y+17).style("fill", "#07141c")
+          .style("font-weight", "650").text(barLabel);
+      }
+      group.append("text").attr("x", x(value)+8).attr("y", y+17)
         .text((metric === "loss" ? loss(value) : fixed(value)) + unit);
     });
   });
 }
 
 function metrics() {
-  const runs = Object.entries(report.runs);
+  const runs = selectedRuns();
   const labels = runs.map(([key]) => label(key));
   const setup = report.metadata.settings;
   const phases = [
@@ -142,7 +179,7 @@ function metrics() {
       fixed(d3.max(setup.sources, name => r.phases[name].peak_rss_mib)),
       fixed(r.phases.inference.peak_rss_mib),number(r.generated_tokens),number(r.generated_vocabulary)]));
   table("comparisons", ["Reference", "Candidate", "Test loss Δ", "Top-1 Δ", "Train tokens/s Δ", "Generation P95 Δ", "Train RSS Δ"],
-    report.comparisons.map(c => [label(c.base),label(c.candidate),d3.format("+.4f")(c.loss_delta),
+    report.comparisons.filter(c => visible(c.base) && visible(c.candidate)).map(c => [label(c.base),label(c.candidate),d3.format("+.4f")(c.loss_delta),
       signed(c.top1_delta_pp)+" pp",signed(c.train_tps_pct)+"%",signed(c.p95_pct)+"%",signed(c.rss_mib)+" MiB"]));
   table("files", ["Run", "Peak LR", "Config", "Training", "Test", "Inference", "Memory"],
     runs.map(([key,r]) => {
@@ -165,15 +202,33 @@ function metrics() {
 function render() {
   const m = report.metadata;
   const s = m.settings;
-  const keys = Object.keys(report.runs);
+  const keys = selectedRuns().map(([key]) => key);
   const first = report.runs[keys[0]];
   const best = d3.least(keys, key => report.runs[key].test.loss);
   const differences = report.comparisons.filter(c => c.base.endsWith("-python") && c.candidate.endsWith("-rust"));
   const maxGap = d3.max(differences, c => Math.abs(c.loss_delta));
+  const bestRun = report.runs[best];
+  const selected = isComparison ? "Python and Rust" : view === "rust" ? "Rust" : "Python";
+  document.title = selected + " · GPT-1 benchmarks · Transformer Forge";
+  $("context").textContent = selected + " · " + report.id;
+  const iteration = label(best).split(" · ")[0];
+  $("finding").textContent = iteration.charAt(0).toUpperCase() + iteration.slice(1) + " achieved the lowest test loss at a peak learning rate of " +
+    bestRun.config.peak_lr + " across " + number(bestRun.test.tokens) + " held-out tokens.";
+  const cards = [
+    ["Test loss", loss(bestRun.test.loss)],
+    ["Top-1 accuracy", fixed(bestRun.test.top1) + "%"],
+    ["Perplexity", fixed(bestRun.test.perplexity)],
+    ["Final validation", loss(bestRun.final_val)]
+  ];
+  $("summary").replaceChildren();
+  for (const [name, value] of cards) {
+    const card = d3.select("#summary").append("div");
+    card.append("dt").text(name);
+    card.append("dd").text(value);
+  }
   const highlights = [
     number(m.parameters) + " parameters · " + number(s.steps) + " updates · " + number(first.train_tokens) + " training tokens per run.",
-    "Lowest test loss " + loss(report.runs[best].test.loss) + " on " + number(first.test.tokens) + " targets · " +
-      keys.filter(k => Math.abs(report.runs[k].test.loss - report.runs[best].test.loss) < 1e-6).map(label).join(" and ") + ".",
+    "Test loss by dataset · " + Object.entries(bestRun.datasets).map(([name, q]) => title(name) + " " + loss(q.loss)).join(" · ") + ".",
     "Largest Python–Rust test loss gap " + (maxGap < 1e-6 ? "below 0.000001" : d3.format(".6f")(maxGap)) + " nats per token across matched iterations.",
     "Identical generations across backends · " + differences.map(c => label(c.base).split(" · ")[0] + " " + c.identical_generations + "/" + s.requests).join(" · ") + ".",
     m.timing_context || "Timings reflect one trial per run. Use repeated trials for performance comparisons."
@@ -181,28 +236,36 @@ function render() {
   if (s.iterations.length > 1) {
     const ref = s.iterations[0];
     const next = s.iterations.at(-1);
-    const delta = report.runs[next.name+"-python"].test.loss - report.runs[ref.name+"-python"].test.loss;
-    highlights.splice(2, 0, "Python test loss changed by " + signed(delta) + " nats per token from " +
-      ref.name + " to " + next.name + ". See the comparison table for both backends.");
+    const backend = isComparison ? "python" : view;
+    const delta = report.runs[next.name+"-"+backend].test.loss - report.runs[ref.name+"-"+backend].test.loss;
+    highlights.splice(1, 0, "Test loss " + (delta > 0 ? "rose" : delta < 0 ? "fell" : "held steady") +
+      (delta ? " by " + loss(Math.abs(delta)) + " nats per token" : "") +
+      " from " + ref.name + " to " + next.name + " in " + selected + ".");
+  }
+  if (!isComparison) {
+    highlights.splice(-3, 2, "Generations matching " + (view === "rust" ? "Python" : "Rust") + " · " +
+      differences.map(c => label(c.base).split(" · ")[0] + " " + c.identical_generations + "/" + s.requests).join(" · ") + ".");
   }
   $("highlights").replaceChildren();
   d3.select("#highlights").selectAll("li").data(highlights).join("li").text(d => d);
   $("legend").replaceChildren();
   keys.forEach((key,i) => {
     const item = d3.select("#legend").append("span");
-    item.append("i").style("background", colors[i % 4]);
+    item.append("i").style("background", color(key));
     item.append("span").text(label(key));
   });
-  $("setup").textContent = m.platform + " · " + m.machine + " · " + s.threads + " CPU threads · " +
+  const runtime = view === "rust" ? m.rust : view === "python" ? "Python " + m.python : "Python " + m.python + " · " + m.rust;
+  $("setup").textContent = runtime + " · LibTorch " + m.torch + " · " + m.platform + " · " + m.machine + " · " + s.threads + " CPU threads · " +
     m.dtype + " · " + first.config.layers + " blocks · width " + first.config.width + " · " +
     first.config.heads + " heads · context " + first.config.context + " · " + s.requests +
     " requests of " + s.generated_tokens + " generated tokens per run.";
-  $("build-note").textContent = m.build_note || "";
+  $("build-note").textContent = view === "python" ? "" : m.build_note || "";
   $("json").href = "experiments/" + report.id + "/report.json";
   $("config").textContent = JSON.stringify({metadata:m, models:Object.fromEntries(keys.map(k => [k,report.runs[k].config]))}, null, 2);
   $("status").hidden = true;
   $("results").hidden = false;
   mix(); curves(); bars(); metrics();
+  setLinks();
 }
 
 async function load(id) {
@@ -219,9 +282,12 @@ $("metric").addEventListener("change", bars);
 $("experiment").addEventListener("change", event => load(event.target.value).catch(error));
 window.addEventListener("resize", () => { if (report) { mix(); curves(); bars(); } });
 Promise.all([file("index.json"), file("history.json")]).then(([ids, history]) => {
-  table("history", ["Run", "Backend", "Corpus", "Updates", "Initial val", "Final val"], history.series.map(r =>
+  table("history", ["Run", "Backend", "Corpus", "Updates", "Initial val", "Final val"], history.series.filter(r => isComparison || r.backend.toLowerCase() === view).map(r =>
     [r.name, r.backend, r.dataset, number(r.validation.at(-1)[0]), loss(r.validation[0][1]), loss(r.validation.at(-1)[1])]));
   if (!ids.length) throw Error("No completed experiments");
   $("experiment").replaceChildren(...ids.reverse().map(id => new Option(id, id)));
-  return load(ids[0]);
+  $("experiment").closest("label").hidden = ids.length === 1;
+  const selected = params.get("experiment");
+  $("experiment").value = ids.includes(selected) ? selected : ids[0];
+  return load($("experiment").value);
 }).catch(error);

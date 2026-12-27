@@ -19,6 +19,18 @@ python -m http.server 8000 --bind 127.0.0.1 --directory docs
 
 Open [the local report](http://127.0.0.1:8000/benchmarks.html). Use a fresh, sortable ID. To change an experiment, copy [the benchmark recipe](configs/benchmark.json), change the intended factor and pass `--config`. The default compares peak learning rates 0.002 and 0.001. The runner alternates backend order between iterations. Both backends use LibTorch on CPU, with four threads and FP32. Record the actual binary and library versions. The default Rust binary is the Cargo dev build. A release build requires the corresponding `--binary` path.
 
+## HTML reports
+
+Use the [comparison](https://dmoliveira.github.io/transformer-forge-llms-from-scratch/benchmarks.html), [Python](https://dmoliveira.github.io/transformer-forge-llms-from-scratch/benchmarks-python.html) or [Rust](https://dmoliveira.github.io/transformer-forge-llms-from-scratch/benchmarks-rust.html) view. The pages share the same data and chart code. After editing the comparison HTML, refresh the two backend pages from the project root.
+
+```sh
+cargo build --locked --manifest-path rust/Cargo.toml --bin benchmark-report
+rust/target/debug/benchmark-report --pages
+rust/target/debug/benchmark-report --experiment paired-001 --view rust --output runs/paired-001/rust.html
+```
+
+Open the exported HTML directly in a browser. It embeds the experiment summary, historical data, D3 and styles. Use the view switcher to compare backends offline. Links to individual raw logs and model settings point to the published site. Select `--view python` or `--view compare` for a different starting view.
+
 ## Data and matching
 
 - Pin source revisions, tokenizer, shard checksums and split sizes. The first suite uses all four TinyStories training shards and the first English Wikipedia shard. Uniform sampling across packed window starts weights training by corpus size.

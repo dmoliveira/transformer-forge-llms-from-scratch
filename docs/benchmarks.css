@@ -1,4 +1,76 @@
 body { max-width: 1280px; }
+.toolbar, .views, .jump { display: flex; flex-wrap: wrap; align-items: center; gap: .65rem; }
+.toolbar { justify-content: space-between; margin: .8rem 0 1.2rem; }
+.views { padding: 4px; background: #101c26; border: 1px solid #2a3b48; border-radius: 10px; gap: 2px; }
+.views a { color: var(--muted); padding: .38rem .93rem; border-radius: 7px; text-decoration: none; font-weight: 600; font-size: .9rem; }
+.views a[aria-current] { color: #0a151c; background: var(--blue); }
+body[data-view=rust] .views a[aria-current] { background: var(--accent); }
+.views a:hover:not([aria-current]) { background: #273747; color: white; }
+.hero {
+  padding: clamp(1.25rem, 3.6vw, 3rem);
+  border: 1px solid #2c404f;
+  border-radius: 15px;
+  position: relative;
+  isolation: isolate;
+  overflow: hidden;
+  background: #0e1a25;
+}
+.hero::before {
+  content: "";
+  position: absolute;
+  z-index: -1;
+  inset: 0 0 0 53%;
+  background: linear-gradient(90deg,#0e1a25,#0e1a251a 38%), url("assets/forge.png") right center / 200% auto no-repeat;
+}
+.hero .label { margin: 0 0 .65rem; }
+.hero h1 { font-size: clamp(2.2rem, 4.6vw, 3.8rem); }
+#finding { color: #d5e1eb; max-width: 54%; font-size: 1.05rem; margin: .5rem 0 1.45rem; }
+#summary { display: flex; flex-wrap: wrap; gap: 1rem 2.4rem; max-width: 57%; }
+#summary dt { font-size: .8rem; }
+#summary dd { font-size: 1.7rem; line-height: 1.35; font-variant-numeric: tabular-nums; color: #f6f2e9; }
+#summary div:first-child dd { color: var(--accent); }
+.jump { gap: .45rem 1.35rem; border-bottom: 1px solid var(--line); padding-bottom: 1.25rem; }
+.jump a { color: var(--blue); text-decoration: none; font-size: .9rem; }
+.jump a:hover { color: var(--accent); }
+.legend { margin: 1rem 0; }
+#lines, #bars, #mix { background: #101922; border: 1px solid #213341; border-radius: 12px; padding: 1rem; }
+#bars { padding: 1.25rem; }
+#mix { padding: .5rem; }
+#lines svg .tick line { stroke: #273847; }
+#lines svg .tick text { font-size: 12px; }
+#heat td { font-variant-numeric: tabular-nums; }
+#heat td:not(:first-child) { border-radius: 8px; }
+#files a { display: inline-block; margin-right: .35rem; }
+section { scroll-margin-top: 1rem; }
+details { padding: .8rem 0; }
+tr:hover td { background-color: #13212e; }
+:focus-visible { outline: 2px solid #ffa357; outline-offset: 3px; }
+@media (prefers-reduced-motion: no-preference) {
+  html { scroll-behavior: smooth; }
+  .views a, .jump a { transition: color .2s, background-color .2s; }
+  .hero { animation: enter .4s ease-out; }
+  #lines path.series { stroke-dasharray: 1; animation: draw .75s ease-out; }
+  #bars rect { transform-origin: left; transform-box: fill-box; animation: expand .55s ease-out; }
+  #mix path, #heat td { animation: fade .5s ease-out; }
+  @keyframes enter { from { opacity: 0; transform: translateY(6px); } }
+  @keyframes draw { from { stroke-dashoffset: 1; } to { stroke-dashoffset: 0; } }
+  @keyframes expand { from { transform: scaleX(0); } }
+  @keyframes fade { from { opacity: 0; } }
+}
+@media (max-width: 1000px) {
+  .hero::before { inset: 0 0 0 62%; background-size: auto, 204% auto; }
+  #summary { max-width: 61%; gap: .75rem 1.5rem; }
+  #finding { max-width: 59%; }
+}
+@media (max-width: 760px) {
+  .hero::before { display: none; }
+  #finding { max-width: 100%; font-size: .96rem; }
+  #summary { max-width: 100%; display: grid; grid-template-columns: 1fr 1fr; gap: .9rem; }
+  #summary dd { font-size: 1.4rem; }
+  #lines, #bars { padding: .5rem; }
+  .views a { padding: .35rem .75rem; }
+  .toolbar { gap: .9rem; }
+}
 .heading, .legend { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: .75rem 1.4rem; }
 .heading h1, .heading h2 { margin: 0; }
 .heading .label { margin-bottom: .5rem; }
@@ -25,7 +97,7 @@ td:first-child { font-weight: 600; }
 #heat td:first-child { text-align: left; }
 #files td { text-align: left; }
 #highlights { padding-left: 1.25rem; margin: 1.3rem 0 2rem; }
-#highlights li { max-width: 92ch; margin-bottom: .35rem; }
+#highlights li { max-width: 104ch; margin-bottom: .35rem; }
 #highlights li::marker { color: var(--accent); }
 @media (max-width: 760px) {
   .split { grid-template-columns: minmax(0, 1fr); gap: 0; }

@@ -1,5 +1,10 @@
 # Release notes
 
+## Unreleased
+
+- Added individual Python and Rust benchmark pages with a shared comparison view, animated charts and reduced-motion support.
+- Added a Rust command for standalone HTML reports with embedded experiment data and charts.
+
 ## v0.3.0 — Paired benchmarks
 
 - Added matched Python and Rust experiments on TinyStories and English Wikipedia, with a document-level test split and full run configurations.
