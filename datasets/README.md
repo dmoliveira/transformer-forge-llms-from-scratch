@@ -1,6 +1,6 @@
 # Pretraining datasets
 
-The [catalog](catalog.json) pins the source revisions and file prefixes. The [dataset guide](../docs/data.html) describes each corpus. Only the catalog and this guide belong in Git.
+The [catalog](catalog.json) pins the source revisions and file prefixes. The [dataset guide](../docs/data.html) describes each corpus. Commit only manifests, audited counts and documentation. Keep linked volumes, raw text, token IDs, prompts and weights out of Git.
 
 | Source | Training shards | Upstream card | Terms per card |
 | --- | ---: | --- | --- |
@@ -39,3 +39,49 @@ The snapshot keeps the first 64 IDs of each of 256 eligible held-out documents p
 ### Extended pool for paired-004
 
 Run `python -m gpt.mix --output runs/mix-extended --budget 3000000` after preparing the bounded snapshot above. The first three million training IDs per source expand the available pool by 50%. Held-out files in the two snapshots were byte-identical. Compare them with `cmp runs/mix-balanced/packed/wiki/sample/validation.bin runs/mix-extended/packed/wiki/sample/validation.bin` and repeat for tinystories, books and edu. Report training targets separately from pool size. The shared GPT-1 BPE keeps evaluation IDs comparable across architectures.
+
+
+## Books, math and logic library
+
+The [extension manifest](extension.json) fixes 16 training shards by revision, path, byte count and SHA-256. [Browse the library](https://dmoliveira.github.io/transformer-forge-llms-from-scratch/data.html) or inspect the [portable inventory](../docs/library.json). This is a bounded sample. The packed corpus has 174,134,748 training IDs, 237,191 training records and 2,048 separate records held out. No upstream validation or test files were fetched for this extension.
+
+| Key | Collection | Shards | Training IDs | Terms listed by the source |
+|---|---|---:|---:|---|
+| openbooks | [PleIAs English-PD](https://huggingface.co/datasets/PleIAs/English-PD) | 4 | 26,042,173 | Public domain per provider |
+| pg19 | [PG-19](https://github.com/google-deepmind/pg19) via [FLA](https://huggingface.co/datasets/fla-hub/pg19) | 1 | 17,518,179 | [Project Gutenberg terms](https://www.gutenberg.org/policy/license.html). Check the work and jurisdiction |
+| finemath | [FineMath 4+](https://huggingface.co/datasets/HuggingFaceTB/finemath) | 4 | 64,388,393 | ODC-By 1.0 |
+| openmath | [NVIDIA OpenMathInstruct-2](https://huggingface.co/datasets/nvidia/OpenMathInstruct-2) | 2 | 64,011,523 | CC BY 4.0 |
+| gsm8k | [OpenAI GSM8K](https://huggingface.co/datasets/openai/gsm8k) | 1 | 1,167,093 | MIT |
+| arc_easy | [AI2 ARC Easy](https://huggingface.co/datasets/allenai/ai2_arc) | 1 | 126,139 | CC BY-SA 4.0 |
+| arc_hard | [AI2 ARC Challenge](https://huggingface.co/datasets/allenai/ai2_arc) | 1 | 63,396 | CC BY-SA 4.0 |
+| synlogic | [MiniMax SynLogic Easy](https://huggingface.co/datasets/MiniMaxAI/SynLogic) | 1 | 817,852 | MIT |
+
+Keep the upstream licenses and attribution with derivatives. Generated solutions can be wrong. The packer reads structured text fields and never executes supplied code. It takes English-PD shards beyond the original first shard. PG-19 and English-PD can overlap by title. Other duplicated and near-duplicate passages are possible across corpora.
+
+### Store on another drive
+
+Use an absolute path to an existing destination directory on a mounted drive. The staging cache and mirror each need about 4.5 GB. Mirroring reserves 10 GiB of free space, verifies copies and refuses to replace changed files. The local symlink is ignored by Git. If the link already exists, reuse it.
+
+```sh
+export FORGE_LIBRARY=/path/to/existing/directory
+python -m gpt.library --root runs/library --tasks --mirror "$FORGE_LIBRARY"
+ln -s "$FORGE_LIBRARY" datasets/extended
+(cd datasets/extended && shasum -a 256 -c SHA256SUMS)
+```
+
+Open `datasets/extended/index.html` offline. The raw Parquet files, packed data, task tensors, tokenizer, checksums and per-source manifests stay on the drive. Use `--sources gsm8k arc_easy` for a smaller partial cache. OpenMath packing also needs the GSM8K training shard for deduplication. The full index requires all the sources.
+
+```sh
+python -m gpt.train --root datasets/extended --sources finemath openmath gsm8k --steps 100 --output runs/math-python
+source rust/env.sh
+rust/target/debug/transformer-forge --config configs/gpt1-smoke.json train --root datasets/extended --sources finemath openmath gsm8k --steps 100 --output runs/math-rust
+```
+
+These commands are independent training examples. Use the paired protocol in [BENCHMARKS.md](../BENCHMARKS.md) for comparisons. The plain trainer uses the entire validation file. For a study, make the split with `gpt.blend` before inspecting validation losses and reserve test records throughout.
+
+### How the extension is packed
+
+1. Verify all files against the pinned hashes. Read batches in round-robin order across shards. Collapse whitespace, group exact duplicates by case-folded text or question, and exclude normalized GSM8K training questions from OpenMath. Counts in the inventory combine repeat and exclusion matches.
+2. Books use a passage of at most 36,000 characters starting one fifth into the text when there is room. Retain up to 8,192 IDs per book and 2,048 per other record. FineMath starts with up to 10,000 characters. Stop FineMath and OpenMath after the first round that reaches 64M training IDs. Keep complete worked answers or skip overlong pairs.
+3. SynLogic uses structured English question and answer fields from Boolean expressions, web of lies, word sorting, Dyck language, object properties, spatial reasoning, time sequences and zebra puzzles. The filter excludes questions containing CJK ideographs. ARC expressions include choices, answer letter and answer text.
+4. Reserve a seeded sample of 256 eligible records per source. Split it at the midpoint for the paired benchmarks. Choose a central 33-ID window for prose and FineMath and prefer the answer end for questions. If a window repeats a prior window or occurs in the sampled training pieces, try other offsets in the same record. Three OpenMath windows needed a different offset. A one-step loss on an answer suffix cannot establish problem-solving ability.

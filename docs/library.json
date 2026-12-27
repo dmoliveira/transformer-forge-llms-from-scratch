@@ -1,0 +1,328 @@
+{
+  "version": 1,
+  "sources": {
+    "openbooks": {
+      "label": "English-PD",
+      "group": "Books",
+      "description": "Interior passages from four additional shards of digitized books.",
+      "repo": "PleIAs/English-PD",
+      "revision": "0d451478c7d517a72298431f47bf57aa9c4e0e1e",
+      "license": "Public domain per provider",
+      "shards": [
+        {
+          "file": "english_pd_1.parquet",
+          "sha256": "6325a4cab34081db83afbf71a062b47d9577a83fc4ddeb4315ed8bd27d31de4e",
+          "size": 447025223
+        },
+        {
+          "file": "english_pd_10.parquet",
+          "sha256": "82a1b748713982bc10f47732927fd3583e9fbeeb303fd7b82544160b4b34c551",
+          "size": 434239325
+        },
+        {
+          "file": "english_pd_100.parquet",
+          "sha256": "eba8224cb64fb2008eae014fa611de254d4e998315a1e7b5111be961ee5af0c5",
+          "size": 479041232
+        },
+        {
+          "file": "english_pd_101.parquet",
+          "sha256": "3d00547427c04fea89498718faa35e96a2b4cb69565c78c1e91466c4f07bdea6",
+          "size": 469382808
+        }
+      ],
+      "tokens": {
+        "train": 26042173,
+        "validation": 1841070
+      },
+      "documents": {
+        "train": 3731,
+        "validation": 256
+      },
+      "sampling": {
+        "examined": 4000,
+        "eligible": 3987,
+        "excerpted": 1379,
+        "short_or_invalid": 9,
+        "train": 3731,
+        "duplicate": 4
+      },
+      "raw_bytes": 1829688588,
+      "packed_sha256": {
+        "train": "68a520adcab08da8e2f814c5589117e09d257c7b82893b5611c6be3bc53f868e",
+        "validation": "19c9a2e8475c0d3f3cd6a136ec7ee8bc17a0659cef2f474194a08d0781c1f376"
+      }
+    },
+    "pg19": {
+      "label": "PG-19",
+      "group": "Books",
+      "description": "Long-form Project Gutenberg texts. Read the original terms for each title.",
+      "repo": "fla-hub/pg19",
+      "revision": "217f9837c7bc0f95e57984ffbfead40939abc451",
+      "license": "Project Gutenberg terms, check local jurisdiction",
+      "shards": [
+        {
+          "file": "data/train-00000-of-00023.parquet",
+          "sha256": "5a1c6de7ffa99c9176bfa31c723327184f2e1a244cf9cc590b490e64757e1670",
+          "size": 298361947
+        },
+        {
+          "file": "data/train-00001-of-00023.parquet",
+          "sha256": "7bd8867cb2f20f3815603cc6091dd8a4ec91226f908b9157567e1f9ade71cb2e",
+          "size": 304751049
+        }
+      ],
+      "tokens": {
+        "train": 17518179,
+        "validation": 1989624
+      },
+      "documents": {
+        "train": 2231,
+        "validation": 256
+      },
+      "sampling": {
+        "examined": 2488,
+        "excerpted": 1254,
+        "eligible": 2487,
+        "train": 2231,
+        "short_or_invalid": 1
+      },
+      "raw_bytes": 603112996,
+      "packed_sha256": {
+        "train": "86fd49b1f712050e69818dcd3cfd29c736d08e386910d5cd9ccbf99ad6dc7f8d",
+        "validation": "09e1b9552414acbfe54e02f05e690b51115dd732554b7d11a51f280f9052424b"
+      }
+    },
+    "finemath": {
+      "label": "FineMath 4+",
+      "group": "Math",
+      "description": "Filtered web explanations and worked mathematical examples.",
+      "repo": "HuggingFaceTB/finemath",
+      "revision": "e92b25a616738fe95dc186b64dfb19f9c8525594",
+      "license": "ODC-By 1.0",
+      "shards": [
+        {
+          "file": "finemath-4plus/train-00000-of-00064.parquet",
+          "sha256": "5d0b26114b4cf309c82a4ba8f6f45857480b27812e23a46b61b45e8bbed61fe5",
+          "size": 286267316
+        },
+        {
+          "file": "finemath-4plus/train-00001-of-00064.parquet",
+          "sha256": "4f38efdb251638c1a71be4ed380119bdd9966b1d6f200f6ff637e4768cc3930c",
+          "size": 288474354
+        },
+        {
+          "file": "finemath-4plus/train-00002-of-00064.parquet",
+          "sha256": "aed5a2aed72e2683c6c967f669b12214c3a2370738a75b83fb92f6194217ab04",
+          "size": 287634720
+        },
+        {
+          "file": "finemath-4plus/train-00003-of-00064.parquet",
+          "sha256": "b20b6da635493e3c7e151880db612bdf1bab2e6bc2fe87ed5cd21910f590aada",
+          "size": 284689405
+        }
+      ],
+      "tokens": {
+        "train": 64388393,
+        "validation": 246572
+      },
+      "documents": {
+        "train": 63743,
+        "validation": 256
+      },
+      "sampling": {
+        "examined": 64000,
+        "eligible": 63999,
+        "excerpted": 10169,
+        "train": 63743,
+        "short_or_invalid": 1
+      },
+      "raw_bytes": 1147065795,
+      "packed_sha256": {
+        "train": "0d16118f286d13878cca81907a9afe1aef6a470e3a50aded41a37b51588929d3",
+        "validation": "7f1960255dab5c79cfad5c58c1f778faff139c2c1be8d6ce049439bdf4fcf041"
+      }
+    },
+    "openmath": {
+      "label": "OpenMathInstruct-2",
+      "group": "Math",
+      "description": "Generated solutions with one example per normalized question.",
+      "repo": "nvidia/OpenMathInstruct-2",
+      "revision": "469216e3f46f4dacf476b382e192485ea51a143e",
+      "license": "CC BY 4.0",
+      "shards": [
+        {
+          "file": "data/train-00000-of-00032.parquet",
+          "sha256": "55bae5fa27c8956ab996a94d82fdcda683a650d0a16fe9ee6d26c831adc31087",
+          "size": 236568045
+        },
+        {
+          "file": "data/train-00001-of-00032.parquet",
+          "sha256": "4c1a2103a97964bcdac50d07bee45c10c870bee08ef59f644048b9b7a551f889",
+          "size": 236899650
+        }
+      ],
+      "tokens": {
+        "train": 64011523,
+        "validation": 103446
+      },
+      "documents": {
+        "train": 155296,
+        "validation": 256
+      },
+      "sampling": {
+        "examined": 238080,
+        "duplicate": 82445,
+        "eligible": 155552,
+        "train": 155296,
+        "overlong": 83
+      },
+      "raw_bytes": 473467695,
+      "packed_sha256": {
+        "train": "6994895ccacf2269ca19236aac092f808dcd41170b247949b5bf699bd2c2a89d",
+        "validation": "dce80480cb94f3527c78161099c9b6bb2dc54c58aa7e270f403f9379d135bea5"
+      }
+    },
+    "gsm8k": {
+      "label": "GSM8K",
+      "group": "Math",
+      "description": "Grade-school word problems with worked solutions from the training split.",
+      "repo": "openai/gsm8k",
+      "revision": "740312add88f781978c0658806c59bc2815b9866",
+      "license": "MIT",
+      "shards": [
+        {
+          "file": "main/train-00000-of-00001.parquet",
+          "sha256": "ea82612ea9582142387730c793eb67d3b12849002bc0b7fa6f8efafa7351419d",
+          "size": 2306545
+        }
+      ],
+      "tokens": {
+        "train": 1167093,
+        "validation": 41938
+      },
+      "documents": {
+        "train": 7217,
+        "validation": 256
+      },
+      "sampling": {
+        "examined": 7473,
+        "eligible": 7473,
+        "train": 7217
+      },
+      "raw_bytes": 2306545,
+      "packed_sha256": {
+        "train": "0547714e364285f3cd24eedd28abab621097aab5b094805aba1559b96d671f96",
+        "validation": "76b783a98680982059e77a727d7a7299822e774a84b800c749a1b8f7cadc0389"
+      }
+    },
+    "arc_easy": {
+      "label": "ARC Easy",
+      "group": "Science",
+      "description": "Science questions with multiple choices, a letter and the correct option.",
+      "repo": "allenai/ai2_arc",
+      "revision": "210d026faf9955653af8916fad021475a3f00453",
+      "license": "CC BY-SA 4.0",
+      "shards": [
+        {
+          "file": "ARC-Easy/train-00000-of-00001.parquet",
+          "sha256": "b315db8a4be597dc7daa50a4e70d48dd7c990c32085629e6ccd8c926beaa80b5",
+          "size": 330598
+        }
+      ],
+      "tokens": {
+        "train": 126139,
+        "validation": 17110
+      },
+      "documents": {
+        "train": 1961,
+        "validation": 256
+      },
+      "sampling": {
+        "examined": 2251,
+        "eligible": 2217,
+        "short_or_invalid": 28,
+        "train": 1961,
+        "duplicate": 6
+      },
+      "raw_bytes": 330598,
+      "packed_sha256": {
+        "train": "7dbb1e61b475d416fd42f45570886abd36e7bef9420d459d4c1ba144fe1cf122",
+        "validation": "d41dd20aa2e72e2cc8e76858ebe4570ab1f29f8e2d6df65e5f7e2af9bca31418"
+      }
+    },
+    "arc_hard": {
+      "label": "ARC Challenge",
+      "group": "Science",
+      "description": "A harder science question set with distractors.",
+      "repo": "allenai/ai2_arc",
+      "revision": "210d026faf9955653af8916fad021475a3f00453",
+      "license": "CC BY-SA 4.0",
+      "shards": [
+        {
+          "file": "ARC-Challenge/train-00000-of-00001.parquet",
+          "sha256": "e488c1587ffdcfc8443f916c53488a95cd471c5790e0746c6bfe4cecf20962cb",
+          "size": 189909
+        }
+      ],
+      "tokens": {
+        "train": 63396,
+        "validation": 18984
+      },
+      "documents": {
+        "train": 851,
+        "validation": 256
+      },
+      "sampling": {
+        "examined": 1119,
+        "eligible": 1107,
+        "short_or_invalid": 11,
+        "train": 851,
+        "duplicate": 1
+      },
+      "raw_bytes": 189909,
+      "packed_sha256": {
+        "train": "6c8ccb77c8e721b1da0bf6d1f920c67c28d92fe76d63352145a7e31439456b49",
+        "validation": "da1a61899aa8e17902d9d90163841f64acf8958455bb6d41993e26e9ce8c3457"
+      }
+    },
+    "synlogic": {
+      "label": "SynLogic Easy",
+      "group": "Logic",
+      "description": "Selected logic tasks, including brackets, Boolean expressions and ordering.",
+      "repo": "MiniMaxAI/SynLogic",
+      "revision": "bb4297b82b9c28ef39249f48386cefd5e856618a",
+      "license": "MIT",
+      "shards": [
+        {
+          "file": "synlogic_easy/train.parquet",
+          "sha256": "ef48af6cd8bff048283b71bc2c5a52dd60df4cb0c8f4d97e2c9c48533509cc1d",
+          "size": 18310679
+        }
+      ],
+      "tokens": {
+        "train": 817852,
+        "validation": 95064
+      },
+      "documents": {
+        "train": 2161,
+        "validation": 256
+      },
+      "sampling": {
+        "examined": 15837,
+        "filtered": 13420,
+        "eligible": 2417,
+        "train": 2161
+      },
+      "raw_bytes": 18310679,
+      "packed_sha256": {
+        "train": "cf8eb8010d94d7d422f4a50226e364221d04ac55bb704cb0d0c46561d6d77563",
+        "validation": "67a4e4a4ad55c83d978c235fd4c952f5a3afe7d2e4a115d2fefbd4ca62016493"
+      }
+    }
+  },
+  "tokenizer_sha256": "ad8b2a00566d1cce8f64b3bb73243c716ddb130ef09ae073cecf217c84cc42d3",
+  "train_tokens": 174134748,
+  "train_documents": 237191,
+  "held_out_documents": 2048,
+  "raw_bytes": 4074472805
+}

@@ -3,9 +3,12 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <meta name="description" content="Learn how GPT-1 works. Build a decoder language model in Python and Rust, prepare training data and compare predictions.">
+  <meta name="description" content="Explore eight new datasets for books, mathematics, science and logic. Reproduce a 174 million token library and compare the learning curves.">
   <title>Datasets · Transformer Forge</title>
   <link rel="stylesheet" href="style.css">
+  <link rel="stylesheet" href="studies.css">
+  <script src="assets/d3.v7.min.js" defer></script>
+  <script src="library.js" defer></script>
   <link rel="icon" href="assets/mini.png">
   <meta property="og:image" content="https://dmoliveira.github.io/transformer-forge-llms-from-scratch/assets/forge.png">
   <meta name="twitter:card" content="summary_large_image">
@@ -20,8 +23,41 @@
     <a href="playground.html">Playground</a>
   </nav>
   <main>
-    <article>
-      <h1>Choose a pretraining corpus</h1>
+    <header class="lab-hero">
+      <div>
+        <p class="label">Training data / 02</p>
+        <h1>Books, math<br>&amp; reasoning</h1>
+        <p>Follow the data from a book or a worked example to a training window. The new library adds eight collections to the four sources used in our first experiments.</p>
+        <div class="jump-links"><a href="#collections">Browse the library ↓</a><a href="#prepare">Prepare locally</a><a href="library.json" download>Save inventory</a></div>
+      </div>
+      <div id="composition" role="img" aria-label="Training tokens by subject"></div>
+    </header>
+    <div id="receipt" class="figures" aria-live="polite"></div>
+    <section id="collections">
+      <p class="label">01 / Corpus browser</p>
+      <h2>What’s in each collection?</h2>
+      <p>The counts reflect the pinned shards that passed filtering. Bars show each collection’s share of all packed training tokens. Open a card to see its source revision, shard counts, terms and exclusions.</p>
+      <div class="controls" id="filters" aria-label="Filter by subject"></div>
+      <div id="collections-list" class="collection-grid"><p>Loading the local inventory…</p></div>
+      <p>English-PD and PG-19 may include the same titles. Rights vary by work and jurisdiction. Web pages and generated solutions can contain errors. The <a href="https://github.com/dmoliveira/transformer-forge-llms-from-scratch/blob/main/datasets/extension.json">pinned manifest</a> lists the upstream files and checksums.</p>
+    </section>
+    <section id="prepare">
+      <p class="label">02 / Reproducible snapshot</p>
+      <h2>Build your local library</h2>
+      <p>Run from the repository root with the <a href="guide.html">Python environment ready</a>. The full snapshot uses about 4.5 GB. Allow space for temporary files. Keep the cache on local storage while packing, then mirror it to an existing folder on a mounted drive.</p>
+      <pre>python -m gpt.library --root runs/library --tasks
+python -m gpt.library --root runs/library --tasks --mirror "$FORGE_LIBRARY"
+ln -s "$FORGE_LIBRARY" datasets/extended
+(cd datasets/extended &amp;&amp; shasum -a 256 -c SHA256SUMS)</pre>
+      <p>Set <code>FORGE_LIBRARY</code> to the absolute path of your destination folder before mirroring. Create the link once. Open <code>datasets/extended/index.html</code> for the offline index. For a smaller start, add <code>--sources gsm8k arc_easy synlogic</code> to the first command.</p>
+      <h3>What stays out of training?</h3>
+      <p>All 16 files come from upstream training splits. We reserve 256 complete records from each new source by seeded reservoir sampling after filtering. The mixture experiments use 128 of those records for validation and 128 for testing. Each source has equal weight in the test score.</p>
+      <p>We remove exact normalized repeats within a source and exclude GSM8K training questions from OpenMath. We check the new 33-token windows against the sampled training pieces and other held-out windows. Related passages, paraphrases and contamination in pretraining remain possible. These are local next-token evaluations, separate from official benchmark scores.</p>
+      <p><a href="https://github.com/dmoliveira/transformer-forge-llms-from-scratch/blob/main/datasets/README.md">Read the sampling and attribution notes →</a></p>
+    </section>
+    <article id="original">
+      <p class="label">03 / The original data</p>
+      <h2>Choose a pretraining corpus</h2>
       <p>Use short stories to debug the language model, books for long-form prose, and encyclopedia articles or educational web pages to broaden the vocabulary. The catalog pins a revision for every source.</p>
       <div class="scroll"><table>
         <thead><tr><th>Source</th><th>Collection</th><th>Scope</th></tr></thead>
