@@ -1,0 +1,9 @@
+#next-steps { scroll-margin-top: 1rem; }
+.mix-grid { display:grid; gap:1rem; grid-template-columns:repeat(auto-fit,minmax(min(100%,275px),1fr)); }
+.mix-source { display:flex; flex-direction:column; padding:1.1rem; border:1px solid #293e51; border-radius:16px; background:linear-gradient(140deg,#132638,#0c151f); font-variant-numeric:tabular-nums; }
+.mix-source h3 { font-size:1.12rem; }
+.mix-source p { flex:1; font-size:.93rem; margin:0 0 1rem; }
+.mix-source small { color:var(--muted); }
+.mix-meter { height:8px; background:#263b4b; border-radius:8px; margin:.5rem 0; }
+.mix-meter span { display:block; height:100%; border-radius:inherit; background:linear-gradient(90deg,#53c9be,var(--blue)); }
+#next-steps li { margin-bottom:.6rem; }

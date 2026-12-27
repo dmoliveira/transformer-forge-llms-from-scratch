@@ -11,6 +11,7 @@
   <script src="library.js" defer></script>
   <script src="recipe.js" defer></script>
   <link rel="stylesheet" href="recipe.css">
+  <link rel="stylesheet" href="mix-10b.css">
   <link rel="icon" href="assets/mini.png">
   <meta property="og:image" content="https://dmoliveira.github.io/transformer-forge-llms-from-scratch/assets/forge.png">
   <meta name="twitter:card" content="summary_large_image">
@@ -35,6 +36,7 @@
       <div id="composition" role="img" aria-label="Training tokens by subject"></div>
     </header>
     <div id="receipt" class="figures" aria-live="polite"></div>
+    <p><a href="#next-steps">Next steps · Explore the 10B-token plan and download progress ↓</a></p>
     <section id="collections">
       <p class="label">01 / Corpus browser</p>
       <h2>What’s in each collection?</h2>
@@ -42,6 +44,90 @@
       <div class="controls" id="filters" aria-label="Filter by subject"></div>
       <div id="collections-list" class="collection-grid"><p>Loading the local inventory…</p></div>
       <p>English-PD and PG-19 may include the same titles. Rights vary by work and jurisdiction. Web pages and generated solutions can contain errors. The <a href="https://github.com/dmoliveira/transformer-forge-llms-from-scratch/blob/main/datasets/extension.json">pinned manifest</a> lists the upstream files and checksums.</p>
+    </section>
+    <section id="next-steps" aria-labelledby="mix-heading">
+      <p class="label">Next steps / Data expansion</p>
+      <h2 id="mix-heading">Building a 10B-token training mix</h2>
+      <p>We’re collecting nine datasets for a new mix. The <a href="#combined">existing 13-source library</a> still supplies the training commands on this page. Some sources overlap, so the two totals should stay separate.</p>
+      <p><strong>In progress</strong> · Snapshot from 27 Dec 2026 · 09:05 UTC. Counts are updated manually.</p>
+      <div class="figures">
+        <div><strong>12 / 96</strong><small>Files verified by SHA-256</small></div>
+        <div><strong>665,000</strong><small>Training tokens packed</small></div>
+        <div><strong>10 billion</strong><small>Planned training tokens</small></div>
+      </div>
+      <p>Each bar shows the source’s planned share of the full mix. Open a dataset title for its source card and terms. A verified file still needs filtering and tokenization before it can contribute training tokens.</p>
+      <div class="mix-grid">
+        <div class="mix-source">
+          <h3><a href="https://huggingface.co/datasets/HuggingFaceFW/fineweb-edu">FineWeb-Edu</a></h3>
+          <p>Educational web pages from the 10BT sample</p>
+          <strong>3B tokens · 30%</strong>
+          <div class="mix-meter" aria-hidden="true"><span style="width:30%"></span></div>
+          <small>0/6 files verified · 0 tokens packed</small>
+        </div>
+        <div class="mix-source">
+          <h3><a href="https://huggingface.co/datasets/HuggingFaceTB/finemath">FineMath 4+</a></h3>
+          <p>Mathematical explanations and worked examples</p>
+          <strong>2B tokens · 20%</strong>
+          <div class="mix-meter" aria-hidden="true"><span style="width:20%"></span></div>
+          <small>2/20 files verified · 200,000 tokens packed</small>
+        </div>
+        <div class="mix-source">
+          <h3><a href="https://huggingface.co/datasets/codeparrot/github-code-clean">GitHub Code Clean</a></h3>
+          <p>Source code filtered by repository license label</p>
+          <strong>1.5B tokens · 15%</strong>
+          <div class="mix-meter" aria-hidden="true"><span style="width:15%"></span></div>
+          <small>2/16 files verified · 150,000 tokens packed</small>
+        </div>
+        <div class="mix-source">
+          <h3><a href="https://huggingface.co/datasets/fla-hub/pg19">PG-19</a></h3>
+          <p>Long-form books from Project Gutenberg</p>
+          <strong>1.2B tokens · 12%</strong>
+          <div class="mix-meter" aria-hidden="true"><span style="width:12%"></span></div>
+          <small>2/21 files verified · 120,000 tokens packed</small>
+        </div>
+        <div class="mix-source">
+          <h3><a href="https://huggingface.co/datasets/common-pile/arxiv_papers">Common Pile · arXiv</a></h3>
+          <p>Scientific papers and technical vocabulary</p>
+          <strong>800M tokens · 8%</strong>
+          <div class="mix-meter" aria-hidden="true"><span style="width:8%"></span></div>
+          <small>2/8 files verified · 80,000 tokens packed</small>
+        </div>
+        <div class="mix-source">
+          <h3><a href="https://huggingface.co/datasets/HuggingFaceTB/smollm-corpus">Cosmopedia v2</a></h3>
+          <p>Synthetic textbook explanations from SmolLM Corpus</p>
+          <strong>800M tokens · 8%</strong>
+          <div class="mix-meter" aria-hidden="true"><span style="width:8%"></span></div>
+          <small>1/4 files verified · 80,000 tokens packed</small>
+        </div>
+        <div class="mix-source">
+          <h3><a href="https://huggingface.co/datasets/reasoning-core/reasoning-gym">Reasoning Gym</a></h3>
+          <p>Generated questions paired with answers</p>
+          <strong>350M tokens · 3.5%</strong>
+          <div class="mix-meter" aria-hidden="true"><span style="width:3.5%"></span></div>
+          <small>1/14 files verified · 0 tokens packed</small>
+        </div>
+        <div class="mix-source">
+          <h3><a href="https://huggingface.co/datasets/wikimedia/wikipedia">Portuguese Wikipedia</a></h3>
+          <p>Encyclopedia articles from November 2023</p>
+          <strong>300M tokens · 3%</strong>
+          <div class="mix-meter" aria-hidden="true"><span style="width:3%"></span></div>
+          <small>1/6 files verified · 30,000 tokens packed</small>
+        </div>
+        <div class="mix-source">
+          <h3><a href="https://huggingface.co/datasets/Emulated-Inc/logic-grid-puzzles-training-pool">Logic grid puzzles</a></h3>
+          <p>Clues paired with a solution grid or a single answer</p>
+          <strong>50M tokens · 0.5%</strong>
+          <div class="mix-meter" aria-hidden="true"><span style="width:0.5%"></span></div>
+          <small>1/1 files verified · 5,000 tokens packed</small>
+        </div>
+      </div>
+      <p><a href="mix-10b.json" download>Download the source manifest (JSON) ↓</a> · Includes revisions, filenames, sizes, checksums and targets. The selected files total 42.76 GB. Packing 10B tokens as 16-bit IDs would add 20 GB.</p>
+      <h3>What happens next?</h3>
+      <ol>
+        <li>Check the remaining files, remove exact repeats within each source and reserve separate documents for validation and testing. Review licenses and search for overlap across collections.</li>
+        <li>Build balanced samples at 1M, 10M and 100M tokens. Check whether each source yields enough usable text before counting it toward the 10B goal.</li>
+        <li>Compare Nano in Python and Rust on identical samples. Review validation loss, throughput and memory before moving to larger models.</li>
+      </ol>
     </section>
     <section id="combined">
       <p class="label">13 sources / Local training</p>
