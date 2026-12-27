@@ -5,7 +5,7 @@ mod model;
 use anyhow::{ensure, Result};
 use clap::{Parser, Subcommand, ValueEnum};
 use data::Windows;
-use model::{Config, Gpt1};
+use model::{Config, Decoder};
 use std::{
     fs,
     io::{BufWriter, Write},
@@ -99,7 +99,7 @@ fn rate(config: &Config, step: usize, total: usize) -> f64 {
 
 fn train(
     args: Train,
-    model: &Gpt1,
+    model: &Decoder,
     store: &nn::VarStore,
     config: &Config,
     json: &str,
@@ -224,7 +224,7 @@ fn main() -> Result<()> {
         _ => anyhow::bail!("Requested device is unavailable"),
     };
     let mut store = nn::VarStore::new(device);
-    let model = Gpt1::new(store.root(), &config);
+    let model = Decoder::new(store.root(), &config);
     if let Some(ref path) = args.weights {
         store.load(path)?;
     }

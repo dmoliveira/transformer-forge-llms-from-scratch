@@ -72,7 +72,7 @@ class Handler(BaseHTTPRequestHandler):
             models = []
             for name, run in self.server.runs.items():
                 c = Config.load(run / "config.json")
-                models.append(dict(name=name, context=c.context,
+                models.append(dict(name=name, architecture=c.architecture, context=c.context,
                                    size=(run / "weights.safetensors").stat().st_size))
             return self.reply(json.dumps(dict(models=models, rust=RUST.is_file())).encode(), "application/json")
         parts = self.path.split("/")

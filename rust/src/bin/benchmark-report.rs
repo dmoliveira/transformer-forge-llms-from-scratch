@@ -38,7 +38,7 @@ fn page(template: &str, view: View) -> String {
             "<body data-view=\"compare\">",
             &format!("<body data-view=\"{key}\">"),
         )
-        .replace("<title>GPT-1", &format!("<title>{title} · GPT-1"))
+        .replace("<title>GPT", &format!("<title>{title} · GPT"))
         .replace(
             "Compare Python and Rust training",
             &format!("Explore {title} training"),

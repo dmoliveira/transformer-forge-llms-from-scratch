@@ -1,0 +1,55 @@
+{
+  "model": "configs/gpt2-mini.json",
+  "sources": [
+    "tinystories",
+    "wiki",
+    "books",
+    "edu"
+  ],
+  "iterations": [
+    {
+      "name": "postnorm",
+      "peak_lr": 0.001,
+      "architecture": "gpt1",
+      "scale_residual": false
+    },
+    {
+      "name": "prenorm",
+      "peak_lr": 0.001,
+      "scale_residual": false
+    },
+    {
+      "name": "control",
+      "peak_lr": 0.001
+    },
+    {
+      "name": "rotary",
+      "peak_lr": 0.001,
+      "rotary": true
+    },
+    {
+      "name": "loop",
+      "peak_lr": 0.001,
+      "rotary": true,
+      "passes": 2
+    },
+    {
+      "name": "ordering",
+      "peak_lr": 0.001,
+      "rotary": true,
+      "passes": 2,
+      "curriculum": true
+    }
+  ],
+  "ordering": true,
+  "steps": 400,
+  "eval_every": 100,
+  "eval_windows": 64,
+  "test_windows_per_source": 128,
+  "seed": 73,
+  "threads": 1,
+  "micro_batch": 4,
+  "requests": 100,
+  "prompt_tokens": 8,
+  "generated_tokens": 16
+}

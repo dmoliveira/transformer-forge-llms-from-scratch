@@ -12,7 +12,8 @@ const labels = {
   "lower-lr-rust":"Lower LR · Rust"
 };
 function selectModel() {
-  const {name,context,size} = models[el("model").selectedIndex];
+  const {name,context,size,architecture} = models[el("model").selectedIndex];
+  el("family").textContent = architecture === "gpt2" || name.startsWith("gpt2-") ? "GPT-2 Mini" : "GPT-1 Mini";
   if (!local) {
     const url = new URL(location.href);
     url.searchParams.set("model", name);

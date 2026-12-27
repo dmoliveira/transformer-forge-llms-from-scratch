@@ -19,6 +19,8 @@ pub struct Config {
     pub rotary: bool,
     #[serde(default = "one")]
     pub passes: usize,
+    #[serde(default)]
+    pub scale_residual: bool,
 }
 
 fn one() -> usize {
@@ -28,8 +30,8 @@ fn one() -> usize {
 impl Config {
     pub fn validate(&self) -> Result<()> {
         ensure!(
-            self.architecture == "gpt1" && self.vocab_size == 40478,
-            "Expected GPT-1"
+            matches!(self.architecture.as_str(), "gpt1" | "gpt2") && self.vocab_size == 40478,
+            "Expected GPT-1 or GPT-2 Mini"
         );
         ensure!(
             self.context > 0
@@ -73,6 +75,7 @@ fn rotate(x: &Tensor) -> Tensor {
 }
 
 struct Block {
+    pre: bool,
     rotary: bool,
     qkv: nn::Linear,
     projection: nn::Linear,
@@ -92,13 +95,22 @@ impl Block {
             bs_init: Some(nn::Init::Const(0.)),
             bias: true,
         };
+        let pre = config.architecture == "gpt2";
+        let mut residual = linear;
+        if config.scale_residual {
+            residual.ws_init = nn::Init::Randn {
+                mean: 0.,
+                stdev: 0.02 / (2. * config.layers as f64).sqrt(),
+            };
+        }
         Self {
+            pre,
             rotary: config.rotary,
             qkv: nn::linear(&path / "qkv", width, 3 * width, linear),
-            projection: nn::linear(&path / "projection", width, width, linear),
+            projection: nn::linear(&path / "projection", width, width, residual),
             norm1: nn::layer_norm(&path / "norm1", vec![width], Default::default()),
             expand: nn::linear(&path / "expand", width, 4 * width, linear),
-            contract: nn::linear(&path / "contract", 4 * width, width, linear),
+            contract: nn::linear(&path / "contract", 4 * width, width, residual),
             norm2: nn::layer_norm(&path / "norm2", vec![width], Default::default()),
             heads: config.heads,
             dropout: config.dropout,
@@ -107,7 +119,12 @@ impl Block {
 
     fn forward(&self, x: &Tensor, train: bool) -> Tensor {
         let (batch, time, width) = x.size3().unwrap();
-        let mut qkv = x
+        let input = if self.pre {
+            x.apply(&self.norm1)
+        } else {
+            x.shallow_clone()
+        };
+        let mut qkv = input
             .apply(&self.qkv)
             .view([batch, time, 3, self.heads, width / self.heads])
             .permute([2, 0, 3, 1, 4])
@@ -128,13 +145,25 @@ impl Block {
             false,
         );
         let mixed = attention.transpose(1, 2).reshape([batch, time, width]);
-        let x = (x + mixed.apply(&self.projection).dropout(p, train)).apply(&self.norm1);
-        let hidden = x.apply(&self.expand).gelu("tanh").apply(&self.contract);
-        (x + hidden.dropout(p, train)).apply(&self.norm2)
+        let x = x + mixed.apply(&self.projection).dropout(p, train);
+        let x = if self.pre { x } else { x.apply(&self.norm1) };
+        let input = if self.pre {
+            x.apply(&self.norm2)
+        } else {
+            x.shallow_clone()
+        };
+        let hidden = input.apply(&self.expand).gelu("tanh").apply(&self.contract);
+        let x = x + hidden.dropout(p, train);
+        if self.pre {
+            x
+        } else {
+            x.apply(&self.norm2)
+        }
     }
 }
 
-pub struct Gpt1 {
+pub struct Decoder {
+    final_norm: Option<nn::LayerNorm>,
     rotary: bool,
     passes: usize,
     tokens: nn::Embedding,
@@ -144,7 +173,7 @@ pub struct Gpt1 {
     context: i64,
 }
 
-impl Gpt1 {
+impl Decoder {
     pub fn new(path: nn::Path, config: &Config) -> Self {
         let embedding = nn::EmbeddingConfig {
             ws_init: INIT,
@@ -152,6 +181,9 @@ impl Gpt1 {
         };
         Self {
             rotary: config.rotary,
+            final_norm: (config.architecture == "gpt2").then(|| {
+                nn::layer_norm(&path / "final_norm", vec![config.width], Default::default())
+            }),
             passes: config.passes,
             tokens: nn::embedding(&path / "tokens", config.vocab_size, config.width, embedding),
             positions: nn::embedding(&path / "positions", config.context, config.width, embedding),
@@ -178,6 +210,9 @@ impl Gpt1 {
         }
         if last_only {
             x = x.narrow(1, time - 1, 1);
+        }
+        if let Some(norm) = &self.final_norm {
+            x = x.apply(norm);
         }
         x.linear(&self.tokens.ws, None::<&Tensor>)
     }

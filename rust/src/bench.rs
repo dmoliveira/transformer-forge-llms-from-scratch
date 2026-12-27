@@ -1,4 +1,4 @@
-use crate::model::{Config, Gpt1};
+use crate::model::{Config, Decoder};
 use anyhow::{ensure, Result};
 use clap::Parser;
 use serde_json::json;
@@ -17,7 +17,7 @@ pub struct Options {
     batch: i64,
 }
 
-pub fn run(args: Options, model: &Gpt1, config: &Config) -> Result<()> {
+pub fn run(args: Options, model: &Decoder, config: &Config) -> Result<()> {
     let inputs = Tensor::read_safetensors(args.input)?;
     ensure!(inputs.len() == 1 && inputs[0].0 == "ids", "Expected ids");
     let ids = &inputs[0].1;

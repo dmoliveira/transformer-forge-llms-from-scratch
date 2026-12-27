@@ -1,4 +1,4 @@
-"""GPT-1 decoder with the original post-normalization order and tied readout."""
+"""Post-norm GPT-1 and pre-norm GPT-2 Mini decoders with tied readout."""
 
 from dataclasses import dataclass
 import json
@@ -24,12 +24,13 @@ class Config:
     epochs: int
     rotary: bool = False
     passes: int = 1
+    scale_residual: bool = False
 
     @classmethod
     def load(cls, path):
         config = cls(**json.loads(Path(path).read_text()))
-        if config.architecture != "gpt1" or config.vocab_size != 40478:
-            raise ValueError("Expected GPT-1 with the published vocabulary")
+        if config.architecture not in ("gpt1", "gpt2") or config.vocab_size != 40478:
+            raise ValueError("Expected GPT-1 or GPT-2 Mini with the Forge vocabulary")
         if min(config.context, config.layers, config.width, config.heads,
                config.batch_size, config.epochs) < 1 or config.width % config.heads:
             raise ValueError("Invalid dimensions or head count")
@@ -39,6 +40,8 @@ class Config:
             raise ValueError("Use between one and eight passes")
         if type(config.rotary) is not bool or (config.rotary and config.width // config.heads % 2):
             raise ValueError("RoPE requires an even head dimension")
+        if type(config.scale_residual) is not bool:
+            raise ValueError('scale_residual must be boolean')
         return config
 
 
@@ -57,6 +60,7 @@ class Block(nn.Module):
     def __init__(self, config):
         super().__init__()
         width = config.width
+        self.pre = config.architecture == "gpt2"
         self.rotary = config.rotary
         self.heads = config.heads
         self.dropout = config.dropout
@@ -69,30 +73,40 @@ class Block(nn.Module):
 
     def forward(self, x):
         batch, time, width = x.shape
-        qkv = self.qkv(x).view(batch, time, 3, self.heads, width // self.heads)
+        qkv = self.qkv(self.norm1(x) if self.pre else x).view(batch, time, 3, self.heads, width // self.heads)
         q, k, v = qkv.permute(2, 0, 3, 1, 4).unbind(0)
         if self.rotary:
             q, k = rotate(q), rotate(k)
         p = self.dropout if self.training else 0.0
         attention = F.scaled_dot_product_attention(q, k, v, is_causal=True, dropout_p=p)
         mixed = attention.transpose(1, 2).reshape(batch, time, width)
-        x = self.norm1(x + F.dropout(self.projection(mixed), p))
-        hidden = F.gelu(self.expand(x), approximate="tanh")
-        return self.norm2(x + F.dropout(self.contract(hidden), p))
+        x = x + F.dropout(self.projection(mixed), p)
+        if not self.pre:
+            x = self.norm1(x)
+        hidden = F.gelu(self.expand(self.norm2(x) if self.pre else x), approximate="tanh")
+        x = x + F.dropout(self.contract(hidden), p)
+        return x if self.pre else self.norm2(x)
 
 
-class GPT1(nn.Module):
+class Decoder(nn.Module):
     def __init__(self, config):
         super().__init__()
         self.config = config
         self.tokens = nn.Embedding(config.vocab_size, config.width)
         self.positions = nn.Embedding(config.context, config.width)
         self.blocks = nn.ModuleList(Block(config) for _ in range(config.layers))
+        self.final_norm = nn.LayerNorm(config.width) if config.architecture == "gpt2" else nn.Identity()
         for layer in self.modules():
             if isinstance(layer, (nn.Linear, nn.Embedding)):
                 nn.init.normal_(layer.weight, std=0.02)
                 if isinstance(layer, nn.Linear):
                     nn.init.zeros_(layer.bias)
+        # Keep the same random draws as the post-norm control.
+        if config.scale_residual:
+            with torch.no_grad():
+                for block in self.blocks:
+                    for layer in (block.projection, block.contract):
+                        layer.weight.div_((2 * config.layers) ** 0.5)
 
     def forward(self, ids, last_only=False):
         if not 0 < ids.size(1) <= self.config.context:
@@ -107,7 +121,7 @@ class GPT1(nn.Module):
             for block in self.blocks:
                 x = block(x)
         # Only the last position needs a vocabulary projection during sampling.
-        return F.linear(x[:, -1:] if last_only else x, self.tokens.weight)
+        return F.linear(self.final_norm(x[:, -1:] if last_only else x), self.tokens.weight)
 
     def loss(self, window):
         logits = self(window[:, :-1])
@@ -125,4 +139,4 @@ class GPT1(nn.Module):
 
 
 def build_model(config):
-    return {"gpt1": GPT1}[config.architecture](config)
+    return Decoder(config)

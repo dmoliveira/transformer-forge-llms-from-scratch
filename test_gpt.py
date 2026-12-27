@@ -33,6 +33,20 @@ class GptTests(unittest.TestCase):
             self.assertTrue(torch.isfinite(parameter.grad).all())
         self.assertGreater(self.model.tokens.weight.grad.norm().item(), 0)
 
+    def test_pre_norm_and_scaled_residual(self):
+        torch.manual_seed(42)
+        model = build_model(Config.load("configs/gpt2-mini.json")).eval()
+        self.assertEqual(sum(p.numel() for p in model.parameters()), 2692736)
+        torch.testing.assert_close(model.tokens.weight, self.model.tokens.weight)
+        for block, ref in zip(model.blocks, self.model.blocks):
+            torch.testing.assert_close(block.projection.weight * 2, ref.projection.weight)
+            torch.testing.assert_close(block.contract.weight * 2, ref.contract.weight)
+        ids = torch.tensor([[3, 7, 11, 9]])
+        torch.testing.assert_close(model(ids)[:, :2], model(ids[:, :2]))
+        torch.testing.assert_close(model(ids)[:, -1:], model(ids, last_only=True))
+        model.loss(ids).backward()
+        self.assertGreater(model.final_norm.weight.grad.norm().item(), 0)
+
     def test_schedule(self):
         values = [rate(self.config, step, 100) for step in range(1, 101)]
         self.assertEqual(values[4], self.config.peak_lr)

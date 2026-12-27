@@ -63,8 +63,8 @@ function linear(x,w,b) {
   for(let i=0;i<b.length;i++) out[i]+=dot(x,w,i*x.length);
   return out;
 }
-function norm(x,residual,w,b) {
-  const z=x.map((v,i)=>v+residual[i]);
+function norm(x,w,b) {
+  const z=x;
   const mean=z.reduce((a,v)=>a+v,0)/64;
   const variance=z.reduce((a,v)=>a+(v-mean)**2,0)/64;
   return z.map((v,i)=>w[i]*(v-mean)/Math.sqrt(variance+1e-5)+b[i]);
@@ -87,22 +87,28 @@ function attention(rows,i) {
   return mixed;
 }
 function forward(ids,weights) {
+  const pre=!!weights["final_norm.weight"];
   const embedding=weights["tokens.weight"];
   let states=ids.slice(-32).map((id,t)=>embedding.subarray(id*64,id*64+64)
     .map((v,j)=>v+weights["positions.weight"][t*64+j]));
   for(let layer=0;layer<2;layer++) {
     const get=name=>weights["blocks."+layer+"."+name];
     const apply=(x,name)=>linear(x,get(name+".weight"),get(name+".bias"));
-    const add=(x,y,name)=>norm(x,y,get(name+".weight"),get(name+".bias"));
-    const rows=states.map(x=>apply(x,"qkv"));
+    const normalize=(x,name)=>norm(x,get(name+".weight"),get(name+".bias"));
+    const add=(x,y)=>x.map((v,j)=>v+y[j]);
+    const rows=states.map(x=>apply(pre ? normalize(x,"norm1") : x,"qkv"));
     states=states.map((x,i)=>{
-      const hidden=add(x,apply(attention(rows,i),"projection"),"norm1");
-      const ff=apply(hidden,"expand").map(v=>0.5*v*(1+Math.tanh(Math.sqrt(2/Math.PI)*(v+0.044715*v**3))));
-      return add(hidden,apply(ff,"contract"),"norm2");
+      const residual=add(x,apply(attention(rows,i),"projection"));
+      const hidden=pre ? residual : normalize(residual,"norm1");
+      const input=pre ? normalize(hidden,"norm2") : hidden;
+      const ff=apply(input,"expand").map(v=>0.5*v*(1+Math.tanh(Math.sqrt(2/Math.PI)*(v+0.044715*v**3))));
+      const out=add(hidden,apply(ff,"contract"));
+      return pre ? out : normalize(out,"norm2");
     });
   }
+  const last=pre ? norm(states.at(-1), weights["final_norm.weight"], weights["final_norm.bias"]) : states.at(-1);
   const logits=new Float32Array(40478);
-  for(let id=0;id<logits.length;id++) logits[id]=dot(states.at(-1),embedding,id*64);
+  for(let id=0;id<logits.length;id++) logits[id]=dot(last,embedding,id*64);
   return logits;
 }
 function sample(scores,temp,random) {

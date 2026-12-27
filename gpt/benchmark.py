@@ -159,6 +159,28 @@ def run(args):
         mix_training(out, settings["sources"], synthetic)
         metadata["ordering_sha256"] = digest(out / "ordering.safetensors")
         metadata["curriculum_sha256"] = hashlib.sha256(synthetic.tobytes()).hexdigest()
+    # Matched fresh starts for the normalization and residual scaling ablations.
+    def start_key(item):
+        return (item.get("architecture", model.architecture),
+                item.get("scale_residual", model.scale_residual))
+
+    initial = {start_key({}): (weights, metadata["parameters"])}
+    starts = {}
+    for iteration in settings["iterations"]:
+        key = start_key(iteration)
+        if key not in initial:
+            if "initial" in settings or key not in (("gpt1", False), ("gpt2", False)):
+                raise ValueError("Use fresh starts for the normalization controls")
+            torch.manual_seed(settings["seed"])
+            variant = Config(**{**vars(model), "architecture": key[0], "scale_residual": key[1]})
+            control = build_model(variant)
+            path = out / f"{key[0]}-unscaled.safetensors"
+            save_file(control.state_dict(), path)
+            initial[key] = (path, sum(p.numel() for p in control.parameters()))
+        path, count = initial[key]
+        starts[iteration["name"]] = dict(init_sha256=digest(path), parameters=count)
+    if len(initial) > 1:
+        metadata["starts"] = starts
     write(out / "metadata.json", metadata)
     common = ["--threads", str(settings["threads"]), "--seed", str(settings["seed"])]
     for index, iteration in enumerate(settings["iterations"]):
@@ -166,7 +188,8 @@ def run(args):
         if not name.isidentifier() and not name.replace("-", "_").isidentifier():
             raise ValueError("Invalid iteration name")
         config = out / f"{name}.json"
-        overrides = {k: iteration[k] for k in ("peak_lr", "rotary", "passes") if k in iteration}
+        overrides = {k: iteration[k] for k in ("peak_lr", "rotary", "passes", "architecture", "scale_residual") if k in iteration}
+        weights, _ = initial[start_key(iteration)]
         write(config, {**vars(model), **overrides})
         root = out / ("curriculum" if iteration.get("curriculum") else "data")
         for backend in (["python", "rust"] if index % 2 == 0 else ["rust", "python"]):
