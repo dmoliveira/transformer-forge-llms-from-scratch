@@ -11,6 +11,7 @@ import torch
 from safetensors.torch import load_file, save_file
 
 from .data import Windows
+from .plan import load_plan
 from .model import Config, build_model
 
 
@@ -32,15 +33,21 @@ def train(args):
         model.load_state_dict(load_file(args.weights))
     if args.metrics:
         torch.manual_seed(args.seed)
-    train_data = Windows(args.root, args.sources, "train", config.context)
-    valid_data = Windows(args.root, args.sources, "validation", config.context)
     micro = args.micro_batch or min(config.batch_size, 4)
     if micro < 1 or config.batch_size % micro:
         raise ValueError("Microbatch must divide the effective batch size")
     accumulation = config.batch_size // micro
     tokens = config.batch_size * config.context
-    total = args.steps or math.ceil(train_data.size * config.epochs / tokens)
-    held_out = valid_data.batch(args.eval_windows, device, fixed=True)
+    plan = None
+    if args.batch_plan:
+        plan, validation = load_plan(args.batch_plan, config, args.steps, args.eval_windows)
+        total = args.steps
+        held_out = validation.to(device)
+    else:
+        train_data = Windows(args.root, args.sources, "train", config.context)
+        valid_data = Windows(args.root, args.sources, "validation", config.context)
+        total = args.steps or math.ceil(train_data.size * config.epochs / tokens)
+        held_out = valid_data.batch(args.eval_windows, device, fixed=True)
     optimizer = torch.optim.Adam(model.parameters(), lr=config.peak_lr)
     args.output.mkdir(parents=True, exist_ok=False)
     (args.output / "config.json").write_text(args.config.read_text())
@@ -58,14 +65,19 @@ def train(args):
             optimizer.param_groups[0]["lr"] = rate(config, step, total)
             optimizer.zero_grad(set_to_none=True)
             losses = []
-            for _ in range(accumulation):
-                loss = model.loss(train_data.batch(micro, device))
+            for part in range(accumulation):
+                batch = (train_data.batch(micro, device) if plan is None
+                         else plan[step-1, part*micro:(part+1)*micro].to(device))
+                loss = model.loss(batch)
                 (loss / accumulation).backward()
                 if trace:
                     losses.append(loss.detach())
             torch.nn.utils.clip_grad_norm_(model.parameters(), 1.0, error_if_nonfinite=True)
             optimizer.step()
             if trace:
+                if device.type == "mps":
+                    # Wait for all updates before stopping the clock on an asynchronous device.
+                    torch.mps.synchronize()
                 elapsed = (time.perf_counter() - tick) * 1000
                 record = dict(step=step, train_loss=torch.stack(losses).mean().item(),
                               lr=optimizer.param_groups[0]["lr"], train_ms=elapsed)
@@ -99,9 +111,10 @@ def main():
     parser.add_argument("--output", type=Path, required=True)
     parser.add_argument("--weights", type=Path, help="initialize from a previous checkpoint")
     parser.add_argument("--device", choices=["cpu", "mps", "cuda"], default="cpu")
+    parser.add_argument("--batch-plan", type=Path, help="Use fixed train and validation windows instead of sampling a corpus")
     parser.add_argument("--step-seed", type=int)
     parser.add_argument("--steps", type=int)
-    parser.add_argument("--metrics", action="store_true", help="record CPU step timings and losses")
+    parser.add_argument("--metrics", action="store_true", help="record CPU or synchronized MPS step timings and losses")
     parser.add_argument("--micro-batch", type=int)
     parser.add_argument("--eval-every", type=int, default=100)
     parser.add_argument("--eval-windows", type=int, default=32)
@@ -113,8 +126,8 @@ def main():
         value = getattr(args, key)
         if value is not None and value < 1:
             parser.error(f"--{key.replace('_', '-')} must be positive")
-    if args.metrics and args.device != "cpu":
-        parser.error("Benchmark timings currently require CPU")
+    if args.metrics and args.device not in ("cpu", "mps"):
+        parser.error("Benchmark timings require CPU or MPS")
     train(args)
 
 

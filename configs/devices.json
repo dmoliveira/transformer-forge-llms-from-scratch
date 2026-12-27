@@ -1,0 +1,19 @@
+{
+  "models": {"gpt1":"hf:mixed-python","gpt2":"hf:gpt2-rotary-python"},
+  "seed": 73,
+  "threads": 1,
+  "trials": 3,
+  "steps": 56,
+  "exclude_first": 8,
+  "eval_every": 14,
+  "eval_windows": 112,
+  "batch_size": 16,
+  "context": 32,
+  "dropout": 0.0,
+  "peak_lr": 0.0002,
+  "warmup": 5,
+  "sources": [
+    "tinystories", "wiki", "books", "edu", "pg19", "openbooks", "finemath", "openmath",
+    "gsm8k", "arc_easy", "arc_hard", "synlogic", "ruletaker", "proofs"
+  ]
+}

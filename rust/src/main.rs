@@ -3,6 +3,7 @@ mod bench;
 mod data;
 mod decide;
 mod model;
+mod plan;
 
 use anyhow::{ensure, Result};
 use clap::{Parser, Subcommand, ValueEnum};
@@ -73,6 +74,9 @@ enum Command {
 
 #[derive(Parser)]
 struct Train {
+    /// Use fixed train and validation windows instead of sampling a corpus.
+    #[arg(long)]
+    batch_plan: Option<PathBuf>,
     #[arg(long)]
     step_seed: Option<i64>,
     #[arg(long)]
@@ -113,8 +117,6 @@ fn train(
 ) -> Result<()> {
     let device = store.device();
     let context = config.context as usize;
-    let train = Windows::open(&args.root, &args.sources, "train", context)?;
-    let valid = Windows::open(&args.root, &args.sources, "validation", context)?;
     let micro = args.micro_batch.unwrap_or(config.batch_size.min(4));
     ensure!(
         micro > 0 && config.batch_size % micro == 0,
@@ -126,11 +128,27 @@ fn train(
     );
     let accumulation = config.batch_size / micro;
     let tokens = config.batch_size * context;
-    let total = args
-        .steps
-        .unwrap_or((train.size * config.epochs).div_ceil(tokens));
+    enum Input {
+        Sample(Windows),
+        Fixed(Tensor),
+    }
+    let (train, held_out, total) = if let Some(path) = &args.batch_plan {
+        let (rows, valid) = plan::load(path, config, args.steps, args.eval_windows)?;
+        let total = rows.size()[0] as usize;
+        (Input::Fixed(rows), valid.to_device(device), total)
+    } else {
+        let train = Windows::open(&args.root, &args.sources, "train", context)?;
+        let valid = Windows::open(&args.root, &args.sources, "validation", context)?;
+        let total = args
+            .steps
+            .unwrap_or((train.size * config.epochs).div_ceil(tokens));
+        (
+            Input::Sample(train),
+            valid.batch(args.eval_windows, device, true)?,
+            total,
+        )
+    };
     ensure!(total > 0, "Steps must be positive");
-    let held_out = valid.batch(args.eval_windows, device, true)?;
     let mut optimizer = nn::Adam::default().build(store, config.peak_lr)?;
     if let Some(parent) = args.output.parent() {
         fs::create_dir_all(parent)?;
@@ -157,8 +175,14 @@ fn train(
             optimizer.set_lr(lr);
             optimizer.zero_grad();
             let mut losses = Vec::new();
-            for _ in 0..accumulation {
-                let window = train.batch(micro, device, false)?;
+            for part in 0..accumulation {
+                let window = match &train {
+                    Input::Sample(data) => data.batch(micro, device, false)?,
+                    Input::Fixed(data) => data
+                        .get((step - 1) as i64)
+                        .narrow(0, (part * micro) as i64, micro as i64)
+                        .to_device(device),
+                };
                 let loss = model.loss(&window, true);
                 (&loss / accumulation as f64).backward();
                 if trace.is_some() {
@@ -168,6 +192,11 @@ fn train(
             optimizer.clip_grad_norm(1.);
             optimizer.step();
             if let Some(log) = &mut trace {
+                if device == Device::Mps {
+                    // Read a value after the update to synchronize the Metal command stream.
+                    let value = store.trainable_variables()[0].view([-1]).double_value(&[0]);
+                    ensure!(value.is_finite(), "Non-finite update");
+                }
                 let train_ms = tick.elapsed().as_secs_f64() * 1000.;
                 let train_loss = Tensor::stack(&losses, 0)
                     .mean(tch::Kind::Float)
@@ -249,7 +278,10 @@ fn main() -> Result<()> {
     match args.command {
         Command::Train(options) => {
             if options.metrics {
-                ensure!(device == Device::Cpu, "Benchmark timings require CPU");
+                ensure!(
+                    matches!(device, Device::Cpu | Device::Mps),
+                    "Benchmark timings require CPU or MPS"
+                );
                 tch::manual_seed(args.seed);
             }
             train(options, &model, &store, &config, &json)
