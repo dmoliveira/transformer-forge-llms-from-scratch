@@ -237,12 +237,15 @@ impl Decoder {
         offset: i64,
     ) -> Tensor {
         let time = ids.size()[1];
-        let positions = Tensor::arange_start(offset, offset + time, (Kind::Int64, ids.device()));
-        let mut x = ids.apply(&self.tokens);
-        if !self.rotary {
-            x = x + positions.apply(&self.positions);
-        }
-        x = x.dropout(self.dropout, train);
+        let tokens = ids.apply(&self.tokens);
+        let input = if self.rotary {
+            tokens
+        } else {
+            let positions =
+                Tensor::arange_start(offset, offset + time, (Kind::Int64, ids.device()));
+            tokens + positions.apply(&self.positions)
+        };
+        let mut x = input.dropout(self.dropout, train);
         for repeat in 0..self.passes {
             for (i, block) in self.blocks.iter().enumerate() {
                 let memory = cache

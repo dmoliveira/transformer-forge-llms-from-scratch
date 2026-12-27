@@ -1,0 +1,109 @@
+//! Exercise the native runtime on small CPU fixtures without network or model downloads.
+use super::{aligned_adam::AlignedAdam, model::Cache, plan, Config, Decoder};
+use anyhow::Result;
+use std::fs;
+use tch::{nn, Device, Kind, Tensor};
+
+fn small() -> Config {
+    let mut cfg: Config =
+        serde_json::from_str(include_str!("../../configs/gpt1-smoke.json")).unwrap();
+    cfg.context = 6;
+    cfg.width = 16;
+    cfg.batch_size = 2;
+    cfg.dropout = 0.0;
+    cfg.validate().unwrap();
+    cfg
+}
+
+#[test]
+fn caching_preserves_batched_logits_across_eviction() {
+    tch::set_num_threads(1);
+    let _guard = tch::no_grad_guard();
+    let inputs = Tensor::arange(20, (Kind::Int64, Device::Cpu)).view([2, 10]);
+    for (arch, rotary, passes) in [
+        ("gpt1", false, 1),
+        ("gpt1", true, 2),
+        ("gpt2", false, 1),
+        ("gpt2", true, 1),
+        ("gpt2", true, 2),
+    ] {
+        let mut cfg = small();
+        cfg.architecture = arch.to_owned();
+        cfg.rotary = rotary;
+        cfg.passes = passes;
+        let vs = nn::VarStore::new(Device::Cpu);
+        let model = Decoder::new(vs.root(), &cfg);
+        let mut cache = Cache::new();
+        for length in 2..=10 {
+            let ids = inputs.narrow(1, 0, length);
+            let reference = model.next_logits(&ids, None);
+            let output = model.next_logits(&ids, Some(&mut cache));
+            assert!(
+                output.allclose(&reference, 1e-5, 1e-5, false),
+                "{arch} at {length}"
+            );
+            if length <= cfg.context {
+                assert_eq!(cache.len(), passes * cfg.layers);
+            } else {
+                assert!(cache.is_empty());
+            }
+        }
+    }
+}
+
+#[test]
+fn plan_requires_both_splits_exact_lengths_and_valid_ids() -> Result<()> {
+    let cfg = small();
+    let root = std::env::temp_dir().join(format!("forge-plan-test-{}", std::process::id()));
+    fs::create_dir(&root)?;
+    let path = root.join("plan.safetensors");
+    let write = |last, kind| -> Result<()> {
+        let train = Tensor::zeros([3, 2, 7], (kind, Device::Cpu));
+        let val = Tensor::full([2, 7], last, (Kind::Int64, Device::Cpu));
+        Tensor::write_safetensors(&[("train", train), ("validation", val)], &path)?;
+        Ok(())
+    };
+    write(cfg.vocab_size - 1, Kind::Int64)?;
+    let (train, validation) = plan::load(&path, &cfg, Some(3), 2)?;
+    assert_eq!(train.size(), [3, 2, 7]);
+    assert_eq!(validation.int64_value(&[1, 6]), cfg.vocab_size - 1);
+    assert!(plan::load(&path, &cfg, None, 2).is_err());
+    assert!(plan::load(&path, &cfg, Some(3), 1).is_err());
+    assert!(plan::load(&path, &cfg, Some(4), 2).is_err());
+    for (id, kind) in [
+        (0, Kind::Float),
+        (-1, Kind::Int64),
+        (cfg.vocab_size, Kind::Int64),
+    ] {
+        write(id, kind)?;
+        assert!(plan::load(&path, &cfg, Some(3), 2).is_err());
+    }
+    Tensor::write_safetensors(&[("train", train)], &path)?;
+    assert!(plan::load(&path, &cfg, Some(3), 2).is_err());
+    fs::remove_file(&path)?;
+    fs::remove_dir(&root)?;
+    Ok(())
+}
+
+#[test]
+fn aligned_adam_checks_gradients_before_writing() -> Result<()> {
+    let vs = nn::VarStore::new(Device::Cpu);
+    assert!(AlignedAdam::new(&vs).is_err());
+    let w = vs.root().var("w", &[1], nn::Init::Const(2.0));
+    let unused = vs.root().var("unused", &[1], nn::Init::Const(3.0));
+    let mut adam = AlignedAdam::new(&vs)?;
+    assert!(adam.step(0.1).is_err());
+    for expected in [1.9, 1.8] {
+        adam.zero_grad();
+        w.square().sum(Kind::Float).backward();
+        adam.step(0.1)?;
+        assert!((w.double_value(&[0]) - expected).abs() < 1e-5);
+    }
+    adam.zero_grad();
+    let last = w.double_value(&[0]);
+    (&w * f64::NAN).sum(Kind::Float).backward();
+    assert!(adam.step(0.1).is_err());
+    assert_eq!(w.double_value(&[0]), last);
+    assert_eq!(unused.double_value(&[0]), 3.0);
+    Ok(())
+}

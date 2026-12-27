@@ -4,6 +4,8 @@ mod data;
 mod decide;
 mod model;
 mod plan;
+#[cfg(test)]
+mod tests;
 
 use anyhow::{ensure, Result};
 use clap::{Parser, Subcommand, ValueEnum};
@@ -119,7 +121,7 @@ fn train(
     let context = config.context as usize;
     let micro = args.micro_batch.unwrap_or(config.batch_size.min(4));
     ensure!(
-        micro > 0 && config.batch_size % micro == 0,
+        micro > 0 && config.batch_size.is_multiple_of(micro),
         "Microbatch must divide batch size"
     );
     ensure!(

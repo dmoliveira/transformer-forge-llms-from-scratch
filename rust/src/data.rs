@@ -31,7 +31,7 @@ impl Windows {
                 }
                 let file = fs::File::open(path.join(format!("{split}.bin")))?;
                 let bytes = file.metadata()?.len() as usize;
-                ensure!(bytes % 2 == 0, "Invalid uint16 shard");
+                ensure!(bytes.is_multiple_of(2), "Invalid uint16 shard");
                 if bytes / 2 <= context {
                     continue;
                 }
@@ -65,8 +65,10 @@ impl Windows {
             let bytes = &self.shards[shard][start..start + 2 * self.width];
             ids.extend(
                 bytes
-                    .chunks_exact(2)
-                    .map(|pair| u16::from_le_bytes([pair[0], pair[1]]) as i64),
+                    .as_chunks::<2>()
+                    .0
+                    .iter()
+                    .map(|&pair| i64::from(u16::from_le_bytes(pair))),
             );
         }
         Ok(Tensor::from_slice(&ids)
