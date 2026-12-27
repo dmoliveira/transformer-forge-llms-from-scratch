@@ -27,7 +27,7 @@
         <p class="label">Python and Rust</p>
         <h1>Build GPT-1 and GPT-2</h1>
         <p>Train a decoder to predict the next token. Start with a two-layer model, then explore the full 2018 architecture using the same data and checkpoint format.</p>
-        <a class="cta" href="guide.html">Run the first experiment →</a> <a class="cta" href="playground.html">Try GPT-1 Mini →</a>
+        <a class="cta" href="guide.html">Run the first experiment →</a> <a class="cta" href="playground.html">Try the Mini models →</a>
       </div>
       <dl class="stats">
         <div><dt>Full GPT-1 parameters</dt><dd>116.5M</dd></div>
@@ -36,11 +36,49 @@
         <div><dt>Attention heads per block</dt><dd>12</dd></div>
       </dl>
     </div>
-    <section>
-      <p class="label">New experiments / Data and reasoning</p>
+    <section id="experiments">
+      <p class="label">Experiment guide / Python × Rust</p>
       <h2>What did the model learn?</h2>
-      <p>Our two new collections add 214 million training tokens across books, mathematics, science and logic. Try the decision lab to see why a model that scored 100% on one ordering template failed every question when the premises reversed.</p>
-      <p><a href="data.html">Browse the datasets →</a> · <a href="data.html#combined">Build a training command →</a> · <a href="decisions.html">Compare the decisions →</a></p>
+      <p>Choose a question to explore with real runs. Each experiment lists the inputs, settings and results for both implementations.</p>
+      <div class="lab-map">
+        <a href="data.html#combined">
+          <span>01 / Data</span><strong>Build a training mix</strong>
+          <small>Choose from 13 streams and optional proof steps. Check how often the model will see each source.</small>
+        </a>
+        <a href="mixtures.html">
+          <span>02 / Language</span><strong>Which subjects improved?</strong>
+          <small>Compare books, math and logic at a fixed training budget. Inspect the loss changes on each of 12 sources.</small>
+        </a>
+        <a href="decisions.html">
+          <span>03 / Decisions</span><strong>Can a model be right for the wrong reason?</strong>
+          <small>Reverse two premises. Check whether an ordering model with a perfect score can handle the new wording.</small>
+        </a>
+        <a href="rules.html">
+          <span>04 / Deduction</span><strong>Do all the facts fit?</strong>
+          <small>Compare 32, 128 and 256 tokens on the same theories. Try a short proof and inspect the literal lookup baseline.</small>
+        </a>
+        <a href="proofs.html">
+          <span>05 / Proofs</span><strong>Is a premise missing?</strong>
+          <small>Add a distracting fact to a one-step proof and see which shortcuts fail when the wording changes.</small>
+        </a>
+        <a href="arithmetic.html">
+          <span>06 / Arithmetic</span><strong>How do you teach number size?</strong>
+          <small>Move two addends and a threshold along a scale, then test a numeric encoding on unseen pairs.</small>
+        </a>
+        <a href="arithmetic.html#precision">
+          <span>07 / Reproducibility</span><strong>Why did two runs disagree?</strong>
+          <small>Trace a tiny loss difference across 900 updates. See what happened when Python and Rust used the same Adam operations.</small>
+        </a>
+        <a href="devices.html">
+          <span>08 / Training</span><strong>Do larger microbatches help?</strong>
+          <small>Replay the same 16 windows on a CPU and an Apple GPU. Compare update times, memory and validation loss.</small>
+        </a>
+        <a href="speed.html">
+          <span>09 / Inference</span><strong>Can we reuse the prefix?</strong>
+          <small>Estimate KV cache memory and work. Compare CPU time, latency and tokens per second across four decoding methods.</small>
+        </a>
+      </div>
+      <p>Compare the data changes on <a href="benchmarks.html?experiment=paired-005#transfer">GPT-1 Mini</a> and <a href="benchmarks.html?experiment=paired-006#transfer">GPT-2 Mini</a>.</p>
     </section>
     <section><h2>From prompt to prediction</h2>
       <p><a href="guide.html#inference">Run inference</a> · <a href="https://huggingface.co/dmztheone/transformer-forge-gpt1-2.7m">Hugging Face model card</a> · <a href="https://huggingface.co/dmztheone/transformer-forge-gpt1-2.7m/tree/main">Download weights</a></p>

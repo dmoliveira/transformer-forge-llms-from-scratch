@@ -1,0 +1,118 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="Can a small GPT use longer contexts for deduction? Test Python and Rust on the same 256 held-out RuleTaker theories.">
+  <title>Reading the rules · Transformer Forge</title>
+  <link rel="icon" href="assets/mini.png">
+  <link rel="stylesheet" href="style.css">
+  <link rel="stylesheet" href="studies.css">
+  <script defer src="assets/d3.v7.min.js"></script>
+  <script defer src="study-tools.js"></script>
+  <script defer src="rules.js"></script>
+</head>
+<body>
+  <nav aria-label="Main">
+    <a href="index.html">Transformer Forge</a><a href="data.html#deduction">Data</a>
+    <a href="benchmarks.html">Language benchmarks</a><a href="decisions.html">Decisions</a>
+    <a href="rules.html" aria-current="page">Deduction</a><a href="proofs.html">Proof steps</a>
+  </nav>
+  <main>
+    <header class="lab-hero">
+      <div>
+        <p class="label">GPT-2 Mini / RuleTaker</p>
+        <h1>Does a longer window help?</h1>
+        <p>Read the same 512 questions with space for 32, 128 or 256 tokens. Does seeing every fact help a two-block decoder decide which conclusions follow?</p>
+        <div class="jump-links"><a href="#coverage">Context</a><a href="#outcomes">Accuracy</a><a href="#cost">Cost</a><a href="#logs">Logs</a></div>
+      </div>
+      <div class="panel" id="token-strip">
+        <h3>Try a new example</h3>
+        <p><strong>Fact</strong> · The jay is blue.</p>
+        <p><strong>Rule</strong> · Every blue thing is quiet.</p>
+        <p><strong>Claim</strong> · The jay is quiet.</p>
+        <details><summary>Does it follow?</summary><p>Yes. Apply the rule to the jay. A search for “the jay is quiet” among the facts misses that step.</p></details>
+      </div>
+    </header>
+    <p id="progress" role="status">Reading the paired runs…</p>
+    <div id="ready" hidden>
+      <div id="totals" class="figures"></div>
+      <ul id="highlights"></ul>
+      <section id="coverage">
+        <p class="label">01 / Prompt length</p>
+        <h2>How much of the question fits?</h2>
+        <p>Drag the slider to see which held-out prompts fit in full. The chart uses observed lengths. We trained only at the three marked settings.</p>
+        <div class="panel">
+          <div class="sliders">
+            <label>Window · <output for="window" id="window-label">128</output> tokens
+              <input type="range" min="1" max="256" value="128" id="window"></label>
+            <div class="controls" id="presets"></div>
+          </div>
+          <div id="lengths"></div>
+          <div class="topic-legend"><span class="stored">■ Complete</span><span class="ordinary">■ Missing a prefix</span></div>
+          <p id="coverage-note" aria-live="polite"></p>
+        </div>
+        <p>We take the final tokens, keeping the claim at the right edge. Shorter questions get visible separator tokens on the left. This measures the combined effect of more visible text, different padding and higher computation at a fixed number of updates.</p>
+      </section>
+      <section id="outcomes">
+        <p class="label">02 / Paired outcomes</p>
+        <h2>Seeing the evidence and using it</h2>
+        <p>Each unseen theory contributes one true claim and one that does not follow. The claims can concern different facts. We count both correct only if the model gets each one right independently. A constant guess scores 50% on individual claims.</p>
+        <div class="panel">
+          <div class="filters">
+            <label>Show predictions from <select id="phase"><option value="test">After fine-tuning</option><option value="parent">Before fine-tuning</option></select></label>
+            <label>Measure <select id="measure">
+              <option value="accuracy">All claims</option><option value="both">Both correct per theory</option>
+              <option value="explicit">Positive · stated literally</option><option value="other_positive">Positive · other</option>
+              <option value="negative">Negative</option>
+            </select></label>
+          </div>
+          <div class="topic-legend"><span class="ordinary">■ Python</span><span class="stored">■ Rust</span></div>
+          <div id="accuracy"></div>
+          <p id="stratum"></p>
+        </div>
+        <p id="baseline"></p>
+        <div class="scroll" id="answers"></div>
+        <h3>How uncertain is the change?</h3>
+        <p>Compare each fine-tuned model with its own starting checkpoint and the preceding window. Values are percentage points. We resample complete theories 2,000 times to estimate paired 95% intervals. One training seed leaves optimization variability unmeasured.</p>
+        <div class="scroll" id="changes"></div>
+        <p id="agreement"></p>
+        <div class="panel">
+          <h3>What a rule interpreter can check</h3>
+          <p>We also ran a deterministic program on the same 512 complete prompts. It matched all 512 labels. Of the 256 positive claims, 85 were direct facts, 69 followed from a rule, and 102 were true because a positive statement could not be established under the task’s closed-world assumption.</p>
+          <p>The interpreter knows the grammar and inference rules in advance. It checks the data generator. The neural scores above measure what the decoder learned from examples.</p>
+          <div class="jump-links"><a href="proofs.html">Try verifying one step →</a><a href="proof-check.json">Check results</a><a href="https://github.com/dmoliveira/transformer-forge-llms-from-scratch/blob/main/gpt/proof.py">Read the algorithm</a></div>
+        </div>
+        <details><summary>How the sample was chosen</summary>
+          <p>From the upstream training file, group all claims about the same normalized facts and rules before splitting. Within each split, retain theories that have both labels and fit the 256-token limit. Select theories at random. Draw one claim per label and shuffle their order. These scores apply to that balanced sample. Official evaluation splits stay untouched.</p>
+          <p>Literal retrieval looks for the complete claim as a sentence in the original facts. Remaining positive examples may involve paraphrase or deduction. We have no proof-depth labels here. Literal retrieval has access to the entire prompt and is directly comparable only at 256 tokens.</p>
+        </details>
+      </section>
+      <section id="cost">
+        <p class="label">03 / Learning and cost</p>
+        <h2>What did the extra context cost?</h2>
+        <p>The same rotary checkpoint starts each run. Training uses 8,192 distinct theories in the pool, 128 for validation and 256 for testing. Each update draws eight examples with replacement. The entire training budget is 4,800 draws per run.</p>
+        <div class="filters"><label>Validation curve <select id="curve-metric"><option value="loss">Binary loss</option><option value="accuracy">Accuracy</option></select></label></div>
+        <div class="panel">
+          <div class="topic-legend" id="line-legend"></div>
+          <div id="curve"></div>
+          <p class="fine">Python uses solid lines. Rust uses dashes. Similar values can overlap.</p>
+        </div>
+        <div class="scroll" id="quality"></div>
+        <p>Binary loss is cross-entropy in nats over the two possible answers. The train columns summarize all updates and the final 25. Validation and test use the final checkpoint. Test answers are excluded from model inputs.</p>
+        <p id="vocab"></p>
+      </section>
+      <section id="logs">
+        <p class="label">04 / Measurements</p>
+        <h2>Timing and memory</h2>
+        <div class="filters"><label>Phase <select id="timing"><option value="train">Training</option><option value="validation">Validation</option><option value="parent">Starting model</option><option value="test">Fine-tuned model</option></select></label></div>
+        <div class="scroll" id="runtime"></div>
+        <p>Each timer covers one update, one validation pass or one eight-question test batch. Throughput excludes startup. Validation shares the training worker, wall time and peak resident memory. The sum of worker times excludes data preparation and vocabulary restoration. A shared CPU was under variable load during testing.</p>
+        <details><summary>Model settings, environment and input hashes</summary><pre id="configuration"></pre></details>
+        <div class="jump-links"><a href="studies/rules-001/report.json" download>Summary JSON</a><a href="deduction.json">Split manifest</a><a href="https://github.com/dmoliveira/transformer-forge-llms-from-scratch/blob/main/BENCHMARKS.md">Reproduce</a><a href="references.html">Research</a></div>
+      </section>
+    </div>
+  </main>
+  <footer><a href="https://github.com/dmoliveira/transformer-forge-llms-from-scratch">Source on GitHub</a><a href="decisions.html">Decision lab</a></footer>
+</body>
+</html>

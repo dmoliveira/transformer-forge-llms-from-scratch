@@ -1,0 +1,132 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="Test whether GPT-2 Mini recognizes missing facts in short logic questions. Explore verified RuleTaker derivations and matched Python and Rust benchmarks.">
+  <title>Check a rule · Transformer Forge</title>
+  <link rel="icon" href="assets/mini.png">
+  <link rel="stylesheet" href="style.css">
+  <link rel="stylesheet" href="studies.css">
+  <script defer src="assets/d3.v7.min.js"></script>
+  <script defer src="study-tools.js"></script>
+  <script defer src="proofs.js"></script>
+  <script defer src="classification.js"></script>
+</head>
+<body>
+  <nav aria-label="Main">
+    <a href="index.html">Transformer Forge</a><a href="data.html#deduction">Datasets</a>
+    <a href="rules.html">Deduction</a><a href="proofs.html" aria-current="page">Proof steps</a>
+    <a href="arithmetic.html">Arithmetic</a><a href="decisions.html">Decisions</a>
+  </nav>
+  <main>
+    <header class="lab-hero">
+      <div>
+        <p class="label">GPT-2 Mini / Proof steps</p>
+        <h1>Is a fact missing?</h1>
+        <p>A rule needs two things to be true. A missing premise can change the answer, even when the rest of the problem looks familiar. Can a small decoder spot the difference?</p>
+        <div class="jump-links"><a href="#try">Try an example</a><a href="#traces">Where the data came from</a><a href="#results">Scores</a><a href="#logs">Logs</a></div>
+      </div>
+      <div class="panel" id="token-strip">
+        <h3>A two-step proof</h3>
+        <p><strong>Facts</strong> · A jay is blue and quiet.</p>
+        <p><strong>Rule 1</strong> · A blue, quiet bird is calm.</p>
+        <p><strong>Rule 2</strong> · A calm bird can rest.</p>
+        <p>The jay is calm by the first rule. That gives us the missing fact for the second rule.</p>
+      </div>
+    </header>
+    <section id="try">
+      <p class="label">01 / Worked example</p>
+      <h2>Change the evidence</h2>
+      <p>The first rule needs both blue and quiet. Replace quiet with young, or add an irrelevant fact. Watch how renaming in order of first appearance changes the input.</p>
+      <div class="panel">
+        <div class="filters">
+          <label>Second fact <select id="second"><option value="quiet">Quiet</option><option value="young">Young</option></select></label>
+          <label>Extra fact <select id="other"><option value="empty">None</option><option value="nice">Nice</option></select></label>
+          <label>Required order <select id="order"><option value="forward">Blue then quiet</option><option value="reverse">Quiet then blue</option></select></label>
+          <button type="button" id="reset">Reset</button>
+        </div>
+        <div id="evidence-flow"></div>
+        <p id="example" aria-live="polite"></p>
+        <p class="fine">This illustration evaluates the rule directly. The scores below come from trained models.</p>
+      </div>
+    </section>
+    <section id="traces">
+      <p class="label">02 / Generating training examples</p>
+      <h2>From a theory to a rule application</h2>
+      <p>A <a href="https://github.com/dmoliveira/transformer-forge-llms-from-scratch/blob/main/gpt/proof.py">rule interpreter</a> reads only the facts and rules from the training shard. It substitutes each named entity into generic rules and derives new facts until no more follow. It verifies every premise before writing a step.</p>
+      <div class="figures">
+        <div><strong>32,601</strong><small>Training theories with deductions</small></div>
+        <div><strong>121,548</strong><small>Derived training steps</small></div>
+        <div><strong>5,618,580</strong><small>Training tokens</small></div>
+        <div><strong>652</strong><small>Validation theories</small></div>
+      </div>
+      <details><summary>How are negative statements handled?</summary>
+        <p>Under the task’s closed-world assumption, failure to establish a positive statement can support its negation. We alternate between the facts that might hold and those that must hold. We keep a proof when both sets agree and exclude conflicting or unresolved cases. An explicit negative conclusion remains distinct from a missing positive fact.</p>
+        <p>Of 41,923 eligible training theories, 9,285 add no new facts and 37 remain unresolved or inconsistent. The proof files exclude original questions, answers and test theories. They reuse the original RuleTaker data, so their 5.62 million tokens are counted separately.</p>
+      </details>
+      <details><summary>What does the decoder actually see?</summary>
+        <p>Take the 91 different unordered pairs of required properties in two-condition steps about one subject. Reserve 16 pairs for validation and 16 for testing. The other 59 give 944 training questions. Vary the order of goals and evidence, then replace one required property to construct a negative example.</p>
+        <p>Each model sees 14 tokens, including three evidence slots and the two required properties. The ordinary question uses “empty” in the third slot. The harder version inserts an unrelated fact at a random position. All 16 variations for one requirement pair stay together. The models classify these constructed examples. They do not write proofs.</p>
+        <ol>
+          <li><strong>Words.</strong> Use the original property names.</li>
+          <li><strong>Rename.</strong> Give each new property a fixed alias in order of first mention. Equal properties keep the same alias. Only six ordinary strings remain. Some test strings are now identical to training strings.</li>
+          <li><strong>Add distractors.</strong> Retain the aliases and include a version with an extra fact for every training question. This gives 1,888 training rows but only 18 distinct strings. The update budget stays fixed.</li>
+        </ol>
+        <p>A direct check of membership answers this synthetic exercise exactly. The decoder experiments test what it learns from examples. The full-language <a href="rules.html">RuleTaker experiment</a> asks a harder question.</p>
+      </details>
+      <div class="jump-links"><a href="proofs.json">Proof data manifest</a><a href="proof-check.json">Rule interpreter check</a><a href="https://github.com/dmoliveira/transformer-forge-llms-from-scratch/blob/main/datasets/README.md">Build the data</a></div>
+    </section>
+    <p id="progress" role="status">Loading measurements…</p>
+    <div id="ready" hidden>
+      <section id="results">
+        <p class="label">03 / Held-out rules</p>
+        <h2>Does the extra fact change the result?</h2>
+        <div id="totals" class="figures"></div>
+        <ul id="highlights"></ul>
+        <p>Each test uses 256 questions from 16 held-out pairs of properties. “Both” requires a supported case and its near miss to be correct. “All 16” requires every ordering and substitution for one property pair to be right.</p>
+        <div class="filters">
+          <label>Test set <select id="scope"><option value="test">Two facts</option><option value="extra">One extra fact</option></select></label>
+          <label>Score <select id="score"><option value="accuracy">Individual questions</option><option value="both">Both claims correct</option><option value="all_correct">All 16 per property pair</option><option value="supported">Supported cases</option><option value="missing">Missing premises</option></select></label>
+          <label>Seed <select id="seed"></select></label>
+        </div>
+        <div class="panel">
+          <div class="topic-legend"><span class="ordinary">■ Python</span><span class="stored">■ Rust</span></div>
+          <div id="scores"></div>
+          <p class="fine">Bars show mean accuracy. Dots mark the selected seeds. Equal scores overlap.</p>
+        </div>
+        <div id="quality" class="scroll"></div>
+        <h3>What changed at each step?</h3>
+        <p>The change is in percentage points of individual question accuracy. Each 95% interval resamples whole groups of 16 questions about one property pair, with 2,000 paired bootstrap samples. Intervals are per seed and cover sampling of test pairs only.</p>
+        <div class="scroll" id="changes"></div>
+        <p id="agreement"></p>
+      </section>
+      <section id="course">
+        <p class="label">04 / Training</p>
+        <h2>When did the scores change?</h2>
+        <div class="filters">
+          <label>Measure <select id="metric"><option value="loss">Validation loss</option><option value="accuracy">Validation accuracy</option></select></label>
+          <label>Implementation <select id="engine"><option value="python">Python</option><option value="rust">Rust</option></select></label>
+        </div>
+        <div class="panel">
+          <div id="legend" class="topic-legend"></div><div id="curve"></div>
+          <p class="fine">The chart averages the selected seeds at each scheduled evaluation. Thin lines represent individual runs. The horizontal axis counts training updates.</p>
+        </div>
+        <div class="scroll" id="learning"></div>
+        <p>The loss is binary cross-entropy in nats. Every run starts from the same GPT-2 Mini rotary parent before applying input changes. The test uses the final checkpoint. Each trial updates the same 24 token rows selected from training and validation across the three methods. The other rows are restored from the parent before testing.</p>
+      </section>
+      <section id="logs">
+        <p class="label">05 / Timing and inputs</p>
+        <h2>How many calls did it take?</h2>
+        <p>Each run scores 512 prompts, with one model call per batch of 16 prompts. Training cost is per update and validation covers a full pass. Preprocessing and name substitution are outside the model timers.</p>
+        <div class="filters"><label>Phase <select id="phase"><option value="test">Test</option><option value="train">Training</option><option value="validation">Validation</option></select></label></div>
+        <div class="scroll" id="runtime"></div>
+        <p>Worker time includes loading and saving. Validation shares the training worker’s peak resident memory and wall time. The CPU was shared with other jobs. Avoid ranking the two implementations from these timings.</p>
+        <details><summary>Configuration, source revisions and input hashes</summary><pre id="configuration"></pre></details>
+        <div class="jump-links"><a href="studies/steps-001/report.json" download>Summary JSON</a><a href="https://github.com/dmoliveira/transformer-forge-llms-from-scratch/blob/main/BENCHMARKS.md">Reproduce</a><a href="references.html">Research</a></div>
+      </section>
+    </div>
+  </main>
+  <footer><a href="https://github.com/dmoliveira/transformer-forge-llms-from-scratch">Source on GitHub</a><a href="decisions.html">Decision lab</a></footer>
+</body>
+</html>

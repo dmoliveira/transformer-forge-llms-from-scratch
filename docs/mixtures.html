@@ -1,0 +1,94 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="What changed when GPT-1 and GPT-2 Mini trained on more open books, mathematics and science? Compare the same twelve test sets across Python and Rust.">
+  <title>Four sources to twelve · Transformer Forge</title>
+  <link rel="icon" href="assets/mini.png">
+  <link rel="stylesheet" href="style.css">
+  <link rel="stylesheet" href="studies.css">
+  <script defer src="assets/d3.v7.min.js"></script>
+  <script defer src="study-tools.js"></script>
+  <script defer src="mixtures.js"></script>
+</head>
+<body>
+  <nav aria-label="Main">
+    <a href="index.html">Transformer Forge</a><a href="data.html">Training data</a>
+    <a href="mixtures.html" aria-current="page">Data mixtures</a><a href="benchmarks.html">Benchmarks</a>
+    <a href="playground.html">Playground</a>
+  </nav>
+  <main>
+    <header class="lab-hero">
+      <div>
+        <p class="label">Data / Four sources to twelve</p>
+        <h1>What did the extra data teach?</h1>
+        <p>Start with stories, Wikipedia, books and educational web text. Replace some of those tokens with more literature, math and science. See which predictions improved and which got worse.</p>
+        <div class="jump-links"><a href="#effect">Compare changes</a><a href="#draws">See the mix</a><a href="#tests">Test reasoning</a></div>
+      </div>
+      <div class="panel">
+        <h3>One budget, four recipes</h3>
+        <div id="blends"></div>
+        <div id="key" class="topic-legend"></div>
+        <p class="fine">Each bar is a four-million-token pool. Every run starts again from its own family’s parent and samples 204,800 training targets. No stage inherits updates from the preceding row.</p>
+      </div>
+    </header>
+    <p id="progress" role="status">Matching both test sets…</p>
+    <div id="ready" hidden>
+      <section id="effect">
+        <p class="label">01 / Cost and benefit</p>
+        <h2>Where did prediction get easier?</h2>
+        <div class="filters">
+          <label>Training change <select id="contrast">
+            <option value="base-logic">All additions · 4 → 12</option>
+            <option value="base-literature">More books · 4 → 6</option>
+            <option value="literature-math">Math · 6 → 9</option>
+            <option value="math-logic">Logic and science · 9 → 12</option>
+          </select></label>
+          <label>Implementation <select id="engine"><option value="python">Python</option><option value="rust">Rust</option></select></label>
+          <label>Detail <select id="granularity"><option value="group">Subject</option><option value="source">Individual source</option></select></label>
+        </div>
+        <ul id="highlights" aria-live="polite"></ul>
+        <div class="panel">
+          <div class="topic-legend"><span class="ordinary">● GPT-1 Mini</span><span class="stored">◆ GPT-2 Mini</span></div>
+          <div id="intervals"></div>
+          <p class="fine">Each point shows the change in test loss in nats per token. Left of zero means lower loss. Whiskers span a 95% paired bootstrap interval from 4,000 resamples. These intervals express uncertainty about the test examples for one training seed.</p>
+        </div>
+        <div id="effects" class="scroll"></div>
+        <p>The same 128 test windows per source give 49,152 targets in each run. Within each subject, sources have equal weight. GPT-1 already had 12,000 updates. GPT-2 started from a rotary checkpoint with 400 updates. Compare the effects within each family. Their starting points differ too much to rank the architectures.</p>
+      </section>
+      <section id="draws">
+        <p class="label">02 / Exposure</p>
+        <h2>How much data did each run use?</h2>
+        <p>Pool size is the number of token IDs available to a run. Draws count the targets the model actually saw, including repeats. Replay of the sampled windows matched across both families. Change the training comparison above to see what was displaced.</p>
+        <div id="draw-table" class="scroll"></div>
+        <a href="data.html#combined">Build a custom mix from the larger library →</a>
+      </section>
+      <section id="tests">
+        <p class="label">03 / Language and reasoning</p>
+        <h2>Was lower loss enough?</h2>
+        <p>The same 1,024 yes/no questions test ordering, Boolean expressions, addition and reversed premise order. The checkpoint receives no task training or renamed inputs. Both counts the share of pairs answered correctly in both directions. A model that always says “yes” gets 50% accuracy and 0% both.</p>
+        <div class="filters">
+          <label>Probe <select id="task"><option value="all">All four</option><option value="ordering">Ordering</option><option value="boolean">Boolean</option><option value="addition">Addition</option><option value="reversed">Reversed premises</option></select></label>
+        </div>
+        <div class="scroll" id="tasks"></div>
+        <p id="takeaway"></p>
+        <div class="jump-links"><a href="decisions.html">Supervised decisions</a><a href="arithmetic.html">Arithmetic lab</a><a href="proofs.html">Proof exercise</a></div>
+      </section>
+      <section>
+        <p class="label">04 / Reproduce</p>
+        <h2>All sixteen runs</h2>
+        <p>Each engine runs each recipe for 1,600 updates. Validation loss determines the selected recipe for publication. The full reports include the starting checkpoint, loss curves, timing percentiles, memory, configurations and raw logs.</p>
+        <div class="scroll" id="all-runs"></div>
+        <div class="jump-links">
+          <a href="benchmarks.html?experiment=paired-005#transfer">GPT-1 full report</a>
+          <a href="benchmarks.html?experiment=paired-006#transfer">GPT-2 full report</a>
+          <a href="experiments/paired-005/report.json">GPT-1 JSON</a>
+          <a href="experiments/paired-006/report.json">GPT-2 JSON</a>
+        </div>
+      </section>
+    </div>
+  </main>
+  <footer><a href="devices.html">Training speed</a><a href="https://github.com/dmoliveira/transformer-forge-llms-from-scratch">Code on GitHub</a></footer>
+</body>
+</html>

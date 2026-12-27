@@ -1,0 +1,147 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="Learn how numeric embeddings, question normalization and training thresholds affect addition comparisons in GPT-2 Mini. Inspect paired measurements in Python and Rust.">
+  <title>Numbers on a scale · Transformer Forge</title>
+  <link rel="icon" href="assets/mini.png">
+  <link rel="stylesheet" href="style.css">
+  <link rel="stylesheet" href="studies.css">
+  <script defer src="assets/d3.v7.min.js"></script>
+  <script defer src="study-tools.js"></script>
+  <script defer src="arithmetic.js"></script>
+  <script defer src="classification.js"></script>
+</head>
+<body>
+  <nav aria-label="Main">
+    <a href="index.html">Transformer Forge</a><a href="data.html">Datasets</a>
+    <a href="decisions.html">Decisions</a><a href="rules.html">Deduction</a>
+    <a href="arithmetic.html" aria-current="page">Arithmetic</a>
+  </nav>
+  <main>
+    <header class="lab-hero">
+      <div>
+        <p class="label">GPT-2 Mini / Arithmetic</p>
+        <h1>Can a model compare sums?</h1>
+        <p>Try a small addition problem. Then see what changes when number tokens carry information about size and when we vary the training questions.</p>
+        <div class="jump-links"><a href="#encoding">Try the encoding</a><a href="#results">See scores</a><a href="#course">Training</a><a href="#precision">Optimizer check</a><a href="#logs">Logs</a></div>
+      </div>
+      <div class="panel" id="token-strip">
+        <h3>One example</h3>
+        <p>Is 7 plus 12 more than 18?</p>
+        <p><strong>Yes.</strong> The sum is 19, just above the threshold.</p>
+        <p>Every comparison in this study is one or two units away at test time. Getting the direction right is different from generating the sum yourself.</p>
+      </div>
+    </header>
+    <section id="encoding">
+      <p class="label">01 / Interactive example</p>
+      <h2>Give each number a coordinate</h2>
+      <p>A vocabulary lookup gives each number a separate vector. We try putting addends on a line so that a step from 7 to 8 is the same size as a step from 17 to 18. The threshold uses a separate line.</p>
+      <div class="panel">
+        <div class="sliders">
+          <label>First addend · <output for="a" id="a-label">7</output><input type="range" id="a" min="1" max="23" value="7"></label>
+          <label>Second addend · <output for="b" id="b-label">12</output><input type="range" id="b" min="1" max="23" value="12"></label>
+          <label>Threshold · <output for="limit" id="limit-label">18</output><input type="range" id="limit" min="0" max="48" value="18"></label>
+          <button type="button" id="reset">Reset</button>
+        </div>
+        <div id="number-line"></div>
+        <p id="example" aria-live="polite"></p>
+        <p class="fine">This diagram shows the answer key. The model receives each number separately. No sum, difference or label enters its input.</p>
+      </div>
+      <details><summary>How the four comparisons work</summary>
+        <ol>
+          <li><strong>Direct.</strong> Fine-tune on yes/no questions about sums. Use ordinary word embeddings for both “more” and “less”.</li>
+          <li><strong>One direction.</strong> Train on “more” only. Because this dataset excludes equality, the answer to “less” at the same threshold is the opposite. Reuse one score for the pair. This uses knowledge of the task design.</li>
+          <li><strong>Number scale.</strong> Keep the single direction. Assign each addend the coordinate n/24 − 0.5 on one axis. Assign each threshold n/24 − 1 on another. The four basis vectors come from a QR decomposition of the parent’s first four single-digit number embeddings. Both roles use the mean norm of the 49 number vectors as the scale. The token table stays frozen.</li>
+          <li><strong>Wider gaps.</strong> Keep the same encoding. Add training examples whose thresholds are four or eight units away. Retain only values from 0 through 48. Training uses the same number of updates.</li>
+        </ol>
+      </details>
+    </section>
+    <p id="progress" role="status">Loading measurements…</p>
+    <div id="ready" hidden>
+      <section id="results">
+        <p class="label">02 / Held-out pairs</p>
+        <h2>Which changes help on new sums?</h2>
+        <div class="filters">
+          <label>Experiment <select id="protocol"><option value="native">001 · Native Adam</option><option value="aligned">002 · Aligned Adam</option></select></label>
+          <a href="#precision">Why repeat the study?</a>
+        </div>
+        <p class="fine" id="active-protocol" aria-live="polite"></p>
+        <div id="totals" class="figures"></div>
+        <ul id="highlights"></ul>
+        <p>Each evaluation set contains 32 unseen operand pairs. We ask about four thresholds per pair in both directions. One set keeps both addends between 1 and 23. The other introduces a new addend from 24 to 39 alongside a small one from 1 to 7. The larger values are within the encoder’s defined range.</p>
+        <div class="filters">
+          <label>Test set <select id="scope"><option value="test">New pairs</option><option value="larger">Larger addends</option></select></label>
+          <label>Score <select id="score"><option value="accuracy">Individual questions</option><option value="both">Both directions correct</option><option value="all_eight">All eight per operand pair</option><option value="one_away">One unit away</option><option value="two_away">Two units away</option></select></label>
+          <label>Seed <select id="seed"></select></label>
+        </div>
+        <div class="panel">
+          <div class="topic-legend"><span class="ordinary">■ Python</span><span class="stored">■ Rust</span></div>
+          <div id="scores"></div>
+          <p class="fine">Bars show mean accuracy. Dots mark the selected seeds. Equal scores overlap. Reusing the opposite answer makes the two predictions dependent.</p>
+        </div>
+        <div id="quality" class="scroll"></div>
+        <h3>What changed at each step?</h3>
+        <p>The change is in percentage points of individual question accuracy. Each 95% interval resamples whole groups of eight questions about one sum, with 2,000 paired bootstrap samples. Intervals are per seed and cover sampling of test pairs only.</p>
+        <div class="scroll" id="changes"></div>
+        <p id="agreement"></p>
+      </section>
+      <section id="course">
+        <p class="label">03 / Training</p>
+        <h2>When did the scores change?</h2>
+        <div class="filters">
+          <label>Measure <select id="metric"><option value="loss">Validation loss</option><option value="accuracy">Validation accuracy</option></select></label>
+          <label>Implementation <select id="engine"><option value="python">Python</option><option value="rust">Rust</option></select></label>
+        </div>
+        <div class="panel">
+          <div id="legend" class="topic-legend"></div><div id="curve"></div>
+          <p class="fine">The chart averages the selected seeds at each scheduled evaluation. Thin lines represent individual runs. The horizontal axis counts training updates.</p>
+        </div>
+        <div class="scroll" id="learning"></div>
+        <p>The loss is binary cross-entropy in nats. Every run starts from the same GPT-2 Mini rotary parent before applying input changes. The test uses the final checkpoint. Validation pilots informed the method and budget. Training has 212 operand pairs, validation has 32 others. No pair crosses splits, even with the operands swapped.</p>
+      </section>
+      <section id="precision">
+        <p class="label">04 / Reproducibility</p>
+        <h2>Can a tiny difference change an answer?</h2>
+        <p>The first trial uses each library’s Adam optimizer. The repeat uses the same parameter order, gradient clipping and sequence of floating-point operations in Python and Rust. Both start from identical weights for each method. All question files, seeds and update budgets match.</p>
+        <div class="figures" id="agreement-cards"></div>
+        <p id="finding"></p>
+        <div class="panel">
+          <h3>Difference in Python and Rust training loss</h3>
+          <div class="filters">
+            <label>Method <select id="audit-method"></select></label>
+            <label>Seed <select id="audit-seed"></select></label>
+          </div>
+          <div class="topic-legend"><span class="ordinary">● Native Adam</span><span class="stored">◆ Aligned Adam</span></div>
+          <div id="gap-plot"></div>
+          <p class="fine">Each point shows the largest absolute loss difference in 15 updates. The scale is logarithmic above zero. The bottom line represents an exact match in the recorded values.</p>
+          <p id="gap-text" aria-live="polite"></p>
+        </div>
+        <h3>Which parameters and answers changed?</h3>
+        <p>Within each trial, compare the full final parameter arrays, the largest absolute loss gap during training and all 512 answers. Small differences can grow during optimization. A match here applies to these settings and software versions.</p>
+        <div class="scroll" id="precision-table"></div>
+        <h3>How did the repeat compare with the first run?</h3>
+        <p>Each row compares aligned Adam with the same backend, method and seed using native Adam. Score changes are in percentage points. The training rate ratio is above 1 when the repeat processed more questions per second. Other jobs shared the CPU.</p>
+        <div class="scroll" id="repeat-table"></div>
+        <div class="jump-links">
+          <a href="studies/arithmetic-001/report.json">Native Adam</a><a href="studies/arithmetic-002/report.json">Aligned Adam</a>
+          <a href="studies/arithmetic-comparison.json">Paired measurements</a>
+          <a href="https://docs.pytorch.org/docs/2.15/notes/numerical_accuracy.html">Numerical accuracy</a>
+        </div>
+      </section>
+      <section id="logs">
+        <p class="label">05 / Timing and inputs</p>
+        <h2>How many calls did it take?</h2>
+        <p>Answering the two directions separately takes 512 input sequences over the two test sets. Reusing the answer takes 256. A solitary question still needs one input. Timers cover the forward pass and exclude preprocessing and inversion. Training cost is per update, validation per complete pass and evaluation per 32-prompt batch.</p>
+        <div class="filters"><label>Phase <select id="phase"><option value="test">Test</option><option value="train">Training</option><option value="validation">Validation</option></select></label></div>
+        <div class="scroll" id="runtime"></div>
+        <p>Worker time includes loading and saving. Validation shares the training worker’s peak resident memory and wall time. The CPU was shared with other jobs. Avoid ranking the two implementations from these timings.</p>
+        <details><summary>Configuration, source revisions and input hashes</summary><pre id="configuration"></pre></details>
+        <div class="jump-links"><a id="summary-json" href="studies/arithmetic-001/report.json" download>Summary JSON</a><a href="https://github.com/dmoliveira/transformer-forge-llms-from-scratch/blob/main/BENCHMARKS.md">Reproduce</a><a href="references.html">Research</a></div>
+      </section>
+    </div>
+  </main>
+  <footer><a href="https://github.com/dmoliveira/transformer-forge-llms-from-scratch">Source on GitHub</a><a href="decisions.html">Decision lab</a></footer>
+</body>
+</html>

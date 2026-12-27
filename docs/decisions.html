@@ -23,7 +23,7 @@
         <p class="label">GPT-2 Mini / Decision lab</p>
         <h1>How fast is<br>a yes or no?</h1>
         <p>Take one checkpoint and score the same 1,024 questions. Compare all 40,478 next-token scores with the two scores needed for a decision. Then try 32 questions at a time.</p>
-        <div class="jump-links"><a href="#speed">Throughput</a><a href="#accuracy">Reasoning</a><a href="#curves">Training</a><a href="#logs">Logs</a></div>
+        <div class="jump-links"><a href="#speed">Throughput</a><a href="#accuracy">Reasoning</a><a href="#curves">Training</a><a href="#active-cost">Active rows</a><a href="#logs">Logs</a><a href="rules.html">Deduction</a><a href="arithmetic.html">Arithmetic</a><a href="speed.html">Generation speed</a></div>
       </div>
       <div class="panel" id="speed-chart"></div>
     </header>
@@ -78,8 +78,32 @@
         <p>Read the accuracy difference in percentage points. Training speed is examples per second divided by the previous method’s rate. Compare the same seed and backend. Changed answers include the stress test.</p>
         <div class="scroll" id="delta"></div>
       </section>
+      <section id="active-cost">
+        <p class="label">04 / Training cost</p>
+        <h2>Can we update fewer token rows?</h2>
+        <p>The training and validation questions use just <strong id="row-count"></strong> of 40,478 vocabulary entries. With a two-answer output head, the other entries receive no gradient. We can take the active rows out, train the smaller table, then put them back for the test.</p>
+        <div id="cost-cards" class="figures"></div>
+        <ul id="cost-findings"></ul>
+        <div class="panel">
+          <h3>Full table vs active rows</h3>
+          <div class="filters">
+            <label>Measure <select id="cost-unit"><option value="cpu">Process CPU time per question</option><option value="wall">Elapsed time per question</option><option value="memory">Peak process memory</option></select></label>
+          </div>
+          <div id="cost-bars"></div>
+          <p class="fine">Medians over three seeds. A shorter bar means less time or memory. Per-question time divides the update duration by 32. Bars exclude validation and the first 12 updates. Memory covers the training worker’s lifetime.</p>
+        </div>
+        <p>In the 2,400-update study, elapsed times fluctuated while other jobs shared the machine. We repeated just this comparison for 240 updates with two clocks. The process clock counts CPU work. Elapsed time also includes waiting. Compare methods within each budget.</p>
+        <div id="cost-table" class="scroll"></div>
+        <details>
+          <summary>All twelve timing runs, tests, settings and raw logs</summary>
+          <div id="cost-runs" class="scroll"></div>
+          <pre id="cost-settings"></pre>
+          <a href="studies/active-001/report.json" download>Download the timing report</a>
+        </details>
+        <p>This works with a closed set of answers and a fresh Adam optimizer without weight decay. Ordinary language training predicts over the full vocabulary, so all output rows can receive gradients. For that workload see <a href="devices.html">microbatching on CPU and GPU</a>.</p>
+      </section>
       <section id="logs">
-        <p class="label">04 / Measurements</p>
+        <p class="label">05 / Measurements</p>
         <h2>Time, memory and raw logs</h2>
         <p>Train time includes validation in the same process. Test workers start separately. The timing percentiles are per training update, per validation task or per test batch. Throughput excludes process startup, logging and checkpoint I/O. Wall time includes them. Validation shares the training process and its memory peak.</p>
         <div class="filters"><label>Phase <select id="phase"><option value="train">Training</option><option value="validation">Validation</option><option value="test">Test</option></select></label></div>

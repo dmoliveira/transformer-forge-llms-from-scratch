@@ -1,0 +1,95 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="Compare GPT-1 and GPT-2 decoding speed, KV caching, first token latency and batched throughput in Python and Rust.">
+  <title>Generation speed · Transformer Forge</title>
+  <link rel="icon" href="assets/mini.png">
+  <link rel="stylesheet" href="style.css">
+  <link rel="stylesheet" href="studies.css">
+  <script defer src="assets/d3.v7.min.js"></script>
+  <script defer src="speed.js"></script>
+</head>
+<body>
+  <nav aria-label="Main">
+    <a href="index.html">Transformer Forge</a><a href="benchmarks.html">Language benchmarks</a>
+    <a href="devices.html">Training speed</a><a href="speed.html" aria-current="page">Generation speed</a>
+    <a href="playground.html">Playground</a>
+  </nav>
+  <main>
+    <header class="lab-hero">
+      <div>
+        <p class="label">Performance / Inference</p>
+        <h1>The cost of the next token</h1>
+        <p>Each new token depends on the prefix. Follow the positions computed at every step, then compare the predicted work with timings from two real decoders.</p>
+        <div class="jump-links"><a href="#calculator">Run the calculator</a><a href="#measured">See measured results</a></div>
+      </div>
+      <div class="panel" id="token-strip">
+        <h3>One prompt, four strategies</h3>
+        <p><strong>01</strong> · Recompute each prefix.</p>
+        <p><strong>02</strong> · Store keys and values per layer.</p>
+        <p><strong>03</strong> · Process 16 prompts together.</p>
+        <p><strong>04</strong> · Batch and reuse keys and values.</p>
+      </div>
+    </header>
+    <section id="calculator">
+      <p class="label">01 / Compute estimate</p>
+      <h2>When does the cache help?</h2>
+      <p>A key–value cache stores the attention keys and values of previous positions. The first pass reads the whole prompt. Subsequent steps can process just the newest token until the context window slides.</p>
+      <div class="panel">
+        <div class="sliders">
+          <label>Prompt · <output for="input" id="input-label">8</output> tokens
+            <input type="range" id="input" min="1" max="32" value="8"></label>
+          <label>Generation · <output for="output" id="output-label">16</output> tokens
+            <input type="range" id="output" min="1" max="64" value="16"></label>
+          <button type="button" id="reset">Reset</button>
+        </div>
+        <div class="topic-legend"><span class="ordinary">■ Recompute</span><span class="stored">■ Cached</span></div>
+        <div id="work-chart"></div>
+        <div id="counts" class="figures"></div>
+        <p id="explanation"></p>
+      </div>
+      <details><summary>Check the arithmetic</summary>
+        <p>Count multiply–accumulates (MACs) for one sequence in a two-block decoder of width 64. A block uses roughly 12 × width² per processed position for the attention projections and feed-forward layers. Each visible query–key pair adds 2 × width for attention scores and values. The tied readout uses 40,478 × width once per output. A MAC combines a multiplication and an addition.</p>
+        <p>Count only causally visible pairs. A prefix of length n contains n(n+1)/2 pairs. One incremental position has n pairs. The estimate excludes normalization, activation functions, masking overhead, the positional transform, softmax, output selection and data movement. Kernels can perform extra work. Cache payload counts only FP32 keys and values. Process RSS includes much more.</p>
+        <p>For these checkpoints, dropping the oldest token changes the retained hidden states. The implementation recomputes the shifted window to preserve the reference semantics. At the default 32-token limit, reuse eventually stops.</p>
+      </details>
+    </section>
+    <section id="measured">
+      <p class="label">02 / Measured CPU results</p>
+      <h2>How much faster did it run?</h2>
+      <p>Each trial generates 16 tokens from the same 96 eight-token prompts, eight per dataset. Greedy selection keeps the decision rule fixed. We rotate method order across four trials and alternate which implementation runs first. Parent checkpoints and greedy selection differ from the sampled generation in the training reports.</p>
+      <p id="status" role="status">Loading the measured runs…</p>
+      <div id="ready" hidden>
+        <div id="summary" class="figures"></div>
+        <div class="filters">
+          <label>Experiment <select id="trial"><option value="001">01 · Wall clock</option><option value="002">02 · Wall clock and CPU</option></select></label>
+          <label>Model <select id="model"><option value="gpt1">GPT-1 Mini · mixed</option><option value="gpt2">GPT-2 Mini · rotary</option></select></label>
+          <label>Chart <select id="metric"><option value="tokens_per_s">Output tokens per second</option><option value="first_ms">First token · p50 ms</option><option value="p95">Batch · p95 ms</option><option value="max_rss_mib">Peak RSS · MiB</option><option id="cpu-choice" value="cpu_us_per_token">CPU µs per output token</option></select></label>
+        </div>
+        <ul id="findings"></ul>
+        <div class="panel">
+          <div class="topic-legend"><span class="ordinary">■ Python</span><span class="stored">■ Rust</span></div>
+          <div id="performance"></div>
+        </div>
+        <p>Dots mark the lowest and highest trial for throughput and CPU time per token. Bars show medians, except for memory where we take the largest sampled peak. The shared machine had variable CPU load. Inspect ranges before drawing conclusions.</p>
+        <div class="scroll" id="details"></div>
+        <h3>Throughput and waiting time</h3>
+        <p>Throughput covers every output token in a batch. First-token latency includes prompt processing. Batch latency covers all 16 decoding steps for the full batch. A batch of 16 serves 16 requests together. Queueing, tokenization, model loading and external calls are excluded. Six batches per trial make tail percentiles imprecise at batch size 16.</p>
+        <div class="scroll" id="changes"></div>
+        <h3>How much compute did each token use?</h3>
+        <p>Experiment 02 repeats the same inputs and settings with a second timer. Process CPU time counts time spent executing on the CPU. Wall time also includes time waiting for the scheduler. The CPU timer covers every model thread and excludes model loading. A smaller number of CPU microseconds per output token is better.</p>
+        <div class="scroll" id="cpu-table"></div>
+        <p id="cpu-interpretation"></p>
+        <h3>Reproducibility</h3>
+        <p>Each worker discards three warmup batches. The reference is the first ordinary Python run for each family. Output checks compare every generated ID in order. Public logs contain hashes of outputs. The original prompts and generated sequences stay local.</p>
+        <details><summary>View all trials and timing logs for this family</summary><div class="scroll" id="trials"></div></details>
+        <details><summary>View model settings, environment and input hashes</summary><pre id="metadata"></pre></details>
+        <div class="jump-links"><a id="report-link" href="studies/decoding-001/report.json" download>Save selected JSON</a><a href="references.html">Read the research</a><a href="https://github.com/dmoliveira/transformer-forge-llms-from-scratch/blob/main/BENCHMARKS.md">Protocol</a></div>
+      </div>
+    </section>
+  </main>
+  <footer><a href="https://github.com/dmoliveira/transformer-forge-llms-from-scratch">Source on GitHub</a><a href="data.html">Datasets</a></footer>
+</body>
+</html>

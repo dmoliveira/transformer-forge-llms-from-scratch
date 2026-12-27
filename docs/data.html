@@ -30,7 +30,7 @@
         <p class="label">Training data / 02</p>
         <h1>Books, math<br>&amp; reasoning</h1>
         <p>Follow the data from a book or a worked example to a training window. The eight-source extension and a separate RuleTaker supplement add 214,308,279 training tokens. The counts below the chart cover the extension alone.</p>
-        <div class="jump-links"><a href="#collections">Browse the library ↓</a><a href="#combined">Build a training command</a><a href="#deduction">RuleTaker</a><a href="#prepare">Prepare locally</a><a href="library.json" download>Save inventory</a></div>
+        <div class="jump-links"><a href="#collections">Browse the library ↓</a><a href="#combined">Build a training command</a><a href="#deduction">RuleTaker</a><a href="#proofs">Proof steps</a><a href="#prepare">Prepare locally</a><a href="library.json" download>Save inventory</a></div>
       </div>
       <div id="composition" role="img" aria-label="Training tokens by subject"></div>
     </header>
@@ -46,6 +46,7 @@
     <section id="combined">
       <p class="label">13 sources / Local training</p>
       <h2>Build a training command</h2>
+      <p><a href="mixtures.html">Compare both model families</a> or inspect how twelve of these sources affected <a href="benchmarks.html?experiment=paired-005#transfer">GPT-1 Mini</a> and <a href="benchmarks.html?experiment=paired-006#transfer">GPT-2 Mini</a> at a fixed budget. RuleTaker has a separate test below.</p>
       <p>Add the four original 3M-token samples to the nine new streams. Choose a subset and see how often each source should appear when the trainer picks a random 256-token window. The selected languages and models use the same files.</p>
       <div class="panel" id="recipe">
         <p id="recipe-status" role="status">Reading the combined inventory…</p>
@@ -53,14 +54,18 @@
           <div id="presets-data" class="controls" aria-label="Select sources by topic"></div>
           <div id="source-list"></div>
           <div id="selection-totals" class="figures"></div>
+          <p id="derived-note" hidden>These totals include 5,618,580 tokens of proof steps from 32,601 RuleTaker theories. This is a second way to present existing examples. <a href="#proofs">Build the steps</a> and run <code>python -m gpt.link_data --include-proofs</code> before using this command.</p>
           <div class="filters">
             <label>Implementation <select id="engine"><option value="python">Python</option><option value="rust">Rust</option></select></label>
             <label>Model <select id="architecture"><option value="gpt2">GPT-2 Mini · 256</option><option value="gpt1">GPT-1 Mini · 256</option></select></label>
+            <label>Device <select id="train-device"><option value="cpu">CPU · one thread</option><option value="mps">Apple GPU · MPS</option></select></label>
+            <label>Input <select id="read-mode"><option value="live">Read mounted files</option><option value="replay">Save windows for replay</option><option value="balanced">Balance streams and replay</option></select></label>
             <label>Training updates <input type="number" id="steps" min="1" max="1000000" step="1" value="50" required></label>
           </div>
+          <p id="replay-note" hidden></p>
           <pre id="training-command" aria-live="polite"></pre>
           <div class="jump-links"><button type="button" id="copy-recipe">Copy command</button><span id="copy-status" role="status"></span></div>
-          <p>These commands start with random weights and one CPU thread. Activate the environment first. Build the Rust binary before using it. Choose a fresh output path for each repeat.</p>
+          <p>These commands initialize random weights. The optional Apple GPU setting needs a Mac with MPS support. See the <a href="devices.html">CPU and GPU comparison</a> for a separate test on matched batches. Activate the environment first. Build the Rust binary before using it. Choose a fresh output path for each repeat.</p>
         </div>
       </div>
       <details>
@@ -80,7 +85,26 @@ python -m gpt.link_data --add-base runs/mix-extended</pre>
       <p>The source has 480,152 training rows. Removing 139,420 repeat claims leaves 326,883 training examples, 6,362 for validation and 7,487 for testing. All claims about one theory stay in a single split, even when the sentences are reordered. The supplement adds <strong>40,173,531 training tokens</strong> outside the twelve-source comparison.</p>
       <pre>mkdir -p "$FORGE_LIBRARY/deduction"
 python -m gpt.deduction --root runs/rules --mirror "$FORGE_LIBRARY/deduction"</pre>
+      <p><a href="rules.html">Compare 32, 128 and 256 tokens on 512 held-out questions →</a></p>
       <p>Use a mounted destination and set <code>FORGE_LIBRARY</code> first. The <a href="deduction.json">deduction manifest</a> gives the split sizes and checksums. See <a href="https://github.com/allenai/ruletaker">the original project</a> and the <a href="https://huggingface.co/datasets/tasksource/ruletaker/blob/main/README.md">Apache-2.0 dataset card</a>.</p>
+    </section>
+    <section id="proofs">
+      <p class="label">Derived data / Proof steps</p>
+      <h2>What happens between a rule and its conclusion?</h2>
+      <p>Each trace starts with the original theory. Each new fact names the supporting sentence and required conditions. The generator reads only the theory column. It excludes test theories, unresolved cases and theories with no new deductions.</p>
+      <div class="figures">
+        <div><strong>32,601</strong><small>Training theories</small></div>
+        <div><strong>121,548</strong><small>Training deductions</small></div>
+        <div><strong>5,618,580</strong><small>Training tokens</small></div>
+        <div><strong>110,216</strong><small>Validation tokens</small></div>
+      </div>
+      <p>These traces reuse RuleTaker theories. We keep them separate from the 226.3 million tokens in the main library. A 256-token context fits 27,575 of the training traces in full. At 32 tokens, only 47 fit.</p>
+      <pre>mkdir -p datasets/extended/proofs
+python -m gpt.proof_data --source runs/rules --output runs/proofs --mirror datasets/extended/proofs
+python -m gpt.link_data --include-proofs
+python -m gpt.train --root datasets/with-proofs --sources proofs ruletaker --config configs/gpt2-256.json --steps 50 --output runs/proof-lesson</pre>
+      <p>With all 13 streams prepared, the optional proof directory links 231,926,859 tokens. The original directory remains unchanged. Open <code>datasets/with-proofs/index.html</code> for the offline list.</p>
+      <div class="jump-links"><a href="proofs.html">Try a missing premise</a><a href="proofs.json">View the manifest</a><a href="proof-check.json">Check the interpreter</a></div>
     </section>
     <section id="prepare">
       <p class="label">02 / Reproducible snapshot</p>

@@ -2,8 +2,9 @@
 // Only these known identifiers can be inserted into the example shell commands.
 const recipes = {
   tinystories:"TinyStories", wiki:"Wikipedia", books:"English-PD · original", edu:"FineWeb-Edu",
-  openbooks:"English-PD · extra", pg19:"PG-19", finemath:"FineMath 4+", openmath:"OpenMathInstruct-2",
-  gsm8k:"GSM8K", synlogic:"SynLogic Easy", arc_easy:"ARC Easy", arc_hard:"ARC Challenge", ruletaker:"RuleTaker"
+  gsm8k:"GSM8K", arc_easy:"ARC Easy", arc_hard:"ARC Challenge", synlogic:"SynLogic Easy",
+  finemath:"FineMath 4+", pg19:"PG-19", openmath:"OpenMathInstruct-2", openbooks:"English-PD · extra",
+  ruletaker:"RuleTaker"
 };
 const groups = {
   "All 13":Object.keys(recipes),
@@ -12,14 +13,21 @@ const groups = {
   "Science & facts":["arc_easy","arc_hard","wiki","edu"], "Clear":[]
 };
 const byId=id=>document.getElementById(id);
-d3.json("combined.json").then(info=>{
+Promise.all([d3.json("combined.json"),d3.json("proofs.json")]).then(([info,proofs])=>{
   const sources=info.sources;
   const keys=Object.keys(recipes);
   if(keys.some(k=>!sources[k]?.tokens?.train) || d3.sum(keys,k=>sources[k].tokens.train)!==info.training_tokens)
     throw Error("Unexpected training inventory");
+  if(proofs.derived_from!=="ruletaker"||proofs.tokenizer_sha256!==sources.ruletaker.tokenizer_sha256)
+    throw Error("Unexpected proof source");
+  recipes.proofs="Proof steps · derived";
+  groups["Logic + steps"]=["synlogic","ruletaker","proofs"];
+  groups["All + steps"]=[...keys,"proofs"];
+  keys.push("proofs");
+  sources.proofs=proofs;
   const windowCount=k=>sources[k].tokens.train-256;
   const controls=d3.select("#source-list").selectAll("label").data(keys).join("label");
-  const inputs=controls.append("input").attr("type","checkbox").attr("value",k=>k).property("checked",true).on("change",draw);
+  const inputs=controls.append("input").attr("type","checkbox").attr("value",k=>k).property("checked",k=>k!=="proofs").on("change",draw);
   const texts=controls.append("span");
   texts.append("strong").text(k=>recipes[k]);
   texts.append("small").text(k=>comma(sources[k].tokens.train)+" tokens");
@@ -29,33 +37,63 @@ d3.json("combined.json").then(info=>{
       inputs.property("checked",k=>groups[name].includes(k));draw();
     });
   const cards=d3.select("#selection-totals").selectAll("div")
-    .data(["Selected sources","Available tokens","Training records","Targets this run"]).join("div");
+    .data(["Selected streams","Available tokens","Training records","Targets this run"]).join("div");
   const values=cards.append("strong");
   cards.append("small").text(d=>d);
   const copy=byId("copy-recipe"), command=byId("training-command");
   function draw(){
     const chosen=inputs.filter(function(){return this.checked}).data();
+    const stepsIncluded=chosen.includes("proofs");
+    const directory=stepsIncluded?"datasets/with-proofs":"datasets/combined";
+    byId("derived-note").hidden=!stepsIncluded;
     const windows=d3.sum(chosen,windowCount);
-    const count=byId("steps"), ready=count.checkValidity();
+    const balanced=byId("read-mode").value==="balanced";
+    const count=byId("steps");
+    const enough=!balanced||count.valueAsNumber>=chosen.length;
+    const ready=count.checkValidity()&&enough;
     const rows=[chosen.length,d3.sum(chosen,k=>sources[k].tokens.train),d3.sum(chosen,k=>sources[k].documents.train),
       ready && windows?256*count.valueAsNumber:0];
     values.text((_,i)=>comma(rows[i]));
-    const fraction=k=>chosen.includes(k)?100*windowCount(k)/windows:0;
+    function fraction(k){
+      const i=chosen.indexOf(k);
+      if(i<0)return 0;
+      if(!balanced)return 100*windowCount(k)/windows;
+      if(!ready)return 0;
+      const n=count.valueAsNumber;
+      return 100*(Math.floor(n/chosen.length)+(i<n%chosen.length?1:0))/n;
+    }
     shares.text(k=>chosen.includes(k)?fraction(k).toFixed(2)+"%":"—");
     controls.style("--coverage",k=>fraction(k)+"%").classed("chosen",k=>chosen.includes(k));
     buttons.attr("aria-pressed",k=>chosen.length===groups[k].length && chosen.every(name=>groups[k].includes(name)));
     const model=byId("architecture").value==="gpt1"?"gpt1":"gpt2";
     const engine=byId("engine").value==="rust"?"rust":"python";
-    const settings=" --config configs/"+model+"-256.json --threads 1 --seed 73";
+    const device=byId("train-device").value==="mps"?"mps":"cpu";
+    const settings=" --config configs/"+model+"-256.json --threads 1 --seed 73 --device "+device;
     const executable=engine==="python"?"python -m gpt.train"+settings:
       "source rust/env.sh\nrust/target/debug/transformer-forge"+settings+" train";
+    const replay=byId("read-mode").value!=="live";
+    const note=byId("replay-note");
+    const raw=" --root "+directory+" --sources "+chosen.join(" ");
+    const validation=balanced?chosen.length:4;
+    const budget=" --step-seed 73 --steps "+count.valueAsNumber+" --eval-windows "+validation;
+    const path=(balanced?"runs/balanced-":"runs/windows-")+count.valueAsNumber+"-"+chosen.join("-");
+    const plan="python -m gpt.pack_windows --config configs/"+model+"-256.json"+raw+budget+(balanced?" --balanced":"")+" --output "+path;
+    const input=replay?" --batch-plan "+path+"/windows.safetensors":raw;
+    const output="runs/"+(stepsIncluded?"with-proofs":"combined")+"-"+model+"-"+engine+
+      (device==="cpu"?"":"-mps")+(balanced?"-balanced":replay?"-replay":"");
     copy.disabled=!chosen.length||!ready;
-    command.textContent=!chosen.length?"Choose at least one source.":!ready?"Use 1 to 1,000,000 whole updates.":
-      executable+" --root datasets/combined --sources "+chosen.join(" ")+" --step-seed 73 --steps "+count.valueAsNumber+
-      " --micro-batch 1 --eval-windows 4 --metrics --output runs/combined-"+model+"-"+engine;
+    note.hidden=!replay||copy.disabled;
+    if(!note.hidden){
+      const bytes=(count.valueAsNumber+validation)*257*8;
+      const intro=balanced?"The percentages show the exact planned shares. Every stream gets a window per round and one validation window. An incomplete round starts at the top of the list. ":"";
+      note.textContent=intro+"The first command verifies each file it needs and saves "+comma(bytes)+
+        " bytes of token IDs plus a small header. Both trainers can reuse the same windows. Once prepared, only the training command needs to run. Keep these files private.";
+    }
+    command.textContent=!chosen.length?"Choose at least one source.":!count.checkValidity()?"Use 1 to 1,000,000 whole updates.":!enough?"Choose at least "+chosen.length+" updates for balanced replay.":
+      (replay?plan+"\n":"")+executable+input+budget+" --micro-batch 1 --metrics --output "+output;
     byId("copy-status").textContent="";
   }
-  for(const id of ["architecture","engine","steps"])byId(id).addEventListener("input",draw);
+  for(const id of ["architecture","engine","steps","train-device","read-mode"])byId(id).addEventListener("input",draw);
   copy.onclick=async()=>{
     try{
       await navigator.clipboard.writeText(command.textContent);

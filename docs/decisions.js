@@ -180,6 +180,13 @@ function quality() {
     const compact=rows.filter(g=>g.method==="compact");
     notes.push("Full table → active rows, median training throughput ratio by backend · "+compact.map(g=>engineName(g.b)+" "+
       f(d3.median(g.keys,k=>active.changes[k].train_factor))+"×").join(" · ")+".");
+    const compared=compact.flatMap(g=>g.keys.map(k=>active.changes[k]));
+    if(compared.every(c=>c.weights)){
+      const gap=d3.max(compared,c=>c.weights.max_abs);
+      notes.push("After restoring the full table, the largest absolute weight difference from full-table training was "+
+        (gap?gap.toExponential(2):"zero")+". The predictions differ on "+num(d3.sum(compared,c=>c.changed))+
+        " of "+num(d3.sum(compared,c=>c.n))+" test questions across the selected runs.");
+    }
   }
   list("observations",notes);
 }
@@ -235,7 +242,64 @@ async function init() {
   window.addEventListener("resize",curves);
   el("ready").hidden=false;
   speed(reports[first]);
+  activeCost(await d3.json("studies/active-001/report.json"));
   render();
   el("progress").hidden=true;
 }
 init().catch(e=>{console.error(e);el("progress").textContent="Could not read all the results. Serve the docs folder over HTTP and check the study index.";});
+
+function activeCost(report){
+  const cfg=report.metadata.settings;
+  const n=report.metadata.methods.compact.rows;
+  const all=report.metadata.methods.full.rows;
+  const methods=["full","compact"];
+  const worker=engines.flatMap(b=>cfg.seeds.flatMap(s=>methods.map(m=>{
+    const k=key(m,s,b), r=report.runs[k], t=r.train, p=report.phases["train-"+k];
+    return {k,b,s,m,t,p,wall:1e6/t.timed_per_s,cpu:t.cpu_us_per_question,memory:p.peak_rss_mib,
+            accuracy:d3.mean(Object.values(r.test.tasks),score=>score.accuracy)};
+  })));
+  const pairs=engines.flatMap(b=>cfg.seeds.map(s=>{
+    const k=key("compact",s,b);
+    return {b,s,c:report.changes[k],previous:reports[second].changes[k]};
+  }));
+  el("row-count").textContent=num(n);
+  for(const [value,caption] of [[num(all)+" → "+num(n),"Training table rows"],
+    [clock(report.total_s),"Total worker time"],[worker.length,"Training runs"],[num(cfg.steps*worker.length),"Updates"]]){
+    const item=d3.select("#cost-cards").append("div");
+    item.append("strong").text(value);item.append("small").text(caption);
+  }
+  const bullets=engines.map(b=>{
+    const selected=pairs.filter(p=>p.b===b);
+    const speed=d3.median(selected,p=>p.c.cpu_factor);
+    const wall=d3.median(selected,p=>p.c.wall_factor);
+    return engineName(b)+" · Full-table CPU time divided by active-row CPU time was "+f(speed)+
+      "×. The median elapsed speed ratio was "+f(wall)+"×.";
+  });
+  const compared=pairs.flatMap(p=>[p.c,p.previous]);
+  bullets.push("Across both budgets, "+num(d3.sum(compared,w=>w.weights.changed))+" final parameter values differed. "+
+    num(d3.sum(compared,w=>w.changed))+" of "+num(d3.sum(compared,w=>w.n))+" decisions changed.");
+  list("cost-findings",bullets);
+  function draw(){
+    const metric=el("cost-unit").value;
+    const groups=engines.flatMap((b,i)=>methods.map(m=>({b,m,i,value:d3.median(
+      worker.filter(r=>r.b===b&&r.m===m),r=>r[metric])})));
+    const max=d3.max(groups,g=>g.value);
+    el("cost-bars").replaceChildren();
+    for(const {b,m,i,value} of groups){
+      const row=d3.select("#cost-bars").append("div"), label=row.append("p");
+      label.append("span").text(engineName(b)+" · "+(m==="full"?"Full table":"Active rows"));
+      label.append("b").text(f(value)+(metric==="memory"?" MiB":" μs"));
+      row.append("div").attr("class","track").append("div").style("background",palette[i+1])
+        .style("width",100*value/max+"%");
+    }
+  }
+  draw();
+  el("cost-unit").addEventListener("change",draw);
+  table("cost-table",["Engine","Seed","CPU · 240","Elapsed · 240","Elapsed · 2,400","Weight Δ max · 240","Answers Δ · 240"],
+    pairs.map(({b,s,c,previous})=>[engineName(b),s,f(c.cpu_factor)+"×",f(c.wall_factor)+"×",f(previous.train_factor)+"×",
+      c.weights.max_abs===0?"0":c.weights.max_abs.toExponential(2),c.changed+" / "+num(c.n)]));
+  table("cost-runs",["Method","Seed","CPU μs/input","Wall μs/input","Peak MiB","p50 ms","p95 ms","p99 ms","Train loss","Test accuracy","Train","Test"],
+    worker.map(({k,b,s,m,t,wall,cpu,memory,accuracy})=>[engineName(b)+" · "+labels[m],s,f(cpu),f(wall),f(memory),
+      f(t.timed.p50),f(t.timed.p95),f(t.timed.p99),loss(t.train_loss),f(accuracy)+"%",link("active-001","train-"+k),link("active-001","test-"+k)]));
+  el("cost-settings").textContent=JSON.stringify(report.metadata,null,2);
+}

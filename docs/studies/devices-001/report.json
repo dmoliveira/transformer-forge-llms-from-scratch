@@ -1,0 +1,4813 @@
+{
+  "metadata": {
+    "settings": {
+      "models": {
+        "gpt1": "hf:mixed-python",
+        "gpt2": "hf:gpt2-rotary-python"
+      },
+      "seed": 73,
+      "threads": 1,
+      "trials": 3,
+      "steps": 56,
+      "exclude_first": 8,
+      "eval_every": 14,
+      "eval_windows": 112,
+      "batch_size": 16,
+      "context": 32,
+      "dropout": 0.0,
+      "peak_lr": 0.0002,
+      "warmup": 5,
+      "sources": [
+        "tinystories",
+        "wiki",
+        "books",
+        "edu",
+        "pg19",
+        "openbooks",
+        "finemath",
+        "openmath",
+        "gsm8k",
+        "arc_easy",
+        "arc_hard",
+        "synlogic",
+        "ruletaker",
+        "proofs"
+      ]
+    },
+    "conditions": {
+      "cpu4": [
+        "cpu",
+        4
+      ],
+      "cpu16": [
+        "cpu",
+        16
+      ],
+      "mps4": [
+        "mps",
+        4
+      ],
+      "mps16": [
+        "mps",
+        16
+      ]
+    },
+    "models": {
+      "gpt1": {
+        "config": {
+          "architecture": "gpt1",
+          "vocab_size": 40478,
+          "context": 32,
+          "layers": 2,
+          "width": 64,
+          "heads": 4,
+          "dropout": 0.0,
+          "peak_lr": 0.0002,
+          "warmup": 5,
+          "batch_size": 16,
+          "epochs": 1,
+          "rotary": false,
+          "passes": 1,
+          "scale_residual": false
+        },
+        "initial": "bf9620522dac9092d5179da4ae68acbcc31c4d5802021a1e24aa5cbd685385e4"
+      },
+      "gpt2": {
+        "config": {
+          "architecture": "gpt2",
+          "vocab_size": 40478,
+          "context": 32,
+          "layers": 2,
+          "width": 64,
+          "heads": 4,
+          "dropout": 0.0,
+          "peak_lr": 0.0002,
+          "warmup": 5,
+          "batch_size": 16,
+          "epochs": 1,
+          "rotary": true,
+          "passes": 1,
+          "scale_residual": true
+        },
+        "initial": "a8568f36be02f720d98df09cfc615c4e43ae3501d40cb3469ed389653d5106db"
+      }
+    },
+    "tokenizer_sha256": "ad8b2a00566d1cce8f64b3bb73243c716ddb130ef09ae073cecf217c84cc42d3",
+    "inputs": {
+      "tinystories": {
+        "train": "2d3b175cbc1639b4f6a5165d26472eeab5cb66aee3a74cefa76ce35245988ef6",
+        "validation": "8c32aa50c2173b183a7ad7cee9a10905a8ec73d02901552b6556f57760112446"
+      },
+      "wiki": {
+        "train": "4d2e63d1945dab60e8247b792d845fa52fa3fc787bae3fc645b33df74f3c4ff1",
+        "validation": "f4c7199c641c7d38b4603dcca76c76a344cad375386ec66264af39194f2be81b"
+      },
+      "books": {
+        "train": "01c9a84cebbb93842cc2ce4e3ead688cd339e785acab46406be5cdf6cc102bef",
+        "validation": "c0aa4f66016f6d1a403bce9c2b164ba6d2add7201a6a53534b6bd66c800be074"
+      },
+      "edu": {
+        "train": "d6eca50a79d170919f64ddcd7fec30e58fed1cca79c6380b39f4bc2718fdaf19",
+        "validation": "38af4bf9057a7201a742d114258b9ef69d7f82da75167a61c332809ea7c63f2c"
+      },
+      "pg19": {
+        "train": "86fd49b1f712050e69818dcd3cfd29c736d08e386910d5cd9ccbf99ad6dc7f8d",
+        "validation": "e4f54d96524a362cefeed12d034fbf6cbfbab0c507f74ba1ec7457ac09c83e82"
+      },
+      "openbooks": {
+        "train": "68a520adcab08da8e2f814c5589117e09d257c7b82893b5611c6be3bc53f868e",
+        "validation": "262c1aaea573d234dbba4c906eddd18e49bcbab715cfca844300923b8d9c5743"
+      },
+      "finemath": {
+        "train": "0d16118f286d13878cca81907a9afe1aef6a470e3a50aded41a37b51588929d3",
+        "validation": "d5f3d47911ec7302f4e5dd9a7c6b1855f70c82b6379ce970a54c7562805398dc"
+      },
+      "openmath": {
+        "train": "6994895ccacf2269ca19236aac092f808dcd41170b247949b5bf699bd2c2a89d",
+        "validation": "94714bbceaa4b738823a06e83591a81e4bbf5832ebe6232ca03fed7c2be07ef5"
+      },
+      "gsm8k": {
+        "train": "0547714e364285f3cd24eedd28abab621097aab5b094805aba1559b96d671f96",
+        "validation": "564a15d07a3f5f806f2d1971459065c842557574cf7f7b8a4a07f972849b5258"
+      },
+      "arc_easy": {
+        "train": "7dbb1e61b475d416fd42f45570886abd36e7bef9420d459d4c1ba144fe1cf122",
+        "validation": "4815db79afa9e82a52f3e55c9da6c1feaae283e78d1b36176dabb68d1fb8cf80"
+      },
+      "arc_hard": {
+        "train": "6c8ccb77c8e721b1da0bf6d1f920c67c28d92fe76d63352145a7e31439456b49",
+        "validation": "5fae1b1a2e0ca1e26eca4004d29fa7144a7e220169126e44bfcf0f21cc0feb1e"
+      },
+      "synlogic": {
+        "train": "cf8eb8010d94d7d422f4a50226e364221d04ac55bb704cb0d0c46561d6d77563",
+        "validation": "6e1c0fef7c735d0b0efdf9eff5072bf6757d0b756cfc843ec633c6ddb0a86bf0"
+      },
+      "ruletaker": {
+        "train": "a5b6f9652d4f29f3295cbd3a441c9a26ead39d64bbcd16f26da749da8f7c5f21",
+        "validation": "17e7a6634ec2341abc0ef1a88f3d867107190bd09d433422d506ca812ab7566e"
+      },
+      "proofs": {
+        "train": "232d5e4f11f8d302aae1d0842fa62af396cf52951ec734550bcf4b254227527f",
+        "validation": "060577b1b30043af9e287e6c3ad3ea0172a3bd7b90eef90f2b2d70ac8715c365"
+      }
+    },
+    "plan": "d3a9fcf865bca4e773a12cbb2e9be360b2943bd6277772c722354a401b76b1fa",
+    "system": "Darwin",
+    "machine": "arm64",
+    "chip": "Apple M5 Pro",
+    "torch": "2.15.0",
+    "python": "3.12.16",
+    "numpy": "2.5.5",
+    "rust": "rustc 1.100.1 (20ddd0171 2026-11-25) (Homebrew)",
+    "rust_binary": "168f98b9efa3f8040ca71907ba256d0b1aa9149cc75d47ee99bc61fcd3551843",
+    "sources": {
+      "gpt/device_study.py": "687f2c50a188591a294fcec223a57d41aa18cf3f9f22a446dbd8a934ac9d39db",
+      "gpt/benchmark.py": "fe068a62be272a3fe54448dd6da47f4aa30654baafd2c3441e73e3cb312bf274",
+      "gpt/model.py": "10d5b0e4eed3fd863e45eb74242510745c4dd972ee18ad8f0784bc519532988c",
+      "gpt/train.py": "e0ccafe483576717d38182c4680ea4f1e5c978b556b14437522d2419a16aa910",
+      "gpt/plan.py": "cc2d093179cbfa7165953d513503ecc3e0b7cc4b129b322e8d854202e4db59c4",
+      "rust/src/main.rs": "24c8d84e2e3c83e7fde20d3cfa4bb52aa118373b01e618105d88259587fc8e73",
+      "rust/src/model.rs": "dbe8a08d97dfb0f49d7272f03da485ada688f25944ff947ca8e900ed8ace7a4e",
+      "rust/src/plan.rs": "f314b0ffb2db462f972083dcab25b3ff79c3041ff5dbbe37ce27bbbba3f67cb0",
+      "rust/Cargo.lock": "e3fe788b9bbdd6bc3c4e1088bd458086b8ae1185c45b662d625576f7381011c2"
+    },
+    "dtype": "float32",
+    "optimizer": "Adam",
+    "betas": [
+      0.9,
+      0.999
+    ],
+    "epsilon": 1e-08,
+    "grad_clip": 1.0,
+    "schedule": "linear warmup, cosine decay",
+    "rss_interval_ms": 10,
+    "clock": "wall time with device synchronization",
+    "order": [
+      [
+        "gpt1",
+        0,
+        "cpu4",
+        "python"
+      ],
+      [
+        "gpt1",
+        0,
+        "cpu4",
+        "rust"
+      ],
+      [
+        "gpt1",
+        0,
+        "cpu16",
+        "rust"
+      ],
+      [
+        "gpt1",
+        0,
+        "cpu16",
+        "python"
+      ],
+      [
+        "gpt1",
+        0,
+        "mps4",
+        "python"
+      ],
+      [
+        "gpt1",
+        0,
+        "mps4",
+        "rust"
+      ],
+      [
+        "gpt1",
+        0,
+        "mps16",
+        "rust"
+      ],
+      [
+        "gpt1",
+        0,
+        "mps16",
+        "python"
+      ],
+      [
+        "gpt2",
+        0,
+        "mps4",
+        "rust"
+      ],
+      [
+        "gpt2",
+        0,
+        "mps4",
+        "python"
+      ],
+      [
+        "gpt2",
+        0,
+        "mps16",
+        "python"
+      ],
+      [
+        "gpt2",
+        0,
+        "mps16",
+        "rust"
+      ],
+      [
+        "gpt2",
+        0,
+        "cpu4",
+        "rust"
+      ],
+      [
+        "gpt2",
+        0,
+        "cpu4",
+        "python"
+      ],
+      [
+        "gpt2",
+        0,
+        "cpu16",
+        "python"
+      ],
+      [
+        "gpt2",
+        0,
+        "cpu16",
+        "rust"
+      ],
+      [
+        "gpt1",
+        1,
+        "cpu16",
+        "rust"
+      ],
+      [
+        "gpt1",
+        1,
+        "cpu16",
+        "python"
+      ],
+      [
+        "gpt1",
+        1,
+        "mps4",
+        "python"
+      ],
+      [
+        "gpt1",
+        1,
+        "mps4",
+        "rust"
+      ],
+      [
+        "gpt1",
+        1,
+        "mps16",
+        "rust"
+      ],
+      [
+        "gpt1",
+        1,
+        "mps16",
+        "python"
+      ],
+      [
+        "gpt1",
+        1,
+        "cpu4",
+        "python"
+      ],
+      [
+        "gpt1",
+        1,
+        "cpu4",
+        "rust"
+      ],
+      [
+        "gpt2",
+        1,
+        "mps16",
+        "python"
+      ],
+      [
+        "gpt2",
+        1,
+        "mps16",
+        "rust"
+      ],
+      [
+        "gpt2",
+        1,
+        "cpu4",
+        "rust"
+      ],
+      [
+        "gpt2",
+        1,
+        "cpu4",
+        "python"
+      ],
+      [
+        "gpt2",
+        1,
+        "cpu16",
+        "python"
+      ],
+      [
+        "gpt2",
+        1,
+        "cpu16",
+        "rust"
+      ],
+      [
+        "gpt2",
+        1,
+        "mps4",
+        "rust"
+      ],
+      [
+        "gpt2",
+        1,
+        "mps4",
+        "python"
+      ],
+      [
+        "gpt1",
+        2,
+        "mps4",
+        "python"
+      ],
+      [
+        "gpt1",
+        2,
+        "mps4",
+        "rust"
+      ],
+      [
+        "gpt1",
+        2,
+        "mps16",
+        "rust"
+      ],
+      [
+        "gpt1",
+        2,
+        "mps16",
+        "python"
+      ],
+      [
+        "gpt1",
+        2,
+        "cpu4",
+        "python"
+      ],
+      [
+        "gpt1",
+        2,
+        "cpu4",
+        "rust"
+      ],
+      [
+        "gpt1",
+        2,
+        "cpu16",
+        "rust"
+      ],
+      [
+        "gpt1",
+        2,
+        "cpu16",
+        "python"
+      ],
+      [
+        "gpt2",
+        2,
+        "cpu4",
+        "rust"
+      ],
+      [
+        "gpt2",
+        2,
+        "cpu4",
+        "python"
+      ],
+      [
+        "gpt2",
+        2,
+        "cpu16",
+        "python"
+      ],
+      [
+        "gpt2",
+        2,
+        "cpu16",
+        "rust"
+      ],
+      [
+        "gpt2",
+        2,
+        "mps4",
+        "rust"
+      ],
+      [
+        "gpt2",
+        2,
+        "mps4",
+        "python"
+      ],
+      [
+        "gpt2",
+        2,
+        "mps16",
+        "python"
+      ],
+      [
+        "gpt2",
+        2,
+        "mps16",
+        "rust"
+      ]
+    ]
+  },
+  "runs": {
+    "gpt1-0-cpu4-python": {
+      "train_loss": 6.295088197503771,
+      "final_train_loss": 6.604205131530762,
+      "all_steps": {
+        "n": 56,
+        "mean_ms": 1691.0439888722196,
+        "total_ms": 94698.4633768443,
+        "p50": 1421.6962089994922,
+        "p95": 4658.676167018712,
+        "p99": 6103.500499972142
+      },
+      "timed": {
+        "n": 48,
+        "mean_ms": 1517.3602691247652,
+        "total_ms": 72833.29291798873,
+        "p50": 1273.3061669860035,
+        "p95": 4353.443457977846,
+        "p99": 4998.382291989401
+      },
+      "validation": [
+        {
+          "step": 0,
+          "val_loss": 6.473734174455915,
+          "validation_ms": 7520.806832995731
+        },
+        {
+          "step": 14,
+          "val_loss": 6.39726802280971,
+          "validation_ms": 9877.929624984972
+        },
+        {
+          "step": 28,
+          "val_loss": 6.341547284807477,
+          "validation_ms": 1951.114333991427
+        },
+        {
+          "step": 42,
+          "val_loss": 6.317863464355469,
+          "validation_ms": 4180.015041027218
+        },
+        {
+          "step": 56,
+          "val_loss": 6.313798086983817,
+          "validation_ms": 1529.0303340298124
+        }
+      ],
+      "valid_time": {
+        "n": 5,
+        "mean_ms": 5011.779233405832,
+        "total_ms": 25058.89616702916,
+        "p50": 4180.015041027218,
+        "p95": 9877.929624984972,
+        "p99": 9877.929624984972
+      },
+      "tokens_per_s": 337.4281048595854,
+      "timed_targets": 24576,
+      "by_source": {
+        "tinystories": 3.503046989440918,
+        "wiki": 7.060647487640381,
+        "books": 6.658755302429199,
+        "edu": 7.115279197692871,
+        "pg19": 6.523295879364014,
+        "openbooks": 6.88339900970459,
+        "finemath": 6.955631256103516,
+        "openmath": 7.16632080078125,
+        "gsm8k": 6.697567462921143,
+        "arc_easy": 6.6610331535339355,
+        "arc_hard": 6.434329986572266,
+        "synlogic": 6.36183500289917,
+        "ruletaker": 5.430908203125,
+        "proofs": 4.941123008728027
+      },
+      "wall_s": 158.19737187499413,
+      "peak_rss_mib": 415.40625,
+      "rss_samples": 10058,
+      "log": "5697f409c262afb41e98c3a807e82c05f9add417c7b89aca38c6190ee4513d10",
+      "final": "f600739eec0aa3687f898ce3af391b79c2f557887d75d4ed4709be90020f6bb0",
+      "plan": "d3a9fcf865bca4e773a12cbb2e9be360b2943bd6277772c722354a401b76b1fa",
+      "initial": "bf9620522dac9092d5179da4ae68acbcc31c4d5802021a1e24aa5cbd685385e4"
+    },
+    "gpt1-1-cpu4-python": {
+      "train_loss": 6.295088197503771,
+      "final_train_loss": 6.604205131530762,
+      "all_steps": {
+        "n": 56,
+        "mean_ms": 331.33412064073906,
+        "total_ms": 18554.710755881388,
+        "p50": 298.8189169554971,
+        "p95": 687.9169999738224,
+        "p99": 965.5197079991922
+      },
+      "timed": {
+        "n": 48,
+        "mean_ms": 291.43293591429637,
+        "total_ms": 13988.780923886225,
+        "p50": 278.1499170232564,
+        "p95": 430.6648750207387,
+        "p99": 431.55487498734146
+      },
+      "validation": [
+        {
+          "step": 0,
+          "val_loss": 6.473734174455915,
+          "validation_ms": 1318.5396660119295
+        },
+        {
+          "step": 14,
+          "val_loss": 6.39726802280971,
+          "validation_ms": 760.8557500061579
+        },
+        {
+          "step": 28,
+          "val_loss": 6.341547284807477,
+          "validation_ms": 1098.6583750345744
+        },
+        {
+          "step": 42,
+          "val_loss": 6.317863464355469,
+          "validation_ms": 2011.1445839866064
+        },
+        {
+          "step": 56,
+          "val_loss": 6.313798086983817,
+          "validation_ms": 880.4645839845762
+        }
+      ],
+      "valid_time": {
+        "n": 5,
+        "mean_ms": 1213.932591804769,
+        "total_ms": 6069.662959023844,
+        "p50": 1098.6583750345744,
+        "p95": 2011.1445839866064,
+        "p99": 2011.1445839866064
+      },
+      "tokens_per_s": 1756.8364344055035,
+      "timed_targets": 24576,
+      "by_source": {
+        "tinystories": 3.503046989440918,
+        "wiki": 7.060647487640381,
+        "books": 6.658755302429199,
+        "edu": 7.115279197692871,
+        "pg19": 6.523295879364014,
+        "openbooks": 6.88339900970459,
+        "finemath": 6.955631256103516,
+        "openmath": 7.16632080078125,
+        "gsm8k": 6.697567462921143,
+        "arc_easy": 6.6610331535339355,
+        "arc_hard": 6.434329986572266,
+        "synlogic": 6.36183500289917,
+        "ruletaker": 5.430908203125,
+        "proofs": 4.941123008728027
+      },
+      "wall_s": 37.410401000001,
+      "peak_rss_mib": 445.828125,
+      "rss_samples": 2703,
+      "log": "424bc2ea3ead96adcfdbb482cd492b1ecccf8b7f9418eca04f88f80c2667bb53",
+      "final": "f600739eec0aa3687f898ce3af391b79c2f557887d75d4ed4709be90020f6bb0",
+      "plan": "d3a9fcf865bca4e773a12cbb2e9be360b2943bd6277772c722354a401b76b1fa",
+      "initial": "bf9620522dac9092d5179da4ae68acbcc31c4d5802021a1e24aa5cbd685385e4"
+    },
+    "gpt1-2-cpu4-python": {
+      "train_loss": 6.295088197503771,
+      "final_train_loss": 6.604205131530762,
+      "all_steps": {
+        "n": 56,
+        "mean_ms": 562.3896584116404,
+        "total_ms": 31493.820871051867,
+        "p50": 455.1772080012597,
+        "p95": 1547.8044169722125,
+        "p99": 2062.2246250277385
+      },
+      "timed": {
+        "n": 48,
+        "mean_ms": 583.4224478542941,
+        "total_ms": 28004.277497006115,
+        "p50": 462.1177910012193,
+        "p95": 1547.8044169722125,
+        "p99": 2062.2246250277385
+      },
+      "validation": [
+        {
+          "step": 0,
+          "val_loss": 6.473734174455915,
+          "validation_ms": 1152.7410420239903
+        },
+        {
+          "step": 14,
+          "val_loss": 6.39726802280971,
+          "validation_ms": 2034.8288330133073
+        },
+        {
+          "step": 28,
+          "val_loss": 6.341547284807477,
+          "validation_ms": 880.5433749803342
+        },
+        {
+          "step": 42,
+          "val_loss": 6.317863464355469,
+          "validation_ms": 1126.2686669942923
+        },
+        {
+          "step": 56,
+          "val_loss": 6.313798086983817,
+          "validation_ms": 698.5171659616753
+        }
+      ],
+      "valid_time": {
+        "n": 5,
+        "mean_ms": 1178.57981659472,
+        "total_ms": 5892.899082973599,
+        "p50": 1126.2686669942923,
+        "p95": 2034.8288330133073,
+        "p99": 2034.8288330133073
+      },
+      "tokens_per_s": 877.580219758477,
+      "timed_targets": 24576,
+      "by_source": {
+        "tinystories": 3.503046989440918,
+        "wiki": 7.060647487640381,
+        "books": 6.658755302429199,
+        "edu": 7.115279197692871,
+        "pg19": 6.523295879364014,
+        "openbooks": 6.88339900970459,
+        "finemath": 6.955631256103516,
+        "openmath": 7.16632080078125,
+        "gsm8k": 6.697567462921143,
+        "arc_easy": 6.6610331535339355,
+        "arc_hard": 6.434329986572266,
+        "synlogic": 6.36183500289917,
+        "ruletaker": 5.430908203125,
+        "proofs": 4.941123008728027
+      },
+      "wall_s": 52.5128084999742,
+      "peak_rss_mib": 435.859375,
+      "rss_samples": 3969,
+      "log": "7a413403912d4390e746e7db6276babd57ca10b2fb37a04336a3bd4a685f21d8",
+      "final": "f600739eec0aa3687f898ce3af391b79c2f557887d75d4ed4709be90020f6bb0",
+      "plan": "d3a9fcf865bca4e773a12cbb2e9be360b2943bd6277772c722354a401b76b1fa",
+      "initial": "bf9620522dac9092d5179da4ae68acbcc31c4d5802021a1e24aa5cbd685385e4"
+    },
+    "gpt1-0-cpu16-python": {
+      "train_loss": 6.295088197503771,
+      "final_train_loss": 6.6042046546936035,
+      "all_steps": {
+        "n": 56,
+        "mean_ms": 1619.9604837103313,
+        "total_ms": 90717.78708777856,
+        "p50": 1256.238208967261,
+        "p95": 4197.396625007968,
+        "p99": 5730.576000001747
+      },
+      "timed": {
+        "n": 48,
+        "mean_ms": 1652.7429011208976,
+        "total_ms": 79331.65925380308,
+        "p50": 1212.4905420350842,
+        "p95": 4197.396625007968,
+        "p99": 5730.576000001747
+      },
+      "validation": [
+        {
+          "step": 0,
+          "val_loss": 6.473734174455915,
+          "validation_ms": 5019.34204204008
+        },
+        {
+          "step": 14,
+          "val_loss": 6.3972674778529575,
+          "validation_ms": 2827.479542000219
+        },
+        {
+          "step": 28,
+          "val_loss": 6.341547284807477,
+          "validation_ms": 3122.088625037577
+        },
+        {
+          "step": 42,
+          "val_loss": 6.317864009312221,
+          "validation_ms": 2255.4733749711886
+        },
+        {
+          "step": 56,
+          "val_loss": 6.313798086983817,
+          "validation_ms": 4278.596875024959
+        }
+      ],
+      "valid_time": {
+        "n": 5,
+        "mean_ms": 3500.596091814805,
+        "total_ms": 17502.980459074024,
+        "p50": 3122.088625037577,
+        "p95": 5019.34204204008,
+        "p99": 5019.34204204008
+      },
+      "tokens_per_s": 309.7880497037739,
+      "timed_targets": 24576,
+      "by_source": {
+        "tinystories": 3.503046989440918,
+        "wiki": 7.0606465339660645,
+        "books": 6.658755302429199,
+        "edu": 7.115279197692871,
+        "pg19": 6.523295879364014,
+        "openbooks": 6.88339900970459,
+        "finemath": 6.955631256103516,
+        "openmath": 7.16632080078125,
+        "gsm8k": 6.697566509246826,
+        "arc_easy": 6.6610331535339355,
+        "arc_hard": 6.434329986572266,
+        "synlogic": 6.36183500289917,
+        "ruletaker": 5.430908203125,
+        "proofs": 4.941122531890869
+      },
+      "wall_s": 132.49487654096447,
+      "peak_rss_mib": 584.65625,
+      "rss_samples": 8586,
+      "log": "21bda5784ef573078f20f75ffd527169ef47549cb51c5749a8ed400f4b17a751",
+      "final": "86a8f6cf7fa19b59882fd7fd87935e9007714e8da8d5d7cc0484d675a9766a21",
+      "plan": "d3a9fcf865bca4e773a12cbb2e9be360b2943bd6277772c722354a401b76b1fa",
+      "initial": "bf9620522dac9092d5179da4ae68acbcc31c4d5802021a1e24aa5cbd685385e4"
+    },
+    "gpt1-1-cpu16-python": {
+      "train_loss": 6.295088197503771,
+      "final_train_loss": 6.6042046546936035,
+      "all_steps": {
+        "n": 56,
+        "mean_ms": 430.829129481156,
+        "total_ms": 24126.431250944734,
+        "p50": 383.11070803320035,
+        "p95": 902.6035830029286,
+        "p99": 1247.343875002116
+      },
+      "timed": {
+        "n": 48,
+        "mean_ms": 432.30663889577653,
+        "total_ms": 20750.718666997273,
+        "p50": 379.24566597212106,
+        "p95": 902.6035830029286,
+        "p99": 1247.343875002116
+      },
+      "validation": [
+        {
+          "step": 0,
+          "val_loss": 6.473734174455915,
+          "validation_ms": 872.6834160042927
+        },
+        {
+          "step": 14,
+          "val_loss": 6.3972674778529575,
+          "validation_ms": 799.1362909669988
+        },
+        {
+          "step": 28,
+          "val_loss": 6.341547284807477,
+          "validation_ms": 929.155207995791
+        },
+        {
+          "step": 42,
+          "val_loss": 6.317864009312221,
+          "validation_ms": 925.405083980877
+        },
+        {
+          "step": 56,
+          "val_loss": 6.313798086983817,
+          "validation_ms": 1278.8746250444092
+        }
+      ],
+      "valid_time": {
+        "n": 5,
+        "mean_ms": 961.0509247984737,
+        "total_ms": 4805.254623992369,
+        "p50": 925.405083980877,
+        "p95": 1278.8746250444092,
+        "p99": 1278.8746250444092
+      },
+      "tokens_per_s": 1184.3445229242398,
+      "timed_targets": 24576,
+      "by_source": {
+        "tinystories": 3.503046989440918,
+        "wiki": 7.0606465339660645,
+        "books": 6.658755302429199,
+        "edu": 7.115279197692871,
+        "pg19": 6.523295879364014,
+        "openbooks": 6.88339900970459,
+        "finemath": 6.955631256103516,
+        "openmath": 7.16632080078125,
+        "gsm8k": 6.697566509246826,
+        "arc_easy": 6.6610331535339355,
+        "arc_hard": 6.434329986572266,
+        "synlogic": 6.36183500289917,
+        "ruletaker": 5.430908203125,
+        "proofs": 4.941122531890869
+      },
+      "wall_s": 46.58189999999013,
+      "peak_rss_mib": 607.515625,
+      "rss_samples": 3184,
+      "log": "22fbc84551073f596dedb6f961ac23ea507228c4fb06ee5d2653a0642d26e0b6",
+      "final": "86a8f6cf7fa19b59882fd7fd87935e9007714e8da8d5d7cc0484d675a9766a21",
+      "plan": "d3a9fcf865bca4e773a12cbb2e9be360b2943bd6277772c722354a401b76b1fa",
+      "initial": "bf9620522dac9092d5179da4ae68acbcc31c4d5802021a1e24aa5cbd685385e4"
+    },
+    "gpt1-2-cpu16-python": {
+      "train_loss": 6.295088197503771,
+      "final_train_loss": 6.6042046546936035,
+      "all_steps": {
+        "n": 56,
+        "mean_ms": 854.2960081311841,
+        "total_ms": 47840.57645534631,
+        "p50": 569.1259159939364,
+        "p95": 2743.8415409997106,
+        "p99": 3121.2106670136563
+      },
+      "timed": {
+        "n": 48,
+        "mean_ms": 961.893443527515,
+        "total_ms": 46170.88528932072,
+        "p50": 734.8036660114303,
+        "p95": 2743.8415409997106,
+        "p99": 3121.2106670136563
+      },
+      "validation": [
+        {
+          "step": 0,
+          "val_loss": 6.473734174455915,
+          "validation_ms": 2578.6712499684654
+        },
+        {
+          "step": 14,
+          "val_loss": 6.3972674778529575,
+          "validation_ms": 761.2083329586312
+        },
+        {
+          "step": 28,
+          "val_loss": 6.341547284807477,
+          "validation_ms": 1233.0751250265166
+        },
+        {
+          "step": 42,
+          "val_loss": 6.317864009312221,
+          "validation_ms": 2616.6658329893835
+        },
+        {
+          "step": 56,
+          "val_loss": 6.313798086983817,
+          "validation_ms": 10550.606541975867
+        }
+      ],
+      "valid_time": {
+        "n": 5,
+        "mean_ms": 3548.0454165837727,
+        "total_ms": 17740.227082918864,
+        "p50": 2578.6712499684654,
+        "p95": 10550.606541975867,
+        "p99": 10550.606541975867
+      },
+      "tokens_per_s": 532.2834909055643,
+      "timed_targets": 24576,
+      "by_source": {
+        "tinystories": 3.503046989440918,
+        "wiki": 7.0606465339660645,
+        "books": 6.658755302429199,
+        "edu": 7.115279197692871,
+        "pg19": 6.523295879364014,
+        "openbooks": 6.88339900970459,
+        "finemath": 6.955631256103516,
+        "openmath": 7.16632080078125,
+        "gsm8k": 6.697566509246826,
+        "arc_easy": 6.6610331535339355,
+        "arc_hard": 6.434329986572266,
+        "synlogic": 6.36183500289917,
+        "ruletaker": 5.430908203125,
+        "proofs": 4.941122531890869
+      },
+      "wall_s": 77.5221902919584,
+      "peak_rss_mib": 604.53125,
+      "rss_samples": 4887,
+      "log": "23020370771cdeff3d99d876f9ce5f56ca7400c015bfaedb172b585b9aa9792d",
+      "final": "86a8f6cf7fa19b59882fd7fd87935e9007714e8da8d5d7cc0484d675a9766a21",
+      "plan": "d3a9fcf865bca4e773a12cbb2e9be360b2943bd6277772c722354a401b76b1fa",
+      "initial": "bf9620522dac9092d5179da4ae68acbcc31c4d5802021a1e24aa5cbd685385e4"
+    },
+    "gpt1-0-mps4-python": {
+      "train_loss": 6.295090871197837,
+      "final_train_loss": 6.604209899902344,
+      "all_steps": {
+        "n": 56,
+        "mean_ms": 242.7048794062492,
+        "total_ms": 13591.473246749956,
+        "p50": 186.06974999420345,
+        "p95": 578.4494580002502,
+        "p99": 1440.6837910064496
+      },
+      "timed": {
+        "n": 48,
+        "mean_ms": 225.65713366081278,
+        "total_ms": 10831.542415719014,
+        "p50": 180.95599999651313,
+        "p95": 549.8902499675751,
+        "p99": 644.8349580168724
+      },
+      "validation": [
+        {
+          "step": 0,
+          "val_loss": 6.473737444196429,
+          "validation_ms": 6061.731166031677
+        },
+        {
+          "step": 14,
+          "val_loss": 6.397271292550223,
+          "validation_ms": 339.63120804401115
+        },
+        {
+          "step": 28,
+          "val_loss": 6.341549464634487,
+          "validation_ms": 515.6635830062442
+        },
+        {
+          "step": 42,
+          "val_loss": 6.317865099225726,
+          "validation_ms": 46.13504197914153
+        },
+        {
+          "step": 56,
+          "val_loss": 6.313799176897321,
+          "validation_ms": 1159.0287500293925
+        }
+      ],
+      "valid_time": {
+        "n": 5,
+        "mean_ms": 1624.4379498180933,
+        "total_ms": 8122.189749090467,
+        "p50": 515.6635830062442,
+        "p95": 6061.731166031677,
+        "p99": 6061.731166031677
+      },
+      "tokens_per_s": 2268.9289352119117,
+      "timed_targets": 24576,
+      "by_source": {
+        "tinystories": 3.5030434131622314,
+        "wiki": 7.060647010803223,
+        "books": 6.658763408660889,
+        "edu": 7.115288257598877,
+        "pg19": 6.523295879364014,
+        "openbooks": 6.8834028244018555,
+        "finemath": 6.955634117126465,
+        "openmath": 7.166338920593262,
+        "gsm8k": 6.697572231292725,
+        "arc_easy": 6.661024570465088,
+        "arc_hard": 6.434324264526367,
+        "synlogic": 6.361822128295898,
+        "ruletaker": 5.430887222290039,
+        "proofs": 4.941098213195801
+      },
+      "wall_s": 54.4298157079611,
+      "peak_rss_mib": 442.15625,
+      "rss_samples": 3493,
+      "log": "771cffd7ec5692c94399341a1633cc5df948b4385d602573ad968543aaac4097",
+      "final": "e5dff70631c95c8395956a1759f0d704b78675d9563466e3492943bf8b3d2bcb",
+      "plan": "d3a9fcf865bca4e773a12cbb2e9be360b2943bd6277772c722354a401b76b1fa",
+      "initial": "bf9620522dac9092d5179da4ae68acbcc31c4d5802021a1e24aa5cbd685385e4"
+    },
+    "gpt1-1-mps4-python": {
+      "train_loss": 6.295090879712786,
+      "final_train_loss": 6.604209899902344,
+      "all_steps": {
+        "n": 56,
+        "mean_ms": 653.092319200888,
+        "total_ms": 36573.16987524973,
+        "p50": 179.36708399793133,
+        "p95": 328.13700003316626,
+        "p99": 26899.54970800318
+      },
+      "timed": {
+        "n": 48,
+        "mean_ms": 182.59941667080662,
+        "total_ms": 8764.772000198718,
+        "p50": 188.90245800139382,
+        "p95": 306.0623339843005,
+        "p99": 366.67241604300216
+      },
+      "validation": [
+        {
+          "step": 0,
+          "val_loss": 6.473737444196429,
+          "validation_ms": 4332.124792039394
+        },
+        {
+          "step": 14,
+          "val_loss": 6.397271292550223,
+          "validation_ms": 154.78162496583536
+        },
+        {
+          "step": 28,
+          "val_loss": 6.341549464634487,
+          "validation_ms": 86.27579204039648
+        },
+        {
+          "step": 42,
+          "val_loss": 6.317865099225726,
+          "validation_ms": 126.9213329651393
+        },
+        {
+          "step": 56,
+          "val_loss": 6.313799176897321,
+          "validation_ms": 527.1983750280924
+        }
+      ],
+      "valid_time": {
+        "n": 5,
+        "mean_ms": 1045.4603834077716,
+        "total_ms": 5227.301917038858,
+        "p50": 154.78162496583536,
+        "p95": 4332.124792039394,
+        "p99": 4332.124792039394
+      },
+      "tokens_per_s": 2803.952002338772,
+      "timed_targets": 24576,
+      "by_source": {
+        "tinystories": 3.5030434131622314,
+        "wiki": 7.0606465339660645,
+        "books": 6.658763408660889,
+        "edu": 7.115288257598877,
+        "pg19": 6.523295879364014,
+        "openbooks": 6.8834028244018555,
+        "finemath": 6.955633163452148,
+        "openmath": 7.1663384437561035,
+        "gsm8k": 6.697572231292725,
+        "arc_easy": 6.661024570465088,
+        "arc_hard": 6.434324741363525,
+        "synlogic": 6.361822605133057,
+        "ruletaker": 5.430887699127197,
+        "proofs": 4.941098213195801
+      },
+      "wall_s": 56.174752124992665,
+      "peak_rss_mib": 468.765625,
+      "rss_samples": 3792,
+      "log": "d564a448bd584daa8c37af3141dbaca5468bb242cbd85dac4b1142cb2136d681",
+      "final": "8d629889cb8ec296f32a28170556b739652b5e8fbd23db8532611aaf2a9ddab1",
+      "plan": "d3a9fcf865bca4e773a12cbb2e9be360b2943bd6277772c722354a401b76b1fa",
+      "initial": "bf9620522dac9092d5179da4ae68acbcc31c4d5802021a1e24aa5cbd685385e4"
+    },
+    "gpt1-2-mps4-python": {
+      "train_loss": 6.295090862682888,
+      "final_train_loss": 6.604210376739502,
+      "all_steps": {
+        "n": 56,
+        "mean_ms": 160.0327060878044,
+        "total_ms": 8961.831540917046,
+        "p50": 141.1106669693254,
+        "p95": 380.12983300723135,
+        "p99": 632.0907910121605
+      },
+      "timed": {
+        "n": 48,
+        "mean_ms": 153.1921476004451,
+        "total_ms": 7353.223084821366,
+        "p50": 134.68045799527317,
+        "p95": 279.36637500533834,
+        "p99": 388.6356250150129
+      },
+      "validation": [
+        {
+          "step": 0,
+          "val_loss": 6.473737444196429,
+          "validation_ms": 821.3566669728607
+        },
+        {
+          "step": 14,
+          "val_loss": 6.397271292550223,
+          "validation_ms": 148.55262503260747
+        },
+        {
+          "step": 28,
+          "val_loss": 6.341549464634487,
+          "validation_ms": 163.83645799942315
+        },
+        {
+          "step": 42,
+          "val_loss": 6.317865099225726,
+          "validation_ms": 124.1714580100961
+        },
+        {
+          "step": 56,
+          "val_loss": 6.313799176897321,
+          "validation_ms": 299.64645800646394
+        }
+      ],
+      "valid_time": {
+        "n": 5,
+        "mean_ms": 311.51273320429027,
+        "total_ms": 1557.5636660214514,
+        "p50": 163.83645799942315,
+        "p95": 821.3566669728607,
+        "p99": 821.3566669728607
+      },
+      "tokens_per_s": 3342.2078613023655,
+      "timed_targets": 24576,
+      "by_source": {
+        "tinystories": 3.5030434131622314,
+        "wiki": 7.060647487640381,
+        "books": 6.658763885498047,
+        "edu": 7.115288257598877,
+        "pg19": 6.523295879364014,
+        "openbooks": 6.8834028244018555,
+        "finemath": 6.955633640289307,
+        "openmath": 7.1663384437561035,
+        "gsm8k": 6.697572231292725,
+        "arc_easy": 6.661024570465088,
+        "arc_hard": 6.434324264526367,
+        "synlogic": 6.361822605133057,
+        "ruletaker": 5.430887222290039,
+        "proofs": 4.941098213195801
+      },
+      "wall_s": 22.512918499996886,
+      "peak_rss_mib": 475.453125,
+      "rss_samples": 1641,
+      "log": "f198a1f9006e307f8b5b77df88927e67ef218f40190bef48c589ed4fbb94ace0",
+      "final": "15f2b0bd7b76c294fae05045e3093f3538d4d11f8ed05572ccb3f36172e20d21",
+      "plan": "d3a9fcf865bca4e773a12cbb2e9be360b2943bd6277772c722354a401b76b1fa",
+      "initial": "bf9620522dac9092d5179da4ae68acbcc31c4d5802021a1e24aa5cbd685385e4"
+    },
+    "gpt1-0-mps16-python": {
+      "train_loss": 6.295090811593192,
+      "final_train_loss": 6.604209899902344,
+      "all_steps": {
+        "n": 56,
+        "mean_ms": 163.26752684108214,
+        "total_ms": 9142.9815031006,
+        "p50": 36.19079198688269,
+        "p95": 508.73583304928616,
+        "p99": 2932.797916990239
+      },
+      "timed": {
+        "n": 48,
+        "mean_ms": 114.50583508728111,
+        "total_ms": 5496.280084189493,
+        "p50": 34.034541982691735,
+        "p95": 373.86925000464544,
+        "p99": 701.0214170441031
+      },
+      "validation": [
+        {
+          "step": 0,
+          "val_loss": 6.473737444196429,
+          "validation_ms": 6637.088416959159
+        },
+        {
+          "step": 14,
+          "val_loss": 6.397271837506976,
+          "validation_ms": 483.7497500120662
+        },
+        {
+          "step": 28,
+          "val_loss": 6.341548919677734,
+          "validation_ms": 302.8344580088742
+        },
+        {
+          "step": 42,
+          "val_loss": 6.317865644182477,
+          "validation_ms": 234.13804202573374
+        },
+        {
+          "step": 56,
+          "val_loss": 6.313799176897321,
+          "validation_ms": 732.0939589990303
+        }
+      ],
+      "valid_time": {
+        "n": 5,
+        "mean_ms": 1677.9809252009727,
+        "total_ms": 8389.904626004864,
+        "p50": 483.7497500120662,
+        "p95": 6637.088416959159,
+        "p99": 6637.088416959159
+      },
+      "tokens_per_s": 4471.387852066511,
+      "timed_targets": 24576,
+      "by_source": {
+        "tinystories": 3.5030431747436523,
+        "wiki": 7.060647010803223,
+        "books": 6.658763885498047,
+        "edu": 7.115288257598877,
+        "pg19": 6.5232954025268555,
+        "openbooks": 6.883402347564697,
+        "finemath": 6.955634117126465,
+        "openmath": 7.166337966918945,
+        "gsm8k": 6.697572231292725,
+        "arc_easy": 6.661025047302246,
+        "arc_hard": 6.434324264526367,
+        "synlogic": 6.361822605133057,
+        "ruletaker": 5.4308881759643555,
+        "proofs": 4.941098213195801
+      },
+      "wall_s": 68.09034666599473,
+      "peak_rss_mib": 464.5625,
+      "rss_samples": 4314,
+      "log": "3954430393bf5ee939fcb337ec57eadfcfe8873a036d33df59636c8a4edc5a34",
+      "final": "1f797092ca150d2da9fdfd9bda537fac39b715bc5cd909ef045432f77764de44",
+      "plan": "d3a9fcf865bca4e773a12cbb2e9be360b2943bd6277772c722354a401b76b1fa",
+      "initial": "bf9620522dac9092d5179da4ae68acbcc31c4d5802021a1e24aa5cbd685385e4"
+    },
+    "gpt1-1-mps16-python": {
+      "train_loss": 6.29509083713804,
+      "final_train_loss": 6.604209899902344,
+      "all_steps": {
+        "n": 56,
+        "mean_ms": 68.78968454839196,
+        "total_ms": 3852.22233470995,
+        "p50": 49.09995902562514,
+        "p95": 201.78462500916794,
+        "p99": 645.6211670301855
+      },
+      "timed": {
+        "n": 48,
+        "mean_ms": 61.26304428592751,
+        "total_ms": 2940.6261257245205,
+        "p50": 49.43416599417105,
+        "p95": 139.78733395924792,
+        "p99": 238.51166595704854
+      },
+      "validation": [
+        {
+          "step": 0,
+          "val_loss": 6.473737444196429,
+          "validation_ms": 688.2833749987185
+        },
+        {
+          "step": 14,
+          "val_loss": 6.397271292550223,
+          "validation_ms": 76.69754099333659
+        },
+        {
+          "step": 28,
+          "val_loss": 6.341548919677734,
+          "validation_ms": 178.98241698276252
+        },
+        {
+          "step": 42,
+          "val_loss": 6.317865644182477,
+          "validation_ms": 41.24812502413988
+        },
+        {
+          "step": 56,
+          "val_loss": 6.313799176897321,
+          "validation_ms": 101.47054103435948
+        }
+      ],
+      "valid_time": {
+        "n": 5,
+        "mean_ms": 217.3363998066634,
+        "total_ms": 1086.681999033317,
+        "p50": 101.47054103435948,
+        "p95": 688.2833749987185,
+        "p99": 688.2833749987185
+      },
+      "tokens_per_s": 8357.403814449513,
+      "timed_targets": 24576,
+      "by_source": {
+        "tinystories": 3.5030434131622314,
+        "wiki": 7.0606465339660645,
+        "books": 6.658763885498047,
+        "edu": 7.115288257598877,
+        "pg19": 6.523295879364014,
+        "openbooks": 6.883402347564697,
+        "finemath": 6.955634117126465,
+        "openmath": 7.166337966918945,
+        "gsm8k": 6.697571754455566,
+        "arc_easy": 6.661025047302246,
+        "arc_hard": 6.434324741363525,
+        "synlogic": 6.361823081970215,
+        "ruletaker": 5.430887222290039,
+        "proofs": 4.941098213195801
+      },
+      "wall_s": 16.756946125009563,
+      "peak_rss_mib": 470.8125,
+      "rss_samples": 1188,
+      "log": "644ee71930fa0219550f51162f9bcf17a6576fbaadad8e9e795868b002dc3613",
+      "final": "ba1743966d2eed10b505dca566947923b95f2deb2e710d9222bc6c0e21bc5a65",
+      "plan": "d3a9fcf865bca4e773a12cbb2e9be360b2943bd6277772c722354a401b76b1fa",
+      "initial": "bf9620522dac9092d5179da4ae68acbcc31c4d5802021a1e24aa5cbd685385e4"
+    },
+    "gpt1-2-mps16-python": {
+      "train_loss": 6.2950908201081415,
+      "final_train_loss": 6.604209899902344,
+      "all_steps": {
+        "n": 56,
+        "mean_ms": 53.918279096251354,
+        "total_ms": 3019.423629390076,
+        "p50": 29.892500024288893,
+        "p95": 152.21679204842076,
+        "p99": 359.7560840426013
+      },
+      "timed": {
+        "n": 48,
+        "mean_ms": 49.209260464219064,
+        "total_ms": 2362.044502282515,
+        "p50": 29.6075830119662,
+        "p95": 109.75641699042171,
+        "p99": 200.3497919649817
+      },
+      "validation": [
+        {
+          "step": 0,
+          "val_loss": 6.473737444196429,
+          "validation_ms": 541.8938749935478
+        },
+        {
+          "step": 14,
+          "val_loss": 6.397271292550223,
+          "validation_ms": 52.72833298658952
+        },
+        {
+          "step": 28,
+          "val_loss": 6.341548919677734,
+          "validation_ms": 57.0721669937484
+        },
+        {
+          "step": 42,
+          "val_loss": 6.317865644182477,
+          "validation_ms": 33.488000044599175
+        },
+        {
+          "step": 56,
+          "val_loss": 6.313799176897321,
+          "validation_ms": 102.36200003419071
+        }
+      ],
+      "valid_time": {
+        "n": 5,
+        "mean_ms": 157.50887501053512,
+        "total_ms": 787.5443750526756,
+        "p50": 57.0721669937484,
+        "p95": 541.8938749935478,
+        "p99": 541.8938749935478
+      },
+      "tokens_per_s": 10404.545712941253,
+      "timed_targets": 24576,
+      "by_source": {
+        "tinystories": 3.5030431747436523,
+        "wiki": 7.060647010803223,
+        "books": 6.658763885498047,
+        "edu": 7.115288257598877,
+        "pg19": 6.5232954025268555,
+        "openbooks": 6.8834028244018555,
+        "finemath": 6.955634117126465,
+        "openmath": 7.166337966918945,
+        "gsm8k": 6.697572231292725,
+        "arc_easy": 6.661025047302246,
+        "arc_hard": 6.434324741363525,
+        "synlogic": 6.361823081970215,
+        "ruletaker": 5.430887699127197,
+        "proofs": 4.941098213195801
+      },
+      "wall_s": 22.61338449997129,
+      "peak_rss_mib": 475.734375,
+      "rss_samples": 1679,
+      "log": "c6d9655f3a7787745d0b5efc2ad3a69bef5cfac1dbcd998d33922054dc85dcd3",
+      "final": "87ccb07ed1323c22ae5b9929f6edebbbc41de5b23cd13612efe76fb68d5a8d4f",
+      "plan": "d3a9fcf865bca4e773a12cbb2e9be360b2943bd6277772c722354a401b76b1fa",
+      "initial": "bf9620522dac9092d5179da4ae68acbcc31c4d5802021a1e24aa5cbd685385e4"
+    },
+    "gpt1-0-cpu4-rust": {
+      "train_loss": 6.295088154929025,
+      "final_train_loss": 6.604205131530762,
+      "all_steps": {
+        "n": 56,
+        "mean_ms": 966.4800611071429,
+        "total_ms": 54122.883422,
+        "p50": 749.731458,
+        "p95": 1981.810083,
+        "p99": 4447.407958000001
+      },
+      "timed": {
+        "n": 48,
+        "mean_ms": 1030.7778264791666,
+        "total_ms": 49477.335671,
+        "p50": 925.71575,
+        "p95": 1981.810083,
+        "p99": 4447.407958000001
+      },
+      "validation": [
+        {
+          "step": 0,
+          "val_loss": 6.473734106336321,
+          "validation_ms": 857.1559579999999
+        },
+        {
+          "step": 14,
+          "val_loss": 6.397267639636993,
+          "validation_ms": 2091.005417
+        },
+        {
+          "step": 28,
+          "val_loss": 6.341546995299203,
+          "validation_ms": 1554.301583
+        },
+        {
+          "step": 42,
+          "val_loss": 6.317863600594657,
+          "validation_ms": 1691.071625
+        },
+        {
+          "step": 56,
+          "val_loss": 6.313797891139984,
+          "validation_ms": 3063.985292
+        }
+      ],
+      "valid_time": {
+        "n": 5,
+        "mean_ms": 1851.5039749999999,
+        "total_ms": 9257.519875,
+        "p50": 1691.071625,
+        "p95": 3063.985292,
+        "p99": 3063.985292
+      },
+      "tokens_per_s": 496.71227576639006,
+      "timed_targets": 24576,
+      "by_source": {
+        "tinystories": 3.5030465126037598,
+        "wiki": 7.0606465339660645,
+        "books": 6.658755302429199,
+        "edu": 7.115278244018555,
+        "pg19": 6.523295879364014,
+        "openbooks": 6.88339900970459,
+        "finemath": 6.955631256103516,
+        "openmath": 7.16632080078125,
+        "gsm8k": 6.697567462921143,
+        "arc_easy": 6.6610331535339355,
+        "arc_hard": 6.434329986572266,
+        "synlogic": 6.36183500289917,
+        "ruletaker": 5.430908203125,
+        "proofs": 4.941123008728027
+      },
+      "wall_s": 68.3098750829813,
+      "peak_rss_mib": 213.484375,
+      "rss_samples": 4564,
+      "log": "da5185d0c0ba27b88439c9ceb77fcdd763399b6e544b6edf6fc088f8df165882",
+      "final": "905b861f6aa8c06f635d98bc78587a4d192a7a897235231e429047b11ce702bd",
+      "plan": "d3a9fcf865bca4e773a12cbb2e9be360b2943bd6277772c722354a401b76b1fa",
+      "initial": "bf9620522dac9092d5179da4ae68acbcc31c4d5802021a1e24aa5cbd685385e4"
+    },
+    "gpt1-1-cpu4-rust": {
+      "train_loss": 6.295088154929025,
+      "final_train_loss": 6.604205131530762,
+      "all_steps": {
+        "n": 56,
+        "mean_ms": 345.02666742857144,
+        "total_ms": 19321.493376,
+        "p50": 296.018083,
+        "p95": 629.8032919999999,
+        "p99": 1222.958042
+      },
+      "timed": {
+        "n": 48,
+        "mean_ms": 360.89748610416666,
+        "total_ms": 17323.079333,
+        "p50": 301.19708299999996,
+        "p95": 629.8032919999999,
+        "p99": 1222.958042
+      },
+      "validation": [
+        {
+          "step": 0,
+          "val_loss": 6.473734106336321,
+          "validation_ms": 1040.3775
+        },
+        {
+          "step": 14,
+          "val_loss": 6.397267639636993,
+          "validation_ms": 1386.534458
+        },
+        {
+          "step": 28,
+          "val_loss": 6.341546995299203,
+          "validation_ms": 977.675083
+        },
+        {
+          "step": 42,
+          "val_loss": 6.317863600594657,
+          "validation_ms": 1022.1412089999999
+        },
+        {
+          "step": 56,
+          "val_loss": 6.313797891139984,
+          "validation_ms": 1021.233667
+        }
+      ],
+      "valid_time": {
+        "n": 5,
+        "mean_ms": 1089.5923834,
+        "total_ms": 5447.961917,
+        "p50": 1022.1412089999999,
+        "p95": 1386.534458,
+        "p99": 1386.534458
+      },
+      "tokens_per_s": 1418.685415426308,
+      "timed_targets": 24576,
+      "by_source": {
+        "tinystories": 3.5030465126037598,
+        "wiki": 7.0606465339660645,
+        "books": 6.658755302429199,
+        "edu": 7.115278244018555,
+        "pg19": 6.523295879364014,
+        "openbooks": 6.88339900970459,
+        "finemath": 6.955631256103516,
+        "openmath": 7.16632080078125,
+        "gsm8k": 6.697567462921143,
+        "arc_easy": 6.6610331535339355,
+        "arc_hard": 6.434329986572266,
+        "synlogic": 6.36183500289917,
+        "ruletaker": 5.430908203125,
+        "proofs": 4.941123008728027
+      },
+      "wall_s": 25.48460470797727,
+      "peak_rss_mib": 220.578125,
+      "rss_samples": 1827,
+      "log": "5302f97e9700fe1dd26e96ac2e9dca55630b32b447ad4cb304cfb509a2715ba5",
+      "final": "905b861f6aa8c06f635d98bc78587a4d192a7a897235231e429047b11ce702bd",
+      "plan": "d3a9fcf865bca4e773a12cbb2e9be360b2943bd6277772c722354a401b76b1fa",
+      "initial": "bf9620522dac9092d5179da4ae68acbcc31c4d5802021a1e24aa5cbd685385e4"
+    },
+    "gpt1-2-cpu4-rust": {
+      "train_loss": 6.295088154929025,
+      "final_train_loss": 6.604205131530762,
+      "all_steps": {
+        "n": 56,
+        "mean_ms": 231.0753058392857,
+        "total_ms": 12940.217127,
+        "p50": 214.005541,
+        "p95": 507.203708,
+        "p99": 648.213167
+      },
+      "timed": {
+        "n": 48,
+        "mean_ms": 217.5538411875,
+        "total_ms": 10442.584377,
+        "p50": 204.784875,
+        "p95": 430.465166,
+        "p99": 546.251334
+      },
+      "validation": [
+        {
+          "step": 0,
+          "val_loss": 6.473734106336321,
+          "validation_ms": 1185.7190420000002
+        },
+        {
+          "step": 14,
+          "val_loss": 6.397267639636993,
+          "validation_ms": 731.8546249999999
+        },
+        {
+          "step": 28,
+          "val_loss": 6.341546995299203,
+          "validation_ms": 520.398125
+        },
+        {
+          "step": 42,
+          "val_loss": 6.317863600594657,
+          "validation_ms": 443.255166
+        },
+        {
+          "step": 56,
+          "val_loss": 6.313797891139984,
+          "validation_ms": 485.66766700000005
+        }
+      ],
+      "valid_time": {
+        "n": 5,
+        "mean_ms": 673.378925,
+        "total_ms": 3366.8946250000004,
+        "p50": 520.398125,
+        "p95": 1185.7190420000002,
+        "p99": 1185.7190420000002
+      },
+      "tokens_per_s": 2353.4404044777584,
+      "timed_targets": 24576,
+      "by_source": {
+        "tinystories": 3.5030465126037598,
+        "wiki": 7.0606465339660645,
+        "books": 6.658755302429199,
+        "edu": 7.115278244018555,
+        "pg19": 6.523295879364014,
+        "openbooks": 6.88339900970459,
+        "finemath": 6.955631256103516,
+        "openmath": 7.16632080078125,
+        "gsm8k": 6.697567462921143,
+        "arc_easy": 6.6610331535339355,
+        "arc_hard": 6.434329986572266,
+        "synlogic": 6.36183500289917,
+        "ruletaker": 5.430908203125,
+        "proofs": 4.941123008728027
+      },
+      "wall_s": 17.358194041007664,
+      "peak_rss_mib": 213.296875,
+      "rss_samples": 1279,
+      "log": "392d4000bc5717fbbd916359b8b8d5c24c1aa9e7ccae99ae1e4b8730408453fb",
+      "final": "905b861f6aa8c06f635d98bc78587a4d192a7a897235231e429047b11ce702bd",
+      "plan": "d3a9fcf865bca4e773a12cbb2e9be360b2943bd6277772c722354a401b76b1fa",
+      "initial": "bf9620522dac9092d5179da4ae68acbcc31c4d5802021a1e24aa5cbd685385e4"
+    },
+    "gpt1-0-cpu16-rust": {
+      "train_loss": 6.2950882485934665,
+      "final_train_loss": 6.604204177856445,
+      "all_steps": {
+        "n": 56,
+        "mean_ms": 1815.1803140535715,
+        "total_ms": 101650.097587,
+        "p50": 1346.9828750000001,
+        "p95": 5132.669583,
+        "p99": 8053.721041999999
+      },
+      "timed": {
+        "n": 48,
+        "mean_ms": 1535.1053958958332,
+        "total_ms": 73685.059003,
+        "p50": 1006.898291,
+        "p95": 4171.7635,
+        "p99": 5590.527959
+      },
+      "validation": [
+        {
+          "step": 0,
+          "val_loss": 6.4737339700971335,
+          "validation_ms": 10231.154125
+        },
+        {
+          "step": 14,
+          "val_loss": 6.397267750331333,
+          "validation_ms": 2405.447375
+        },
+        {
+          "step": 28,
+          "val_loss": 6.341546876089914,
+          "validation_ms": 4570.147292
+        },
+        {
+          "step": 42,
+          "val_loss": 6.317863804953439,
+          "validation_ms": 2999.018417
+        },
+        {
+          "step": 56,
+          "val_loss": 6.313797746385847,
+          "validation_ms": 2438.8745830000003
+        }
+      ],
+      "valid_time": {
+        "n": 5,
+        "mean_ms": 4528.9283583999995,
+        "total_ms": 22644.641792,
+        "p50": 2999.018417,
+        "p95": 10231.154125,
+        "p99": 10231.154125
+      },
+      "tokens_per_s": 333.52758798767354,
+      "timed_targets": 24576,
+      "by_source": {
+        "tinystories": 3.503046751022339,
+        "wiki": 7.0606465339660645,
+        "books": 6.658755302429199,
+        "edu": 7.115278244018555,
+        "pg19": 6.523295879364014,
+        "openbooks": 6.88339900970459,
+        "finemath": 6.955631732940674,
+        "openmath": 7.16632080078125,
+        "gsm8k": 6.697567462921143,
+        "arc_easy": 6.6610331535339355,
+        "arc_hard": 6.434329032897949,
+        "synlogic": 6.36183500289917,
+        "ruletaker": 5.430908203125,
+        "proofs": 4.941123008728027
+      },
+      "wall_s": 131.08166279201396,
+      "peak_rss_mib": 354.234375,
+      "rss_samples": 8128,
+      "log": "da408d1a5ec1bf2f3d7cc273d373257da36c4cbbed9d19ef35f3647f864b719d",
+      "final": "46e44e90d4d66d281ff70a52a2883050337a05af10a327c198be563a12e4613d",
+      "plan": "d3a9fcf865bca4e773a12cbb2e9be360b2943bd6277772c722354a401b76b1fa",
+      "initial": "bf9620522dac9092d5179da4ae68acbcc31c4d5802021a1e24aa5cbd685385e4"
+    },
+    "gpt1-1-cpu16-rust": {
+      "train_loss": 6.2950882485934665,
+      "final_train_loss": 6.604204177856445,
+      "all_steps": {
+        "n": 56,
+        "mean_ms": 626.8027745535715,
+        "total_ms": 35100.955375,
+        "p50": 488.293708,
+        "p95": 1668.1586670000002,
+        "p99": 3928.7197499999997
+      },
+      "timed": {
+        "n": 48,
+        "mean_ms": 632.721640625,
+        "total_ms": 30370.638750000002,
+        "p50": 461.54475,
+        "p95": 1668.1586670000002,
+        "p99": 3928.7197499999997
+      },
+      "validation": [
+        {
+          "step": 0,
+          "val_loss": 6.4737339700971335,
+          "validation_ms": 3315.3107090000003
+        },
+        {
+          "step": 14,
+          "val_loss": 6.397267750331333,
+          "validation_ms": 1938.585333
+        },
+        {
+          "step": 28,
+          "val_loss": 6.341546876089914,
+          "validation_ms": 1663.5957079999998
+        },
+        {
+          "step": 42,
+          "val_loss": 6.317863804953439,
+          "validation_ms": 1252.723959
+        },
+        {
+          "step": 56,
+          "val_loss": 6.313797746385847,
+          "validation_ms": 1190.2005840000002
+        }
+      ],
+      "valid_time": {
+        "n": 5,
+        "mean_ms": 1872.0832586000001,
+        "total_ms": 9360.416293,
+        "p50": 1663.5957079999998,
+        "p95": 3315.3107090000003,
+        "p99": 3315.3107090000003
+      },
+      "tokens_per_s": 809.2026052629532,
+      "timed_targets": 24576,
+      "by_source": {
+        "tinystories": 3.503046751022339,
+        "wiki": 7.0606465339660645,
+        "books": 6.658755302429199,
+        "edu": 7.115278244018555,
+        "pg19": 6.523295879364014,
+        "openbooks": 6.88339900970459,
+        "finemath": 6.955631732940674,
+        "openmath": 7.16632080078125,
+        "gsm8k": 6.697567462921143,
+        "arc_easy": 6.6610331535339355,
+        "arc_hard": 6.434329032897949,
+        "synlogic": 6.36183500289917,
+        "ruletaker": 5.430908203125,
+        "proofs": 4.941123008728027
+      },
+      "wall_s": 46.50453325000126,
+      "peak_rss_mib": 415.640625,
+      "rss_samples": 2993,
+      "log": "f21fb11d5e644dba1416c252e2a39a50edfe8a6f8940aa5ca4d0a7e3e9f4514c",
+      "final": "46e44e90d4d66d281ff70a52a2883050337a05af10a327c198be563a12e4613d",
+      "plan": "d3a9fcf865bca4e773a12cbb2e9be360b2943bd6277772c722354a401b76b1fa",
+      "initial": "bf9620522dac9092d5179da4ae68acbcc31c4d5802021a1e24aa5cbd685385e4"
+    },
+    "gpt1-2-cpu16-rust": {
+      "train_loss": 6.2950882485934665,
+      "final_train_loss": 6.604204177856445,
+      "all_steps": {
+        "n": 56,
+        "mean_ms": 304.5820714642857,
+        "total_ms": 17056.596002000002,
+        "p50": 229.044625,
+        "p95": 777.271917,
+        "p99": 1101.6157500000002
+      },
+      "timed": {
+        "n": 48,
+        "mean_ms": 318.1319991666667,
+        "total_ms": 15270.33596,
+        "p50": 244.631417,
+        "p95": 777.271917,
+        "p99": 1101.6157500000002
+      },
+      "validation": [
+        {
+          "step": 0,
+          "val_loss": 6.4737339700971335,
+          "validation_ms": 489.983792
+        },
+        {
+          "step": 14,
+          "val_loss": 6.397267750331333,
+          "validation_ms": 607.28775
+        },
+        {
+          "step": 28,
+          "val_loss": 6.341546876089914,
+          "validation_ms": 521.26825
+        },
+        {
+          "step": 42,
+          "val_loss": 6.317863804953439,
+          "validation_ms": 1250.52925
+        },
+        {
+          "step": 56,
+          "val_loss": 6.313797746385847,
+          "validation_ms": 1537.5326249999998
+        }
+      ],
+      "valid_time": {
+        "n": 5,
+        "mean_ms": 881.3203334,
+        "total_ms": 4406.601667,
+        "p50": 607.28775,
+        "p95": 1537.5326249999998,
+        "p99": 1537.5326249999998
+      },
+      "tokens_per_s": 1609.394846608208,
+      "timed_targets": 24576,
+      "by_source": {
+        "tinystories": 3.503046751022339,
+        "wiki": 7.0606465339660645,
+        "books": 6.658755302429199,
+        "edu": 7.115278244018555,
+        "pg19": 6.523295879364014,
+        "openbooks": 6.88339900970459,
+        "finemath": 6.955631732940674,
+        "openmath": 7.16632080078125,
+        "gsm8k": 6.697567462921143,
+        "arc_easy": 6.6610331535339355,
+        "arc_hard": 6.434329032897949,
+        "synlogic": 6.36183500289917,
+        "ruletaker": 5.430908203125,
+        "proofs": 4.941123008728027
+      },
+      "wall_s": 21.97648716700496,
+      "peak_rss_mib": 405.6875,
+      "rss_samples": 1445,
+      "log": "e20cf5d7b119dcddf46d4daf114020bd1433cfa9238669affffef54b5c8e2420",
+      "final": "46e44e90d4d66d281ff70a52a2883050337a05af10a327c198be563a12e4613d",
+      "plan": "d3a9fcf865bca4e773a12cbb2e9be360b2943bd6277772c722354a401b76b1fa",
+      "initial": "bf9620522dac9092d5179da4ae68acbcc31c4d5802021a1e24aa5cbd685385e4"
+    },
+    "gpt1-0-mps4-rust": {
+      "train_loss": 6.295090871197837,
+      "final_train_loss": 6.604209899902344,
+      "all_steps": {
+        "n": 56,
+        "mean_ms": 528.389455375,
+        "total_ms": 29589.809501000003,
+        "p50": 148.241917,
+        "p95": 535.47275,
+        "p99": 19284.478708000002
+      },
+      "timed": {
+        "n": 48,
+        "mean_ms": 187.9198099375,
+        "total_ms": 9020.150877,
+        "p50": 145.945458,
+        "p95": 476.198708,
+        "p99": 747.7919589999999
+      },
+      "validation": [
+        {
+          "step": 0,
+          "val_loss": 6.473737231322697,
+          "validation_ms": 2235.948
+        },
+        {
+          "step": 14,
+          "val_loss": 6.397271565028599,
+          "validation_ms": 114.167708
+        },
+        {
+          "step": 28,
+          "val_loss": 6.34154919215611,
+          "validation_ms": 367.276458
+        },
+        {
+          "step": 42,
+          "val_loss": 6.317865090710776,
+          "validation_ms": 325.440584
+        },
+        {
+          "step": 56,
+          "val_loss": 6.313799245016916,
+          "validation_ms": 1171.51225
+        }
+      ],
+      "valid_time": {
+        "n": 5,
+        "mean_ms": 842.8689999999999,
+        "total_ms": 4214.345,
+        "p50": 367.276458,
+        "p95": 2235.948,
+        "p99": 2235.948
+      },
+      "tokens_per_s": 2724.5663997334045,
+      "timed_targets": 24576,
+      "by_source": {
+        "tinystories": 3.5030431747436523,
+        "wiki": 7.060647487640381,
+        "books": 6.658763408660889,
+        "edu": 7.115288257598877,
+        "pg19": 6.523295879364014,
+        "openbooks": 6.883402347564697,
+        "finemath": 6.955634117126465,
+        "openmath": 7.1663384437561035,
+        "gsm8k": 6.697572231292725,
+        "arc_easy": 6.661024570465088,
+        "arc_hard": 6.434324264526367,
+        "synlogic": 6.361822605133057,
+        "ruletaker": 5.430887699127197,
+        "proofs": 4.941097259521484
+      },
+      "wall_s": 36.4489058330073,
+      "peak_rss_mib": 279.6875,
+      "rss_samples": 2429,
+      "log": "c82f5bd9ad0eddd999926b6e501b5bc29f617891b9c59943f298f674409e4d37",
+      "final": "5292f011aed1b32e082115f23f0703dcfcfcb5e9e2684a573cc48b6eed04096c",
+      "plan": "d3a9fcf865bca4e773a12cbb2e9be360b2943bd6277772c722354a401b76b1fa",
+      "initial": "bf9620522dac9092d5179da4ae68acbcc31c4d5802021a1e24aa5cbd685385e4"
+    },
+    "gpt1-1-mps4-rust": {
+      "train_loss": 6.295090879712786,
+      "final_train_loss": 6.604209899902344,
+      "all_steps": {
+        "n": 56,
+        "mean_ms": 158.97550151785714,
+        "total_ms": 8902.628085,
+        "p50": 146.120833,
+        "p95": 273.08208299999995,
+        "p99": 824.470791
+      },
+      "timed": {
+        "n": 48,
+        "mean_ms": 150.8184036875,
+        "total_ms": 7239.283377,
+        "p50": 147.30070800000001,
+        "p95": 260.131583,
+        "p99": 279.003291
+      },
+      "validation": [
+        {
+          "step": 0,
+          "val_loss": 6.473737231322697,
+          "validation_ms": 1129.875083
+        },
+        {
+          "step": 14,
+          "val_loss": 6.397271599088397,
+          "validation_ms": 309.14829100000003
+        },
+        {
+          "step": 28,
+          "val_loss": 6.341549175126212,
+          "validation_ms": 197.01633299999997
+        },
+        {
+          "step": 42,
+          "val_loss": 6.3178651332855225,
+          "validation_ms": 415.18708300000003
+        },
+        {
+          "step": 56,
+          "val_loss": 6.313799210957119,
+          "validation_ms": 735.680333
+        }
+      ],
+      "valid_time": {
+        "n": 5,
+        "mean_ms": 557.3814246,
+        "total_ms": 2786.907123,
+        "p50": 415.18708300000003,
+        "p95": 1129.875083,
+        "p99": 1129.875083
+      },
+      "tokens_per_s": 3394.8111601875758,
+      "timed_targets": 24576,
+      "by_source": {
+        "tinystories": 3.5030434131622314,
+        "wiki": 7.0606465339660645,
+        "books": 6.658763885498047,
+        "edu": 7.115287780761719,
+        "pg19": 6.523295879364014,
+        "openbooks": 6.8834028244018555,
+        "finemath": 6.955634117126465,
+        "openmath": 7.166337966918945,
+        "gsm8k": 6.697572231292725,
+        "arc_easy": 6.661024570465088,
+        "arc_hard": 6.434324264526367,
+        "synlogic": 6.361822605133057,
+        "ruletaker": 5.430887699127197,
+        "proofs": 4.941098213195801
+      },
+      "wall_s": 13.812318917014636,
+      "peak_rss_mib": 303.640625,
+      "rss_samples": 948,
+      "log": "ec3953b600557e499812ed580216df801493072cde3c8a5c68a00d9cd6b774ff",
+      "final": "e19e202f585303601f57623b6f6f98f08d1f97e831f2564bca7c668b188cfa26",
+      "plan": "d3a9fcf865bca4e773a12cbb2e9be360b2943bd6277772c722354a401b76b1fa",
+      "initial": "bf9620522dac9092d5179da4ae68acbcc31c4d5802021a1e24aa5cbd685385e4"
+    },
+    "gpt1-2-mps4-rust": {
+      "train_loss": 6.295090871197837,
+      "final_train_loss": 6.604209899902344,
+      "all_steps": {
+        "n": 56,
+        "mean_ms": 165.28579544642858,
+        "total_ms": 9256.004545,
+        "p50": 120.4435,
+        "p95": 380.206875,
+        "p99": 1484.581584
+      },
+      "timed": {
+        "n": 48,
+        "mean_ms": 136.40154947916668,
+        "total_ms": 6547.274375,
+        "p50": 103.607917,
+        "p95": 278.112458,
+        "p99": 381.4065
+      },
+      "validation": [
+        {
+          "step": 0,
+          "val_loss": 6.473737231322697,
+          "validation_ms": 913.618875
+        },
+        {
+          "step": 14,
+          "val_loss": 6.397271633148193,
+          "validation_ms": 586.089792
+        },
+        {
+          "step": 28,
+          "val_loss": 6.341549243245806,
+          "validation_ms": 233.92112500000002
+        },
+        {
+          "step": 42,
+          "val_loss": 6.317865099225726,
+          "validation_ms": 503.80250000000007
+        },
+        {
+          "step": 56,
+          "val_loss": 6.313799227987017,
+          "validation_ms": 641.6255
+        }
+      ],
+      "valid_time": {
+        "n": 5,
+        "mean_ms": 575.8115584,
+        "total_ms": 2879.057792,
+        "p50": 586.089792,
+        "p95": 913.618875,
+        "p99": 913.618875
+      },
+      "tokens_per_s": 3753.6230486751215,
+      "timed_targets": 24576,
+      "by_source": {
+        "tinystories": 3.5030434131622314,
+        "wiki": 7.060647010803223,
+        "books": 6.658763408660889,
+        "edu": 7.115288257598877,
+        "pg19": 6.523295879364014,
+        "openbooks": 6.8834028244018555,
+        "finemath": 6.955633163452148,
+        "openmath": 7.166338920593262,
+        "gsm8k": 6.697572231292725,
+        "arc_easy": 6.661024570465088,
+        "arc_hard": 6.434324264526367,
+        "synlogic": 6.361822605133057,
+        "ruletaker": 5.430887699127197,
+        "proofs": 4.941098213195801
+      },
+      "wall_s": 14.668141666974407,
+      "peak_rss_mib": 304.125,
+      "rss_samples": 1015,
+      "log": "5df4b61ddf2ba1dff0201df713015e947f15f991193c696b04075361e07e6b53",
+      "final": "367de3af82f22815b7337101e91ebd9f12141e04479922d048ddc067c98f9c17",
+      "plan": "d3a9fcf865bca4e773a12cbb2e9be360b2943bd6277772c722354a401b76b1fa",
+      "initial": "bf9620522dac9092d5179da4ae68acbcc31c4d5802021a1e24aa5cbd685385e4"
+    },
+    "gpt1-0-mps16-rust": {
+      "train_loss": 6.295090854167938,
+      "final_train_loss": 6.604209899902344,
+      "all_steps": {
+        "n": 56,
+        "mean_ms": 131.67704985714286,
+        "total_ms": 7373.914792,
+        "p50": 32.033333999999996,
+        "p95": 338.057292,
+        "p99": 3106.8242499999997
+      },
+      "timed": {
+        "n": 48,
+        "mean_ms": 77.39293664583333,
+        "total_ms": 3714.860959,
+        "p50": 26.883292,
+        "p95": 312.16466599999995,
+        "p99": 409.694958
+      },
+      "validation": [
+        {
+          "step": 0,
+          "val_loss": 6.473737376076834,
+          "validation_ms": 2145.555792
+        },
+        {
+          "step": 14,
+          "val_loss": 6.397271633148193,
+          "validation_ms": 700.364208
+        },
+        {
+          "step": 28,
+          "val_loss": 6.341548919677734,
+          "validation_ms": 53.181167
+        },
+        {
+          "step": 42,
+          "val_loss": 6.317864962986538,
+          "validation_ms": 74.422875
+        },
+        {
+          "step": 56,
+          "val_loss": 6.3137993812561035,
+          "validation_ms": 67.714125
+        }
+      ],
+      "valid_time": {
+        "n": 5,
+        "mean_ms": 608.2476334,
+        "total_ms": 3041.238167,
+        "p50": 74.422875,
+        "p95": 2145.555792,
+        "p99": 2145.555792
+      },
+      "tokens_per_s": 6615.590804404047,
+      "timed_targets": 24576,
+      "by_source": {
+        "tinystories": 3.5030431747436523,
+        "wiki": 7.060647010803223,
+        "books": 6.658763885498047,
+        "edu": 7.115288257598877,
+        "pg19": 6.523295879364014,
+        "openbooks": 6.883402347564697,
+        "finemath": 6.955634117126465,
+        "openmath": 7.166337966918945,
+        "gsm8k": 6.697571754455566,
+        "arc_easy": 6.661025047302246,
+        "arc_hard": 6.434324741363525,
+        "synlogic": 6.361822605133057,
+        "ruletaker": 5.4308881759643555,
+        "proofs": 4.941098213195801
+      },
+      "wall_s": 14.151312207977753,
+      "peak_rss_mib": 301.828125,
+      "rss_samples": 984,
+      "log": "be04462265982a60910c7aea42e221a23cb9145e534b8c6f5671b6094fd03f4c",
+      "final": "2c8358d4dca37da32eeb87e9de4c770c8d38fadfb0eb314e4cfb0a55ab221789",
+      "plan": "d3a9fcf865bca4e773a12cbb2e9be360b2943bd6277772c722354a401b76b1fa",
+      "initial": "bf9620522dac9092d5179da4ae68acbcc31c4d5802021a1e24aa5cbd685385e4"
+    },
+    "gpt1-1-mps16-rust": {
+      "train_loss": 6.295090879712786,
+      "final_train_loss": 6.604209899902344,
+      "all_steps": {
+        "n": 56,
+        "mean_ms": 71.45461305357144,
+        "total_ms": 4001.4583310000003,
+        "p50": 34.364875000000005,
+        "p95": 243.74075000000002,
+        "p99": 688.436625
+      },
+      "timed": {
+        "n": 48,
+        "mean_ms": 59.648618041666666,
+        "total_ms": 2863.133666,
+        "p50": 32.427625,
+        "p95": 191.263666,
+        "p99": 285.03925000000004
+      },
+      "validation": [
+        {
+          "step": 0,
+          "val_loss": 6.473737376076834,
+          "validation_ms": 472.090625
+        },
+        {
+          "step": 14,
+          "val_loss": 6.397271633148193,
+          "validation_ms": 68.210708
+        },
+        {
+          "step": 28,
+          "val_loss": 6.341549055916922,
+          "validation_ms": 132.398041
+        },
+        {
+          "step": 42,
+          "val_loss": 6.317865031106131,
+          "validation_ms": 102.38250000000001
+        },
+        {
+          "step": 56,
+          "val_loss": 6.3137993812561035,
+          "validation_ms": 40.20275
+        }
+      ],
+      "valid_time": {
+        "n": 5,
+        "mean_ms": 163.0569248,
+        "total_ms": 815.284624,
+        "p50": 102.38250000000001,
+        "p95": 472.090625,
+        "p99": 472.090625
+      },
+      "tokens_per_s": 8583.602048288023,
+      "timed_targets": 24576,
+      "by_source": {
+        "tinystories": 3.5030429363250732,
+        "wiki": 7.060647487640381,
+        "books": 6.658763885498047,
+        "edu": 7.115287780761719,
+        "pg19": 6.523295879364014,
+        "openbooks": 6.8834028244018555,
+        "finemath": 6.955634117126465,
+        "openmath": 7.166337966918945,
+        "gsm8k": 6.697572708129883,
+        "arc_easy": 6.661025047302246,
+        "arc_hard": 6.434324741363525,
+        "synlogic": 6.361822605133057,
+        "ruletaker": 5.4308881759643555,
+        "proofs": 4.941098213195801
+      },
+      "wall_s": 7.609420916007366,
+      "peak_rss_mib": 303.5625,
+      "rss_samples": 520,
+      "log": "1df26144fdf7a71cca7cf86f23ed33b5041344d8bc4dc5119b6a2aa71a3e19bf",
+      "final": "503fc3fafa4a33227777f60c75c72855bb10f34334ca7f464b151c82e76b7069",
+      "plan": "d3a9fcf865bca4e773a12cbb2e9be360b2943bd6277772c722354a401b76b1fa",
+      "initial": "bf9620522dac9092d5179da4ae68acbcc31c4d5802021a1e24aa5cbd685385e4"
+    },
+    "gpt1-2-mps16-rust": {
+      "train_loss": 6.295090854167938,
+      "final_train_loss": 6.604209899902344,
+      "all_steps": {
+        "n": 56,
+        "mean_ms": 52.467912160714285,
+        "total_ms": 2938.203081,
+        "p50": 25.014417,
+        "p95": 169.434625,
+        "p99": 957.645625
+      },
+      "timed": {
+        "n": 48,
+        "mean_ms": 37.748350645833334,
+        "total_ms": 1811.920831,
+        "p50": 25.987875,
+        "p95": 94.71175,
+        "p99": 224.52670899999998
+      },
+      "validation": [
+        {
+          "step": 0,
+          "val_loss": 6.473737376076834,
+          "validation_ms": 1890.6901249999999
+        },
+        {
+          "step": 14,
+          "val_loss": 6.397271565028599,
+          "validation_ms": 56.458458
+        },
+        {
+          "step": 28,
+          "val_loss": 6.341549124036517,
+          "validation_ms": 101.155625
+        },
+        {
+          "step": 42,
+          "val_loss": 6.317865031106131,
+          "validation_ms": 99.783834
+        },
+        {
+          "step": 56,
+          "val_loss": 6.313799176897321,
+          "validation_ms": 115.121792
+        }
+      ],
+      "valid_time": {
+        "n": 5,
+        "mean_ms": 452.6419668,
+        "total_ms": 2263.209834,
+        "p50": 101.155625,
+        "p95": 1890.6901249999999,
+        "p99": 1890.6901249999999
+      },
+      "tokens_per_s": 13563.506517244738,
+      "timed_targets": 24576,
+      "by_source": {
+        "tinystories": 3.5030434131622314,
+        "wiki": 7.060647487640381,
+        "books": 6.658763885498047,
+        "edu": 7.115288257598877,
+        "pg19": 6.5232954025268555,
+        "openbooks": 6.883402347564697,
+        "finemath": 6.955634117126465,
+        "openmath": 7.1663384437561035,
+        "gsm8k": 6.697572231292725,
+        "arc_easy": 6.661025047302246,
+        "arc_hard": 6.434324264526367,
+        "synlogic": 6.361823081970215,
+        "ruletaker": 5.4308881759643555,
+        "proofs": 4.941098690032959
+      },
+      "wall_s": 9.209081250010058,
+      "peak_rss_mib": 304.265625,
+      "rss_samples": 634,
+      "log": "15a2cd53f524f23aab7c7796a5b8c2986522eebc04e947cc367a71a8bd7745f7",
+      "final": "18a44561ec01154e7f1e08c45762284631d750253369b268dfd150e1f5bb4a9e",
+      "plan": "d3a9fcf865bca4e773a12cbb2e9be360b2943bd6277772c722354a401b76b1fa",
+      "initial": "bf9620522dac9092d5179da4ae68acbcc31c4d5802021a1e24aa5cbd685385e4"
+    },
+    "gpt2-0-cpu4-python": {
+      "train_loss": 7.28925313268389,
+      "final_train_loss": 7.491949558258057,
+      "all_steps": {
+        "n": 56,
+        "mean_ms": 1808.8207336965881,
+        "total_ms": 101293.96108700894,
+        "p50": 1182.8392919851467,
+        "p95": 5769.044083019253,
+        "p99": 8573.107125004753
+      },
+      "timed": {
+        "n": 48,
+        "mean_ms": 1789.6295981275518,
+        "total_ms": 85902.22071012249,
+        "p50": 967.1909169992432,
+        "p95": 5769.044083019253,
+        "p99": 8573.107125004753
+      },
+      "validation": [
+        {
+          "step": 0,
+          "val_loss": 7.421086992536273,
+          "validation_ms": 2769.69858299708
+        },
+        {
+          "step": 14,
+          "val_loss": 7.3688458033970425,
+          "validation_ms": 5213.680249988101
+        },
+        {
+          "step": 28,
+          "val_loss": 7.319516318184989,
+          "validation_ms": 5289.60812499281
+        },
+        {
+          "step": 42,
+          "val_loss": 7.296334947858538,
+          "validation_ms": 1027.1964170387946
+        },
+        {
+          "step": 56,
+          "val_loss": 7.292097909109933,
+          "validation_ms": 2923.932583013084
+        }
+      ],
+      "valid_time": {
+        "n": 5,
+        "mean_ms": 3444.823191605974,
+        "total_ms": 17224.11595802987,
+        "p50": 2923.932583013084,
+        "p95": 5289.60812499281,
+        "p99": 5289.60812499281
+      },
+      "tokens_per_s": 286.0927202677547,
+      "timed_targets": 24576,
+      "by_source": {
+        "tinystories": 6.308570384979248,
+        "wiki": 7.663218975067139,
+        "books": 7.353694915771484,
+        "edu": 7.689284801483154,
+        "pg19": 7.259479522705078,
+        "openbooks": 7.4037981033325195,
+        "finemath": 7.785989761352539,
+        "openmath": 8.098989486694336,
+        "gsm8k": 7.657072067260742,
+        "arc_easy": 7.252547740936279,
+        "arc_hard": 7.1819376945495605,
+        "synlogic": 7.149177074432373,
+        "ruletaker": 6.6724724769592285,
+        "proofs": 6.6131391525268555
+      },
+      "wall_s": 154.52529712498654,
+      "peak_rss_mib": 428.484375,
+      "rss_samples": 8201,
+      "log": "8d5411c4c1e0fa1627917ec4cf8ef03b76b94f0a74335c80fcdbad6eb3a33a0a",
+      "final": "6049ce0d7cf18292b085f951e70548a66e6a672b0ddbbe7414836a13995adba0",
+      "plan": "d3a9fcf865bca4e773a12cbb2e9be360b2943bd6277772c722354a401b76b1fa",
+      "initial": "a8568f36be02f720d98df09cfc615c4e43ae3501d40cb3469ed389653d5106db"
+    },
+    "gpt2-1-cpu4-python": {
+      "train_loss": 7.28925313268389,
+      "final_train_loss": 7.491949558258057,
+      "all_steps": {
+        "n": 56,
+        "mean_ms": 347.9530036628213,
+        "total_ms": 19485.368205117993,
+        "p50": 315.9967919928022,
+        "p95": 610.8238339656964,
+        "p99": 835.0825000088662
+      },
+      "timed": {
+        "n": 48,
+        "mean_ms": 342.0003714806323,
+        "total_ms": 16416.01783107035,
+        "p50": 282.9988329904154,
+        "p95": 610.8238339656964,
+        "p99": 835.0825000088662
+      },
+      "validation": [
+        {
+          "step": 0,
+          "val_loss": 7.421086992536273,
+          "validation_ms": 904.6607500058599
+        },
+        {
+          "step": 14,
+          "val_loss": 7.3688458033970425,
+          "validation_ms": 1076.71441702405
+        },
+        {
+          "step": 28,
+          "val_loss": 7.319516318184989,
+          "validation_ms": 1070.249332988169
+        },
+        {
+          "step": 42,
+          "val_loss": 7.296334947858538,
+          "validation_ms": 978.5451660281979
+        },
+        {
+          "step": 56,
+          "val_loss": 7.292097909109933,
+          "validation_ms": 505.00387500505894
+        }
+      ],
+      "valid_time": {
+        "n": 5,
+        "mean_ms": 907.0347082102671,
+        "total_ms": 4535.173541051336,
+        "p50": 978.5451660281979,
+        "p95": 1076.71441702405,
+        "p99": 1076.71441702405
+      },
+      "tokens_per_s": 1497.074397268586,
+      "timed_targets": 24576,
+      "by_source": {
+        "tinystories": 6.308570384979248,
+        "wiki": 7.663218975067139,
+        "books": 7.353694915771484,
+        "edu": 7.689284801483154,
+        "pg19": 7.259479522705078,
+        "openbooks": 7.4037981033325195,
+        "finemath": 7.785989761352539,
+        "openmath": 8.098989486694336,
+        "gsm8k": 7.657072067260742,
+        "arc_easy": 7.252547740936279,
+        "arc_hard": 7.1819376945495605,
+        "synlogic": 7.149177074432373,
+        "ruletaker": 6.6724724769592285,
+        "proofs": 6.6131391525268555
+      },
+      "wall_s": 31.9960789589677,
+      "peak_rss_mib": 445.0,
+      "rss_samples": 2353,
+      "log": "dd7da50ed6c100708932453655670173a45f40b17745c6afa36df89a2f59b8e4",
+      "final": "6049ce0d7cf18292b085f951e70548a66e6a672b0ddbbe7414836a13995adba0",
+      "plan": "d3a9fcf865bca4e773a12cbb2e9be360b2943bd6277772c722354a401b76b1fa",
+      "initial": "a8568f36be02f720d98df09cfc615c4e43ae3501d40cb3469ed389653d5106db"
+    },
+    "gpt2-2-cpu4-python": {
+      "train_loss": 7.28925313268389,
+      "final_train_loss": 7.491949558258057,
+      "all_steps": {
+        "n": 56,
+        "mean_ms": 647.5406793625942,
+        "total_ms": 36262.278044305276,
+        "p50": 422.3382080090232,
+        "p95": 2590.7681669923477,
+        "p99": 2651.8214580137283
+      },
+      "timed": {
+        "n": 48,
+        "mean_ms": 545.5386858181251,
+        "total_ms": 26185.85691927001,
+        "p50": 412.48925001127645,
+        "p95": 1357.0370830129832,
+        "p99": 2590.7681669923477
+      },
+      "validation": [
+        {
+          "step": 0,
+          "val_loss": 7.421086992536273,
+          "validation_ms": 1197.9432919761166
+        },
+        {
+          "step": 14,
+          "val_loss": 7.3688458033970425,
+          "validation_ms": 1161.0352089628577
+        },
+        {
+          "step": 28,
+          "val_loss": 7.319516318184989,
+          "validation_ms": 1579.0826660231687
+        },
+        {
+          "step": 42,
+          "val_loss": 7.296334947858538,
+          "validation_ms": 969.1085410304368
+        },
+        {
+          "step": 56,
+          "val_loss": 7.292097909109933,
+          "validation_ms": 829.3405839940533
+        }
+      ],
+      "valid_time": {
+        "n": 5,
+        "mean_ms": 1147.3020583973266,
+        "total_ms": 5736.510291986633,
+        "p50": 1161.0352089628577,
+        "p95": 1579.0826660231687,
+        "p99": 1579.0826660231687
+      },
+      "tokens_per_s": 938.5218927823086,
+      "timed_targets": 24576,
+      "by_source": {
+        "tinystories": 6.308570384979248,
+        "wiki": 7.663218975067139,
+        "books": 7.353694915771484,
+        "edu": 7.689284801483154,
+        "pg19": 7.259479522705078,
+        "openbooks": 7.4037981033325195,
+        "finemath": 7.785989761352539,
+        "openmath": 8.098989486694336,
+        "gsm8k": 7.657072067260742,
+        "arc_easy": 7.252547740936279,
+        "arc_hard": 7.1819376945495605,
+        "synlogic": 7.149177074432373,
+        "ruletaker": 6.6724724769592285,
+        "proofs": 6.6131391525268555
+      },
+      "wall_s": 51.8083267500042,
+      "peak_rss_mib": 446.625,
+      "rss_samples": 3475,
+      "log": "0f40fbdd70838737d4e52ad17098fd7aa95844b5db8c815d1d07a682dac71f06",
+      "final": "6049ce0d7cf18292b085f951e70548a66e6a672b0ddbbe7414836a13995adba0",
+      "plan": "d3a9fcf865bca4e773a12cbb2e9be360b2943bd6277772c722354a401b76b1fa",
+      "initial": "a8568f36be02f720d98df09cfc615c4e43ae3501d40cb3469ed389653d5106db"
+    },
+    "gpt2-0-cpu16-python": {
+      "train_loss": 7.289253192288535,
+      "final_train_loss": 7.491949081420898,
+      "all_steps": {
+        "n": 56,
+        "mean_ms": 2609.374686123504,
+        "total_ms": 146124.98242291622,
+        "p50": 2031.8786249845289,
+        "p95": 6883.1004580133595,
+        "p99": 14344.338166993111
+      },
+      "timed": {
+        "n": 48,
+        "mean_ms": 2830.9294992298724,
+        "total_ms": 135884.61596303387,
+        "p50": 2508.377042016946,
+        "p95": 6883.1004580133595,
+        "p99": 14344.338166993111
+      },
+      "validation": [
+        {
+          "step": 0,
+          "val_loss": 7.421087537493024,
+          "validation_ms": 1987.7852080389857
+        },
+        {
+          "step": 14,
+          "val_loss": 7.3688458033970425,
+          "validation_ms": 1865.6112090102397
+        },
+        {
+          "step": 28,
+          "val_loss": 7.319516863141741,
+          "validation_ms": 8916.78008402232
+        },
+        {
+          "step": 42,
+          "val_loss": 7.29633549281529,
+          "validation_ms": 11932.038665981963
+        },
+        {
+          "step": 56,
+          "val_loss": 7.292098454066685,
+          "validation_ms": 4905.113499960862
+        }
+      ],
+      "valid_time": {
+        "n": 5,
+        "mean_ms": 5921.465733402874,
+        "total_ms": 29607.32866701437,
+        "p50": 4905.113499960862,
+        "p95": 11932.038665981963,
+        "p99": 11932.038665981963
+      },
+      "tokens_per_s": 180.8593255816808,
+      "timed_targets": 24576,
+      "by_source": {
+        "tinystories": 6.308570384979248,
+        "wiki": 7.663219451904297,
+        "books": 7.353694915771484,
+        "edu": 7.689284801483154,
+        "pg19": 7.25947904586792,
+        "openbooks": 7.4037981033325195,
+        "finemath": 7.785989761352539,
+        "openmath": 8.098989486694336,
+        "gsm8k": 7.657071590423584,
+        "arc_easy": 7.252547740936279,
+        "arc_hard": 7.1819376945495605,
+        "synlogic": 7.149177074432373,
+        "ruletaker": 6.6724724769592285,
+        "proofs": 6.613139629364014
+      },
+      "wall_s": 215.73520049999934,
+      "peak_rss_mib": 597.4375,
+      "rss_samples": 11460,
+      "log": "2299bb2d29db11cf915487a3c2cbb04089c29af65c00c6f11916f2656f09d64c",
+      "final": "baa57bd3c29150742754325801999cb466c779c12f1c98ccf4bc33d378a4f89a",
+      "plan": "d3a9fcf865bca4e773a12cbb2e9be360b2943bd6277772c722354a401b76b1fa",
+      "initial": "a8568f36be02f720d98df09cfc615c4e43ae3501d40cb3469ed389653d5106db"
+    },
+    "gpt2-1-cpu16-python": {
+      "train_loss": 7.289253192288535,
+      "final_train_loss": 7.491949081420898,
+      "all_steps": {
+        "n": 56,
+        "mean_ms": 239.3066726622887,
+        "total_ms": 13401.173669088166,
+        "p50": 204.22220800537616,
+        "p95": 456.5821250434965,
+        "p99": 490.63079099869356
+      },
+      "timed": {
+        "n": 48,
+        "mean_ms": 242.7249340847387,
+        "total_ms": 11650.796836067457,
+        "p50": 206.82508300524205,
+        "p95": 456.5821250434965,
+        "p99": 490.63079099869356
+      },
+      "validation": [
+        {
+          "step": 0,
+          "val_loss": 7.421087537493024,
+          "validation_ms": 671.2022499996237
+        },
+        {
+          "step": 14,
+          "val_loss": 7.3688458033970425,
+          "validation_ms": 647.1948340185918
+        },
+        {
+          "step": 28,
+          "val_loss": 7.319516863141741,
+          "validation_ms": 581.4459999674
+        },
+        {
+          "step": 42,
+          "val_loss": 7.29633549281529,
+          "validation_ms": 923.534583998844
+        },
+        {
+          "step": 56,
+          "val_loss": 7.292098454066685,
+          "validation_ms": 1473.2509999885224
+        }
+      ],
+      "valid_time": {
+        "n": 5,
+        "mean_ms": 859.3257335945964,
+        "total_ms": 4296.628667972982,
+        "p50": 671.2022499996237,
+        "p95": 1473.2509999885224,
+        "p99": 1473.2509999885224
+      },
+      "tokens_per_s": 2109.3836194894325,
+      "timed_targets": 24576,
+      "by_source": {
+        "tinystories": 6.308570384979248,
+        "wiki": 7.663219451904297,
+        "books": 7.353694915771484,
+        "edu": 7.689284801483154,
+        "pg19": 7.25947904586792,
+        "openbooks": 7.4037981033325195,
+        "finemath": 7.785989761352539,
+        "openmath": 8.098989486694336,
+        "gsm8k": 7.657071590423584,
+        "arc_easy": 7.252547740936279,
+        "arc_hard": 7.1819376945495605,
+        "synlogic": 7.149177074432373,
+        "ruletaker": 6.6724724769592285,
+        "proofs": 6.613139629364014
+      },
+      "wall_s": 25.72230550000677,
+      "peak_rss_mib": 602.25,
+      "rss_samples": 1939,
+      "log": "bb0660be0b7c94ac6a1175d69418c86ccce5664370e13ff05be6087ce1410115",
+      "final": "baa57bd3c29150742754325801999cb466c779c12f1c98ccf4bc33d378a4f89a",
+      "plan": "d3a9fcf865bca4e773a12cbb2e9be360b2943bd6277772c722354a401b76b1fa",
+      "initial": "a8568f36be02f720d98df09cfc615c4e43ae3501d40cb3469ed389653d5106db"
+    },
+    "gpt2-2-cpu16-python": {
+      "train_loss": 7.289253192288535,
+      "final_train_loss": 7.491949081420898,
+      "all_steps": {
+        "n": 56,
+        "mean_ms": 959.6921964673259,
+        "total_ms": 53742.76300217025,
+        "p50": 655.1717090187594,
+        "p95": 2362.709833018016,
+        "p99": 3675.653916958254
+      },
+      "timed": {
+        "n": 48,
+        "mean_ms": 1036.7209410639286,
+        "total_ms": 49762.60517106857,
+        "p50": 669.3863340187818,
+        "p95": 2362.709833018016,
+        "p99": 3675.653916958254
+      },
+      "validation": [
+        {
+          "step": 0,
+          "val_loss": 7.421087537493024,
+          "validation_ms": 878.4357919939794
+        },
+        {
+          "step": 14,
+          "val_loss": 7.3688458033970425,
+          "validation_ms": 1963.6119999922812
+        },
+        {
+          "step": 28,
+          "val_loss": 7.319516863141741,
+          "validation_ms": 3877.7557089924812
+        },
+        {
+          "step": 42,
+          "val_loss": 7.29633549281529,
+          "validation_ms": 2081.7423340049572
+        },
+        {
+          "step": 56,
+          "val_loss": 7.292098454066685,
+          "validation_ms": 1815.2852920466103
+        }
+      ],
+      "valid_time": {
+        "n": 5,
+        "mean_ms": 2123.366225406062,
+        "total_ms": 10616.83112703031,
+        "p50": 1963.6119999922812,
+        "p95": 3877.7557089924812,
+        "p99": 3877.7557089924812
+      },
+      "tokens_per_s": 493.8648190848379,
+      "timed_targets": 24576,
+      "by_source": {
+        "tinystories": 6.308570384979248,
+        "wiki": 7.663219451904297,
+        "books": 7.353694915771484,
+        "edu": 7.689284801483154,
+        "pg19": 7.25947904586792,
+        "openbooks": 7.4037981033325195,
+        "finemath": 7.785989761352539,
+        "openmath": 8.098989486694336,
+        "gsm8k": 7.657071590423584,
+        "arc_easy": 7.252547740936279,
+        "arc_hard": 7.1819376945495605,
+        "synlogic": 7.149177074432373,
+        "ruletaker": 6.6724724769592285,
+        "proofs": 6.613139629364014
+      },
+      "wall_s": 70.12431429099524,
+      "peak_rss_mib": 598.828125,
+      "rss_samples": 4514,
+      "log": "eb68f7a3ac00652865447922f2a6e62031f58f6593a77c6b14d9095f73922251",
+      "final": "baa57bd3c29150742754325801999cb466c779c12f1c98ccf4bc33d378a4f89a",
+      "plan": "d3a9fcf865bca4e773a12cbb2e9be360b2943bd6277772c722354a401b76b1fa",
+      "initial": "a8568f36be02f720d98df09cfc615c4e43ae3501d40cb3469ed389653d5106db"
+    },
+    "gpt2-0-mps4-python": {
+      "train_loss": 7.2892529879297525,
+      "final_train_loss": 7.491949081420898,
+      "all_steps": {
+        "n": 56,
+        "mean_ms": 967.3792604683383,
+        "total_ms": 54173.238586226944,
+        "p50": 738.8388749677688,
+        "p95": 2673.256166977808,
+        "p99": 5898.6633329768665
+      },
+      "timed": {
+        "n": 48,
+        "mean_ms": 829.2006814820828,
+        "total_ms": 39801.63271113997,
+        "p50": 706.1340420041233,
+        "p95": 2023.864999995567,
+        "p99": 4053.8277910090983
+      },
+      "validation": [
+        {
+          "step": 0,
+          "val_loss": 7.42108644757952,
+          "validation_ms": 7718.038000050001
+        },
+        {
+          "step": 14,
+          "val_loss": 7.3688458033970425,
+          "validation_ms": 4860.568416013848
+        },
+        {
+          "step": 28,
+          "val_loss": 7.319516863141741,
+          "validation_ms": 1822.712374967523
+        },
+        {
+          "step": 42,
+          "val_loss": 7.296334947858538,
+          "validation_ms": 5046.957165992353
+        },
+        {
+          "step": 56,
+          "val_loss": 7.292097909109933,
+          "validation_ms": 1162.9189999657683
+        }
+      ],
+      "valid_time": {
+        "n": 5,
+        "mean_ms": 4122.238991397899,
+        "total_ms": 20611.194956989493,
+        "p50": 4860.568416013848,
+        "p95": 7718.038000050001,
+        "p99": 7718.038000050001
+      },
+      "tokens_per_s": 617.4621071040006,
+      "timed_targets": 24576,
+      "by_source": {
+        "tinystories": 6.308570861816406,
+        "wiki": 7.663218975067139,
+        "books": 7.353693962097168,
+        "edu": 7.689284324645996,
+        "pg19": 7.259479522705078,
+        "openbooks": 7.4037981033325195,
+        "finemath": 7.785989284515381,
+        "openmath": 8.098989486694336,
+        "gsm8k": 7.657071590423584,
+        "arc_easy": 7.252547264099121,
+        "arc_hard": 7.1819376945495605,
+        "synlogic": 7.149177074432373,
+        "ruletaker": 6.6724724769592285,
+        "proofs": 6.613139629364014
+      },
+      "wall_s": 153.034284125024,
+      "peak_rss_mib": 433.015625,
+      "rss_samples": 7522,
+      "log": "a1eb2d11df5247fe6d6c01f0251b22c0bc36eca4758cc4c45135fa26f8bd4b82",
+      "final": "1d331b90d1f7e81471fa5ad497f3a673987f300aa2cc7b76d9ee139a6540fccf",
+      "plan": "d3a9fcf865bca4e773a12cbb2e9be360b2943bd6277772c722354a401b76b1fa",
+      "initial": "a8568f36be02f720d98df09cfc615c4e43ae3501d40cb3469ed389653d5106db"
+    },
+    "gpt2-1-mps4-python": {
+      "train_loss": 7.289252996444702,
+      "final_train_loss": 7.49194860458374,
+      "all_steps": {
+        "n": 56,
+        "mean_ms": 233.86657282182048,
+        "total_ms": 13096.528078021947,
+        "p50": 193.37258295854554,
+        "p95": 502.2907920065336,
+        "p99": 997.4083330016583
+      },
+      "timed": {
+        "n": 48,
+        "mean_ms": 236.28524991727318,
+        "total_ms": 11341.691996029112,
+        "p50": 224.56679202150553,
+        "p95": 451.03670802200213,
+        "p99": 582.6390419970267
+      },
+      "validation": [
+        {
+          "step": 0,
+          "val_loss": 7.42108644757952,
+          "validation_ms": 804.8772499896586
+        },
+        {
+          "step": 14,
+          "val_loss": 7.36884525844029,
+          "validation_ms": 906.9310420309193
+        },
+        {
+          "step": 28,
+          "val_loss": 7.319516863141741,
+          "validation_ms": 909.4545409898274
+        },
+        {
+          "step": 42,
+          "val_loss": 7.296334947858538,
+          "validation_ms": 631.1557079898193
+        },
+        {
+          "step": 56,
+          "val_loss": 7.292097909109933,
+          "validation_ms": 215.94249998452142
+        }
+      ],
+      "valid_time": {
+        "n": 5,
+        "mean_ms": 693.6722081969492,
+        "total_ms": 3468.361040984746,
+        "p50": 804.8772499896586,
+        "p95": 909.4545409898274,
+        "p99": 909.4545409898274
+      },
+      "tokens_per_s": 2166.8724568260545,
+      "timed_targets": 24576,
+      "by_source": {
+        "tinystories": 6.308570861816406,
+        "wiki": 7.663218975067139,
+        "books": 7.353693962097168,
+        "edu": 7.689284324645996,
+        "pg19": 7.259479522705078,
+        "openbooks": 7.4037981033325195,
+        "finemath": 7.785989761352539,
+        "openmath": 8.098989486694336,
+        "gsm8k": 7.657071590423584,
+        "arc_easy": 7.252547264099121,
+        "arc_hard": 7.1819376945495605,
+        "synlogic": 7.149177074432373,
+        "ruletaker": 6.6724724769592285,
+        "proofs": 6.613139629364014
+      },
+      "wall_s": 28.149625707999803,
+      "peak_rss_mib": 475.53125,
+      "rss_samples": 1900,
+      "log": "a0e89f172e52698545465837bd6eb2d68a7376d1b3471a4d2ea1e2ade81e317c",
+      "final": "7a44a72528e7c7f546f73730774ae03572f8a70fcee20f690735285e679a04f4",
+      "plan": "d3a9fcf865bca4e773a12cbb2e9be360b2943bd6277772c722354a401b76b1fa",
+      "initial": "a8568f36be02f720d98df09cfc615c4e43ae3501d40cb3469ed389653d5106db"
+    },
+    "gpt2-2-mps4-python": {
+      "train_loss": 7.289252962384905,
+      "final_train_loss": 7.491949081420898,
+      "all_steps": {
+        "n": 56,
+        "mean_ms": 601.0646190406987,
+        "total_ms": 33659.61866627913,
+        "p50": 443.23783402796835,
+        "p95": 1896.7251250287518,
+        "p99": 2573.7541249836795
+      },
+      "timed": {
+        "n": 48,
+        "mean_ms": 631.2164010244791,
+        "total_ms": 30298.387249174993,
+        "p50": 455.2180420141667,
+        "p95": 1896.7251250287518,
+        "p99": 2573.7541249836795
+      },
+      "validation": [
+        {
+          "step": 0,
+          "val_loss": 7.42108644757952,
+          "validation_ms": 2286.7565840133466
+        },
+        {
+          "step": 14,
+          "val_loss": 7.36884525844029,
+          "validation_ms": 795.0435419916175
+        },
+        {
+          "step": 28,
+          "val_loss": 7.319516863141741,
+          "validation_ms": 912.34004200669
+        },
+        {
+          "step": 42,
+          "val_loss": 7.296334947858538,
+          "validation_ms": 1027.1112080081366
+        },
+        {
+          "step": 56,
+          "val_loss": 7.292097909109933,
+          "validation_ms": 993.6778340488672
+        }
+      ],
+      "valid_time": {
+        "n": 5,
+        "mean_ms": 1202.9858420137316,
+        "total_ms": 6014.929210068658,
+        "p50": 993.6778340488672,
+        "p95": 2286.7565840133466,
+        "p99": 2286.7565840133466
+      },
+      "tokens_per_s": 811.1322823187294,
+      "timed_targets": 24576,
+      "by_source": {
+        "tinystories": 6.308570861816406,
+        "wiki": 7.663218975067139,
+        "books": 7.353693962097168,
+        "edu": 7.689284324645996,
+        "pg19": 7.259479522705078,
+        "openbooks": 7.4037981033325195,
+        "finemath": 7.785989284515381,
+        "openmath": 8.098989486694336,
+        "gsm8k": 7.657071590423584,
+        "arc_easy": 7.252547740936279,
+        "arc_hard": 7.1819376945495605,
+        "synlogic": 7.149177074432373,
+        "ruletaker": 6.6724724769592285,
+        "proofs": 6.613139629364014
+      },
+      "wall_s": 66.9883020419511,
+      "peak_rss_mib": 438.34375,
+      "rss_samples": 4330,
+      "log": "7822e93f89791e4a0943ea986075e6492e48481c90a3f758843bb454c93a2bdb",
+      "final": "89d7b349fdbd70eb44a409816198388d4c0847b3b368db90589c3a943c01746b",
+      "plan": "d3a9fcf865bca4e773a12cbb2e9be360b2943bd6277772c722354a401b76b1fa",
+      "initial": "a8568f36be02f720d98df09cfc615c4e43ae3501d40cb3469ed389653d5106db"
+    },
+    "gpt2-0-mps16-python": {
+      "train_loss": 7.289252996444702,
+      "final_train_loss": 7.491949081420898,
+      "all_steps": {
+        "n": 56,
+        "mean_ms": 272.7891324466327,
+        "total_ms": 15276.191417011432,
+        "p50": 153.99175003403798,
+        "p95": 536.7672920110635,
+        "p99": 4412.801915954333
+      },
+      "timed": {
+        "n": 48,
+        "mean_ms": 194.5626580006016,
+        "total_ms": 9339.007584028877,
+        "p50": 82.67370902467519,
+        "p95": 515.0314999627881,
+        "p99": 636.1099999630824
+      },
+      "validation": [
+        {
+          "step": 0,
+          "val_loss": 7.42108644757952,
+          "validation_ms": 4470.223665994126
+        },
+        {
+          "step": 14,
+          "val_loss": 7.3688458033970425,
+          "validation_ms": 176.10987497027963
+        },
+        {
+          "step": 28,
+          "val_loss": 7.319516863141741,
+          "validation_ms": 270.39962500566617
+        },
+        {
+          "step": 42,
+          "val_loss": 7.29633549281529,
+          "validation_ms": 546.6858750442043
+        },
+        {
+          "step": 56,
+          "val_loss": 7.292097909109933,
+          "validation_ms": 378.9666249649599
+        }
+      ],
+      "valid_time": {
+        "n": 5,
+        "mean_ms": 1168.4771331958473,
+        "total_ms": 5842.385665979236,
+        "p50": 378.9666249649599,
+        "p95": 4470.223665994126,
+        "p99": 4470.223665994126
+      },
+      "tokens_per_s": 2631.5429962846047,
+      "timed_targets": 24576,
+      "by_source": {
+        "tinystories": 6.308570861816406,
+        "wiki": 7.663219928741455,
+        "books": 7.353693962097168,
+        "edu": 7.689284324645996,
+        "pg19": 7.259479522705078,
+        "openbooks": 7.4037981033325195,
+        "finemath": 7.785989284515381,
+        "openmath": 8.098989486694336,
+        "gsm8k": 7.657071590423584,
+        "arc_easy": 7.252547740936279,
+        "arc_hard": 7.1819376945495605,
+        "synlogic": 7.149177074432373,
+        "ruletaker": 6.6724724769592285,
+        "proofs": 6.613139629364014
+      },
+      "wall_s": 84.62538199999835,
+      "peak_rss_mib": 437.203125,
+      "rss_samples": 5171,
+      "log": "a9ba2c402dc30646eb835aa3fc4dae2c5ff8ce7d720276bbb50d3ef53fa6c4f6",
+      "final": "f74e6cecc3c4295f4e9fc30a55e424b347032fd39472f92965dbbf5364b1332d",
+      "plan": "d3a9fcf865bca4e773a12cbb2e9be360b2943bd6277772c722354a401b76b1fa",
+      "initial": "a8568f36be02f720d98df09cfc615c4e43ae3501d40cb3469ed389653d5106db"
+    },
+    "gpt2-1-mps16-python": {
+      "train_loss": 7.2892530134746005,
+      "final_train_loss": 7.491949081420898,
+      "all_steps": {
+        "n": 56,
+        "mean_ms": 80.67187200296237,
+        "total_ms": 4517.624832165893,
+        "p50": 40.905333997216076,
+        "p95": 216.64345898898318,
+        "p99": 609.8331669927575
+      },
+      "timed": {
+        "n": 48,
+        "mean_ms": 73.7317152537192,
+        "total_ms": 3539.122332178522,
+        "p50": 37.47866698540747,
+        "p95": 208.4358329884708,
+        "p99": 311.4917079801671
+      },
+      "validation": [
+        {
+          "step": 0,
+          "val_loss": 7.42108644757952,
+          "validation_ms": 828.5268750041723
+        },
+        {
+          "step": 14,
+          "val_loss": 7.3688458033970425,
+          "validation_ms": 112.78729198966175
+        },
+        {
+          "step": 28,
+          "val_loss": 7.319516863141741,
+          "validation_ms": 52.25037503987551
+        },
+        {
+          "step": 42,
+          "val_loss": 7.29633549281529,
+          "validation_ms": 58.10391699196771
+        },
+        {
+          "step": 56,
+          "val_loss": 7.292097909109933,
+          "validation_ms": 62.51579202944413
+        }
+      ],
+      "valid_time": {
+        "n": 5,
+        "mean_ms": 222.83685021102428,
+        "total_ms": 1114.1842510551214,
+        "p50": 62.51579202944413,
+        "p95": 828.5268750041723,
+        "p99": 828.5268750041723
+      },
+      "tokens_per_s": 6944.094522121855,
+      "timed_targets": 24576,
+      "by_source": {
+        "tinystories": 6.308570861816406,
+        "wiki": 7.663218975067139,
+        "books": 7.353693962097168,
+        "edu": 7.689284324645996,
+        "pg19": 7.259479522705078,
+        "openbooks": 7.4037981033325195,
+        "finemath": 7.785989284515381,
+        "openmath": 8.098989486694336,
+        "gsm8k": 7.657071590423584,
+        "arc_easy": 7.252547264099121,
+        "arc_hard": 7.1819376945495605,
+        "synlogic": 7.149177074432373,
+        "ruletaker": 6.6724724769592285,
+        "proofs": 6.613139629364014
+      },
+      "wall_s": 16.194520250021014,
+      "peak_rss_mib": 471.265625,
+      "rss_samples": 1146,
+      "log": "f8cebded1ffcf69808014b53eedb79097ebad74902adad7ba35477ef3e0aa5a4",
+      "final": "be10fa9f16799ae6a3664ef7ac5ff04a2d233600a5061691c729d52774d9e13d",
+      "plan": "d3a9fcf865bca4e773a12cbb2e9be360b2943bd6277772c722354a401b76b1fa",
+      "initial": "a8568f36be02f720d98df09cfc615c4e43ae3501d40cb3469ed389653d5106db"
+    },
+    "gpt2-2-mps16-python": {
+      "train_loss": 7.289252996444702,
+      "final_train_loss": 7.491949081420898,
+      "all_steps": {
+        "n": 56,
+        "mean_ms": 74.08642330015677,
+        "total_ms": 4148.839704808779,
+        "p50": 38.068082998506725,
+        "p95": 168.65866701118648,
+        "p99": 1017.7707909606397
+      },
+      "timed": {
+        "n": 48,
+        "mean_ms": 57.98204591458974,
+        "total_ms": 2783.1382039003074,
+        "p50": 34.993500041309744,
+        "p95": 145.3951250296086,
+        "p99": 225.11608299100772
+      },
+      "validation": [
+        {
+          "step": 0,
+          "val_loss": 7.42108644757952,
+          "validation_ms": 1768.7296670046635
+        },
+        {
+          "step": 14,
+          "val_loss": 7.3688458033970425,
+          "validation_ms": 47.32245800551027
+        },
+        {
+          "step": 28,
+          "val_loss": 7.319516863141741,
+          "validation_ms": 262.4957920052111
+        },
+        {
+          "step": 42,
+          "val_loss": 7.29633549281529,
+          "validation_ms": 185.53708301624283
+        },
+        {
+          "step": 56,
+          "val_loss": 7.292097909109933,
+          "validation_ms": 75.52266697166488
+        }
+      ],
+      "valid_time": {
+        "n": 5,
+        "mean_ms": 467.9215334006585,
+        "total_ms": 2339.6076670032926,
+        "p50": 185.53708301624283,
+        "p95": 1768.7296670046635,
+        "p99": 1768.7296670046635
+      },
+      "tokens_per_s": 8830.319660575618,
+      "timed_targets": 24576,
+      "by_source": {
+        "tinystories": 6.308570861816406,
+        "wiki": 7.663218975067139,
+        "books": 7.353693962097168,
+        "edu": 7.689284324645996,
+        "pg19": 7.259479522705078,
+        "openbooks": 7.4037981033325195,
+        "finemath": 7.785989284515381,
+        "openmath": 8.098989486694336,
+        "gsm8k": 7.657071590423584,
+        "arc_easy": 7.252547264099121,
+        "arc_hard": 7.1819376945495605,
+        "synlogic": 7.149177074432373,
+        "ruletaker": 6.6724724769592285,
+        "proofs": 6.613139629364014
+      },
+      "wall_s": 32.13337495899759,
+      "peak_rss_mib": 454.1875,
+      "rss_samples": 2369,
+      "log": "1c2c9175cf56bd769be540fa8c83b2964fee63c7d3d961398d316ab2fdefd180",
+      "final": "da578b3d0d619474186b24a478fbda59f5f72c098c38c4167e666dfcb44af81d",
+      "plan": "d3a9fcf865bca4e773a12cbb2e9be360b2943bd6277772c722354a401b76b1fa",
+      "initial": "a8568f36be02f720d98df09cfc615c4e43ae3501d40cb3469ed389653d5106db"
+    },
+    "gpt2-0-cpu4-rust": {
+      "train_loss": 7.289253192288535,
+      "final_train_loss": 7.491949558258057,
+      "all_steps": {
+        "n": 56,
+        "mean_ms": 1534.8511130535715,
+        "total_ms": 85951.662331,
+        "p50": 898.915333,
+        "p95": 5223.693584000001,
+        "p99": 8027.7625419999995
+      },
+      "timed": {
+        "n": 48,
+        "mean_ms": 1489.7827829583334,
+        "total_ms": 71509.573582,
+        "p50": 898.915333,
+        "p95": 5223.693584000001,
+        "p99": 8027.7625419999995
+      },
+      "validation": [
+        {
+          "step": 0,
+          "val_loss": 7.421086822237287,
+          "validation_ms": 5730.934167
+        },
+        {
+          "step": 14,
+          "val_loss": 7.368845684187753,
+          "validation_ms": 2765.28975
+        },
+        {
+          "step": 28,
+          "val_loss": 7.319516726902553,
+          "validation_ms": 9016.365875
+        },
+        {
+          "step": 42,
+          "val_loss": 7.296335169247219,
+          "validation_ms": 825.7385
+        },
+        {
+          "step": 56,
+          "val_loss": 7.292098028319223,
+          "validation_ms": 1250.2043330000001
+        }
+      ],
+      "valid_time": {
+        "n": 5,
+        "mean_ms": 3917.706525,
+        "total_ms": 19588.532625,
+        "p50": 2765.28975,
+        "p95": 9016.365875,
+        "p99": 9016.365875
+      },
+      "tokens_per_s": 343.6742630246384,
+      "timed_targets": 24576,
+      "by_source": {
+        "tinystories": 6.308570384979248,
+        "wiki": 7.663218975067139,
+        "books": 7.353694915771484,
+        "edu": 7.689284801483154,
+        "pg19": 7.259479999542236,
+        "openbooks": 7.4037981033325195,
+        "finemath": 7.785989761352539,
+        "openmath": 8.098989486694336,
+        "gsm8k": 7.657071590423584,
+        "arc_easy": 7.252547740936279,
+        "arc_hard": 7.181938171386719,
+        "synlogic": 7.149177074432373,
+        "ruletaker": 6.6724724769592285,
+        "proofs": 6.6131391525268555
+      },
+      "wall_s": 113.39634204201866,
+      "peak_rss_mib": 230.015625,
+      "rss_samples": 6256,
+      "log": "0f7e0c4dac6ef334fe021b27ea0653526b97a69407a343e33694a1b79effed00",
+      "final": "614c9a758f0abf21bf3dcf2455227dd30e43f9613bfe1242047f1b22e93576a7",
+      "plan": "d3a9fcf865bca4e773a12cbb2e9be360b2943bd6277772c722354a401b76b1fa",
+      "initial": "a8568f36be02f720d98df09cfc615c4e43ae3501d40cb3469ed389653d5106db"
+    },
+    "gpt2-1-cpu4-rust": {
+      "train_loss": 7.289253192288535,
+      "final_train_loss": 7.491949558258057,
+      "all_steps": {
+        "n": 56,
+        "mean_ms": 378.4591710357143,
+        "total_ms": 21193.713578,
+        "p50": 344.889208,
+        "p95": 729.13175,
+        "p99": 1022.68825
+      },
+      "timed": {
+        "n": 48,
+        "mean_ms": 386.0961839375,
+        "total_ms": 18532.616829,
+        "p50": 346.5165,
+        "p95": 729.13175,
+        "p99": 1022.68825
+      },
+      "validation": [
+        {
+          "step": 0,
+          "val_loss": 7.421086822237287,
+          "validation_ms": 1480.720209
+        },
+        {
+          "step": 14,
+          "val_loss": 7.368845684187753,
+          "validation_ms": 610.901334
+        },
+        {
+          "step": 28,
+          "val_loss": 7.319516726902553,
+          "validation_ms": 736.5812090000001
+        },
+        {
+          "step": 42,
+          "val_loss": 7.296335169247219,
+          "validation_ms": 874.376042
+        },
+        {
+          "step": 56,
+          "val_loss": 7.292098028319223,
+          "validation_ms": 1524.5924579999999
+        }
+      ],
+      "valid_time": {
+        "n": 5,
+        "mean_ms": 1045.4342504,
+        "total_ms": 5227.171252,
+        "p50": 874.376042,
+        "p95": 1524.5924579999999,
+        "p99": 1524.5924579999999
+      },
+      "tokens_per_s": 1326.0944326838542,
+      "timed_targets": 24576,
+      "by_source": {
+        "tinystories": 6.308570384979248,
+        "wiki": 7.663218975067139,
+        "books": 7.353694915771484,
+        "edu": 7.689284801483154,
+        "pg19": 7.259479999542236,
+        "openbooks": 7.4037981033325195,
+        "finemath": 7.785989761352539,
+        "openmath": 8.098989486694336,
+        "gsm8k": 7.657071590423584,
+        "arc_easy": 7.252547740936279,
+        "arc_hard": 7.181938171386719,
+        "synlogic": 7.149177074432373,
+        "ruletaker": 6.6724724769592285,
+        "proofs": 6.6131391525268555
+      },
+      "wall_s": 27.819376833038405,
+      "peak_rss_mib": 221.515625,
+      "rss_samples": 2010,
+      "log": "efb443c957b24dc45f3ae08acde24bdf4aa04d9f1be4c80f39f3354ad617296b",
+      "final": "614c9a758f0abf21bf3dcf2455227dd30e43f9613bfe1242047f1b22e93576a7",
+      "plan": "d3a9fcf865bca4e773a12cbb2e9be360b2943bd6277772c722354a401b76b1fa",
+      "initial": "a8568f36be02f720d98df09cfc615c4e43ae3501d40cb3469ed389653d5106db"
+    },
+    "gpt2-2-cpu4-rust": {
+      "train_loss": 7.289253192288535,
+      "final_train_loss": 7.491949558258057,
+      "all_steps": {
+        "n": 56,
+        "mean_ms": 848.1083326964285,
+        "total_ms": 47494.066631,
+        "p50": 657.91075,
+        "p95": 1765.6371669999999,
+        "p99": 3385.797584
+      },
+      "timed": {
+        "n": 48,
+        "mean_ms": 901.77576575,
+        "total_ms": 43285.236756,
+        "p50": 686.0601670000001,
+        "p95": 1765.6371669999999,
+        "p99": 3385.797584
+      },
+      "validation": [
+        {
+          "step": 0,
+          "val_loss": 7.421086822237287,
+          "validation_ms": 1141.30825
+        },
+        {
+          "step": 14,
+          "val_loss": 7.368845684187753,
+          "validation_ms": 3553.793625
+        },
+        {
+          "step": 28,
+          "val_loss": 7.319516726902553,
+          "validation_ms": 815.187459
+        },
+        {
+          "step": 42,
+          "val_loss": 7.296335169247219,
+          "validation_ms": 725.716292
+        },
+        {
+          "step": 56,
+          "val_loss": 7.292098028319223,
+          "validation_ms": 1601.492125
+        }
+      ],
+      "valid_time": {
+        "n": 5,
+        "mean_ms": 1567.4995502,
+        "total_ms": 7837.497751,
+        "p50": 1141.30825,
+        "p95": 3553.793625,
+        "p99": 3553.793625
+      },
+      "tokens_per_s": 567.7686398837449,
+      "timed_targets": 24576,
+      "by_source": {
+        "tinystories": 6.308570384979248,
+        "wiki": 7.663218975067139,
+        "books": 7.353694915771484,
+        "edu": 7.689284801483154,
+        "pg19": 7.259479999542236,
+        "openbooks": 7.4037981033325195,
+        "finemath": 7.785989761352539,
+        "openmath": 8.098989486694336,
+        "gsm8k": 7.657071590423584,
+        "arc_easy": 7.252547740936279,
+        "arc_hard": 7.181938171386719,
+        "synlogic": 7.149177074432373,
+        "ruletaker": 6.6724724769592285,
+        "proofs": 6.6131391525268555
+      },
+      "wall_s": 56.50824429205386,
+      "peak_rss_mib": 217.03125,
+      "rss_samples": 4210,
+      "log": "0685d02965e5daa1134ab66c0733576ee3881755ce745e7cfb5d32cb079a6f72",
+      "final": "614c9a758f0abf21bf3dcf2455227dd30e43f9613bfe1242047f1b22e93576a7",
+      "plan": "d3a9fcf865bca4e773a12cbb2e9be360b2943bd6277772c722354a401b76b1fa",
+      "initial": "a8568f36be02f720d98df09cfc615c4e43ae3501d40cb3469ed389653d5106db"
+    },
+    "gpt2-0-cpu16-rust": {
+      "train_loss": 7.2892531752586365,
+      "final_train_loss": 7.491949081420898,
+      "all_steps": {
+        "n": 56,
+        "mean_ms": 1223.6896085714286,
+        "total_ms": 68526.61808,
+        "p50": 1223.282875,
+        "p95": 1962.9414160000001,
+        "p99": 3890.995583
+      },
+      "timed": {
+        "n": 48,
+        "mean_ms": 1164.4640225416667,
+        "total_ms": 55894.273082,
+        "p50": 1191.417791,
+        "p95": 1834.114792,
+        "p99": 2773.1705829999996
+      },
+      "validation": [
+        {
+          "step": 0,
+          "val_loss": 7.421086720057896,
+          "validation_ms": 9612.501416000001
+        },
+        {
+          "step": 14,
+          "val_loss": 7.3688458033970425,
+          "validation_ms": 7288.611375
+        },
+        {
+          "step": 28,
+          "val_loss": 7.319516795022147,
+          "validation_ms": 1317.483584
+        },
+        {
+          "step": 42,
+          "val_loss": 7.296334947858538,
+          "validation_ms": 5552.972167
+        },
+        {
+          "step": 56,
+          "val_loss": 7.292097909109933,
+          "validation_ms": 2912.3877079999997
+        }
+      ],
+      "valid_time": {
+        "n": 5,
+        "mean_ms": 5336.79125,
+        "total_ms": 26683.956250000003,
+        "p50": 5552.972167,
+        "p95": 9612.501416000001,
+        "p99": 9612.501416000001
+      },
+      "tokens_per_s": 439.68726391603025,
+      "timed_targets": 24576,
+      "by_source": {
+        "tinystories": 6.308570384979248,
+        "wiki": 7.663218975067139,
+        "books": 7.353694915771484,
+        "edu": 7.689283847808838,
+        "pg19": 7.259479522705078,
+        "openbooks": 7.4037981033325195,
+        "finemath": 7.785989761352539,
+        "openmath": 8.098989486694336,
+        "gsm8k": 7.6570725440979,
+        "arc_easy": 7.252547740936279,
+        "arc_hard": 7.181938648223877,
+        "synlogic": 7.149177074432373,
+        "ruletaker": 6.672472953796387,
+        "proofs": 6.6131391525268555
+      },
+      "wall_s": 99.09440408402588,
+      "peak_rss_mib": 414.953125,
+      "rss_samples": 6576,
+      "log": "5d1422964f8f59627f6369028df46c4a3c2df8b8a11551a4ffff8eb0dd31292b",
+      "final": "4b6a487d8f38f896e82dfd1c6d2c14260088ab0d0cb24ce941c64a2fb1cbfe2a",
+      "plan": "d3a9fcf865bca4e773a12cbb2e9be360b2943bd6277772c722354a401b76b1fa",
+      "initial": "a8568f36be02f720d98df09cfc615c4e43ae3501d40cb3469ed389653d5106db"
+    },
+    "gpt2-1-cpu16-rust": {
+      "train_loss": 7.2892531752586365,
+      "final_train_loss": 7.491949081420898,
+      "all_steps": {
+        "n": 56,
+        "mean_ms": 254.98810044642858,
+        "total_ms": 14279.333625,
+        "p50": 198.803166,
+        "p95": 662.695541,
+        "p99": 743.187792
+      },
+      "timed": {
+        "n": 48,
+        "mean_ms": 206.7519774375,
+        "total_ms": 9924.094917,
+        "p50": 156.97312499999998,
+        "p95": 372.22791700000005,
+        "p99": 572.109875
+      },
+      "validation": [
+        {
+          "step": 0,
+          "val_loss": 7.421086720057896,
+          "validation_ms": 1767.394792
+        },
+        {
+          "step": 14,
+          "val_loss": 7.3688458033970425,
+          "validation_ms": 650.2754170000001
+        },
+        {
+          "step": 28,
+          "val_loss": 7.319516795022147,
+          "validation_ms": 429.04150000000004
+        },
+        {
+          "step": 42,
+          "val_loss": 7.296334947858538,
+          "validation_ms": 358.91450000000003
+        },
+        {
+          "step": 56,
+          "val_loss": 7.292097909109933,
+          "validation_ms": 404.45124999999996
+        }
+      ],
+      "valid_time": {
+        "n": 5,
+        "mean_ms": 722.0154918000001,
+        "total_ms": 3610.077459,
+        "p50": 429.04150000000004,
+        "p95": 1767.394792,
+        "p99": 1767.394792
+      },
+      "tokens_per_s": 2476.3971128391013,
+      "timed_targets": 24576,
+      "by_source": {
+        "tinystories": 6.308570384979248,
+        "wiki": 7.663218975067139,
+        "books": 7.353694915771484,
+        "edu": 7.689283847808838,
+        "pg19": 7.259479522705078,
+        "openbooks": 7.4037981033325195,
+        "finemath": 7.785989761352539,
+        "openmath": 8.098989486694336,
+        "gsm8k": 7.6570725440979,
+        "arc_easy": 7.252547740936279,
+        "arc_hard": 7.181938648223877,
+        "synlogic": 7.149177074432373,
+        "ruletaker": 6.672472953796387,
+        "proofs": 6.6131391525268555
+      },
+      "wall_s": 19.2379702909966,
+      "peak_rss_mib": 418.296875,
+      "rss_samples": 1442,
+      "log": "4bf39a60f4c154613a78055ad0aec585e59794114500ff25f85c7aeb4d64e82c",
+      "final": "4b6a487d8f38f896e82dfd1c6d2c14260088ab0d0cb24ce941c64a2fb1cbfe2a",
+      "plan": "d3a9fcf865bca4e773a12cbb2e9be360b2943bd6277772c722354a401b76b1fa",
+      "initial": "a8568f36be02f720d98df09cfc615c4e43ae3501d40cb3469ed389653d5106db"
+    },
+    "gpt2-2-cpu16-rust": {
+      "train_loss": 7.2892531752586365,
+      "final_train_loss": 7.491949081420898,
+      "all_steps": {
+        "n": 56,
+        "mean_ms": 1022.9386487678571,
+        "total_ms": 57284.564331,
+        "p50": 901.8854160000001,
+        "p95": 2193.156208,
+        "p99": 2616.430167
+      },
+      "timed": {
+        "n": 48,
+        "mean_ms": 1112.6822013541666,
+        "total_ms": 53408.745665,
+        "p50": 1051.797041,
+        "p95": 2193.156208,
+        "p99": 2616.430167
+      },
+      "validation": [
+        {
+          "step": 0,
+          "val_loss": 7.421086720057896,
+          "validation_ms": 1841.461333
+        },
+        {
+          "step": 14,
+          "val_loss": 7.3688458033970425,
+          "validation_ms": 1403.634459
+        },
+        {
+          "step": 28,
+          "val_loss": 7.319516795022147,
+          "validation_ms": 2742.4487910000003
+        },
+        {
+          "step": 42,
+          "val_loss": 7.296334947858538,
+          "validation_ms": 2335.832958
+        },
+        {
+          "step": 56,
+          "val_loss": 7.292097909109933,
+          "validation_ms": 3324.1115
+        }
+      ],
+      "valid_time": {
+        "n": 5,
+        "mean_ms": 2329.4978082000002,
+        "total_ms": 11647.489041,
+        "p50": 2335.832958,
+        "p95": 3324.1115,
+        "p99": 3324.1115
+      },
+      "tokens_per_s": 460.14935745074473,
+      "timed_targets": 24576,
+      "by_source": {
+        "tinystories": 6.308570384979248,
+        "wiki": 7.663218975067139,
+        "books": 7.353694915771484,
+        "edu": 7.689283847808838,
+        "pg19": 7.259479522705078,
+        "openbooks": 7.4037981033325195,
+        "finemath": 7.785989761352539,
+        "openmath": 8.098989486694336,
+        "gsm8k": 7.6570725440979,
+        "arc_easy": 7.252547740936279,
+        "arc_hard": 7.181938648223877,
+        "synlogic": 7.149177074432373,
+        "ruletaker": 6.672472953796387,
+        "proofs": 6.6131391525268555
+      },
+      "wall_s": 70.45366633404046,
+      "peak_rss_mib": 408.859375,
+      "rss_samples": 5019,
+      "log": "bf417cb922f2c0191739be72d4ff12983b4f0c5ea5bf003934abad5bea2fef18",
+      "final": "4b6a487d8f38f896e82dfd1c6d2c14260088ab0d0cb24ce941c64a2fb1cbfe2a",
+      "plan": "d3a9fcf865bca4e773a12cbb2e9be360b2943bd6277772c722354a401b76b1fa",
+      "initial": "a8568f36be02f720d98df09cfc615c4e43ae3501d40cb3469ed389653d5106db"
+    },
+    "gpt2-0-mps4-rust": {
+      "train_loss": 7.2892529879297525,
+      "final_train_loss": 7.491949081420898,
+      "all_steps": {
+        "n": 56,
+        "mean_ms": 1109.4424613035715,
+        "total_ms": 62128.77783300001,
+        "p50": 443.359083,
+        "p95": 838.923875,
+        "p99": 37117.797000000006
+      },
+      "timed": {
+        "n": 48,
+        "mean_ms": 458.34727779166667,
+        "total_ms": 22000.669334000002,
+        "p50": 443.359083,
+        "p95": 836.7459160000001,
+        "p99": 917.238291
+      },
+      "validation": [
+        {
+          "step": 0,
+          "val_loss": 7.421086583818708,
+          "validation_ms": 2912.002042
+        },
+        {
+          "step": 14,
+          "val_loss": 7.368845547948565,
+          "validation_ms": 1809.234958
+        },
+        {
+          "step": 28,
+          "val_loss": 7.319516573633466,
+          "validation_ms": 1269.538375
+        },
+        {
+          "step": 42,
+          "val_loss": 7.296334964888437,
+          "validation_ms": 1598.228334
+        },
+        {
+          "step": 56,
+          "val_loss": 7.292097772870745,
+          "validation_ms": 752.669791
+        }
+      ],
+      "valid_time": {
+        "n": 5,
+        "mean_ms": 1668.3347,
+        "total_ms": 8341.6735,
+        "p50": 1598.228334,
+        "p95": 2912.002042,
+        "p99": 2912.002042
+      },
+      "tokens_per_s": 1117.056923446418,
+      "timed_targets": 24576,
+      "by_source": {
+        "tinystories": 6.308570861816406,
+        "wiki": 7.663218975067139,
+        "books": 7.353693962097168,
+        "edu": 7.689284324645996,
+        "pg19": 7.259479522705078,
+        "openbooks": 7.4037981033325195,
+        "finemath": 7.785989284515381,
+        "openmath": 8.098989486694336,
+        "gsm8k": 7.657071590423584,
+        "arc_easy": 7.252547264099121,
+        "arc_hard": 7.1819376945495605,
+        "synlogic": 7.149177074432373,
+        "ruletaker": 6.6724724769592285,
+        "proofs": 6.613139629364014
+      },
+      "wall_s": 77.26767362502869,
+      "peak_rss_mib": 289.46875,
+      "rss_samples": 4486,
+      "log": "16de5bbec6903dbba9520b7c875671ff3a2fb7ca94428a0e95351b6780e24272",
+      "final": "ed63989f5cd67c24e8cacd959fe6f624f395a5bd80f00c10d8a5b590345a7621",
+      "plan": "d3a9fcf865bca4e773a12cbb2e9be360b2943bd6277772c722354a401b76b1fa",
+      "initial": "a8568f36be02f720d98df09cfc615c4e43ae3501d40cb3469ed389653d5106db"
+    },
+    "gpt2-1-mps4-rust": {
+      "train_loss": 7.28925302198955,
+      "final_train_loss": 7.491949081420898,
+      "all_steps": {
+        "n": 56,
+        "mean_ms": 148.4244837142857,
+        "total_ms": 8311.771088,
+        "p50": 102.553583,
+        "p95": 281.24241700000005,
+        "p99": 1712.0197500000002
+      },
+      "timed": {
+        "n": 48,
+        "mean_ms": 117.79234210416666,
+        "total_ms": 5654.032421,
+        "p50": 99.58679099999999,
+        "p95": 233.400875,
+        "p99": 322.31375
+      },
+      "validation": [
+        {
+          "step": 0,
+          "val_loss": 7.421086583818708,
+          "validation_ms": 810.087958
+        },
+        {
+          "step": 14,
+          "val_loss": 7.368845530918667,
+          "validation_ms": 800.938667
+        },
+        {
+          "step": 28,
+          "val_loss": 7.319516590663365,
+          "validation_ms": 466.65779200000003
+        },
+        {
+          "step": 42,
+          "val_loss": 7.296334947858538,
+          "validation_ms": 239.925791
+        },
+        {
+          "step": 56,
+          "val_loss": 7.292097806930542,
+          "validation_ms": 355.671583
+        }
+      ],
+      "valid_time": {
+        "n": 5,
+        "mean_ms": 534.6563582,
+        "total_ms": 2673.281791,
+        "p50": 466.65779200000003,
+        "p95": 810.087958,
+        "p99": 810.087958
+      },
+      "tokens_per_s": 4346.632309486009,
+      "timed_targets": 24576,
+      "by_source": {
+        "tinystories": 6.3085713386535645,
+        "wiki": 7.663219928741455,
+        "books": 7.353693962097168,
+        "edu": 7.689284324645996,
+        "pg19": 7.259479522705078,
+        "openbooks": 7.4037981033325195,
+        "finemath": 7.785989284515381,
+        "openmath": 8.098989486694336,
+        "gsm8k": 7.657071590423584,
+        "arc_easy": 7.2525482177734375,
+        "arc_hard": 7.1819376945495605,
+        "synlogic": 7.149177074432373,
+        "ruletaker": 6.6724724769592285,
+        "proofs": 6.613139629364014
+      },
+      "wall_s": 12.174402375007048,
+      "peak_rss_mib": 305.421875,
+      "rss_samples": 912,
+      "log": "59bdf072f03a9e67732600f461d00eb72296bdbe1c4ffc728b836b31a91f88fd",
+      "final": "a95801dfa2e9b9176a4bbcb48e08b60aab7eac90d90dba8e7cbe561f71b3ae3d",
+      "plan": "d3a9fcf865bca4e773a12cbb2e9be360b2943bd6277772c722354a401b76b1fa",
+      "initial": "a8568f36be02f720d98df09cfc615c4e43ae3501d40cb3469ed389653d5106db"
+    },
+    "gpt2-2-mps4-rust": {
+      "train_loss": 7.2892530134746005,
+      "final_train_loss": 7.491949081420898,
+      "all_steps": {
+        "n": 56,
+        "mean_ms": 357.1128973392857,
+        "total_ms": 19998.322251,
+        "p50": 323.464834,
+        "p95": 715.956625,
+        "p99": 1327.799
+      },
+      "timed": {
+        "n": 48,
+        "mean_ms": 341.78061629166666,
+        "total_ms": 16405.469582,
+        "p50": 323.464834,
+        "p95": 690.686375,
+        "p99": 748.3832500000001
+      },
+      "validation": [
+        {
+          "step": 0,
+          "val_loss": 7.421086583818708,
+          "validation_ms": 1846.254583
+        },
+        {
+          "step": 14,
+          "val_loss": 7.368845530918667,
+          "validation_ms": 1356.0547920000001
+        },
+        {
+          "step": 28,
+          "val_loss": 7.319516573633466,
+          "validation_ms": 1260.926291
+        },
+        {
+          "step": 42,
+          "val_loss": 7.296334964888437,
+          "validation_ms": 1128.0890829999998
+        },
+        {
+          "step": 56,
+          "val_loss": 7.292097789900644,
+          "validation_ms": 1088.875542
+        }
+      ],
+      "valid_time": {
+        "n": 5,
+        "mean_ms": 1336.0400582,
+        "total_ms": 6680.200291,
+        "p50": 1260.926291,
+        "p95": 1846.254583,
+        "p99": 1846.254583
+      },
+      "tokens_per_s": 1498.0369734106644,
+      "timed_targets": 24576,
+      "by_source": {
+        "tinystories": 6.308570861816406,
+        "wiki": 7.663218975067139,
+        "books": 7.353693962097168,
+        "edu": 7.689284324645996,
+        "pg19": 7.259479522705078,
+        "openbooks": 7.4037981033325195,
+        "finemath": 7.785989284515381,
+        "openmath": 8.098989486694336,
+        "gsm8k": 7.657071590423584,
+        "arc_easy": 7.2525482177734375,
+        "arc_hard": 7.1819376945495605,
+        "synlogic": 7.149177074432373,
+        "ruletaker": 6.6724724769592285,
+        "proofs": 6.613139629364014
+      },
+      "wall_s": 30.604810749995522,
+      "peak_rss_mib": 295.703125,
+      "rss_samples": 2118,
+      "log": "19d968e1bf08af836d894b76bd7c78eafc47e7fcd7e3d55218469f15ca615481",
+      "final": "b4dc05f588bc2b3370876bf8b21008aca1af64619e700ae4b8efa0a31f443c57",
+      "plan": "d3a9fcf865bca4e773a12cbb2e9be360b2943bd6277772c722354a401b76b1fa",
+      "initial": "a8568f36be02f720d98df09cfc615c4e43ae3501d40cb3469ed389653d5106db"
+    },
+    "gpt2-0-mps16-rust": {
+      "train_loss": 7.28925302198955,
+      "final_train_loss": 7.491949081420898,
+      "all_steps": {
+        "n": 56,
+        "mean_ms": 102.479898125,
+        "total_ms": 5738.8742950000005,
+        "p50": 53.015833,
+        "p95": 307.32874999999996,
+        "p99": 1301.5262910000001
+      },
+      "timed": {
+        "n": 48,
+        "mean_ms": 83.95476133333334,
+        "total_ms": 4029.828544,
+        "p50": 53.015833,
+        "p95": 284.343708,
+        "p99": 424.148083
+      },
+      "validation": [
+        {
+          "step": 0,
+          "val_loss": 7.421086515699114,
+          "validation_ms": 1325.61875
+        },
+        {
+          "step": 14,
+          "val_loss": 7.368845667157855,
+          "validation_ms": 126.28470899999999
+        },
+        {
+          "step": 28,
+          "val_loss": 7.319516658782959,
+          "validation_ms": 211.993791
+        },
+        {
+          "step": 42,
+          "val_loss": 7.296334947858538,
+          "validation_ms": 146.447625
+        },
+        {
+          "step": 56,
+          "val_loss": 7.292097909109933,
+          "validation_ms": 415.011875
+        }
+      ],
+      "valid_time": {
+        "n": 5,
+        "mean_ms": 445.07135,
+        "total_ms": 2225.35675,
+        "p50": 211.993791,
+        "p95": 1325.61875,
+        "p99": 1325.61875
+      },
+      "tokens_per_s": 6098.522488404907,
+      "timed_targets": 24576,
+      "by_source": {
+        "tinystories": 6.308570861816406,
+        "wiki": 7.663219451904297,
+        "books": 7.353693962097168,
+        "edu": 7.68928337097168,
+        "pg19": 7.259479522705078,
+        "openbooks": 7.4037981033325195,
+        "finemath": 7.785989284515381,
+        "openmath": 8.098989486694336,
+        "gsm8k": 7.657071590423584,
+        "arc_easy": 7.2525482177734375,
+        "arc_hard": 7.1819376945495605,
+        "synlogic": 7.149177074432373,
+        "ruletaker": 6.6724724769592285,
+        "proofs": 6.613139629364014
+      },
+      "wall_s": 13.96512058400549,
+      "peak_rss_mib": 294.3125,
+      "rss_samples": 896,
+      "log": "0385dd6bbfddf93d51fe573fd8a9753bb25ce9a3622515bd249a4ad3dcddaddf",
+      "final": "d226b7e40992ba30a1e6bcee3a8ac800bf57a0cee6ddc63e7ea1eed59de5220a",
+      "plan": "d3a9fcf865bca4e773a12cbb2e9be360b2943bd6277772c722354a401b76b1fa",
+      "initial": "a8568f36be02f720d98df09cfc615c4e43ae3501d40cb3469ed389653d5106db"
+    },
+    "gpt2-1-mps16-rust": {
+      "train_loss": 7.289253004959652,
+      "final_train_loss": 7.491949081420898,
+      "all_steps": {
+        "n": 56,
+        "mean_ms": 79.84546439285714,
+        "total_ms": 4471.346006,
+        "p50": 55.557458999999994,
+        "p95": 255.92470899999998,
+        "p99": 284.031708
+      },
+      "timed": {
+        "n": 48,
+        "mean_ms": 81.51698535416666,
+        "total_ms": 3912.815297,
+        "p50": 61.842542,
+        "p95": 225.52825,
+        "p99": 284.031708
+      },
+      "validation": [
+        {
+          "step": 0,
+          "val_loss": 7.421086515699114,
+          "validation_ms": 666.18975
+        },
+        {
+          "step": 14,
+          "val_loss": 7.368845530918667,
+          "validation_ms": 90.936167
+        },
+        {
+          "step": 28,
+          "val_loss": 7.319516726902553,
+          "validation_ms": 199.637125
+        },
+        {
+          "step": 42,
+          "val_loss": 7.296334947858538,
+          "validation_ms": 256.193125
+        },
+        {
+          "step": 56,
+          "val_loss": 7.292097977229527,
+          "validation_ms": 84.1885
+        }
+      ],
+      "valid_time": {
+        "n": 5,
+        "mean_ms": 259.4289334,
+        "total_ms": 1297.144667,
+        "p50": 199.637125,
+        "p95": 666.18975,
+        "p99": 666.18975
+      },
+      "tokens_per_s": 6280.899591361416,
+      "timed_targets": 24576,
+      "by_source": {
+        "tinystories": 6.308570861816406,
+        "wiki": 7.663218975067139,
+        "books": 7.353693962097168,
+        "edu": 7.689284324645996,
+        "pg19": 7.259479522705078,
+        "openbooks": 7.4037981033325195,
+        "finemath": 7.785989284515381,
+        "openmath": 8.098989486694336,
+        "gsm8k": 7.657071590423584,
+        "arc_easy": 7.252547740936279,
+        "arc_hard": 7.1819376945495605,
+        "synlogic": 7.149177074432373,
+        "ruletaker": 6.6724724769592285,
+        "proofs": 6.613139629364014
+      },
+      "wall_s": 9.080845875025261,
+      "peak_rss_mib": 304.03125,
+      "rss_samples": 654,
+      "log": "920ab14134c391705d9575932557283499bbf4f77bbe84b82b755afdef20a68c",
+      "final": "8247415b4e5156630a3db5f7564368fbc0bfccf2142c2b15dcebbff63f571502",
+      "plan": "d3a9fcf865bca4e773a12cbb2e9be360b2943bd6277772c722354a401b76b1fa",
+      "initial": "a8568f36be02f720d98df09cfc615c4e43ae3501d40cb3469ed389653d5106db"
+    },
+    "gpt2-2-mps16-rust": {
+      "train_loss": 7.289253030504499,
+      "final_train_loss": 7.491949558258057,
+      "all_steps": {
+        "n": 56,
+        "mean_ms": 92.14914292857144,
+        "total_ms": 5160.352004,
+        "p50": 40.609417,
+        "p95": 298.63016700000003,
+        "p99": 731.446417
+      },
+      "timed": {
+        "n": 48,
+        "mean_ms": 73.354366375,
+        "total_ms": 3521.009586,
+        "p50": 33.552333,
+        "p95": 262.91700000000003,
+        "p99": 320.565959
+      },
+      "validation": [
+        {
+          "step": 0,
+          "val_loss": 7.421086515699114,
+          "validation_ms": 473.102584
+        },
+        {
+          "step": 14,
+          "val_loss": 7.368845462799072,
+          "validation_ms": 71.328542
+        },
+        {
+          "step": 28,
+          "val_loss": 7.319516658782959,
+          "validation_ms": 172.384083
+        },
+        {
+          "step": 42,
+          "val_loss": 7.296335084097726,
+          "validation_ms": 51.278875
+        },
+        {
+          "step": 56,
+          "val_loss": 7.292097909109933,
+          "validation_ms": 65.792417
+        }
+      ],
+      "valid_time": {
+        "n": 5,
+        "mean_ms": 166.77730019999998,
+        "total_ms": 833.886501,
+        "p50": 71.328542,
+        "p95": 473.102584,
+        "p99": 473.102584
+      },
+      "tokens_per_s": 6979.816271366436,
+      "timed_targets": 24576,
+      "by_source": {
+        "tinystories": 6.308570861816406,
+        "wiki": 7.663219928741455,
+        "books": 7.353693962097168,
+        "edu": 7.689284324645996,
+        "pg19": 7.259479522705078,
+        "openbooks": 7.403797149658203,
+        "finemath": 7.785989284515381,
+        "openmath": 8.098989486694336,
+        "gsm8k": 7.657071590423584,
+        "arc_easy": 7.252547264099121,
+        "arc_hard": 7.1819376945495605,
+        "synlogic": 7.149177074432373,
+        "ruletaker": 6.67247200012207,
+        "proofs": 6.613139629364014
+      },
+      "wall_s": 7.995523416961078,
+      "peak_rss_mib": 295.75,
+      "rss_samples": 535,
+      "log": "100701a34d5e965ccfc165eafc60c2326c58cd82c1633a968f9923ce30768b0a",
+      "final": "9d946ca368dba96b08d4c1df8750974657ccb56221f57bd9fcccc5a7ba45e7a1",
+      "plan": "d3a9fcf865bca4e773a12cbb2e9be360b2943bd6277772c722354a401b76b1fa",
+      "initial": "a8568f36be02f720d98df09cfc615c4e43ae3501d40cb3469ed389653d5106db"
+    }
+  },
+  "summary": {
+    "gpt1": {
+      "python": {
+        "cpu4": {
+          "rate": 877.580219758477,
+          "minimum": 337.4281048595854,
+          "maximum": 1756.8364344055035,
+          "peak_rss_mib": 435.859375,
+          "loss": 6.313798086983817,
+          "spread": 0.0,
+          "average_train_loss": 6.295088197503771,
+          "median_p50": 462.1177910012193,
+          "median_p95": 1547.8044169722125,
+          "median_p99": 2062.2246250277385,
+          "by_source": {
+            "tinystories": 3.503046989440918,
+            "wiki": 7.060647487640381,
+            "books": 6.658755302429199,
+            "edu": 7.115279197692871,
+            "pg19": 6.523295879364014,
+            "openbooks": 6.88339900970459,
+            "finemath": 6.955631256103516,
+            "openmath": 7.16632080078125,
+            "gsm8k": 6.697567462921143,
+            "arc_easy": 6.6610331535339355,
+            "arc_hard": 6.434329986572266,
+            "synlogic": 6.36183500289917,
+            "ruletaker": 5.430908203125,
+            "proofs": 4.941123008728027
+          },
+          "factor": 1.0,
+          "loss_delta": 0.0
+        },
+        "cpu16": {
+          "rate": 532.2834909055643,
+          "minimum": 309.7880497037739,
+          "maximum": 1184.3445229242398,
+          "peak_rss_mib": 604.53125,
+          "loss": 6.313798086983817,
+          "spread": 0.0,
+          "average_train_loss": 6.295088197503771,
+          "median_p50": 734.8036660114303,
+          "median_p95": 2743.8415409997106,
+          "median_p99": 3121.2106670136563,
+          "by_source": {
+            "tinystories": 3.503046989440918,
+            "wiki": 7.0606465339660645,
+            "books": 6.658755302429199,
+            "edu": 7.115279197692871,
+            "pg19": 6.523295879364014,
+            "openbooks": 6.88339900970459,
+            "finemath": 6.955631256103516,
+            "openmath": 7.16632080078125,
+            "gsm8k": 6.697566509246826,
+            "arc_easy": 6.6610331535339355,
+            "arc_hard": 6.434329986572266,
+            "synlogic": 6.36183500289917,
+            "ruletaker": 5.430908203125,
+            "proofs": 4.941122531890869
+          },
+          "factor": 0.6065354242510805,
+          "loss_delta": 0.0
+        },
+        "mps4": {
+          "rate": 2803.952002338772,
+          "minimum": 2268.9289352119117,
+          "maximum": 3342.2078613023655,
+          "peak_rss_mib": 468.765625,
+          "loss": 6.313799176897321,
+          "spread": 0.0,
+          "average_train_loss": 6.295090871197837,
+          "median_p50": 180.95599999651313,
+          "median_p95": 306.0623339843005,
+          "median_p99": 388.6356250150129,
+          "by_source": {
+            "tinystories": 3.5030434131622314,
+            "wiki": 7.060647010803223,
+            "books": 6.658763408660889,
+            "edu": 7.115288257598877,
+            "pg19": 6.523295879364014,
+            "openbooks": 6.8834028244018555,
+            "finemath": 6.955633640289307,
+            "openmath": 7.1663384437561035,
+            "gsm8k": 6.697572231292725,
+            "arc_easy": 6.661024570465088,
+            "arc_hard": 6.434324264526367,
+            "synlogic": 6.361822605133057,
+            "ruletaker": 5.430887222290039,
+            "proofs": 4.941098213195801
+          },
+          "factor": 3.1950948063875697,
+          "loss_delta": 1.089913504337403e-06
+        },
+        "mps16": {
+          "rate": 8357.403814449513,
+          "minimum": 4471.387852066511,
+          "maximum": 10404.545712941253,
+          "peak_rss_mib": 470.8125,
+          "loss": 6.313799176897321,
+          "spread": 0.0,
+          "average_train_loss": 6.2950908201081415,
+          "median_p50": 34.034541982691735,
+          "median_p95": 139.78733395924792,
+          "median_p99": 238.51166595704854,
+          "by_source": {
+            "tinystories": 3.5030431747436523,
+            "wiki": 7.060647010803223,
+            "books": 6.658763885498047,
+            "edu": 7.115288257598877,
+            "pg19": 6.5232954025268555,
+            "openbooks": 6.883402347564697,
+            "finemath": 6.955634117126465,
+            "openmath": 7.166337966918945,
+            "gsm8k": 6.697572231292725,
+            "arc_easy": 6.661025047302246,
+            "arc_hard": 6.434324741363525,
+            "synlogic": 6.361823081970215,
+            "ruletaker": 5.430887699127197,
+            "proofs": 4.941098213195801
+          },
+          "factor": 9.523236310806542,
+          "loss_delta": 1.089913504337403e-06
+        }
+      },
+      "rust": {
+        "cpu4": {
+          "rate": 1418.685415426308,
+          "minimum": 496.71227576639006,
+          "maximum": 2353.4404044777584,
+          "peak_rss_mib": 213.484375,
+          "loss": 6.313797891139984,
+          "spread": 0.0,
+          "average_train_loss": 6.295088154929025,
+          "median_p50": 301.19708299999996,
+          "median_p95": 629.8032919999999,
+          "median_p99": 1222.958042,
+          "by_source": {
+            "tinystories": 3.5030465126037598,
+            "wiki": 7.0606465339660645,
+            "books": 6.658755302429199,
+            "edu": 7.115278244018555,
+            "pg19": 6.523295879364014,
+            "openbooks": 6.88339900970459,
+            "finemath": 6.955631256103516,
+            "openmath": 7.16632080078125,
+            "gsm8k": 6.697567462921143,
+            "arc_easy": 6.6610331535339355,
+            "arc_hard": 6.434329986572266,
+            "synlogic": 6.36183500289917,
+            "ruletaker": 5.430908203125,
+            "proofs": 4.941123008728027
+          },
+          "factor": 1.0,
+          "loss_delta": 0.0
+        },
+        "cpu16": {
+          "rate": 809.2026052629532,
+          "minimum": 333.52758798767354,
+          "maximum": 1609.394846608208,
+          "peak_rss_mib": 405.6875,
+          "loss": 6.313797746385847,
+          "spread": 0.0,
+          "average_train_loss": 6.2950882485934665,
+          "median_p50": 461.54475,
+          "median_p95": 1668.1586670000002,
+          "median_p99": 3928.7197499999997,
+          "by_source": {
+            "tinystories": 3.503046751022339,
+            "wiki": 7.0606465339660645,
+            "books": 6.658755302429199,
+            "edu": 7.115278244018555,
+            "pg19": 6.523295879364014,
+            "openbooks": 6.88339900970459,
+            "finemath": 6.955631732940674,
+            "openmath": 7.16632080078125,
+            "gsm8k": 6.697567462921143,
+            "arc_easy": 6.6610331535339355,
+            "arc_hard": 6.434329032897949,
+            "synlogic": 6.36183500289917,
+            "ruletaker": 5.430908203125,
+            "proofs": 4.941123008728027
+          },
+          "factor": 0.5703890351334807,
+          "loss_delta": -1.447541375654282e-07
+        },
+        "mps4": {
+          "rate": 3394.8111601875758,
+          "minimum": 2724.5663997334045,
+          "maximum": 3753.6230486751215,
+          "peak_rss_mib": 303.640625,
+          "loss": 6.313799227987017,
+          "spread": 3.4059796760743666e-08,
+          "average_train_loss": 6.295090871197837,
+          "median_p50": 145.945458,
+          "median_p95": 278.112458,
+          "median_p99": 381.4065,
+          "by_source": {
+            "tinystories": 3.5030434131622314,
+            "wiki": 7.060647010803223,
+            "books": 6.658763408660889,
+            "edu": 7.115288257598877,
+            "pg19": 6.523295879364014,
+            "openbooks": 6.8834028244018555,
+            "finemath": 6.955634117126465,
+            "openmath": 7.1663384437561035,
+            "gsm8k": 6.697572231292725,
+            "arc_easy": 6.661024570465088,
+            "arc_hard": 6.434324264526367,
+            "synlogic": 6.361822605133057,
+            "ruletaker": 5.430887699127197,
+            "proofs": 4.941098213195801
+          },
+          "factor": 2.392927370136847,
+          "loss_delta": 1.3368470330732407e-06
+        },
+        "mps16": {
+          "rate": 8583.602048288023,
+          "minimum": 6615.590804404047,
+          "maximum": 13563.506517244738,
+          "peak_rss_mib": 303.5625,
+          "loss": 6.3137993812561035,
+          "spread": 2.0435878234081883e-07,
+          "average_train_loss": 6.295090854167938,
+          "median_p50": 26.883292,
+          "median_p95": 191.263666,
+          "median_p99": 285.03925000000004,
+          "by_source": {
+            "tinystories": 3.5030431747436523,
+            "wiki": 7.060647487640381,
+            "books": 6.658763885498047,
+            "edu": 7.115288257598877,
+            "pg19": 6.523295879364014,
+            "openbooks": 6.883402347564697,
+            "finemath": 6.955634117126465,
+            "openmath": 7.166337966918945,
+            "gsm8k": 6.697572231292725,
+            "arc_easy": 6.661025047302246,
+            "arc_hard": 6.434324741363525,
+            "synlogic": 6.361822605133057,
+            "ruletaker": 5.4308881759643555,
+            "proofs": 4.941098213195801
+          },
+          "factor": 6.050391408097116,
+          "loss_delta": 1.4901161193847656e-06
+        }
+      }
+    },
+    "gpt2": {
+      "python": {
+        "cpu4": {
+          "rate": 938.5218927823086,
+          "minimum": 286.0927202677547,
+          "maximum": 1497.074397268586,
+          "peak_rss_mib": 445.0,
+          "loss": 7.292097909109933,
+          "spread": 0.0,
+          "average_train_loss": 7.28925313268389,
+          "median_p50": 412.48925001127645,
+          "median_p95": 1357.0370830129832,
+          "median_p99": 2590.7681669923477,
+          "by_source": {
+            "tinystories": 6.308570384979248,
+            "wiki": 7.663218975067139,
+            "books": 7.353694915771484,
+            "edu": 7.689284801483154,
+            "pg19": 7.259479522705078,
+            "openbooks": 7.4037981033325195,
+            "finemath": 7.785989761352539,
+            "openmath": 8.098989486694336,
+            "gsm8k": 7.657072067260742,
+            "arc_easy": 7.252547740936279,
+            "arc_hard": 7.1819376945495605,
+            "synlogic": 7.149177074432373,
+            "ruletaker": 6.6724724769592285,
+            "proofs": 6.6131391525268555
+          },
+          "factor": 1.0,
+          "loss_delta": 0.0
+        },
+        "cpu16": {
+          "rate": 493.8648190848379,
+          "minimum": 180.8593255816808,
+          "maximum": 2109.3836194894325,
+          "peak_rss_mib": 598.828125,
+          "loss": 7.292098454066685,
+          "spread": 0.0,
+          "average_train_loss": 7.289253192288535,
+          "median_p50": 669.3863340187818,
+          "median_p95": 2362.709833018016,
+          "median_p99": 3675.653916958254,
+          "by_source": {
+            "tinystories": 6.308570384979248,
+            "wiki": 7.663219451904297,
+            "books": 7.353694915771484,
+            "edu": 7.689284801483154,
+            "pg19": 7.25947904586792,
+            "openbooks": 7.4037981033325195,
+            "finemath": 7.785989761352539,
+            "openmath": 8.098989486694336,
+            "gsm8k": 7.657071590423584,
+            "arc_easy": 7.252547740936279,
+            "arc_hard": 7.1819376945495605,
+            "synlogic": 7.149177074432373,
+            "ruletaker": 6.6724724769592285,
+            "proofs": 6.613139629364014
+          },
+          "factor": 0.5262155554206028,
+          "loss_delta": 5.449567517246123e-07
+        },
+        "mps4": {
+          "rate": 811.1322823187294,
+          "minimum": 617.4621071040006,
+          "maximum": 2166.8724568260545,
+          "peak_rss_mib": 438.34375,
+          "loss": 7.292097909109933,
+          "spread": 0.0,
+          "average_train_loss": 7.2892529879297525,
+          "median_p50": 455.2180420141667,
+          "median_p95": 1896.7251250287518,
+          "median_p99": 2573.7541249836795,
+          "by_source": {
+            "tinystories": 6.308570861816406,
+            "wiki": 7.663218975067139,
+            "books": 7.353693962097168,
+            "edu": 7.689284324645996,
+            "pg19": 7.259479522705078,
+            "openbooks": 7.4037981033325195,
+            "finemath": 7.785989284515381,
+            "openmath": 8.098989486694336,
+            "gsm8k": 7.657071590423584,
+            "arc_easy": 7.252547264099121,
+            "arc_hard": 7.1819376945495605,
+            "synlogic": 7.149177074432373,
+            "ruletaker": 6.6724724769592285,
+            "proofs": 6.613139629364014
+          },
+          "factor": 0.864265701798469,
+          "loss_delta": 0.0
+        },
+        "mps16": {
+          "rate": 6944.094522121855,
+          "minimum": 2631.5429962846047,
+          "maximum": 8830.319660575618,
+          "peak_rss_mib": 454.1875,
+          "loss": 7.292097909109933,
+          "spread": 0.0,
+          "average_train_loss": 7.289252996444702,
+          "median_p50": 37.47866698540747,
+          "median_p95": 208.4358329884708,
+          "median_p99": 311.4917079801671,
+          "by_source": {
+            "tinystories": 6.308570861816406,
+            "wiki": 7.663218975067139,
+            "books": 7.353693962097168,
+            "edu": 7.689284324645996,
+            "pg19": 7.259479522705078,
+            "openbooks": 7.4037981033325195,
+            "finemath": 7.785989284515381,
+            "openmath": 8.098989486694336,
+            "gsm8k": 7.657071590423584,
+            "arc_easy": 7.252547264099121,
+            "arc_hard": 7.1819376945495605,
+            "synlogic": 7.149177074432373,
+            "ruletaker": 6.6724724769592285,
+            "proofs": 6.613139629364014
+          },
+          "factor": 7.398969140224998,
+          "loss_delta": 0.0
+        }
+      },
+      "rust": {
+        "cpu4": {
+          "rate": 567.7686398837449,
+          "minimum": 343.6742630246384,
+          "maximum": 1326.0944326838542,
+          "peak_rss_mib": 221.515625,
+          "loss": 7.292098028319223,
+          "spread": 0.0,
+          "average_train_loss": 7.289253192288535,
+          "median_p50": 686.0601670000001,
+          "median_p95": 1765.6371669999999,
+          "median_p99": 3385.797584,
+          "by_source": {
+            "tinystories": 6.308570384979248,
+            "wiki": 7.663218975067139,
+            "books": 7.353694915771484,
+            "edu": 7.689284801483154,
+            "pg19": 7.259479999542236,
+            "openbooks": 7.4037981033325195,
+            "finemath": 7.785989761352539,
+            "openmath": 8.098989486694336,
+            "gsm8k": 7.657071590423584,
+            "arc_easy": 7.252547740936279,
+            "arc_hard": 7.181938171386719,
+            "synlogic": 7.149177074432373,
+            "ruletaker": 6.6724724769592285,
+            "proofs": 6.6131391525268555
+          },
+          "factor": 1.0,
+          "loss_delta": 0.0
+        },
+        "cpu16": {
+          "rate": 460.14935745074473,
+          "minimum": 439.68726391603025,
+          "maximum": 2476.3971128391013,
+          "peak_rss_mib": 414.953125,
+          "loss": 7.292097909109933,
+          "spread": 0.0,
+          "average_train_loss": 7.2892531752586365,
+          "median_p50": 1051.797041,
+          "median_p95": 1834.114792,
+          "median_p99": 2616.430167,
+          "by_source": {
+            "tinystories": 6.308570384979248,
+            "wiki": 7.663218975067139,
+            "books": 7.353694915771484,
+            "edu": 7.689283847808838,
+            "pg19": 7.259479522705078,
+            "openbooks": 7.4037981033325195,
+            "finemath": 7.785989761352539,
+            "openmath": 8.098989486694336,
+            "gsm8k": 7.6570725440979,
+            "arc_easy": 7.252547740936279,
+            "arc_hard": 7.181938648223877,
+            "synlogic": 7.149177074432373,
+            "ruletaker": 6.672472953796387,
+            "proofs": 6.6131391525268555
+          },
+          "factor": 0.8104522249502262,
+          "loss_delta": -1.1920928955078125e-07
+        },
+        "mps4": {
+          "rate": 1498.0369734106644,
+          "minimum": 1117.056923446418,
+          "maximum": 4346.632309486009,
+          "peak_rss_mib": 295.703125,
+          "loss": 7.292097789900644,
+          "spread": 3.4059796760743666e-08,
+          "average_train_loss": 7.2892530134746005,
+          "median_p50": 323.464834,
+          "median_p95": 690.686375,
+          "median_p99": 748.3832500000001,
+          "by_source": {
+            "tinystories": 6.308570861816406,
+            "wiki": 7.663218975067139,
+            "books": 7.353693962097168,
+            "edu": 7.689284324645996,
+            "pg19": 7.259479522705078,
+            "openbooks": 7.4037981033325195,
+            "finemath": 7.785989284515381,
+            "openmath": 8.098989486694336,
+            "gsm8k": 7.657071590423584,
+            "arc_easy": 7.2525482177734375,
+            "arc_hard": 7.1819376945495605,
+            "synlogic": 7.149177074432373,
+            "ruletaker": 6.6724724769592285,
+            "proofs": 6.613139629364014
+          },
+          "factor": 2.638463747693778,
+          "loss_delta": -2.384185791015625e-07
+        },
+        "mps16": {
+          "rate": 6280.899591361416,
+          "minimum": 6098.522488404907,
+          "maximum": 6979.816271366436,
+          "peak_rss_mib": 295.75,
+          "loss": 7.292097909109933,
+          "spread": 6.811959352148733e-08,
+          "average_train_loss": 7.28925302198955,
+          "median_p50": 53.015833,
+          "median_p95": 262.91700000000003,
+          "median_p99": 320.565959,
+          "by_source": {
+            "tinystories": 6.308570861816406,
+            "wiki": 7.663219451904297,
+            "books": 7.353693962097168,
+            "edu": 7.689284324645996,
+            "pg19": 7.259479522705078,
+            "openbooks": 7.4037981033325195,
+            "finemath": 7.785989284515381,
+            "openmath": 8.098989486694336,
+            "gsm8k": 7.657071590423584,
+            "arc_easy": 7.252547740936279,
+            "arc_hard": 7.1819376945495605,
+            "synlogic": 7.149177074432373,
+            "ruletaker": 6.6724724769592285,
+            "proofs": 6.613139629364014
+          },
+          "factor": 11.062427809763287,
+          "loss_delta": -1.1920928955078125e-07
+        }
+      }
+    }
+  },
+  "total_s": 2620.547642374935
+}

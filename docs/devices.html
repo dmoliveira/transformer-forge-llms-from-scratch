@@ -1,0 +1,99 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="Compare CPU and Apple Silicon GPU training throughput on GPT-1 and GPT-2 Mini. Measure microbatching, validation loss, update latency and memory in Python and Rust.">
+  <title>Training speed · Transformer Forge</title>
+  <link rel="icon" href="assets/mini.png">
+  <link rel="stylesheet" href="style.css">
+  <link rel="stylesheet" href="studies.css">
+  <script defer src="assets/d3.v7.min.js"></script>
+  <script defer src="study-tools.js"></script>
+  <script defer src="devices.js"></script>
+</head>
+<body>
+  <nav aria-label="Main">
+    <a href="index.html">Transformer Forge</a><a href="data.html#combined">Training data</a>
+    <a href="benchmarks.html">Benchmarks</a><a href="devices.html" aria-current="page">Training speed</a>
+    <a href="speed.html">Inference speed</a>
+  </nav>
+  <main>
+    <header class="lab-hero">
+      <div>
+        <p class="label">Systems / Apple Silicon</p>
+        <h1>How fast is one update?</h1>
+        <p>Compare one CPU thread with the Apple GPU. Each sees exactly the same 512 prediction targets per update. What happens when the model sees them all at once?</p>
+        <div class="jump-links"><a href="#rates">Training rate</a><a href="#quality">Validation</a><a href="#logs">Run logs</a></div>
+      </div>
+      <div class="panel">
+        <h3>16 windows × 32 targets</h3>
+        <div id="micro-diagram" role="img" aria-label="Sixteen sequences divided into four groups of four"></div>
+        <div class="filters"><label>Windows per forward pass
+          <select id="micro"><option value="4">4 at a time</option><option value="16">All 16 together</option></select>
+        </label></div>
+        <p id="passes" aria-live="polite"></p>
+        <p class="fine">Each pass contributes to the same gradient. A larger microbatch can reduce overhead while increasing the memory needed for activations.</p>
+      </div>
+    </header>
+    <p id="progress" role="status">Loading training measurements…</p>
+    <div id="ready" hidden>
+      <section id="rates">
+        <p class="label">01 / Same data and model</p>
+        <h2>How many targets per second?</h2>
+        <div class="filters">
+          <label>Model <select id="model"><option value="gpt1">GPT-1 Mini</option><option value="gpt2">GPT-2 Mini · rotary</option></select></label>
+          <label>Measure <select id="measure">
+            <option value="rate">Training tokens per second</option><option value="factor">Speed relative to CPU · 4</option>
+            <option value="peak_rss_mib">Process memory in MiB</option>
+            <option value="median_p50">p50 update time in ms</option>
+            <option value="median_p95">p95 update time in ms</option>
+            <option value="median_p99">p99 update time in ms</option>
+          </select></label>
+        </div>
+        <div class="figures" id="totals"></div>
+        <ul id="findings" aria-live="polite"></ul>
+        <div class="panel">
+          <div class="topic-legend"><span class="ordinary">■ Python</span><span class="stored">■ Rust</span></div>
+          <div id="device-bars"></div>
+          <p class="fine">Bar lengths show the median of three repeats. Dots show individual measurements. CPU · 4 accumulates four gradients on one CPU thread. Metal · 16 processes the full batch in one GPU pass.</p>
+        </div>
+        <div id="cost" class="scroll"></div>
+        <p>Each trial replays the same training windows in the same order, with dropout off. Training rate omits eight initial updates, validation and checkpoint writing. Timing includes sending inputs to the device and waiting for updates to finish. Total worker time includes setup and checkpoint writing.</p>
+        <p>Other jobs shared this machine. A speed ratio compares the medians of two settings in the same language. These measurements can guide a local test. Repeat on an idle machine before comparing languages. Process RSS samples do not capture all GPU allocations.</p>
+      </section>
+      <section id="quality">
+        <p class="label">02 / Loss and training data</p>
+        <h2>Did the model learn the same thing?</h2>
+        <p>We compare final validation loss to check that an optimization still trains the model. Each stream contributed 64 training windows and eight separate validation windows. The proof steps reuse RuleTaker training theories. All three timing trials repeat the same seed.</p>
+        <div class="filters">
+          <label>Implementation <select id="engine"><option value="python">Python</option><option value="rust">Rust</option></select></label>
+        </div>
+        <div class="panel">
+          <div class="topic-legend" id="variant-legend"></div>
+          <div id="device-loss"></div>
+          <p class="fine">Mean validation loss in nats per token at each checkpoint. Coincident lines indicate nearly equal losses. The line chart averages the timing trials.</p>
+        </div>
+        <div id="loss-table" class="scroll"></div>
+        <h3>Validation by stream</h3>
+        <p>An independent CPU pass in Python scores each final checkpoint on the same validation windows. Each cell is a median across the repeats. Eight short windows per stream are enough for a consistency check. Broader claims about quality need a separate test.</p>
+        <div id="streams" class="scroll"></div>
+        <a href="benchmarks.html?experiment=paired-006#transfer">Explore the held-out language tests →</a>
+      </section>
+      <section id="logs">
+        <p class="label">03 / Reproduce</p>
+        <h2>Inspect individual updates</h2>
+        <p>All logs preserve the first eight updates. The p50, p95 and p99 timings use the nearest rank over 48 measured updates per worker. The p99 is the largest of those observations.</p>
+        <div class="scroll" id="observations"></div>
+        <details><summary>Full settings, run order, sources and file hashes</summary><pre id="configuration"></pre></details>
+        <div class="jump-links">
+          <a href="studies/devices-001/report.json" download>Save summary JSON</a>
+          <a href="https://github.com/dmoliveira/transformer-forge-llms-from-scratch/blob/main/BENCHMARKS.md">Reproduce the comparison</a>
+          <a href="references.html">Learn more</a>
+        </div>
+      </section>
+    </div>
+  </main>
+  <footer><a href="speed.html">Generation speed</a><a href="https://github.com/dmoliveira/transformer-forge-llms-from-scratch">Code on GitHub</a></footer>
+</body>
+</html>

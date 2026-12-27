@@ -90,3 +90,43 @@ summary { cursor:pointer; color:var(--blue) }
 }
 .sliders label { display:block }
 .sliders output { display:inline; padding:0; border:none; background:none }
+#lengths svg, #accuracy svg { display:block; width:100%; color:#c2d1dd; font:12px system-ui }
+#lengths .tick line,#accuracy .tick line { stroke:#30475a }
+#lengths .domain,#accuracy .domain { stroke:#496071 }
+#accuracy .value { font-weight:700; font-size:13px; fill:#f4f7ff; font-variant-numeric:tabular-nums }
+#accuracy .category { font-weight:600; font-size:14px; fill:#e2edf8 }
+#presets button { line-height:1.5; padding:.44rem .75rem }
+#coverage-note, #stratum { margin-bottom:0; max-width:none }
+@media(prefers-reduced-motion:no-preference) {
+  #accuracy rect { transform-origin:left; transform-box:fill-box; animation:fill-in .38s ease-out }
+}
+#evidence-flow svg,#number-line svg,#scores svg { display:block; width:100%; font:12px system-ui; color:#ccdeec }
+#evidence-flow text,#number-line text,#scores text { fill:#d4e7f6; font-size:12px; font-variant-numeric:tabular-nums }
+#evidence-flow .title,#scores .title,#number-line .title { fill:white; font-size:14px; font-weight:650 }
+#number-line .tick line,#scores .tick line,#number-line .domain,#scores .domain { stroke:#375367 }
+#example { color:#e7f2fd; margin-top:.65rem }
+@media(prefers-reduced-motion:no-preference) {
+  #scores rect { transform-origin:left; transform-box:fill-box; animation:fill-in .4s ease-out }
+}
+#gap-plot svg { display:block; width:100%; color:#cbdeef; font:11px system-ui }
+#gap-plot .tick line, #gap-plot .domain { stroke:#344657 }
+#gap-plot text { fill:currentColor }
+#agreement-cards strong { font-size:clamp(1rem,1.7vw,1.45rem) }
+#device-bars svg,#device-loss svg { width:100%; display:block; color:#cedeeb; font:12px system-ui }
+#device-loss .domain,#device-loss .tick line { stroke:#37495b }
+#device-bars text,#device-loss text { fill:currentColor }
+#micro-diagram,#micro-diagram div { display:flex; gap:4px }
+#micro-diagram div { padding:5px; flex:1; min-width:0; border:1px solid; border-radius:8px }
+#micro-diagram span { flex:1; border-radius:3px; height:4rem; background-image:repeating-linear-gradient(#081a3400 0 3px,#13253545 3px 4px) }
+@media(prefers-reduced-motion:no-preference){ #micro-diagram span { transform-origin:bottom; animation:fill-window .42s ease-out both } @keyframes fill-window{from{transform:scaleY(.02)}} }
+.mixture-strip { display:flex; border-radius:7px; overflow:hidden; margin:.15rem 0 .42rem }
+.mixture-strip span { text-align:center; padding:.36rem 0; color:#081624; font:bold clamp(.58rem,1.3vw,.8rem) system-ui; font-variant-numeric:tabular-nums }
+#blends small { color:#c3d7eb }
+#key { margin:1rem auto }
+#intervals svg { width:100%; display:block; color:#cddcec; font:12px system-ui }
+#intervals .tick line,#intervals .domain { stroke:#2e4052 }
+#intervals text { fill:currentColor }
+#intervals .title { font-weight:640; paint-order:stroke; stroke:#0f1a26; stroke-width:4px }
+#cost-bars p { display:flex; flex-wrap:wrap; justify-content:space-between; gap:0 .6rem; font-size:.88rem; font-variant-numeric:tabular-nums }
+#cost-bars > div { margin:0 0 1rem }
+#cost-cards strong { font-size:clamp(1rem,1.6vw,1.52rem) }

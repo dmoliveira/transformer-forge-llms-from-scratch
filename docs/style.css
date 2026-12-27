@@ -65,3 +65,30 @@ footer { font-size: .86rem; color: var(--muted); }
 nav a:first-child { display:flex; align-items:center; gap:.65rem; }
 nav a:first-child::before { content:""; width:40px; height:40px; background:url("assets/mini.png") center/contain no-repeat; }
 img[width][height] { height:auto; }
+
+.lab-map {
+  display:grid;
+  grid-template-columns:repeat(auto-fit,minmax(min(100%,17rem),1fr));
+  gap:.9rem;
+  margin-top:1.5rem;
+}
+.lab-map a {
+  display:flex;
+  position:relative;
+  flex-direction:column;
+  gap:.6rem;
+  border:1px solid var(--line);
+  padding:1.3rem;
+  border-radius:14px;
+  background:linear-gradient(140deg,#14212d,#0d141e);
+  text-decoration:none;
+  transition:border-color .2s, transform .2s;
+}
+.lab-map a::after { content:"↗"; position:absolute; right:1.2rem; top:1rem; font-size:1.25rem; }
+.lab-map span { font:600 .78rem/1.8 ui-monospace,monospace; text-transform:uppercase; letter-spacing:.05em; color:var(--accent); }
+.lab-map strong { font-size:1.24rem; letter-spacing:-.025em; line-height:1.22; }
+.lab-map small { color:var(--muted); font-size:.94rem; line-height:1.55; }
+.lab-map a:is(:hover,:focus-visible) { border-color:var(--blue); transform:translateY(-3px); }
+@media (prefers-reduced-motion:reduce) {
+  .lab-map a:is(:hover,:focus-visible) { transform:none; transition:none; }
+}
