@@ -2,3 +2,10 @@
 __pycache__/
 *.pt
 .DS_Store
+.venv-gpt/
+rust/target/
+datasets/raw/
+datasets/packed/
+datasets/tokenizer.json
+runs/
+*.safetensors

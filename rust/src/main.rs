@@ -1,0 +1,218 @@
+mod data;
+mod model;
+
+use anyhow::{ensure, Result};
+use clap::{Parser, Subcommand, ValueEnum};
+use data::Windows;
+use model::{Config, Gpt1};
+use std::{fs, path::PathBuf, time::Instant};
+use tch::{nn, nn::OptimizerConfig, Device, Tensor};
+
+#[derive(Clone, ValueEnum)]
+enum Backend {
+    Cpu,
+    Mps,
+    Cuda,
+}
+
+#[derive(Parser)]
+struct Args {
+    #[arg(long, default_value = "configs/gpt1-smoke.json")]
+    config: PathBuf,
+    #[arg(long, value_enum, default_value = "cpu")]
+    device: Backend,
+    #[arg(long, default_value_t = 4)]
+    threads: i32,
+    #[arg(long, default_value_t = 42)]
+    seed: i64,
+    #[arg(long)]
+    weights: Option<PathBuf>,
+    #[command(subcommand)]
+    command: Command,
+}
+
+#[derive(Subcommand)]
+enum Command {
+    Train(Train),
+    /// Produce token IDs from a comma-separated prompt.
+    Sample {
+        #[arg(long, value_delimiter = ',', required = true)]
+        ids: Vec<i64>,
+        #[arg(long, default_value_t = 48)]
+        length: usize,
+        #[arg(long, default_value_t = 0.8)]
+        temperature: f64,
+        #[arg(long, default_value_t = 40)]
+        top_k: i64,
+    },
+    /// Export logits for a cross-backend check.
+    Logits {
+        #[arg(long, value_delimiter = ',', required = true)]
+        ids: Vec<i64>,
+        #[arg(long)]
+        output: PathBuf,
+    },
+}
+
+#[derive(Parser)]
+struct Train {
+    #[arg(long, default_value = "datasets")]
+    root: PathBuf,
+    #[arg(long, num_args = 1.., default_value = "tinystories")]
+    sources: Vec<String>,
+    #[arg(long)]
+    output: PathBuf,
+    #[arg(long)]
+    steps: Option<usize>,
+    #[arg(long)]
+    micro_batch: Option<usize>,
+    #[arg(long, default_value_t = 100)]
+    eval_every: usize,
+    #[arg(long, default_value_t = 32)]
+    eval_windows: usize,
+    #[arg(long, default_value_t = 1000)]
+    save_every: usize,
+}
+
+fn rate(config: &Config, step: usize, total: usize) -> f64 {
+    let warmup = config.warmup.min(total / 2);
+    if step <= warmup {
+        return config.peak_lr * step as f64 / warmup as f64;
+    }
+    let fraction = (step - warmup - 1) as f64 / (total - warmup) as f64;
+    config.peak_lr * (1. + (std::f64::consts::PI * fraction).cos()) / 2.
+}
+
+fn train(
+    args: Train,
+    model: &Gpt1,
+    store: &nn::VarStore,
+    config: &Config,
+    json: &str,
+) -> Result<()> {
+    let device = store.device();
+    let context = config.context as usize;
+    let train = Windows::open(&args.root, &args.sources, "train", context)?;
+    let valid = Windows::open(&args.root, &args.sources, "validation", context)?;
+    let micro = args.micro_batch.unwrap_or(config.batch_size.min(4));
+    ensure!(
+        micro > 0 && config.batch_size % micro == 0,
+        "Microbatch must divide batch size"
+    );
+    ensure!(
+        args.eval_every > 0 && args.eval_windows > 0 && args.save_every > 0,
+        "Invalid intervals"
+    );
+    let accumulation = config.batch_size / micro;
+    let tokens = config.batch_size * context;
+    let total = args
+        .steps
+        .unwrap_or((train.size * config.epochs).div_ceil(tokens));
+    ensure!(total > 0, "Steps must be positive");
+    let held_out = valid.batch(args.eval_windows, device, true)?;
+    let mut optimizer = nn::Adam::default().build(store, config.peak_lr)?;
+    if let Some(parent) = args.output.parent() {
+        fs::create_dir_all(parent)?;
+    }
+    fs::create_dir(&args.output)?;
+    fs::write(args.output.join("config.json"), json)?;
+    let parameters: usize = store.trainable_variables().iter().map(Tensor::numel).sum();
+    println!("parameters={parameters} steps={total} tokens/update={tokens}");
+    let start = Instant::now();
+    for step in 0..=total {
+        if step > 0 {
+            optimizer.set_lr(rate(config, step, total));
+            optimizer.zero_grad();
+            for _ in 0..accumulation {
+                let window = train.batch(micro, device, false)?;
+                (model.loss(&window, true) / accumulation as f64).backward();
+            }
+            optimizer.clip_grad_norm(1.);
+            optimizer.step();
+        }
+        if step == total || step % args.eval_every == 0 {
+            let value = tch::no_grad(|| {
+                held_out
+                    .split(micro as i64, 0)
+                    .iter()
+                    .map(|batch| {
+                        model.loss(batch, false).double_value(&[]) * batch.size()[0] as f64
+                    })
+                    .sum::<f64>()
+                    / args.eval_windows as f64
+            });
+            ensure!(value.is_finite(), "Non-finite validation loss");
+            let speed = (step * tokens) as f64 / start.elapsed().as_secs_f64();
+            println!(
+                "step={step} val_loss={value:.6} ppl={:.2} tokens/s={speed:.0}",
+                value.exp()
+            );
+        }
+        if step > 0 && (step == total || step % args.save_every == 0) {
+            let temp = args.output.join("temporary.safetensors");
+            store.save(&temp)?;
+            fs::rename(temp, args.output.join("weights.safetensors"))?;
+        }
+    }
+    Ok(())
+}
+
+fn main() -> Result<()> {
+    let args = Args::parse();
+    ensure!(args.threads > 0, "Threads must be positive");
+    tch::set_num_threads(args.threads);
+    tch::manual_seed(args.seed);
+    let json = fs::read_to_string(args.config)?;
+    let config: Config = serde_json::from_str(&json)?;
+    config.validate()?;
+    let device = match args.device {
+        Backend::Cpu => Device::Cpu,
+        Backend::Cuda if tch::Cuda::is_available() => Device::Cuda(0),
+        Backend::Mps if tch::utils::has_mps() => Device::Mps,
+        _ => anyhow::bail!("Requested device is unavailable"),
+    };
+    let mut store = nn::VarStore::new(device);
+    let model = Gpt1::new(store.root(), &config);
+    if let Some(ref path) = args.weights {
+        store.load(path)?;
+    }
+    let prompt = |ids: &[i64]| -> Result<Tensor> {
+        ensure!(args.weights.is_some(), "Specify --weights for inference");
+        ensure!(
+            ids.iter().all(|id| (0..config.vocab_size).contains(id)),
+            "Invalid token ID"
+        );
+        Ok(Tensor::from_slice(ids).unsqueeze(0).to_device(device))
+    };
+    match args.command {
+        Command::Train(options) => train(options, &model, &store, &config, &json),
+        Command::Sample {
+            ids,
+            length,
+            temperature,
+            top_k,
+        } => {
+            ensure!(
+                length > 0 && temperature > 0. && (1..=config.vocab_size).contains(&top_k),
+                "Invalid sampling options"
+            );
+            let input = prompt(&ids)?;
+            let tokens = tch::no_grad(|| model.sample(input, length, temperature, top_k));
+            println!(
+                "{}",
+                serde_json::to_string(&Vec::<i64>::try_from(tokens.squeeze_dim(0))?)?
+            );
+            Ok(())
+        }
+        Command::Logits { ids, output } => {
+            ensure!(
+                ids.len() <= config.context as usize,
+                "Input exceeds context"
+            );
+            let input = prompt(&ids)?;
+            let logits = tch::no_grad(|| model.forward(&input, false, false));
+            Tensor::write_safetensors(&[("logits", logits.to_device(Device::Cpu))], output)?;
+            Ok(())
+        }
+    }
+}

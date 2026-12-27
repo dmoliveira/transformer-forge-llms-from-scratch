@@ -1,0 +1,13 @@
+{
+  "architecture": "gpt1",
+  "vocab_size": 40478,
+  "context": 512,
+  "layers": 12,
+  "width": 768,
+  "heads": 12,
+  "dropout": 0.1,
+  "peak_lr": 0.00025,
+  "warmup": 2000,
+  "batch_size": 64,
+  "epochs": 100
+}

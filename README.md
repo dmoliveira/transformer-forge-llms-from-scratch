@@ -1,45 +1,94 @@
+<p align="center">
+  <img src="docs/assets/forge.png" alt="Transformer Forge — language models from scratch" width="100%">
+</p>
+
 # Transformer Forge
 
-Build transformer language models from scratch in Python and PyTorch. Start with a GPT-1-inspired decoder that learns to predict the next byte. The code implements attention, masking, residual connections and sampling directly. PyTorch supplies tensors, gradients, basic layers and the optimizer.
+[![Release](https://img.shields.io/badge/release-v0.2.0-f97316)](CHANGELOG.md)
+[![Python](https://img.shields.io/badge/Python-3.12-3776AB?logo=python&logoColor=white)](gpt/)
+[![Rust](https://img.shields.io/badge/Rust-tch_0.27-9b4933?logo=rust)](rust/)
+[![PyTorch](https://img.shields.io/badge/LibTorch-2.15.0-EE4C2C?logo=pytorch&logoColor=white)](requirements-gpt.txt)
+[![GPT-1](https://img.shields.io/badge/GPT--1-116.5M-116880)](configs/gpt1.json)
 
-## Run the first lesson
+Build a Transformer language model from scratch in **Python and Rust**. Start with a short byte-level lesson, then pretrain a GPT-1 decoder using the published BPE vocabulary and your own randomly initialized weights.
 
-From the repository root, use Python 3.12 and [uv](https://docs.astral.sh/uv/). Training runs on CPU with a generated dataset and random initial weights.
+[📖 Training guide](docs/guide.html) · [🧠 Architecture and attention lab](docs/index.html) · [📚 References](docs/references.html) · [🗃️ Datasets](datasets/README.md) · [📝 Release notes](CHANGELOG.md)
+
+## 🔥 Start with GPT-1
+
+From the repository root, install Python 3.12 and [uv](https://docs.astral.sh/uv/). The first command that fetches data downloads one TinyStories training shard and the official validation shard, roughly 259 MB. All runs use CPU by default.
 
 ```sh
-uv venv --python 3.12
-source .venv/bin/activate
-uv pip install -r requirements.txt
+uv venv --python 3.12 .venv-gpt
+source .venv-gpt/bin/activate
+uv pip install -r requirements-gpt.txt
+python -m gpt.prepare tinystories
 python -m unittest -v
-python train.py
-python generate.py "Mira found a" --temperature 0.6
+python -m gpt.train --steps 500 --output runs/python
+python -m gpt.generate runs/python "Once upon a time"
 ```
 
-Training writes `tiny-gpt.pt` in the current directory, replacing the previous checkpoint. That file stays local. Sampling can produce different continuations on each run.
+## 🦀 Train in Rust
 
-[Lesson 1 — From bytes to a GPT-style language model](lesson-01.md) walks through the math, a small example and experiments.
+Install a recent stable Rust toolchain. The Rust implementation uses the same LibTorch installation as Python. The Python text interface supplies BPE IDs and decodes the result.
 
-| File | What to study |
-| --- | --- |
-| [model.py](model.py) | Token and position embeddings, causal attention, decoder blocks and generation |
-| [train.py](train.py) | Corpus, held-out examples, shifted targets, cross-entropy and gradient updates |
-| [generate.py](generate.py) | Loading trained weights and sampling a continuation |
-| [test_model.py](test_model.py) | Shape, causality, gradients and generation past the context limit |
+```sh
+source rust/env.sh
+cargo build --locked --manifest-path rust/Cargo.toml
+rust/target/debug/transformer-forge train --steps 500 --output runs/rust
+python -m gpt.generate runs/rust "Once upon a time" --rust rust/target/debug/transformer-forge
+python -m gpt.compare runs/rust
+```
 
-## First run
+Both trainers write `config.json` and `weights.safetensors`. Pass `--weights` to initialize another run from either backend. This starts a fresh optimizer and schedule. Choose a new output directory for every run.
 
-On an Apple Silicon CPU with Python 3.12 and PyTorch 2.16, the 119,424-parameter model reached the following losses on a fixed sample of held-out windows. The unit is nats per byte.
+## 🧩 From a tiny model to GPT-1
 
-| Updates | 0 | 100 | 200 | 400 | 800 |
-| --- | ---: | ---: | ---: | ---: | ---: |
-| Validation loss | 5.566 | 1.655 | 0.927 | 0.303 | 0.241 |
+| Configuration | Layers | Width | Heads | Context | Batch | Parameters |
+| --- | ---: | ---: | ---: | ---: | ---: | ---: |
+| [Smoke](configs/gpt1-smoke.json) | 2 | 64 | 4 | 32 | 4 | 2,692,608 |
+| [Lab](configs/gpt1-lab.json) | 4 | 256 | 4 | 128 | 16 | 13,554,176 |
+| [GPT-1](configs/gpt1.json) | 12 | 768 | 12 | 512 | 64 | 116,534,784 |
 
-The prompt `Ada found a` produced `Ada found a map in the market.` The same sample later included `Noah found a ring in the cor.` The model learns a narrow sentence pattern and can still invent spellings. The measured loss applies to this synthetic task.
+The full model follows the 2018 decoder architecture. Each block uses scaled causal attention with packed QKV, residual connections, post-layer normalization and a 4× GELU feed-forward network. The token embedding matrix doubles as the output projection. Learned positions, 0.1 dropout, Adam, warmup and cosine decay follow the paper's settings.
 
-## Where to go next
+The published tokenizer has **40,000 merges and 40,478 entries**. We use the fast tokenizer's normalization, substitute accessible datasets for BooksCorpus and implement language-model pretraining. The original paper also evaluated supervised task adaptation.
 
-1. Train a bigram baseline, where only the current byte predicts the next one. Compare validation loss on the same windows.
-2. Replace the generated sentences with a longer text you have permission to use. Compare training and validation curves.
-3. Learn byte pair encoding (BPE) from the training split. Measure how many tokens each sentence uses.
-4. Add dropout, a learning rate schedule and longer contexts. Change one setting per run.
-5. Fine-tune the pretrained decoder for a small classification task and compare it with a randomly initialized model.
+```sh
+python -m gpt.train --config configs/gpt1.json --steps 1 --micro-batch 1 --output runs/full-check
+```
+
+A full update processes 32,768 tokens. A smaller microbatch saves activation memory through gradient accumulation. The full model's FP32 weights occupy about 466 MB before gradients, Adam state and activations. Both trainers accept `--device cpu`, `--device mps` and `--device cuda` on supported systems. Omitting `--steps` determines the update budget from the available corpus and configured epochs. The full recipe specifies 100 epochs.
+
+## 🗃️ Build the pretraining corpus
+
+```sh
+python -m gpt.prepare tinystories --all
+python -m gpt.prepare wiki --shards 1
+python -m gpt.train --config configs/gpt1-lab.json --sources tinystories wiki --steps 1000 --output runs/mix
+```
+
+The [dataset catalog](datasets/catalog.json) also includes English public-domain books and FineWeb-Edu, with both a 10B-token sample and the full collection. Use `--root` for external storage. The packer checks upstream hashes and streams Parquet batches into memory-mapped token files. See [storage, split policy and attribution](datasets/README.md) before preparing larger corpora.
+
+## 📊 Verified runs
+
+The full GPT-1 configuration completed a 512-token gradient check in Python and one update in Rust. Both backends returned identical logits on the full Rust checkpoint across eight input positions. The maximum absolute difference across 323,824 scores was zero.
+
+The smaller model's 500-step Python run reduced validation loss from 10.623 to 5.536 on 32 fixed TinyStories windows. These checks establish that training and checkpoint exchange work. They are short runs on a synthetic story corpus.
+
+## 🧭 Explore the code
+
+| Area | Python | Rust |
+| --- | --- | --- |
+| Causal attention and decoder | [gpt/model.py](gpt/model.py) | [rust/src/model.rs](rust/src/model.rs) |
+| Token windows | [gpt/data.py](gpt/data.py) | [rust/src/data.rs](rust/src/data.rs) |
+| Training and inference | [gpt/train.py](gpt/train.py) · [gpt/generate.py](gpt/generate.py) | [rust/src/main.rs](rust/src/main.rs) |
+| Shared assets | [Configs](configs/) · [Tokenizer](gpt/tokenizer.py) | [Parity check](gpt/compare.py) |
+
+**Next architecture.** Add a new configuration and model implementation behind the architecture selector. For GPT-2, study pre-normalization, a final normalization layer, byte-level BPE and residual initialization. Keep the data interface and validation harness, and give each tokenizer its own packed corpus.
+
+## 📖 Start with the fundamentals
+
+[Lesson 1](lesson-01.md) uses a 119,424-parameter byte model and a generated corpus to show the attention mask explicitly. Run `python train.py` and `python generate.py "Ada found a"` for the original exercise.
+
+Read [Attention Is All You Need](https://arxiv.org/abs/1706.03762), [Improving Language Understanding by Generative Pre-Training](https://cdn.openai.com/research-covers/language-unsupervised/language_understanding_paper.pdf) and [OpenAI's original GPT-1 code](https://github.com/openai/finetune-transformer-lm). The [research guide](docs/references.html) links the relevant sections, tokenizer, optimization papers and dataset sources.

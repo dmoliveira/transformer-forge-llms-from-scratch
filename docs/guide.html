@@ -1,0 +1,53 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="Learn how GPT-1 works. Build a decoder language model in Python and Rust, prepare training data and compare predictions.">
+  <title>Training guide · Transformer Forge</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <nav aria-label="Main">
+    <a href="index.html">Transformer Forge</a>
+    <a href="guide.html" aria-current="page">Training guide</a>
+    <a href="data.html">Datasets</a>
+    <a href="references.html">References</a>
+  </nav>
+  <main>
+    <article>
+      <h1>Train your first decoder</h1>
+      <p>Run these commands from the project root. You need Python 3.12, uv and a Rust toolchain for the second implementation. The first data command downloads one training shard and the official validation set, about 259 MB total.</p>
+      <pre>uv venv --python 3.12 .venv-gpt
+source .venv-gpt/bin/activate
+uv pip install -r requirements-gpt.txt
+python -m gpt.prepare tinystories
+python -m unittest -v</pre>
+      <h2>Python</h2>
+      <p>Start with a two-layer model and a short run. The trainer logs validation loss and perplexity on 32 fixed windows. A uniform guess across the vocabulary starts near 10.61 nats per token.</p>
+      <pre>python -m gpt.train --steps 500 --output runs/python
+python -m gpt.generate runs/python "Once upon a time"</pre>
+      <h2>Rust</h2>
+      <p>Use the active Python environment to locate LibTorch. The Rust binary handles attention, training, validation and sampling. The Python text interface handles BPE for both backends.</p>
+      <pre>source rust/env.sh
+cargo build --locked --manifest-path rust/Cargo.toml
+rust/target/debug/transformer-forge train --steps 500 --output runs/rust
+python -m gpt.generate runs/rust "Once upon a time" --rust rust/target/debug/transformer-forge
+python -m gpt.compare runs/rust</pre>
+      <p>The comparison passes the same eight input IDs and checkpoint to each backend. It checks all 323,824 logits against a tolerance of 10⁻⁵.</p>
+      <h2>Scale up</h2>
+      <div class="scroll"><table>
+        <thead><tr><th>Config</th><th>Layers</th><th>Width</th><th>Heads</th><th>Context</th><th>Batch</th></tr></thead>
+        <tbody><tr><td>gpt1-smoke</td><td>2</td><td>64</td><td>4</td><td>32</td><td>4</td></tr>
+        <tr><td>gpt1-lab</td><td>4</td><td>256</td><td>4</td><td>128</td><td>16</td></tr>
+        <tr><td>gpt1</td><td>12</td><td>768</td><td>12</td><td>512</td><td>64</td></tr></tbody>
+      </table></div>
+      <p>With the full config, 16 microbatches of four windows contribute to each optimizer update. Reduce the microbatch to one if memory is tight. The full model's FP32 weights alone take about 466 MB. Gradients, Adam state and intermediate activations require more memory.</p>
+      <pre>python -m gpt.train --config configs/gpt1.json --steps 1 --micro-batch 1 --output runs/full-check</pre>
+      <p>Omitting <code>--steps</code> computes an update budget from the training token count and configured epochs. Training samples windows with replacement. Use a fresh output path for each run. <code>--weights</code> starts a new optimizer from existing weights.</p>
+      <a href="data.html">Choose a corpus →</a>
+    </article>
+  </main>
+  <footer><a href="https://github.com/dmoliveira/transformer-forge-llms-from-scratch">Source on GitHub</a><a href="https://github.com/dmoliveira/transformer-forge-llms-from-scratch/releases">Release notes</a></footer>
+</body>
+</html>

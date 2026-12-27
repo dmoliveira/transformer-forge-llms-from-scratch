@@ -1,0 +1,33 @@
+{
+  "tinystories": {
+    "repo": "roneneldan/TinyStories",
+    "revision": "f54c09fd23315a6f9c86f9dc80f725de7d8f9c64",
+    "prefix": "data/",
+    "license": "CDLA-Sharing-1.0",
+    "validation": true
+  },
+  "books": {
+    "repo": "PleIAs/English-PD",
+    "revision": "0d451478c7d517a72298431f47bf57aa9c4e0e1e",
+    "prefix": "english_pd_",
+    "license": "Public domain per dataset card"
+  },
+  "wiki": {
+    "repo": "wikimedia/wikipedia",
+    "revision": "b04c8d1ceb2f5cd4588862100d08de323dccfbaa",
+    "prefix": "20231101.en/",
+    "license": "CC BY-SA 3.0 / GFDL"
+  },
+  "edu": {
+    "repo": "HuggingFaceFW/fineweb-edu",
+    "revision": "87f09149ef4734204d70ed1d046ddc9ca3f2b8f9",
+    "prefix": "sample/10BT/",
+    "license": "ODC-By 1.0"
+  },
+  "fineweb": {
+    "repo": "HuggingFaceFW/fineweb-edu",
+    "revision": "87f09149ef4734204d70ed1d046ddc9ca3f2b8f9",
+    "prefix": "data/",
+    "license": "ODC-By 1.0"
+  }
+}

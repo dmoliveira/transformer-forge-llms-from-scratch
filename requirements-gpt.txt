@@ -1,0 +1,6 @@
+-r requirements.txt
+torch==2.15.0
+safetensors>=0.5,<1
+tokenizers>=0.21,<1
+pyarrow>=19,<25
+requests>=2.32,<3

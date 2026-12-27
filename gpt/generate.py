@@ -1,0 +1,51 @@
+"""Generate a continuation from either backend's GPT-1 checkpoint."""
+
+import argparse
+import json
+import os
+import subprocess
+from pathlib import Path
+
+import torch
+from safetensors.torch import load_file
+
+from .model import Config, build_model
+from .tokenizer import load_tokenizer
+
+
+def main():
+    parser = argparse.ArgumentParser(description=__doc__)
+    parser.add_argument("run", type=Path)
+    parser.add_argument("prompt")
+    parser.add_argument("--root", type=Path, default=Path(os.getenv("FORGE_DATA", "datasets")))
+    parser.add_argument("--length", type=int, default=48)
+    parser.add_argument("--temperature", type=float, default=0.8)
+    parser.add_argument("--top-k", type=int, default=40)
+    parser.add_argument("--seed", type=int, default=42)
+    parser.add_argument("--rust", type=Path, help="use this Rust executable for sampling")
+    args = parser.parse_args()
+    torch.set_num_threads(4)
+    torch.manual_seed(args.seed)
+    config = Config.load(args.run / "config.json")
+    tokenizer = load_tokenizer(args.root)
+    ids = tokenizer.encode(args.prompt).ids
+    if not ids or args.length < 1 or args.temperature <= 0 or not 1 <= args.top_k <= config.vocab_size:
+        parser.error("Expected a tokenizable prompt, positive length and temperature, and valid top-k")
+    weights = args.run / "weights.safetensors"
+    if args.rust:
+        result = subprocess.check_output([
+            args.rust, "--config", args.run / "config.json", "--weights", weights,
+            "--seed", str(args.seed), "sample", "--ids", ",".join(map(str, ids)),
+            "--length", str(args.length), "--temperature", str(args.temperature),
+            "--top-k", str(args.top_k),
+        ])
+        tokens = json.loads(result)
+    else:
+        model = build_model(config)
+        model.load_state_dict(load_file(weights))
+        tokens = model.sample(torch.tensor([ids]), args.length, args.temperature, args.top_k)[0].tolist()
+    print(tokenizer.decode(tokens))
+
+
+if __name__ == "__main__":
+    main()

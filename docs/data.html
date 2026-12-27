@@ -1,0 +1,43 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="Learn how GPT-1 works. Build a decoder language model in Python and Rust, prepare training data and compare predictions.">
+  <title>Datasets · Transformer Forge</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <nav aria-label="Main">
+    <a href="index.html">Transformer Forge</a>
+    <a href="guide.html">Training guide</a>
+    <a href="data.html" aria-current="page">Datasets</a>
+    <a href="references.html">References</a>
+  </nav>
+  <main>
+    <article>
+      <h1>Choose a pretraining corpus</h1>
+      <p>Use short stories to debug the language model, books for long-form prose, and encyclopedia articles or educational web pages to broaden the vocabulary. The catalog pins a revision for every source.</p>
+      <div class="scroll"><table>
+        <thead><tr><th>Source</th><th>Collection</th><th>Scope</th></tr></thead>
+        <tbody>
+        <tr><td>tinystories</td><td><a href="https://huggingface.co/datasets/roneneldan/TinyStories">TinyStories</a></td><td>4 training shards and official validation</td></tr>
+        <tr><td>books</td><td><a href="https://huggingface.co/datasets/PleIAs/English-PD">English-PD</a></td><td>Public-domain books with OCR text</td></tr>
+        <tr><td>wiki</td><td><a href="https://huggingface.co/datasets/wikimedia/wikipedia">Wikipedia</a></td><td>English, November 2023</td></tr>
+        <tr><td>edu</td><td><a href="https://huggingface.co/datasets/HuggingFaceFW/fineweb-edu">FineWeb-Edu</a></td><td>10B-token sample</td></tr>
+        <tr><td>fineweb</td><td><a href="https://huggingface.co/datasets/HuggingFaceFW/fineweb-edu">FineWeb-Edu</a></td><td>Full 1.3T-token collection</td></tr>
+        </tbody>
+      </table></div>
+      <h2>Prepare a mixture</h2>
+      <pre>python -m gpt.prepare tinystories --all
+python -m gpt.prepare wiki --shards 1
+python -m gpt.train --sources tinystories wiki --steps 1000 --output runs/mix</pre>
+      <p>The default processes one training shard. The explicit <code>--all</code> flag selects the complete collection. Use <code>--root</code> to put the data on a larger disk. The full web collection requires terabytes of storage. The 10B sample overlaps with the full collection, so choose one.</p>
+      <h2>From text to tokens</h2>
+      <p>The packer verifies SHA-256, reads Parquet batches, tokenizes with the GPT-1 vocabulary and appends a newline token to each document. It preserves TinyStories' own validation split. For the other sources a deterministic document hash assigns about 1% to validation.</p>
+      <p>Both trainers memory-map the packed 16-bit token files. They sample uniformly across valid window starts, so larger sources contribute proportionally more examples. Each window stays within one shard. Review the linked dataset cards for attribution and licensing.</p>
+    </article>
+  </main>
+  <footer><a href="https://github.com/dmoliveira/transformer-forge-llms-from-scratch">Source on GitHub</a><a href="https://github.com/dmoliveira/transformer-forge-llms-from-scratch/releases">Release notes</a></footer>
+</body>
+</html>

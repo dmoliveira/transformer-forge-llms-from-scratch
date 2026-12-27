@@ -1,0 +1,20 @@
+# Release notes
+
+## v0.2.0 — GPT-1 in Python and Rust
+
+- Added a 116,534,784-parameter GPT-1 decoder and two smaller training configurations.
+- Implemented the training loop, causal attention and token sampling in both languages using LibTorch.
+- Added shared SafeTensors checkpoints, fixed validation windows and an inference comparison tool.
+- Added revision-pinned datasets, SHA-256 verification, GPT-1 BPE tokenization and memory-mapped token shards.
+- Added a GitHub Pages site with a causal-mask exercise, training and dataset guides, and research references.
+- Preserved the first byte-level lesson and its original commands.
+
+### Validation
+
+The Python suite passed eight tests. The full GPT-1 configuration produced finite gradients in Python and completed one optimizer step in Rust. Python and Rust matched all 323,824 logits in an eight-position CPU comparison on the full checkpoint.
+
+The full-size run is an implementation check. The release includes training code and a dataset catalog. Weights and corpora stay local.
+
+## v0.1.0 — First byte-level lesson
+
+The initial commit introduced a small decoder, a synthetic training corpus, a worked example of masking and a checkpoint-based text generator.

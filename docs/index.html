@@ -1,0 +1,56 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="Learn how GPT-1 works. Build a decoder language model in Python and Rust, prepare training data and compare predictions.">
+  <title>GPT-1 from scratch · Transformer Forge</title>
+  <link rel="stylesheet" href="style.css">
+  <script src="mask.js" defer></script>
+</head>
+<body>
+  <nav aria-label="Main">
+    <a href="index.html" aria-current="page">Transformer Forge</a>
+    <a href="guide.html">Training guide</a>
+    <a href="data.html">Datasets</a>
+    <a href="references.html">References</a>
+  </nav>
+  <main>
+    <img src="assets/forge.png" width="2172" height="724" alt="Transformer Forge — language models from scratch. A stack of decoder blocks processes a sequence of tokens.">
+    <div class="intro">
+      <div>
+        <p class="label">Python and Rust</p>
+        <h1>Build GPT-1 from scratch</h1>
+        <p>Train a decoder to predict the next token. Start with a two-layer model, then explore the full 2018 architecture using the same data and checkpoint format.</p>
+        <a class="cta" href="guide.html">Run the first experiment →</a>
+      </div>
+      <dl class="stats">
+        <div><dt>Full model parameters</dt><dd>116.5M</dd></div>
+        <div><dt>Context length</dt><dd>512</dd></div>
+        <div><dt>Decoder blocks</dt><dd>12</dd></div>
+        <div><dt>Attention heads per block</dt><dd>12</dd></div>
+      </dl>
+    </div>
+    <section class="lab">
+      <div>
+        <h2>Which tokens can a query see?</h2>
+        <p>Choose a query in this four-token example. Each row shows the keys that can contribute to the prediction. The diagonal includes the query itself. Future positions receive zero attention weight.</p>
+        <div class="controls" role="group" aria-label="Select the query token">
+          <button>the</button><button>cat</button><button>sat</button><button>down</button>
+        </div>
+        <output aria-live="polite"></output>
+      </div>
+      <div class="matrix" aria-label="Causal attention mask"></div>
+    </section>
+    <section>
+      <h2>Inside a decoder block</h2>
+      <p><strong>Embed.</strong> Add a learned position vector to each token vector. At full size each vector contains 768 numbers.</p>
+      <p><strong>Attend.</strong> Project the vectors into queries, keys and values. Each of the 12 heads uses 64 channels. Divide the query-key scores by √64, mask future positions and apply softmax. The resulting weights mix the values.</p>
+      <p><strong>Transform.</strong> Add the attention output to the input and normalize. A feed-forward network expands each vector to 3,072 channels, applies GELU and contracts back to 768. A second residual addition and normalization complete the block.</p>
+      <p><strong>Predict.</strong> Reuse the token embedding matrix to score the next token. Cross-entropy rewards higher probability on the correct continuation.</p>
+      <a href="references.html">Read the original research →</a>
+    </section>
+  </main>
+  <footer><a href="https://github.com/dmoliveira/transformer-forge-llms-from-scratch">Source on GitHub</a><a href="https://github.com/dmoliveira/transformer-forge-llms-from-scratch/releases">Release notes</a></footer>
+</body>
+</html>
