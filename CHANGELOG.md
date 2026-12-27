@@ -2,6 +2,9 @@
 
 ## Unreleased · Data and reasoning
 
+- Compare four GPT-1 training mixtures across Python and Rust. Paired-005 covers 12 test sources and 1,024 separate decisions. It adds per-source exposure counts, a loss heatmap, paired uncertainty intervals and hashed generation records.
+- Add 121,548 checked deductions as optional training material. The builder reads only the theory column and keeps test theories out of the traces.
+
 - Add an eight-source extension and a separate RuleTaker supplement. The inventories record 214,308,279 training IDs and explain split boundaries and filtering.
 - Link all 13 training streams from one local directory. Verify 226,308,279 available training tokens and reserve the benchmark test records. Build Python and Rust commands from the source picker.
 - Publish 18 matched binary fine-tuning runs and 18 frozen timing trials with decision margins, memory, latency percentiles and three seeds. The closed-choice speed study preserved every prediction.

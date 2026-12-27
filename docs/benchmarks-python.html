@@ -48,7 +48,7 @@
         <p id="starts"></p>
         <a href="#ordering">Inspect the ordering probe ↓</a>
       </section>
-      <div class="jump"><a href="#runtime">Run time</a><a href="#learning">Learning curves</a><a href="#data">Datasets</a><a href="#test">Test quality</a><a href="#performance">Latency &amp; memory</a><a href="#changes">Comparisons</a><a href="#logs">Logs &amp; settings</a></div>
+      <div class="jump"><a href="#runtime">Run time</a><a href="#learning">Learning curves</a><a href="#data">Datasets</a><a href="#test">Test quality</a><a href="#performance">Latency &amp; memory</a><a href="#changes">Comparisons</a><a href="#logs">Logs &amp; settings</a><a href="decisions.html">Decisions</a></div>
       <section id="runtime">
         <div class="heading"><h2>Where the time went</h2><a href="playground.html">Try the checkpoints →</a></div>
         <p>Each bar adds up the measured worker times, including startup and loading. Training includes validation. Totals exclude preparation, gaps and superseded runs.</p>
@@ -56,10 +56,12 @@
         <div class="scroll" id="times"></div>
       </section>
       <section id="data">
-        <h2>Training data</h2>
+        <div class="heading"><h2>Training data</h2>
+          <label hidden id="mix-control">Mixture <select id="mix-stage"></select></label>
+        </div>
         <div class="split">
           <div id="mix"></div>
-          <div><p><span id="pool-note"></span>Sampling follows the number of available training windows. Each source contributes the same number of test windows.</p>
+          <div><p><span id="pool-note"></span>Each source contributes the same number of test windows. <a href="data.html">Browse the datasets →</a></p>
             <div class="scroll" id="datasets"></div>
           </div>
         </div>
@@ -77,9 +79,22 @@
       <section id="test">
         <div class="heading">
           <h2>Held-out test</h2>
+          <label id="source-control" hidden>Dataset <select id="source"></select></label>
           <label>Metric <select id="metric"><option value="loss">Loss</option><option value="perplexity">Perplexity</option><option value="top1">Top-1 accuracy</option><option value="top5">Top-5 accuracy</option></select></label>
         </div>
         <p>One window per selected document. Loss is in nats per token. Top-k accuracy measures whether the true token appeared among the k highest scores.</p>
+        <div id="transfer" hidden>
+          <h3>Which sources gained or lost?</h3>
+          <p>Each cell compares test loss with the preceding mixture. <strong class="gain">Teal</strong> means better prediction. <strong class="cost">Orange</strong> means worse. The numbers are in nats per token. A shared square-root color scale makes small changes visible.</p>
+          <div id="impact" class="scroll"></div>
+          <details id="intervals" hidden>
+            <summary>Inspect uncertainty by topic and dataset</summary>
+            <p>Each 95% interval resamples pairs of matching test batches within each source 4,000 times. Each batch holds four windows. Topic means give every source equal weight. These intervals describe variation in the sampled records. They do not cover random initialization, training seed or repeated comparisons.</p>
+            <label>Compare <select id="loss-pair"></select></label>
+            <div id="loss-bounds" class="scroll"></div>
+          </details>
+          <p>Choose a dataset above to inspect its original scores and its comparison with the frozen parent below.</p>
+        </div>
         <div id="parent" hidden>
           <h3>Before and after continued training</h3>
           <p>Both models see the same test rows. Changes are in nats per token. Negative values mean improved prediction. Worker times above exclude the separate parent evaluation.</p>
@@ -93,7 +108,17 @@
         <p>Given “A is taller than B” and “B is taller than C”, the model must choose yes or no for both directions of the comparison. The 128 pairs use letters withheld from the synthetic training examples. A constant answer scores 50% and gets zero pairs fully correct.</p>
         <div id="reason-bars"></div>
         <div class="scroll" id="reason-results"></div>
-        <p>Rotary replaces learned positions. Loop runs the same blocks twice. Ordering replaces 25% of each training pool with synthetic examples. Python and Rust share the same starting weights within each stage. This narrow probe cannot establish general reasoning ability.</p>
+        <p id="ordering-note">Rotary replaces learned positions. Loop runs the same blocks twice. Ordering replaces 25% of each training pool with synthetic examples. Python and Rust share the same starting weights within each stage. This narrow probe cannot establish general reasoning ability.</p>
+      </section>
+      <section id="diagnostics" hidden>
+        <div class="heading">
+          <h2>Does the data improve decisions?</h2>
+          <label>Score <select id="probe-score"><option value="accuracy">Accuracy</option><option value="both">Both correct</option><option value="loss">Binary loss</option></select></label>
+        </div>
+        <p>Each checkpoint answers the same unrenamed questions without extra training. The first three columns have 128 opposite pairs each. The fourth reverses both ordering facts. A constant yes or no scores 50% individually and 0% for both. Binary loss uses only the two answer scores.</p>
+        <p id="probe-result"></p>
+        <div class="scroll" id="probe-table"></div>
+        <a href="decisions.html">Compare with supervised decision training →</a>
       </section>
       <section id="performance">
         <h2>Latency and memory</h2>

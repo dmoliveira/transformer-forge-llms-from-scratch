@@ -1,0 +1,89 @@
+{
+  "format": 1,
+  "source": {
+    "repo": "tasksource/ruletaker",
+    "revision": "a3e0880baeb6ec3d478f4c4d85afe04b21b6cf7f",
+    "license": "Apache-2.0 per dataset card",
+    "paper": "https://doi.org/10.24963/ijcai.2020/537",
+    "shard": {
+      "rfilename": "data/train-00000-of-00001-52adaa842dd7ed92.parquet",
+      "size": 28594899,
+      "lfs": {
+        "sha256": "beade0ce8650bfaf3f1d57bae54e686db029bbef277fa75617e35edc1d53b2c9"
+      }
+    }
+  },
+  "tokenizer_sha256": "ad8b2a00566d1cce8f64b3bb73243c716ddb130ef09ae073cecf217c84cc42d3",
+  "derived_from": "ruletaker",
+  "code": {
+    "gpt/proof.py": "f511292357dd2a2c48938560a1806a859b03d16bada83b3b93532854b5a82aa6",
+    "gpt/proof_data.py": "c13ff974df5e6088b947270b2332e71fcb0ccc722c61d9715f8b898a32dd4351",
+    "gpt/deduction.py": "4b86da00ed046848d5d9962c574840dfc2fbf55f927d597d3f427b273b58a402"
+  },
+  "documents": {
+    "train": 32601,
+    "validation": 652
+  },
+  "tokens": {
+    "train": 5618580,
+    "validation": 110216
+  },
+  "checksums": {
+    "train": "232d5e4f11f8d302aae1d0842fa62af396cf52951ec734550bcf4b254227527f",
+    "validation": "060577b1b30043af9e287e6c3ad3ea0172a3bd7b90eef90f2b2d70ac8715c365"
+  },
+  "steps_sha256": {
+    "train": "090a589afc65b8fb047a27ec40cb034723c3d1a9c38d9dedc58e807aa7fec2ca",
+    "validation": "fc93eab2c742d935217a97675aca4083191a3c7299178187eec1ec9eba0c69aa"
+  },
+  "requirements_sha256": "2506bd5c601cd0cf69f7959f0c80705920189de3e31ed52a7a85163159ad21e4",
+  "requirement_pairs": 91,
+  "sampling": {
+    "train": {
+      "theories": 41923,
+      "indeterminate": 37,
+      "without_steps": 9285,
+      "documents": 32601,
+      "steps": 121548,
+      "depth": {
+        "1": 71628,
+        "2": 27397,
+        "3": 13556,
+        "4": 5019,
+        "5": 3624,
+        "6": 285,
+        "7": 34,
+        "8": 3,
+        "9": 1,
+        "10": 1
+      },
+      "fits": {
+        "32": 47,
+        "128": 11285,
+        "256": 27575,
+        "512": 32587
+      }
+    },
+    "validation": {
+      "theories": 859,
+      "indeterminate": 0,
+      "without_steps": 207,
+      "documents": 652,
+      "steps": 2384,
+      "depth": {
+        "1": 1440,
+        "2": 556,
+        "3": 258,
+        "4": 76,
+        "5": 53,
+        "6": 1
+      },
+      "fits": {
+        "32": 2,
+        "128": 220,
+        "256": 554,
+        "512": 652
+      }
+    }
+  }
+}

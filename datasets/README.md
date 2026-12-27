@@ -104,6 +104,31 @@ We group normalized facts and rules by sorted sentence set. Case, whitespace and
 Counts include the facts, claim and question prefix before predicting the answer. Windowed language-model training can still sample partial examples. Use [GPT-1 Mini 256](../configs/gpt1-256.json) or [GPT-2 Mini 256](../configs/gpt2-256.json) for a longer context from scratch. A longer context changes the positional table shape. Avoid loading the 32-token weights directly with these recipes. See the [split receipt](../docs/deduction.json).
 
 
+## Proof steps
+
+Build a separate teaching stream from the verified RuleTaker training shard. Use the local copy from the preceding step or set the source to `datasets/extended/deduction`. Leave the existing library mounted.
+
+```sh
+mkdir -p "$FORGE_LIBRARY/proofs"
+python -m gpt.proof_data --source runs/rules --output runs/proofs --mirror "$FORGE_LIBRARY/proofs"
+(cd datasets/extended/proofs && shasum -a 256 -c SHA256SUMS)
+python -m gpt.train --config configs/gpt2-256.json --threads 1 --seed 73 --root datasets/extended/proofs --sources proofs --step-seed 73 --steps 50 --eval-windows 4 --metrics --output runs/proofs-python
+source rust/env.sh
+rust/target/debug/transformer-forge --config configs/gpt2-256.json --threads 1 --seed 73 train --root datasets/extended/proofs --sources proofs --step-seed 73 --steps 50 --eval-windows 4 --metrics --output runs/proofs-rust
+```
+
+Open `datasets/extended/proofs/index.html` on the mounted library. The source is [RuleTaker](https://huggingface.co/datasets/tasksource/ruletaker) under the terms listed on its card. This derivative contains local training and validation examples only. The [manifest](../docs/proofs.json) includes the script checksums, exclusions and split counts. The builders refuse to replace changed artifacts.
+
+| Split | Unique theories | With deductions | Derived steps | Tokens | Fit at 256 |
+|---|---:|---:|---:|---:|---:|
+| Training | 41,923 | 32,601 | 121,548 | 5,618,580 | 27,575 |
+| Validation | 859 | 652 | 2,384 | 110,216 | 554 |
+
+- Read only the theory column. Normalize sentence order for the split, preserve the first occurrence for the text and exclude all test theories. No question or answer is used to construct a derivation.
+- Follow the [task semantics in sections 3.3–3.4](https://www.ijcai.org/proceedings/2020/0537.pdf). Substitute named entities, apply rules to closure and retain a derivation for every newly supported conclusion. Evidence that must hold and evidence that might hold must agree before we use a negative condition. Every written step has its premises checked.
+- Exclude 37 unresolved or inconsistent training theories and 9,285 that yield no new steps. The height in the manifest counts dependencies in the chosen derivation, which can differ from a shortest proof.
+- Count the 5.62M training tokens separately. They reuse theories already present in the main 13-source library. The two examples above are quick starts. For a controlled comparison supply the same initial safetensors file to both with `--weights`.
+
 ## Train on all 13 sources
 
 [Choose sources and build a command](https://dmoliveira.github.io/transformer-forge-llms-from-scratch/data.html#combined) · [Combined inventory](../docs/combined.json) · [Core hashes](core-snapshot.json)

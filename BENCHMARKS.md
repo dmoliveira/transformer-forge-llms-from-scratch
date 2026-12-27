@@ -62,7 +62,7 @@ Run repeated alternating trials on an otherwise idle host for performance claims
 
 The first Rust sampling pass consumed random values during model construction. We reset the seed after loading weights and repeated baseline generation with the corrected binary. The report uses the corrected observations. The original Rust inference log and phase measurements are retained alongside the seeded rerun. The training and test measurements are from the original runs.
 
-The public data includes generated token IDs, scalar measurements and hashes of the source and test files. It excludes input token sequences. Each run has a complete model configuration. Shared settings and data provenance appear in the report JSON.
+The early public suites include reviewed generated token IDs, scalar measurements and hashes of the source and test files. It excludes input token sequences. Each run has a complete model configuration. Shared settings and data provenance appear in the report JSON.
 
 ## Artifacts and checks
 
@@ -139,3 +139,13 @@ python -m gpt.choice_report runs/decisions-002 --data runs/library/tasks
 6. **Keep the scoring rules distinct.** Single accuracy scores one question at a time. Both-correct requires both independent predictions to be right. Joint scoring assigns yes to the higher margin of two known opposites and penalizes ties. That uses two prompts for one original decision. When both questions are already requested it reuses their scores. Reversals are a separate stress test. The mean test loss shown in the quality table uses the three regular tasks equally.
 
 A clock measurement is a local observation. Concurrent work and differences in process startup can affect the wall times substantially. Do not use these data for a hardware ranking. Training compares examples per second over timed updates. Test and inference use warmed batches. RSS is sampled in the worker. Compact vocabulary preparation and final row restoration run in the parent process and are excluded from worker timing.
+
+## Frozen decision transfer
+
+After finishing each mixture, run `python -m gpt.blend_probe runs/paired-005 --data runs/library/tasks` and regenerate that report. Repeat for paired-006. Each stage and its unchanged parent use the exact same 1,024 questions before any supervised adaptation. Use the original names. Record both answer logits as a margin, binary loss, batch latency and RSS. Compare top-1 decisions with the matching backend and preceding stage. Evaluate the stress wording separately. The decision timings are additional worker phases, excluded from language-training totals.
+
+## Uncertainty in the mixture comparison
+
+Use the same 32 batches of four documents for each model on each source. Subtract the loss on matched batches, resample those batches with replacement within each source, then average over the desired sources. The 2.5th and 97.5th percentiles of 4,000 draws with seed 73 give the reported intervals. Each of the 12 sources has equal weight in the overall score. These intervals describe sampling variation in this test set. They exclude training-seed uncertainty and do not adjust for multiple comparisons.
+
+Training continues from a single common checkpoint in each family. Within a stage, compare Python and Rust. Within a backend, compare successive mixtures and the final mixture with the four-source control. Record the parent separately to distinguish continued training from a change of source weights. For paired-005 and paired-006 the public inference records contain times, output counts and SHA-256 digests of compact JSON lists of IDs. Full output IDs remain local.

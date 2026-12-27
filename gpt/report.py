@@ -1,6 +1,7 @@
 """Regenerate static, shareable benchmark reports from completed experiment logs."""
 
 import argparse
+import hashlib
 import json
 import math
 from pathlib import Path
@@ -38,6 +39,26 @@ def quality(data):
 
 def inference_log(path):
     return path / ("inference-seeded.jsonl" if (path / "inference-seeded.json").exists() else "inference.jsonl")
+
+
+def export_log(source, destination, *, hash_outputs):
+    """Keep local generations private while allowing across-run equality checks."""
+    if not hash_outputs or source.name not in {"inference.jsonl", "inference-seeded.jsonl"}:
+        shutil.copyfile(source, destination)
+        return
+    lines = []
+    for observation in rows(source):
+        tokens = observation["tokens"]
+        if (set(observation) != {"ms", "tokens"} or not isinstance(tokens, list)
+                or not tokens or any(type(n) is not int or n < 0 for n in tokens)):
+            raise ValueError("Unexpected local inference record")
+        timing([observation["ms"]])
+        encoded = json.dumps(tokens, separators=(",", ":")).encode("ascii")
+        lines.append(json.dumps(dict(ms=observation["ms"], output_tokens=len(tokens),
+                                     output_sha256=hashlib.sha256(encoded).hexdigest())))
+    if not lines:
+        raise ValueError("Empty inference log")
+    destination.write_text("\n".join(lines) + "\n")
 
 
 def summarize(path, config, settings):
@@ -100,7 +121,8 @@ def report(folder, dest):
     dest.mkdir(parents=True, exist_ok=True)
     if settings.get("blend"):
         from .blend import replay_exposure
-        metadata["draws"] = replay_exposure(folder,metadata,read(folder / "base.json"))
+        metadata["draws"] = replay_exposure(folder, metadata, read(folder / "base.json"))
+        metadata["output_format"] = "SHA-256 of compact JSON arrays of output token IDs"
         metadata["timing_context"] = ("One trial per language and stage under concurrent CPU load. "
                                       "Use these timings to budget an experiment. Avoid ranking backends.")
     if (folder / "parent.json").exists():
@@ -110,6 +132,14 @@ def report(folder, dest):
             (dest / parent).mkdir(exist_ok=True)
             for filename in ["phases.json", *[f"{s}.jsonl" for s in settings["sources"]]]:
                 shutil.copyfile(folder / parent / filename, dest / parent / filename)
+    if (folder / "diagnostics.json").exists():
+        metadata["diagnostics"] = read(folder / "diagnostics.json")
+        (dest / "diagnostics").mkdir(exist_ok=True)
+        for key, value in metadata["diagnostics"]["runs"].items():
+            log = folder / "diagnostics" / f"{key}.jsonl"
+            if digest(log) != value["phase"]["sha256"]:
+                raise ValueError("Changed diagnostic log")
+            shutil.copyfile(log, dest / "diagnostics" / log.name)
     results = {}
     comparisons = []
     previous = None
@@ -128,7 +158,7 @@ def report(folder, dest):
             public.mkdir(exist_ok=True)
             for file in ["config.json", "metrics.jsonl", "phases.json", "inference.jsonl",
                          *[f"{s}.jsonl" for s in settings["sources"]]]:
-                shutil.copyfile(path / file, public / file)
+                export_log(path / file, public / file, hash_outputs=settings.get("blend", False))
             if settings.get("ordering"):
                 observations = rows(path / "ordering.jsonl")
                 if len(observations) != 256:
@@ -139,7 +169,7 @@ def report(folder, dest):
                 shutil.copyfile(path / "ordering.jsonl", public / "ordering.jsonl")
             if (path / "inference-seeded.json").exists():
                 for file in ("inference-seeded.json", "inference-seeded.jsonl"):
-                    shutil.copyfile(path / file, public / file)
+                    export_log(path / file, public / file, hash_outputs=settings.get("blend", False))
                 paired[backend]["inference_log"] = "inference-seeded.jsonl"
             if previous:
                 base = f"{previous}-{backend}"
@@ -156,6 +186,9 @@ def report(folder, dest):
                                 identical_generations=sum(x == y for x,y in zip(a_ids,b_ids)),
                                 **compare(a, b)))
         previous = name
+    if settings.get("blend"):
+        from .loss_intervals import summarize_changes
+        metadata["paired_loss"] = summarize_changes(folder, metadata, results)
     write(dest / "report.json", dict(id=folder.name, metadata=metadata, runs=results, comparisons=comparisons))
 
 

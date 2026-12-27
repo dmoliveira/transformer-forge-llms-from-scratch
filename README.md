@@ -30,6 +30,23 @@ Build a Transformer language model from scratch in **Python and Rust**. Start wi
 - **Faster yes/no decisions.** Computing two output scores and batching 32 prompts delivered 5.18× the ordinary single-prompt rate in Python and 5.37× in Rust. The same frozen checkpoint made zero different choices on 1,024 questions. These are median CPU throughputs over three trials under variable load. Open-ended generation has a different cost.
 - **An ordering shortcut.** Renaming the entities in order of appearance collapsed the familiar questions to four strings. All six trained replicas scored 100% on the usual wording and 0% when the premises were reversed. The decision page reports each seed and backend separately.
 
+### 🧭 What changed after adding data?
+
+[GPT-1 study](https://dmoliveira.github.io/transformer-forge-llms-from-scratch/benchmarks.html?experiment=paired-005) · [Python](https://dmoliveira.github.io/transformer-forge-llms-from-scratch/benchmarks-python.html?experiment=paired-005) · [Rust](https://dmoliveira.github.io/transformer-forge-llms-from-scratch/benchmarks-rust.html?experiment=paired-005) · [JSON](docs/experiments/paired-005/report.json) · [Build proof traces](datasets/README.md#proof-steps)
+
+Each of the eight GPT-1 Mini runs started from the same four-source checkpoint. We held the budget at 1,600 updates, or 204,800 training targets. Each test source supplied 4,096 targets.
+
+| Training mixture | Python val | Rust val | Python test | Rust test | Top-1, both |
+|---|---:|---:|---:|---:|---:|
+| Original four | 6.269 | 6.269 | 6.418 | 6.418 | 13.46% |
+| Add more books | 6.271 | 6.271 | 6.420 | 6.420 | 13.29% |
+| Add math | 5.772 | 5.772 | 5.920 | 5.920 | 17.29% |
+| Add logic and science | **5.589** | **5.589** | **5.743** | **5.743** | **18.78%** |
+
+- **Both implementations selected the 12-source mix by validation loss.** Test loss fell by 1.878 nats per token on math and 0.998 on logic and science. It rose by 0.118 on the original four sources.
+- **The frozen reasoning checks stayed at 50%.** Predicting the next word of a worked solution is a different task from checking the answer. See the [1,024 held-out decisions](https://dmoliveira.github.io/transformer-forge-llms-from-scratch/benchmarks.html?experiment=paired-005#diagnostics).
+- **Proof steps are a separate training option.** A rule interpreter produced 121,548 deductions from 32,601 training theories. These traces reuse RuleTaker material and add 5,618,580 tokens in a [separate directory](datasets/README.md#proof-steps).
+
 ## 🧪 GPT-1 → GPT-2 Mini
 
 [Six-stage report](https://dmoliveira.github.io/transformer-forge-llms-from-scratch/benchmarks.html?experiment=paired-004) · [GPT-2 model card](GPT2_MODEL_CARD.md) · [Download Python and Rust checkpoints](https://huggingface.co/dmztheone/transformer-forge-gpt2-mini) · [Try rotary positions](https://dmoliveira.github.io/transformer-forge-llms-from-scratch/playground.html?model=gpt2-rotary-rust)
