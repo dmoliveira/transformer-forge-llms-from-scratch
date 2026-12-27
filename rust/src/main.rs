@@ -50,6 +50,9 @@ enum Command {
         /// Emit each generated ID on its own line as soon as it is sampled.
         #[arg(long)]
         stream: bool,
+        /// Reuse cached keys and values until the context slides.
+        #[arg(long)]
+        kv_cache: bool,
         #[arg(long, value_delimiter = ',', required = true)]
         ids: Vec<i64>,
         #[arg(long, default_value_t = 48)]
@@ -269,6 +272,7 @@ fn main() -> Result<()> {
         }
         Command::Sample {
             stream,
+            kv_cache,
             ids,
             length,
             temperature,
@@ -280,19 +284,24 @@ fn main() -> Result<()> {
             );
             let input = prompt(&ids)?;
             tch::manual_seed(args.seed);
+            let mut cache = kv_cache.then(Vec::new);
             if stream {
                 let mut output = std::io::stdout().lock();
                 writeln!(output, "ready")?;
                 output.flush()?;
                 let mut state = input;
                 for _ in 0..length {
-                    state = tch::no_grad(|| model.sample(state, 1, temperature, top_k));
+                    state = tch::no_grad(|| {
+                        model.sample_with_cache(state, 1, temperature, top_k, cache.as_mut())
+                    });
                     writeln!(output, "{}", state.int64_value(&[0, state.size()[1] - 1]))?;
                     output.flush()?;
                 }
                 return Ok(());
             }
-            let tokens = tch::no_grad(|| model.sample(input, length, temperature, top_k));
+            let tokens = tch::no_grad(|| {
+                model.sample_with_cache(input, length, temperature, top_k, cache.as_mut())
+            });
             println!(
                 "{}",
                 serde_json::to_string(&Vec::<i64>::try_from(tokens.squeeze_dim(0))?)?

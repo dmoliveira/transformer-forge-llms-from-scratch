@@ -1,0 +1,6 @@
+{"index": 0, "batch": 16, "first_ms": 22.690042009344324, "ms": 1499.7060839959886, "output_sha256": "b72870dfac4f8896898098b09453bf4f93221bafeb0284b7e3cfb34cdbd0f5be", "cpu_ms": 75.068}
+{"index": 16, "batch": 16, "first_ms": 2.581625012680888, "ms": 1295.4580420046113, "output_sha256": "b4a7a1e737ad9c839186aded740fde8f9fb48e86f60ece544d2e94b921dd4cfa", "cpu_ms": 70.268}
+{"index": 32, "batch": 16, "first_ms": 3.112375008640811, "ms": 1071.6829579905607, "output_sha256": "ea2d11c8c2fa9a876dae9dd837909e36ae0feca85c95fa9c0b10b981117616c2", "cpu_ms": 78.825}
+{"index": 48, "batch": 16, "first_ms": 36.9601669954136, "ms": 765.2185829938389, "output_sha256": "30688018f21979fe43f72f2c1da6bcb9aee718d8a1265b58f6ed04baf0c8930e", "cpu_ms": 75.078}
+{"index": 64, "batch": 16, "first_ms": 2.5880419998429716, "ms": 1351.1523749912158, "output_sha256": "e80bba12b36e8d662832de2cc320c8790d99ffca4df9c9c88622f1d41ef910a6", "cpu_ms": 78.102}
+{"index": 80, "batch": 16, "first_ms": 106.19562500505708, "ms": 1012.0827499777079, "output_sha256": "e8d38a56fbb915c55155135dc05db0d73ebfa3939492cd1e84cda2924c09793c", "cpu_ms": 80.828}

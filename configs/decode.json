@@ -1,0 +1,9 @@
+{
+  "models": {"gpt1": "hf:mixed-python", "gpt2": "hf:gpt2-rotary-python"},
+  "threads": 1,
+  "trials": 4,
+  "requests": 96,
+  "generate": 16,
+  "batch": 16,
+  "seed": 73
+}
