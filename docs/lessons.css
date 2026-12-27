@@ -33,3 +33,10 @@
 .finding-links a { text-decoration:none }
 .finding-links a:hover { text-decoration:underline }
 @media(max-width:570px){ .finding { padding:1.1rem } .finding-switch button { font-size:.8rem; padding:.34rem .55rem } }
+
+.finding-export,.finding-export [role=group] { display:flex; gap:.5rem .9rem; align-items:center; flex-wrap:wrap }
+.finding-export { border-top:1px solid #293e51; padding-top:.9rem; justify-content:space-between }
+.finding-export #match-count { margin:0 }
+.finding-export button { border:0; color:#7cdedd; background:none; padding:.5rem .1rem; font-size:.88rem; font-weight:600 }
+.finding-export button:disabled { color:#8293a5; cursor:default }
+.finding-export button:hover:not(:disabled) { text-decoration:underline }

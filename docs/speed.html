@@ -109,14 +109,18 @@
     <section id="budget">
       <p class="label">03 / Whole-job estimate</p>
       <h2>How much time would I save?</h2>
-      <p>A stage can get ten times faster while the job barely changes. Choose one measured improvement, then tell the calculator how much of your original budget went to that stage. The minutes and share are examples you can edit.</p>
-      <p id="budget-status" role="status">Loading training, generation and preparation measurements…</p>
+      <p>A stage can get ten times faster while the job barely changes. Choose one measured change, then tell the calculator how much of your original budget went to that stage. The minutes and share are examples you can edit.</p>
+      <p id="budget-status" role="status">Loading measurements for training, testing, generation and preparation…</p>
       <div id="budget-ready" hidden>
         <div class="filters">
           <label>Change one stage
             <select id="budget-stage">
               <option value="training">Training · CPU → Apple GPU</option>
               <option value="micro">GPU · 4 → 16 per pass</option>
+              <option value="test-short-batch">Test 96 · CPU batch 1 → 8</option>
+              <option value="test-short-metal">Test 96 · CPU → GPU</option>
+              <option value="test-full-batch">Test 1,421 · CPU batch 1 → 8</option>
+              <option value="test-full-metal">Test 1,421 · CPU → GPU</option>
               <option value="cache">Generate · cache</option>
               <option value="batch">Generate · batch 16</option>
               <option value="both">Generate · cache + batch 16</option>
@@ -150,7 +154,7 @@
         </details>
       </div>
     </section>
-    <p><a href="sampling.html#efficiency">Prepare six training plans in one pass</a> · <a href="devices.html">Compare CPU and GPU updates</a></p>
+    <p><a href="scoring.html">Compare test speed and prediction differences</a> · <a href="sampling.html#efficiency">Prepare six training plans in one pass</a> · <a href="devices.html">Compare CPU and GPU updates</a></p>
     <aside class="study-next" aria-label="Practice and related material">
       <div><strong>Count work before timing</strong><p>Start with 31 prompt tokens and request four more. Predict which calls need a full window. Compare processed positions with elapsed time to see what the count leaves out.</p></div>
       <div><a href="workshop.html#cache">Step through four passes →</a><a href="references.html#watch-inference">Inference lecture →</a></div>

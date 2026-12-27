@@ -134,3 +134,34 @@ Start from random weights for each seed. Allocate 56 windows in proportion to va
 - **Ordering.** Each of 36 runs got 128 of 256 decisions right and zero complete pairs. At seed 137, GPT-2 switched from always choosing yes to always choosing no and back. [Inspect the individual gains and losses](https://dmoliveira.github.io/transformer-forge-llms-from-scratch/sampling.html?comparison=whole&family=gpt2&seed=137#ordering). There were no extra calls.
 - **Implementation agreement.** Python and Rust matched 1,800 of 1,800 sampled continuations and 4,608 of 4,608 decisions. The largest absolute gap in mean test loss was 1.44e-07 nats. Both engines used identical training plans. The original interrupted Rust pilot is documented in the [failure log](https://dmoliveira.github.io/transformer-forge-llms-from-scratch/lessons.html#note-short-tests).
 - **Cost.** The 36 runs totaled 2,016 updates and 1h 21m 12s of worker time. Training, including validation, took 1,025.0 s, testing 2,654.7 s, ordering 462.2 s and generation 730.1 s. The [stage breakdown](https://dmoliveira.github.io/transformer-forge-llms-from-scratch/sampling.html#clocks) includes process startup and excludes setup between workers. The third policy reuses existing controls. Differences in shared host load limit timing comparisons.
+
+## 8 · Can we make testing cheaper?
+
+[Open the timing lab](https://dmoliveira.github.io/transformer-forge-llms-from-scratch/scoring.html) · [Protocol](BENCHMARKS.md#timing-frozen-checkpoint-evaluation) · [96-window CSV](docs/studies/scoring-001/runs.csv) · [1,421-window CSV](docs/studies/scoring-002/runs.csv)
+
+Keep the released twelve-source model weights frozen. Score 32 targets in each window with one CPU thread. First batch eight windows together. Then run eight on the Apple GPU. Read every triple as **CPU single → CPU batch 8 → GPU batch 8**. Medians cover four trials per model, runtime and setting. Scoring excludes warmup. Worker time includes setup, warmup, output and shutdown.
+
+| Windows | Family | Runtime | Scoring s | Worker s | CPU µs/target | Sampled peak RSS MiB |
+|---:|---|---|---:|---:|---:|---:|
+| 96 | GPT-1 | Python | 1.04 → 0.62 → 0.18 | 4.62 → 4.02 → 4.02 | 192.69 → 146.22 → 13.63 | 231.76 → 300.82 → 373.04 |
+| 96 | GPT-1 | Rust | 1.25 → 0.82 → 0.41 | 2.70 → 1.69 → 1.65 | 182.33 → 150.21 → 13.38 | 141.03 → 214.73 → 282.79 |
+| 96 | GPT-2 | Python | 0.62 → 0.76 → 0.19 | 2.51 → 4.10 → 3.07 | 190.66 → 151.08 → 15.42 | 232.07 → 301.84 → 373.11 |
+| 96 | GPT-2 | Rust | 0.72 → 0.59 → 0.17 | 1.21 → 1.01 → 1.30 | 178.67 → 147.54 → 13.07 | 141.95 → 216.80 → 282.95 |
+| 1,421 | GPT-1 | Python | 72.03 → 84.02 → 10.98 | 92.28 → 105.50 → 30.21 | 181.01 → 150.28 → 15.56 | 224.11 → 295.38 → 370.89 |
+| 1,421 | GPT-1 | Rust | 74.84 → 57.91 → 11.54 | 82.39 → 63.17 → 18.92 | 174.58 → 148.65 → 14.03 | 133.14 → 206.05 → 277.52 |
+| 1,421 | GPT-2 | Python | 83.77 → 106.75 → 17.82 | 108.33 → 131.70 → 48.10 | 193.42 → 154.63 → 19.08 | 221.27 → 291.46 → 367.60 |
+| 1,421 | GPT-2 | Rust | 85.70 → 71.94 → 14.43 | 91.89 → 77.69 → 25.11 | 184.93 → 153.68 → 16.51 | 133.83 → 211.34 → 278.00 |
+
+For the cross-runtime comparison, divide warmed Python time by Rust time in each trial. Above 1× means the Rust trial took less time. The table reports the median of those four ratios. The spread on this shared host makes a general ranking unreliable.
+
+| Windows | Family | CPU single | CPU batch 8 | GPU batch 8 |
+|---:|---|---:|---:|---:|
+| 96 | GPT-1 | 1.03× | 0.77× | 0.62× |
+| 96 | GPT-2 | 0.78× | 1.20× | 1.15× |
+| 1,421 | GPT-1 | 0.83× | 1.26× | 1.06× |
+| 1,421 | GPT-2 | 1.03× | 1.12× | 1.12× |
+
+- **Time budget.** The short suite took 2m 20s and the full suite 59m 39s. Their sum is 1h 1m 59s of worker time. The 96-window sample is contained in the larger set. Each of the 96 workers operated on a fixed checkpoint with no training updates.
+- **What failed.** On short GPT-2 jobs, the warmed GPU ratios were 3.30× / 3.35× in Python / Rust, and the complete workers returned 0.92× / 0.89×. The short run had only twelve timed batches at batch eight. The full GPT-2 worker ratios were 2.64× / 3.64×. [See how much time fell outside them](https://dmoliveira.github.io/transformer-forge-llms-from-scratch/scoring.html?family=gpt2&study=scoring-001#worker-stages).
+- **Single batch spikes.** In the fourth GPT-2 trial, [batch 58](https://dmoliveira.github.io/transformer-forge-llms-from-scratch/scoring.html?family=gpt2&trace-policy=single&trace-trial=4&batch=58#trace) took 233.61 ms in Rust but consumed 6.13 ms of CPU work. Both figures are retained. Measure on an idle machine before attributing the delay to an implementation.
+- **Precision.** CPU batching preserved every per-position loss at FP32 resolution. Across devices, 1,984 GPT-1 and 673 GPT-2 losses moved more than 0.0001 nats in the full evaluation. The largest single-position gaps were 0.0001968 and 0.0001853 nats. No window average crossed that marker. Both runtimes matched the ordered top five for each target, with no lost or gained hits, retries or extra predictions. This test measures agreement on frozen inputs. It cannot establish better language quality or reasoning.

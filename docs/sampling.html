@@ -59,6 +59,12 @@
     <p><strong>Next check</strong> · Compare intermediate weights for the streams at a longer, fixed budget. Use validation to choose a policy. <a href="lessons.html#note-source-balance">Evidence ↗</a></p>
   </details>
   <details>
+    <summary><span class="finding-kind f-fixed">Corrected</span> A checksum list arrived before the rest of the lesson</summary>
+    <p>A readback error stopped the first offline copy after 132 of 211 files. Its checksum list was present, but 79 files still had to arrive.</p>
+    <p>We checked the existing manifest, resumed without overwriting earlier files, then read back the manifest and all 210 listed files. Every checksum matched. The next edition also offers a verified ZIP.</p>
+    <p><strong>Next check</strong> · Check the copied files after each transfer. If a checksum differs, stop and compare both versions before choosing a new destination. <a href="lessons.html#note-archive-readback">Evidence ↗</a></p>
+  </details>
+  <details>
     <summary><span class="finding-kind f-fixed">Corrected</span> Rust stopped on a valid short test</summary>
     <p>The first 256-context pilot stopped in Rust with “Expected one extra target” when given 33 IDs for 32 predictions. An incomplete pair could not support a runtime comparison.</p>
     <p>Commit a8438ff made both scorers accept shorter rows within the configured context and reject oversized ones. The study restarted from the beginning. Both backends matched on all 1,200 sampled continuations and 3,072 ordering decisions in the first 24 runs.</p>
@@ -73,8 +79,8 @@
   <details>
     <summary><span class="finding-kind f-open">Open</span> Testing took more time than training</summary>
     <p>Across 36 runs, testing used 2,654.7 seconds of worker time (54.5%). Training with validation used 1,025.0 seconds. Every run scored 1,421 test windows one at a time on CPU.</p>
-    <p>Separate the four stages. These measurements include process startup, waiting and contention. Speeding up training alone would leave the largest stage unchanged.</p>
-    <p><strong>Next check</strong> · Repeat the test with larger evaluation batches. Recheck per-window loss and token hits, then compare process CPU time, wall time and peak memory. <a href="lessons.html#note-test-time">Evidence ↗</a></p>
+    <p>We tried larger batches and GPU scoring on the released twelve-source models. The full test took less time with the GPU in both runtimes. Those checkpoints differ from the short training runs, so the savings cannot be applied directly to the 81-minute total.</p>
+    <p><strong>Next check</strong> · Measure the four original stages again with the 56-update checkpoints. Keep the test order fixed and verify every target before accepting a faster scorer. <a href="lessons.html#note-test-time">Evidence ↗</a></p>
   </details>
 </div>
 <!-- END REVIEWED LESSONS -->
@@ -167,6 +173,7 @@
           <div id="wall-stages"></div>
           <p class="fine">Each bar divides its own elapsed time into four stages. The first counts every worker once. The rest follow the selected model, seed and policies. Times include startup and waiting on a shared host. A long stage can reflect contention. It cannot establish which implementation is faster.</p>
         </div>
+        <p><strong>Follow-up.</strong> Testing was the longest stage. We froze one released model per family and <a href="scoring.html?study=scoring-002&amp;clock=wall_s#trial">timed the same 1,421 windows</a> in batches of one and eight, then moved the batches to GPU. The new timings come from a separate experiment.</p>
         <p id="profile"></p>
         <div id="phase-table" class="scroll" role="region" aria-label="Worker timings, memory and throughput" tabindex="0"></div>
         <p class="fine">Wall time includes process startup. Training rate and percentiles use updates 9–56. The test times each 32-target forward pass and loss calculation. Inference times 100 requests after three warmups, with eight prompt tokens and 16 generated tokens each. Dashes mark unmeasured values. Peak RSS samples process memory every 10 ms and can miss brief peaks or GPU allocations.</p>

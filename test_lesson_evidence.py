@@ -2,6 +2,7 @@
 
 import json
 import unittest
+from statistics import median
 
 from gpt.lessons import SITE, audit
 from gpt.review_samples import answer_changes, as_csv, probe, records, review
@@ -66,3 +67,50 @@ class Evidence(unittest.TestCase):
                 self.assertEqual(regular["ordering"]["correct"], 256)
                 self.assertEqual(regular["reversed"]["correct"], 0)
                 self.assertEqual(varied["reversed"]["correct"], 256)
+
+    def test_batch_58_wall_and_cpu_times(self):
+        root = SITE / "studies/scoring-001"
+        report = json.loads((root / "report.json").read_bytes())
+        lines = records(root / "observations.jsonl")
+        for engine, q50, wall, cpu in (("python", 8.08, 9.73, 5.91), ("rust", 8.46, 233.61, 6.13)):
+            key = f"gpt2-4-single-{engine}"
+            timed = [v for v in lines if v["run"] == key and not v["warmup"]]
+            self.assertEqual(len(timed), 96)
+            self.assertEqual(round(report["runs"][key]["ms_percentiles"]["p50"], 2), q50)
+            self.assertEqual(round(timed[57]["ms"], 2), wall)
+            self.assertEqual(round(timed[57]["cpu_ms"], 2), cpu)
+
+    def test_cost_and_loss_lessons(self):
+        """Recompute the paired effects described in the three cost and precision notes."""
+        short, full = [
+            json.loads((SITE / "studies" / folder / "report.json").read_bytes())
+            for folder in ("scoring-001", "scoring-002")
+        ]
+
+        def ratios(report, family, engine, metric, old, new):
+            runs = report["runs"]
+            return [
+                runs[f"{family}-{i}-{old}-{engine}"][metric]
+                / runs[f"{family}-{i}-{new}-{engine}"][metric]
+                for i in range(1, 5)
+            ]
+
+        rss = []
+        for family, moved, savings in (("gpt1", 1984, (16.8, 14.6)), ("gpt2", 673, (19.7, 17.0))):
+            for engine, saving in zip(("python", "rust"), savings, strict=True):
+                cpu = ratios(full, family, engine, "cpu_ms", "batch", "single")
+                memory = ratios(full, family, engine, "peak_rss_mib", "batch", "single")
+                self.assertLess(max(cpu), 1)
+                self.assertEqual(round(100 * (1 - median(cpu)), 1), saving)
+                rss.append(round(100 * (median(memory) - 1)))
+                change = full["changes"][f"{family}-metal-{engine}"]["previous"]
+                self.assertEqual(change["tokens_over_limit"], moved)
+                self.assertEqual(change["windows_over_limit"], 0)
+                self.assertEqual(change["changed_top5_windows"], 0)
+        self.assertEqual((min(rss), max(rss)), (30, 58))
+        elapsed = ratios(full, "gpt1", "python", "ms", "batch", "single")
+        self.assertEqual(sum(r > 1 for r in elapsed), 3)
+        for study, expected in ((short, (0.92, 0.89)), (full, (2.64, 3.64))):
+            for engine, value in zip(("python", "rust"), expected, strict=True):
+                worker = ratios(study, "gpt2", engine, "wall_s", "batch", "metal")
+                self.assertEqual(round(median(worker), 2), value)

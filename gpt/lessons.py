@@ -33,6 +33,8 @@ REPORTS = {
     "packing-001": "sampling.html#efficiency",
     "sampling-001": "sampling.html#quality",
     "whole-001": "sampling.html?comparison=whole#quality",
+    "scoring-001": "scoring.html?study=scoring-001#trial",
+    "scoring-002": "scoring.html?study=scoring-002#trial",
 }
 
 
@@ -78,11 +80,16 @@ def reports(site):
 
 
 def as_csv(entries):
+    """Include a permanent link so a row still points to its evidence outside the site."""
     f = io.StringIO()
-    writer = csv.DictWriter(f, fieldnames=FIELDS, lineterminator="\n")
+    writer = csv.DictWriter(f, fieldnames=(*FIELDS, "permalink"), lineterminator="\n")
     writer.writeheader()
     for row in entries:
-        writer.writerow({**row, "studies": " ".join(row["studies"])})
+        url = (
+            "https://dmoliveira.github.io/transformer-forge-llms-from-scratch/lessons.html#note-"
+            + row["id"]
+        )
+        writer.writerow({**row, "studies": " ".join(row["studies"]), "permalink": url})
     return f.getvalue()
 
 
@@ -98,6 +105,30 @@ def card(r, refs):
             '<a href="sampling.html?family=gpt2&amp;seed=137&amp;backend=python#ordering">First reversal ↗</a>',
             '<a href="sampling.html?comparison=whole&amp;family=gpt2&amp;seed=137&amp;backend=python#ordering">Second reversal ↗</a>',
         ]
+    if r["id"] == "archive-readback":
+        links[:0] = [
+            f'<a href="{REPO}/blob/main/datasets/README.md#keep-a-whole-task-in-view">Resume a transfer ↗</a>',
+            f'<a href="{REPO}/blob/main/test_study_bundle.py">Recovery test ↗</a>',
+        ]
+    if r["id"] == "latency-tails":
+        links.insert(
+            0,
+            '<a href="scoring.html?study=scoring-001&amp;family=gpt2&amp;trace-policy=single&amp;trace-trial=4&amp;batch=58#trace">Inspect batch 58 ↗</a>',
+        )
+    if r["id"] == "short-worker":
+        links.insert(
+            0,
+            '<a href="scoring.html?study=scoring-001&amp;clock=wall_s&amp;family=gpt2#worker-stages">Inspect the overhead ↗</a>',
+        )
+    if r["id"] == "token-drift":
+        links.insert(
+            0,
+            '<a href="scoring.html?study=scoring-002&amp;family=gpt1#precision">Inspect individual losses ↗</a>',
+        )
+    if r["id"] == "score-batches":
+        links.insert(
+            0, '<a href="scoring.html?study=scoring-002&amp;family=gpt1&amp;change=batch&amp;clock=cpu_ms#trial">Compare CPU work ↗</a>'
+        )
     if r["id"] == "short-tests":
         links.append(f'<a href="{REPO}/commit/a8438ff864a7e41254b0a4e2f84630f3b7df4e5e">Rust fix ↗</a>')
     return f'''<article class="finding" id="note-{r["id"]}" data-topic="{escape(r["topic"])}" data-status="{STATUSES[r["status"]]}" data-studies="{ids}">
@@ -118,6 +149,17 @@ def index(entries, refs):
         for name, key in STATUSES.items()
     )
     blocks = "\n".join(card(row, refs) for row in entries)
+    # Inline the reviewed fields so filtered exports also work without a server.
+    data = dict(
+        version=1,
+        reports=refs,
+        entries=entries,
+        header=as_csv([]),
+        csv=[as_csv([r]).partition("\n")[2] for r in entries],
+    )
+    payload = json.dumps(data, allow_nan=False, ensure_ascii=False, separators=(",", ":")).replace(
+        "<", "\\u003c"
+    )
     return f"""<div class="finding-controls" id="filters" hidden>
   <div class="finding-switch" role="group" aria-label="Filter by outcome">
     <button type="button" data-filter="all" aria-pressed="true">All <b>{len(entries)}</b></button>{filters}
@@ -128,7 +170,14 @@ def index(entries, refs):
     <label>Study<select id="note-study"><option value="">All {len(refs)} reports</option>{options(refs)}</select></label>
     <button type="button" id="clear-notes">Reset</button>
   </div>
-  <p role="status" id="match-count"></p>
+  <div class="finding-export">
+    <p role="status" id="match-count"></p>
+    <div role="group" aria-label="Download visible entries">
+      <button id="save-csv" type="button">Filtered CSV ↓</button>
+      <button id="save-json" type="button">Evidence JSON ↓</button>
+    </div>
+  </div>
+  <script type="application/json" id="note-data">{payload}</script>
 </div>
 <div id="finding-list">{blocks}</div>"""
 

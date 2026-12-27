@@ -358,6 +358,60 @@ python -m http.server --directory docs 8080
 
 Check both mobile and desktop layouts. Exercise every model, engine, study and seed selector. Verify the hosted measurements against the reviewed summaries, verify all Hugging Face weights against the registry, and confirm a streamed generation with caching on and off. Keep the private plans, prompt IDs, generated IDs and local checkpoints outside Git.
 
+## Timing frozen checkpoint evaluation
+
+[Inspect the timings](https://dmoliveira.github.io/transformer-forge-llms-from-scratch/scoring.html) · [Check individual losses](https://dmoliveira.github.io/transformer-forge-llms-from-scratch/scoring.html?study=scoring-002#precision) · [Settings](configs/scoring.json) · [Python scorer](gpt/score_windows.py) · [Rust scorer](rust/src/score.rs)
+
+Testing took 54.5% of worker time in the [36 short training runs](https://dmoliveira.github.io/transformer-forge-llms-from-scratch/sampling.html#clocks). To test two possible changes, freeze the released twelve-source GPT-1 Mini and rotary GPT-2 Mini checkpoints. Both backends load the same Python-trained file for each model. This isolates evaluation costs from training and model selection. These checkpoints differ from the models used in the sampling experiment.
+
+| Fixed input | Short test · scoring-001 | Full test · scoring-002 |
+|---|---:|---:|
+| Distinct test windows | 96 | 1,421 |
+| Targets per model per trial per setting | 3,072 | 45,472 |
+| Timed batches for one CPU window at a time | 96 | 1,421 |
+| Timed batches of eight on CPU or GPU | 12 | 178 |
+| Windows in the last batch of eight | 8 | 5 |
+| Warmup windows, excluded from scoring rates | 8 | 8 |
+| Workers, including both runtimes | 48 | 48 |
+
+1. Verify the checksums of the twelve original test files against [the screen](docs/studies/window-audit-001/report.json). Draw eight retained windows per source without replacement using seed 73. For the full test, keep each prefix of eight and append that source’s remaining rows in their original order. Warm up on the first eight windows and score them again as part of the timed pass. Count each distinct target once in the quality analysis.
+2. Keep FP32 weights, evaluation mode, a single CPU thread and the 40,478-token vocabulary. Compare one CPU window with a batch of eight. Next, keep eight windows and move from CPU to the Apple GPU. Use the same inputs and task in both runtimes. Run four fresh processes per condition. The schedule reverses model and runtime order and rotates the starting method. The trials share a host, so read the ranges before comparing medians.
+3. **Timed scoring** starts at input transfer. It includes the forward pass, full log-softmax, target loss, top-five selection and both blocking transfers back to CPU. The timer stops before converting results to lists and writing JSONL. **Worker time** starts before launch and ends when the launcher observes exit. This includes loading, warmup, output and waiting. Report warmup separately. The remaining time cannot identify process startup on its own.
+4. **Process CPU time** counts work consumed by the scoring process. GPU execution and energy use need separate instruments. **Peak RSS** is sampled every 10 ms across the worker lifetime. A sample can miss a short peak or a GPU allocation. The launcher’s file verification between runs falls outside worker time.
+5. For each setting, pool timed batches across four trials to calculate nearest-rank p50, p95 and p99. Keep the incomplete final batch. Compare matched trial numbers by dividing the prior value by the new one and taking the median of those four ratios. For the runtime comparison use Python divided by Rust. A ratio above 1 means less time or memory for the new case. Ratios of unrelated medians and estimates for a hypothetical longer job answer different questions.
+6. For each target, compare the loss in nats, the preferred token and the ordered list of five predictions. Check top-one and top-five hits against the actual target. Keep the maximum absolute difference and count differences strictly above 0.0001 nats at both token and window level. The marker is diagnostic. A small mean gap cannot certify token-level equivalence. The [PyTorch accuracy notes](https://docs.pytorch.org/docs/2.15/notes/numerical_accuracy.html) discuss floating-point differences across devices and batch shapes.
+7. The timing page pools all selected targets. In the [language comparison](https://dmoliveira.github.io/transformer-forge-llms-from-scratch/holdouts.html#sensitivity), every source has equal weight. The full screen leaves unequal source sizes. Use the same weighting for a score comparison. The short sample is part of the full set. Do not add the two counts or treat four timing repeats as four fresh tests.
+
+### Verify using only the public traces
+
+```sh
+python -S -m gpt.scoring_report --study scoring-001
+python -S -m gpt.scoring_report --study scoring-002
+python -S -m unittest -v test_scoring_report
+node --test test_speed_budget.cjs
+```
+
+For each study, `report.json` records the configuration, runtime versions, weight digests, selected positions, worker order, trial details, group summaries and comparisons. `runs.csv` provides one row per worker. The [short](docs/studies/scoring-001/datasets.csv) and [full](docs/studies/scoring-002/datasets.csv) dataset tables provide one row per model, runtime, setting and source. Each loss or hit delta is current minus baseline. A blank cell means no earlier setting or matching Python baseline applies. An exact zero means those measurements agreed. Timing repeats do not count as extra examples. A batch may span two sources, so the CSV keeps time at the worker level. `observations.jsonl` includes each timed batch and warmup. `scores.jsonl` stores one copy of each distinct score profile. Each row of a profile records the source, zero-based position in the original test file, 32 losses, hit counts and SHA-256 digests of the first choices and ordered top five. A profile must repeat exactly in all four trials for a condition. The public review recomputes the estimates, hit totals and change counts. Recreating the predictions or authenticating the hits from scratch needs the private inputs.
+
+### Repeat with the original private test files
+
+Start from the benchmark environment above. The [offline archive](datasets/README.md#keep-a-whole-task-in-view) can supply `evaluation` in place of `runs/paired-006`. Pass its location with `--reference`. The first run downloads two pinned model files and their configs. The Rust binary must match the local PyTorch build. The original jobs used the Cargo debug build, including the native LibTorch kernels.
+
+```sh
+source .venv-gpt/bin/activate
+source rust/env.sh
+cargo build --manifest-path rust/Cargo.toml --locked --bin transformer-forge
+export OMP_NUM_THREADS=1 RAYON_NUM_THREADS=1
+python -m gpt.scoring_study --output runs/short-replay
+python -m gpt.scoring_study --all-windows --output runs/full-replay
+mkdir runs/timing-review
+cp -R docs/studies/window-audit-001 docs/studies/rescore-001 runs/timing-review/
+python -m gpt.scoring_report --site runs/timing-review --export runs/short-replay
+python -m gpt.scoring_report --site runs/timing-review --export runs/full-replay
+```
+
+On hosts without Apple GPU support, pass `--cpu-only` to both collection commands. That produces only the CPU comparison. Use fresh folders for every repeat. Keep raw predictions and token tensors under `runs/`. Export and review metrics in a staging directory, then assign a new ID for any public rerun. The historical folders must remain unchanged.
+
 ## Interpreting evidence in the atlas
 
 The [experiment planner](https://dmoliveira.github.io/transformer-forge-llms-from-scratch/strategies.html) exports a proposal as JSON. Record an actual run with its own ID and effective configuration. Preserve the proposal, source selection, tokenizer, seeds, update budget and both execution paths. The planner’s calculations explain a cost or probability under stated assumptions. They supply no performance estimates for these checkpoints.
@@ -391,7 +445,9 @@ Run `python -m gpt.audit_sources` from a full Git clone. It reads file contents 
 | coverage-001 | `7b110e4` | Record boundaries and adjusted training starts |
 | sampling-001 | `a8438ff` | Proportional and balanced runs after the shorter-test fix |
 | whole-001 | `4081292` | Whole-record runs using the original balanced controls |
+| scoring-001 | `45eb589` | 96 test windows, batched CPU and Apple GPU |
+| scoring-002 | `a89d6b5` | All 1,421 retained windows and the partial final batch |
 
-All 144 source entries across fourteen studies and the two scripts for screening and coverage match the recorded revisions. For paired-005, all 30 files match `831765b`. For paired-006, 31 of 39 match `68b879f`, including the Python and Rust model, trainer, measurement code and benchmark runner. Eight reporting, diagnostic and other experiment modules were in progress outside that base revision. The audit lists each one. The original hashes remain in the report. Reproduce the language model with the recorded settings and use this release for the additional reports. Do not assume that a checkout of the paired-006 base reproduces the entire analysis directory.
+All 166 source entries across sixteen studies and the two scripts for screening and coverage match the recorded revisions. For paired-005, all 30 files match `831765b`. For paired-006, 31 of 39 match `68b879f`, including the Python and Rust model, trainer, measurement code and benchmark runner. Eight reporting, diagnostic and other experiment modules were in progress outside that base revision. The audit lists each one. The original hashes remain in the report. Reproduce the language model with the recorded settings and use this release for the additional reports. Do not assume that a checkout of the paired-006 base reproduces the entire analysis directory.
 
 When comparing methods, count each model query, including the second question in joint scoring. The matched efficiency check flagged examples where individual successes regressed despite higher aggregate accuracy in the arithmetic and ordering studies. Optimizer alignment is a numerical reproducibility result. A two-question score can consume two calls for one decision. The active-table change kept the call count and all outputs fixed.

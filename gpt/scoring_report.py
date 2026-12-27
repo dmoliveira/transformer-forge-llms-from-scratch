@@ -64,7 +64,8 @@ def batch_stats(rows, batch, cfg, n):
         if (
             set(r) != {"rows", "ms", "cpu_ms", "warmup"}
             or r["warmup"] is not (i < warm)
-            or r["rows"] != min(batch, n - (i - warm) * batch)
+            or type(r["rows"]) is not int
+            or r["rows"] != (batch if i < warm else min(batch, n - (i - warm) * batch))
         ):
             raise ValueError("Incorrect batch or warmup")
         if not all(math.isfinite(r[k]) and r[k] > 0 for k in CLOCKS):
@@ -94,6 +95,7 @@ def profile(rows, ref, keys):
             or len(r["losses"]) != 32
             or not all(math.isfinite(x) and x >= 0 for x in r["losses"])
             or not all(re.fullmatch("[a-f0-9]{64}", r[q]) for q in ("rank_sha256", "first_sha256"))
+            or any(type(r[k]) is not int for k in ("top1", "top5", "position"))
             or not 0 <= r["top1"] <= r["top5"] <= 32
         ):
             raise ValueError("Invalid quality record")
@@ -142,16 +144,44 @@ def compare(left, right, limit):
     )
 
 
+def validate_design(meta):
+    """Check the study plan before trusting labels, device assignments or weight names."""
+    plan = read(Path(__file__).resolve().parents[1] / "configs/scoring.json")
+    cfg = meta["settings"]
+    if "metal" not in cfg["policies"]:
+        plan["policies"].pop("metal")
+    if "all_windows" in cfg:
+        plan["all_windows"] = True
+    if (
+        canonical(cfg) != canonical(plan)
+        or list(cfg["policies"]) != list(plan["policies"])
+        or meta["dtype"] != "float32"
+        or meta["rss_interval_ms"] != 10
+        or list(meta["models"]) != list(plan["checkpoints"])
+    ):
+        raise ValueError("Unexpected scoring design or device order")
+    manifest = Path(__file__).with_name("SHA256SUMS")
+    checksums = {file: h for h, file in (s.split() for s in manifest.read_text().splitlines())}
+    for family, name in plan["checkpoints"].items():
+        spec = meta["models"][family]
+        if (
+            spec["checkpoint"] != name
+            or spec["config_sha256"] != checksums[name + ".json"]
+            or spec["sha256"] != checksums[name + ".safetensors"]
+        ):
+            raise ValueError("Expected immutable released weights and configuration")
+    for key in ["selected_sha256", "rust_binary"]:
+        if not re.fullmatch("[0-9a-f]{64}", meta[key]):
+            raise ValueError("Invalid input or executable digest")
+
+
 def summarize(site, meta, workers, ticks, scores):
+    validate_design(meta)
     cfg = meta["settings"]
     policies = list(cfg["policies"])
     inputs = selection(site, meta)
-    if policies not in (["single", "batch"], ["single", "batch", "metal"]) or (
-        cfg["trials"],
-        len(inputs),
-        cfg["targets_per_row"],
-    ) != (4, 1421 if cfg.get("all_windows") else 96, 32):
-        raise ValueError("Unexpected measurement design")
+    if len(inputs) != (1421 if cfg.get("all_windows") else 96):
+        raise ValueError("Unexpected number of windows")
     reference = read(site / "rescore-001/report.json")
     old = {}
     for k, info in meta["models"].items():
@@ -178,10 +208,13 @@ def summarize(site, meta, workers, ticks, scores):
             raise ValueError("Score profile digest changed")
     runs = {}
     profiles = {}
+    profile_family = {}
     for key, w in workers.items():
         m, num, p, e = key.split("-")
         device, batch = cfg["policies"][p]
         idx = w["profile"]
+        if profile_family.setdefault(idx, m) != m:
+            raise ValueError("A single quality record cannot represent different checkpoints")
         if idx not in profiles:
             profiles[idx] = profile(scores[idx], old[m], inputs)
         clock = batch_stats(ticks[key], batch, cfg, len(inputs))
@@ -286,18 +319,84 @@ def flat(report):
     return stream.getvalue()
 
 
+def dataset_csv(report, profiles):
+    """One quality observation per condition and source, without multiplying it by four timing trials."""
+    groups = {}
+    for fingerprint, windows in profiles.items():
+        grouped = defaultdict(list)
+        for window in windows:
+            grouped[window["source"]].append(window)
+        groups[fingerprint] = grouped
+    settings = report["metadata"]["settings"]
+    limit = settings["loss_tolerance"]
+    rows = []
+    for label, group in report["summary"].items():
+        model, policy, engine = label.split("-")
+        key = group["profile"]
+        device, batch = settings["policies"][policy]
+        for source, score in report["profiles"][key]["sources"].items():
+            sample = groups[key][source]
+            n = score["targets"]
+            rec = dict(
+                study="scoring-002" if settings.get("all_windows") else STUDY,
+                model=model,
+                runtime=engine,
+                policy=policy,
+                device=device,
+                batch=batch,
+                source=source,
+                windows=len(sample),
+                targets=n,
+                loss_nats=score["loss"],
+                top1_hits=score["top1"],
+                top5_hits=score["top5"],
+                top1_pct=100 * score["top1"] / n,
+                top5_pct=100 * score["top5"] / n,
+                profile_sha256=key,
+                tolerance_nats=limit,
+            )
+            for contrast in ("previous", "python"):
+                change = report["changes"].get(label, {}).get(contrast)
+                baseline = change["baseline"] if change else ""
+                rec[contrast + "_baseline"] = baseline
+                if change:
+                    prior = report["summary"][baseline]["profile"]
+                    diff = compare(groups[prior][source], sample, limit)
+                    stats = report["profiles"][prior]["sources"][source]
+                for field in (
+                    "loss",
+                    "max_token_gap",
+                    "tokens_over_limit",
+                    "max_window_gap",
+                    "windows_over_limit",
+                    "changed_top1_windows",
+                    "changed_top5_windows",
+                ):
+                    name = "loss_delta_nats" if field == "loss" else field
+                    rec[contrast + "_" + name] = diff[field] if change else ""
+                for k in ("top1", "top5"):
+                    rec[contrast + "_" + k + "_hit_delta"] = score[k] - stats[k] if change else ""
+            rows.append(rec)
+    stream = io.StringIO()
+    output = csv.DictWriter(stream, fieldnames=list(rows[0]), lineterminator="\n")
+    output.writeheader()
+    output.writerows(rows)
+    return stream.getvalue()
+
+
 def export(source, site):
     """Use the private files here only. Serialize timings, loss values, counts and digests."""
     import numpy as np
     from safetensors.numpy import load_file
 
     meta = read(source / "metadata.json")
+    validate_design(meta)
     selected = selection(site, meta)
     path = source / "selected.safetensors"
     if sha(path.read_bytes()) != meta["selected_sha256"]:
         raise ValueError("Changed test sample")
     ids = load_file(path)["ids"]
-    if ids.shape != (len(selected), 33) or ids.dtype != np.int64:
+    if ids.shape != (len(selected), 33) or ids.dtype != np.int64 or ids.min() < 0 or ids.max() >= 40478:
         raise ValueError("Unexpected scoring data")
     targets = ids[:, 1:].reshape(-1)
     workers = {}
@@ -318,6 +417,7 @@ def export(source, site):
             rank = r.pop("ranks")
             if (
                 len(ll) != n
+                or any(not math.isfinite(x) or x < 0 for x in ll)
                 or len(rank) != 5 * n
                 or any(type(k) != int or k < 0 or k >= 40478 for k in rank)
             ):
@@ -363,6 +463,8 @@ def audit(site, study=STUDY):
         ticks[obs.pop("run")].append(obs)
     for group in records(folder / "scores.jsonl"):
         key = group["sha256"]
+        if set(group) != {"sha256", "windows"}:
+            raise ValueError("Unexpected fields in score profile")
         if key in scores:
             raise ValueError("Repeated score profile")
         scores[key] = group["windows"]
@@ -371,8 +473,10 @@ def audit(site, study=STUDY):
         for key, r in main["runs"].items()
     }
     rebuilt = summarize(site, main["metadata"], workers, ticks, scores)
-    if main != rebuilt or flat(rebuilt) != (folder / "runs.csv").read_text():
+    if canonical(main) != canonical(rebuilt) or flat(rebuilt) != (folder / "runs.csv").read_text():
         raise ValueError("Rebuilt measurement differs from public report")
+    if dataset_csv(rebuilt, scores) != (folder / "datasets.csv").read_text():
+        raise ValueError("Dataset table differs from per-window observations")
     return main
 
 
@@ -387,6 +491,7 @@ def publish(source, site):
         stage.mkdir()
         (stage / "report.json").write_text(json.dumps(report, indent=2, allow_nan=False) + "\n")
         (stage / "runs.csv").write_text(flat(report))
+        (stage / "datasets.csv").write_text(dataset_csv(report, scores))
         (stage / "observations.jsonl").write_text(
             "".join(canonical(dict(run=k, **r)) + "\n" for k in timings for r in timings[k])
         )

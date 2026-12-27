@@ -1,0 +1,268 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="Measure the cost of scoring GPT-1 and GPT-2. Compare one CPU window, batched CPU and Apple GPU in Python and Rust. Check the losses and rankings token by token.">
+  <title>When does a faster test pay off? · Transformer Forge</title>
+  <link rel="icon" href="assets/mini.png">
+  <link rel="stylesheet" href="style.css">
+  <link rel="stylesheet" href="studies.css">
+  <link rel="stylesheet" href="evidence.css">
+  <link rel="stylesheet" href="scoring.css">
+  <script defer src="assets/d3.v7.min.js"></script>
+  <script defer src="study-tools.js"></script>
+  <script defer src="evidence.js"></script>
+  <script defer src="batch-trace.js"></script>
+  <script defer src="scoring.js"></script>
+</head>
+<body>
+  <a class="skip-reading" href="#main">Skip to main content</a>
+  <nav aria-label="Main">
+    <a href="index.html">Transformer Forge</a>
+    <a href="scoring.html" aria-current="page">Scoring speed</a>
+    <a href="sampling.html#clocks">Training costs</a>
+    <a href="holdouts.html">Test audit</a>
+    <a href="lessons.html">Lessons and failures</a>
+  </nav>
+  <main id="main" data-studies="scoring-001 scoring-002">
+    <header class="lab-hero">
+      <div>
+        <p class="label">Performance lab / Python × Rust</p>
+        <h1>When does a faster test pay off?</h1>
+        <p>Testing took 44 of 81 minutes in our <a href="sampling.html#clocks">sampling study</a>. We tried scoring eight windows at once, then moved the same batch to an Apple GPU. For GPT-2, the GPU took longer on 96 windows once we included startup and output. On all 1,421 windows, it finished 2.64× faster in Python and 3.64× faster in Rust.</p>
+        <div class="jump-links">
+          <a href="#trial">Compare the timings ↓</a><a href="#latency">Latency and memory</a><a href="#precision">Check the answers</a><a href="#files">Get the logs ↓</a>
+        </div>
+      </div>
+      <div class="exhibit intro-clock">
+        <p class="label">GPT-2 · 96 windows · batch 8</p>
+        <h2>How much faster on GPU?</h2>
+        <div id="clock-preview" class="plot"></div>
+        <small>Above 1× means the GPU finished sooner. The lower pair includes a fresh process, model loading, warmup and output.</small>
+      </div>
+    </header>
+    <!-- BEGIN REVIEWED LESSONS -->
+<div class="report-notes">
+  <div class="notes-nav"><strong>Lessons and failures</strong><a href="lessons.html">Browse the log →</a></div>
+  <details>
+    <summary><span class="finding-kind f-trade">Tradeoff</span> Faster scoring still made the short GPT-2 job slower</summary>
+    <p>For 96 windows, the GPU scored batches of eight 3.30× faster in Python and 3.35× faster in Rust than a single CPU thread at the same batch size. The whole-worker ratios fell to 0.92× and 0.89×. Both jobs took longer at the median.</p>
+    <p>On all 1,421 windows, the same whole-worker comparison favored the GPU by 2.64× in Python and 3.64× in Rust. Count loading, warmup, waiting, output and shutdown. The shared host prevents us from isolating the effect of test length.</p>
+    <p><strong>Next check</strong> · Repeat with a resident model and a fresh process on an idle machine. Keep the requests fixed and report setup and output separately. <a href="lessons.html#note-short-worker">Evidence ↗</a></p>
+  </details>
+  <details>
+    <summary><span class="finding-kind f-open">Open</span> The median hid a long wait on one test row</summary>
+    <p>In trial 4 of the short GPT-2 test, one-window CPU batches took 8.08 ms at p50 in Python and 8.46 ms in Rust. Batch 58 took 9.73 and 233.61 ms respectively. The same batch consumed 5.91 and 6.13 ms of process CPU time.</p>
+    <p>Keep the timing spike. CPU work alone cannot explain the elapsed time. Each worker ran separately, and the clocks cannot establish what delayed the process.</p>
+    <p><strong>Next check</strong> · Repeat on an idle host with the same data and test whether spikes follow a particular row, worker or run order. <a href="lessons.html#note-latency-tails">Evidence ↗</a></p>
+  </details>
+  <details>
+    <summary><span class="finding-kind f-trade">Tradeoff</span> Stable window averages hid changes in individual losses</summary>
+    <p>Across 45,472 targets per model, moving a batch of eight from CPU to GPU shifted 1,984 GPT-1 losses and 673 GPT-2 losses by more than 0.0001 nats. No 32-target mean crossed that mark. The largest individual gaps were 0.0001968 and 0.0001853 nats.</p>
+    <p>Check both levels. The ordered top five stayed the same at every position in Python and Rust. On CPU, changing the batch size preserved every recorded loss. Neither result demonstrates better answers.</p>
+    <p><strong>Next check</strong> · Compare full scores for close rankings on a second device before adopting a tolerance for another model. <a href="lessons.html#note-token-drift">Evidence ↗</a></p>
+  </details>
+  <details>
+    <summary><span class="finding-kind f-trade">Tradeoff</span> CPU batching saved processor time and used more memory</summary>
+    <p>On 1,421 windows, changing the CPU batch from one to eight cut median paired CPU time by 16.8% in Python and 14.6% in Rust for GPT-1. GPT-2 saved 19.7% and 17.0%. Sampled peak memory rose by 30–58% across the four comparisons.</p>
+    <p>Elapsed scoring time varied. With GPT-1 in Python, batching took longer in three of four trials, even though CPU time fell in all four. Compare the clock that matters to the user and include the memory cost.</p>
+    <p><strong>Next check</strong> · Test intermediate batch sizes with a fixed memory budget on an idle host. Record waiting time separately where the platform allows it. <a href="lessons.html#note-score-batches">Evidence ↗</a></p>
+  </details>
+  <details>
+    <summary><span class="finding-kind f-open">Open</span> Testing took more time than training</summary>
+    <p>Across 36 runs, testing used 2,654.7 seconds of worker time (54.5%). Training with validation used 1,025.0 seconds. Every run scored 1,421 test windows one at a time on CPU.</p>
+    <p>We tried larger batches and GPU scoring on the released twelve-source models. The full test took less time with the GPU in both runtimes. Those checkpoints differ from the short training runs, so the savings cannot be applied directly to the 81-minute total.</p>
+    <p><strong>Next check</strong> · Measure the four original stages again with the 56-update checkpoints. Keep the test order fixed and verify every target before accepting a faster scorer. <a href="lessons.html#note-test-time">Evidence ↗</a></p>
+  </details>
+</div>
+<!-- END REVIEWED LESSONS -->
+    <p role="status" id="progress">Loading the timings and checking the test set…</p>
+    <div id="ready" hidden>
+      <div class="figures" id="totals"></div>
+      <section id="trial">
+        <p class="label">01 / Paired trials</p>
+        <h2>Change one thing at a time</h2>
+        <div class="filters">
+          <label>Compare
+            <select id="change">
+              <option value="batch">1 · CPU single → CPU batch 8</option>
+              <option value="metal" selected>2 · CPU batch 8 → GPU batch 8</option>
+            </select>
+          </label>
+          <label>Measure
+            <select id="clock">
+              <option value="ms">Warmed scoring time</option>
+              <option value="wall_s">Entire worker time</option>
+              <option value="cpu_ms">Process CPU time</option>
+              <option value="peak_rss_mib">Peak resident memory</option>
+            </select>
+          </label>
+          <a id="permalink" href="#trial">Link to this view</a>
+          <a id="estimate" href="speed.html#budget">Estimate total time →</a>
+        </div>
+        <p id="explanation"></p>
+        <div class="panel">
+          <h3 id="ratios-title"></h3>
+          <div class="topic-legend"><span class="py">● Python</span><span class="rs">● Rust</span><span>◇ Median</span><span>1× Equal</span></div>
+          <div id="ratios" class="plot"></div>
+          <p class="fine">Each dot divides the earlier value by the new value in the same trial. The diamond shows the median of four ratios. Values above 1× favor the new setting. Labels show the model, window count and runtime. A logarithmic axis gives 0.5× and 2× equal distances from 1×.</p>
+        </div>
+        <p class="signal" id="clock-story" aria-live="polite"></p>
+        <details>
+          <summary>Compare every pair, including Python vs Rust</summary>
+          <div class="scroll" id="pair-table" tabindex="0" role="region" aria-label="Paired ratios by run size, model and runtime"></div>
+          <p class="fine">The last two columns divide the Python value by Rust at each setting. All runs used a shared machine. A difference in elapsed time can reflect other processes competing for resources.</p>
+        </details>
+      </section>
+      <section id="timings">
+        <p class="label">02 / Inspect the measurements</p>
+        <h2>See what the clock includes</h2>
+        <div class="filters">
+          <label>Test set<select id="study"></select></label>
+          <label>Model<select id="family"><option value="gpt1">GPT-1 Mini</option><option value="gpt2" selected>GPT-2 Mini · RoPE</option></select></label>
+          <a href="#precision">Check these scores ↓</a>
+          <a id="estimate-selection" href="speed.html#budget">Estimate this test →</a><a id="trace-jump" href="#trace">Inspect spikes ↓</a>
+        </div>
+        <p id="scope"></p>
+        <details id="configuration">
+          <summary id="architecture-title">Inspect the frozen network</summary>
+          <p id="architecture-description"></p>
+          <div class="jump-links">
+            <a id="checkpoint-file">Weights ↓</a>
+            <a id="checkpoint-config">Model JSON ↓</a>
+            <a id="model-card">Model card ↗</a>
+            <a id="model-play">Generate in the browser →</a>
+            <a id="setup-link" href="#configuration">Link to this setup</a>
+          </div>
+          <img id="network" loading="lazy" alt="">
+          <p class="fine">The model JSON retains its training schedule and dropout setting. Scoring uses evaluation mode with dropout disabled and zero optimizer updates. The test batch size comes from the measurement settings.</p>
+          <pre id="config-json" tabindex="0" aria-label="Model configuration, scoring settings, versions and checksums"></pre>
+        </details>
+        <div class="panel" id="worker-stages">
+          <h3>Where did the time go?</h3>
+          <div class="filters">
+            <label>Worker time
+              <select id="repeat">
+                <option value="all">All four trials · sum</option>
+                <option value="1">Trial 1</option>
+                <option value="2">Trial 2</option>
+                <option value="3">Trial 3</option>
+                <option value="4">Trial 4</option>
+              </select>
+            </label>
+            <a id="worker-link" href="#worker-stages">Link to this breakdown</a>
+          </div>
+          <div class="topic-legend stage-key">
+            <span>Warmup</span><span>Scoring</span><span>Other worker time</span>
+          </div>
+          <div id="stage-bars"></div>
+          <p class="fine" id="stage-note"></p>
+          <p class="fine">Each bar measures elapsed seconds on the same scale. Other worker time includes starting the process, loading model files, writing measurements, waiting outside timed batches and shutting down. We cannot isolate startup alone.</p>
+        </div>
+        <div id="latency">
+          <h3>Python and Rust side by side</h3>
+          <div class="filters">
+            <label>Measurements
+              <select id="measure">
+                <option value="latency">Batch latency · p50, p95, p99</option>
+                <option value="resources">Throughput and memory</option>
+                <option value="duration">Time per worker</option>
+              </select>
+            </label>
+            <a id="latency-link" href="#latency">Link to this comparison</a>
+            <a href="#timings" id="latency-model"></a>
+          </div>
+          <p id="measure-help" class="fine" aria-live="polite"></p>
+          <div id="quick-tables"></div>
+          <p class="fine">Bars start at zero. Each metric has its own scale across all six results. The GPU and batched CPU use eight windows per batch. A single CPU window contains one eighth as many targets.</p>
+        </div>
+        <details id="median-costs">
+          <summary>All measurements and accuracy in one table</summary>
+          <div class="scroll" id="times-table" tabindex="0" role="region" aria-label="Medians and batch latency percentiles"></div>
+        </details>
+        <p class="fine">Rates count next-token predictions. Each batch uses the full 40,478-token vocabulary. The first eight windows warm up each worker. Median rates, durations and sampled peak RSS summarize four trials. Batch p50, p95 and p99 pool all timed batches using nearest ranks. The batch count covers all four trials. A batch can hold one or eight windows. The final batch can be smaller.</p>
+        <details id="trace">
+          <summary>Trace individual batches and latency spikes</summary>
+          <p class="fine">Select a trial to compare Python and Rust on identical batches. The workers ran separately on a shared host. Later batches can have different inputs and encounter different background load.</p>
+          <div class="filters">
+            <label>Setting<select id="trace-policy">
+              <option value="single">CPU · one window</option>
+              <option value="batch" selected>CPU · batch 8</option>
+              <option value="metal">GPU · batch 8</option>
+            </select></label>
+            <label>Trial<select id="trace-trial">
+              <option>1</option><option>2</option><option>3</option><option>4</option>
+            </select></label>
+            <label>Clock<select id="trace-clock">
+              <option value="ms">Elapsed time</option>
+              <option value="cpu_ms">Process CPU</option>
+            </select></label>
+            <a id="trace-link" href="#trace">Link to this batch</a>
+          </div>
+          <p id="trace-status" role="status"></p>
+          <div id="trace-body" hidden>
+            <div class="topic-legend"><span class="py">● Python</span><span class="rs">● Rust</span><span>Milliseconds · log scale</span></div>
+            <div class="plot" id="trace-plot"></div>
+            <label for="batch-number">Inspect a timed batch <output id="trace-index" for="batch-number"></output></label>
+            <input type="range" min="1" step="1" value="1" id="batch-number">
+            <div class="cell-detail" id="trace-readout" aria-live="polite"></div>
+            <p class="fine" id="binning"></p>
+            <div class="scroll" id="trace-percentiles" tabindex="0" role="region" aria-label="Trial-specific latency and worst batches"></div>
+          </div>
+        </details>
+        <details>
+          <summary>Trace each trial and its memory usage</summary>
+          <div class="scroll" id="worker-table" tabindex="0" role="region" aria-label="Individual scoring workers"></div>
+          <p class="fine">Each run starts a fresh worker. Wall time includes setup, loading the weights, warmup, scoring, writing private measurements and shutdown. We sampled process RSS every 10 ms. It can miss brief peaks and GPU allocations.</p>
+        </details>
+      </section>
+      <section id="precision">
+        <p class="label">03 / Numerical agreement</p>
+        <h2>Did the predictions change?</h2>
+        <p>Check both the order of the five highest-scoring tokens and the loss of the actual next token. A small difference in the mean can hide larger changes at particular positions.</p>
+        <div class="filters">
+          <a href="#timings" id="which-model">Change model or test ↑</a>
+          <label>Runtime<select id="backend"><option value="python">Python</option><option value="rust">Rust</option></select></label>
+          <label>Compare<select id="contrast">
+            <option value="metal">CPU batch 8 → GPU batch 8</option>
+            <option value="batch">CPU single → CPU batch 8</option>
+            <option value="parity-single">Python → Rust · CPU single</option>
+            <option value="parity-batch">Python → Rust · CPU batch 8</option>
+            <option value="parity">Python → Rust · GPU batch 8</option>
+          </select></label>
+          <a id="dataset-link" href="studies/scoring-001/datasets.csv" download>By dataset · CSV ↓</a>
+          <a id="precision-link" href="#precision">Link to these scores</a>
+        </div>
+        <p class="signal" id="precision-story"></p>
+        <div class="panel">
+          <h3>Largest loss change by source and token position</h3>
+          <p class="fine">Each square covers four target positions in every selected window from a source. Tap a square to inspect its largest absolute change in nats. Outlined squares include a change over 0.0001.</p>
+          <div id="loss-map" aria-label="Largest token loss gaps by source and position"></div>
+          <div class="gap-legend"><span>0</span><i></i><span>0.0001</span><i></i><span>0.0002+</span></div>
+          <div class="cell-detail" id="cell-detail" aria-live="polite"></div>
+        </div>
+        <div class="scroll" id="source-results" tabindex="0" role="region" aria-label="Test scores broken down by source"></div>
+        <p class="fine">Loss here averages the selected prediction targets. Source sizes differ on the full test. The main <a href="holdouts.html#sensitivity">language score</a> weights each source equally. ¹ A changed window has at least one change to its ordered list of five predictions across 32 positions. Repeated trials do not add new examples.</p>
+      </section>
+      <section id="files">
+        <p class="label">04 / Reproduce</p>
+        <h2>Start from the same inputs</h2>
+        <p>Use the published twelve-source Python checkpoint of each family as the common starting file for both runtimes. Keep the weights frozen. Each test uses one CPU thread, FP32, the original vocabulary and the same screened rows. These workers make one next-token prediction per target position.</p>
+        <div id="file-links"></div>
+        <aside class="reading-context" id="interpretation" aria-label="Interpretation and sources">
+          <p><strong>What counts as agreement?</strong> Check all five ranked predictions and the loss at each position. Different matrix kernels can produce slightly different floating-point results. Our 0.0001-nat marker is a diagnostic threshold. It does not imply that two devices always agree below it.</p>
+          <div><a href="references.html#watch-systems">Compute lecture →</a><a href="references.html#watch-evaluation">Evaluation lecture →</a><a href="https://docs.pytorch.org/docs/2.15/notes/numerical_accuracy.html">PyTorch numerical accuracy ↗</a><a href="https://docs.pytorch.org/docs/2.15/notes/mps.html">Metal backend ↗</a><a href="holdouts.html#inspect">Inspect screened rows →</a></div>
+        </aside>
+        <div class="jump-links">
+          <a href="https://github.com/dmoliveira/transformer-forge-llms-from-scratch/blob/main/BENCHMARKS.md#timing-frozen-checkpoint-evaluation">Measurement protocol ↗</a>
+          <a href="https://github.com/dmoliveira/transformer-forge-llms-from-scratch/blob/main/configs/scoring.json">Configuration ↗</a>
+          <a href="playground.html?model=blend12-python">Try GPT-1</a>
+          <a href="playground.html?model=gpt2-rotary-blend12-python">Try GPT-2</a>
+        </div>
+      </section>
+    </div>
+  </main>
+  <footer><a href="devices.html">Training on GPU</a><a href="speed.html#budget">Generation costs</a><a href="lessons.html">Lessons and failures</a></footer>
+</body>
+</html>

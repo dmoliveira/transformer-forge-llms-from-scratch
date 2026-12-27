@@ -19,6 +19,21 @@ function stageComparison(reports,stage,model){
     };
   }
   const runtimes=[["python","Python"],["rust","Rust"]];
+  const test=/^test-(short|full)-(batch|metal)$/.exec(stage);
+  if(test){
+    const [,size,policy]=test, r=reports[size];
+    const id=size==="short"?"scoring-001":"scoring-002";
+    const n=size==="short"?"96":"1,421";
+    const change=policy==="batch"?"one CPU window to batches of eight":"CPU to GPU at batch eight";
+    return {
+      clock:"Wall time",url:"scoring.html?study="+id+"&family="+model+"&change="+policy+"&clock=wall_s#trial",
+      explanation:"Score "+n+" windows, changing from "+change+". Each factor is the median of four matched ratios for entire workers. This includes startup, warmup and writing results. The range shows all four trials on the shared machine. For a larger budget, assume the same job repeats with fresh workers. A value below 1× adds time.",
+      rows:runtimes.map(([engine,name])=>{
+        const {median,min,max}=r.changes[model+"-"+policy+"-"+engine].previous.ratios.wall_s;
+        return {name,factor:median,range:[min,max]};
+      })
+    };
+  }
   if(stage==="training"||stage==="micro"){
     const device=stage==="training";
     return {
@@ -49,8 +64,11 @@ async function setupBudget(decoding){
   const field=id=>document.getElementById("budget-"+id);
   const format=d3.format(".2f");
   try {
-    const [devices,packing]=await Promise.all(["devices","packing"].map(k=>d3.json("studies/"+k+"-001/report.json")));
-    const reports={devices,packing,decoding};
+    const reports={decoding};
+    const files={short:"scoring-001",full:"scoring-002",devices:"devices-001",packing:"packing-001"};
+    const pending=new Map();
+    const needed=stage=>stage.startsWith("test-")?stage.split("-")[1]:
+      stage==="packing"?"packing":stage==="training"||stage==="micro"?"devices":"decoding";
     const display=()=>{
       const amount=Number(field("length").value),portion=Number(field("share").value);
       const stage=field("stage").value,ratio=portion/100;
@@ -80,15 +98,44 @@ async function setupBudget(decoding){
       bars.select("small").text(d=>d.name==="Original"?
         format(d.fixed)+" min unchanged + "+format(d.stage)+" min selected":
         format(d.factor)+"× for the stage · "+format(d.stage)+" min in it · "+
-        format(Math.abs(d.saved))+" min "+(d.saved>=0?"saved":"added"));
+        format(Math.abs(d.saved))+" min "+(d.saved>=0?"saved":"added")+
+        (d.range?" · observed stage range "+format(d.range[0])+"–"+format(d.range[1])+"×":""));
       field("floor").textContent=portion===100?
         "The selected stage takes the whole budget, so its multiplier applies to every minute.":
         "Even if the selected stage took zero time, "+format(amount*(1-ratio))+" min would remain. The maximum possible speedup is "+format(1/(1-ratio))+"×.";
     };
-    for(const key of ["stage","model","length","share"])field(key).addEventListener("input",display);
+    // A missing timing study should not prevent estimates for unrelated stages.
+    const refresh=async()=>{
+      const name=needed(field("stage").value);
+      const panel=field("bars").closest(".panel");
+      const available=show=>{
+        panel.hidden=field("scope").hidden=field("evidence").hidden=!show;
+        field("status").hidden=show;
+      };
+      field("family").hidden=name==="packing";
+      try{
+        if(!reports[name]){
+          available(false);
+          field("status").textContent="Loading the selected measurements…";
+          if(!pending.has(name))pending.set(name,d3.json("studies/"+files[name]+"/report.json"));
+          reports[name]=await pending.get(name);
+        }
+        if(needed(field("stage").value)!==name)return;
+        display();
+        available(true);
+      }catch(error){
+        pending.delete(name);
+        if(needed(field("stage").value)!==name)return;
+        available(false);
+        field("status").textContent="This study could not be loaded. Try another stage or reselect this one to retry.";
+        console.error(error);
+      }
+    };
+    for(const key of ["stage","model","length","share"])field(key).addEventListener("input",refresh);
     field("model").value=document.getElementById("model").value;
-    display();
-    field("status").hidden=true;
+    const requested=new URLSearchParams(location.search).get("stage");
+    if([...field("stage").options].some(o=>o.value===requested))field("stage").value=requested;
+    await refresh();
     field("ready").hidden=false;
   }catch(error){
     console.error(error);

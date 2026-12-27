@@ -1,8 +1,12 @@
+import json
+import subprocess
 import unittest
 from pathlib import Path
+from tempfile import TemporaryDirectory
 from types import SimpleNamespace
 
 import torch
+from safetensors.torch import save_file
 
 from gpt.model import Config, build_model
 from gpt.score_windows import score, windows
@@ -56,3 +60,52 @@ class Scoring(unittest.TestCase):
         self.assertEqual(len(list(schedule(4, families, policies[:2]))), 32)
         with self.assertRaises(ValueError):
             list(schedule(3, families, policies))
+
+    @unittest.skipUnless(
+        Path("rust/target/debug/transformer-forge").is_file(), "Build the Rust worker for parity"
+    )
+    def test_paired_warmup_and_partial_batch(self):
+        torch.set_num_threads(1)
+        for config in ("configs/gpt1-smoke.json", "configs/gpt2-rotary.json"):
+            with self.subTest(config=config), TemporaryDirectory() as td:
+                root = Path(td)
+                cfg = Config.load(config)
+                torch.manual_seed(73)
+                model = build_model(cfg).eval()
+                weights = root / "weights.safetensors"
+                data = root / "windows.safetensors"
+                save_file(model.state_dict(), weights)
+                ids = torch.arange(13 * 33).reshape(13, 33)
+                save_file({"ids": ids}, data)
+                command = [
+                    "rust/target/debug/transformer-forge",
+                    "--config",
+                    config,
+                    "--weights",
+                    weights,
+                    "--threads",
+                    "1",
+                    "--device",
+                    "cpu",
+                    "score",
+                    "--input",
+                    data,
+                    "--batch",
+                    "8",
+                    "--warmup-rows",
+                ]
+                output = subprocess.check_output([*command, "8"], text=True, timeout=180)
+                seen = [json.loads(line) for line in output.splitlines()]
+                self.assertEqual([r["rows"] for r in seen], [8, 8, 5])
+                for (warm, x), r in zip(windows(ids, cfg, 8, 8), seen, strict=True):
+                    py = score(model, x, "cpu")
+                    self.assertEqual(warm, r["warmup"])
+                    self.assertEqual(py["ranks"], r["ranks"])
+                    torch.testing.assert_close(
+                        torch.tensor(py["losses"]), torch.tensor(r["losses"]), rtol=0, atol=1e-5
+                    )
+                    self.assertGreater(r["ms"], 0)
+                    self.assertGreater(r["cpu_ms"], 0)
+                invalid = subprocess.run([*command, "7"], capture_output=True, text=True, timeout=180)
+                self.assertNotEqual(invalid.returncode, 0)
+                self.assertIn("warmup", invalid.stderr)

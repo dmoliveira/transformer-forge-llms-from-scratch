@@ -1,5 +1,12 @@
 # Release notes
 
+## Unreleased · Test speed and numerical agreement
+
+- [Compare 96 fresh workers](https://dmoliveira.github.io/transformer-forge-llms-from-scratch/scoring.html) across two models, Python and Rust, two test sizes, three settings and four trials. The two test sizes took 1h 1m 59s in total. Each run records its setup, batch latencies, process CPU time, peak RSS and output digests.
+- Keep the [short GPT-2 slowdown](https://dmoliveira.github.io/transformer-forge-llms-from-scratch/lessons.html#note-short-worker) and the [long wait in batch 58](https://dmoliveira.github.io/transformer-forge-llms-from-scratch/lessons.html#note-latency-tails). In the full test both implementations kept every ordered top-five list. [Inspect changes in loss at individual positions](https://dmoliveira.github.io/transformer-forge-llms-from-scratch/scoring.html?study=scoring-002#precision).
+- Apply paired full-worker ratios to the [time calculator](https://dmoliveira.github.io/transformer-forge-llms-from-scratch/speed.html?model=gpt2&stage=test-short-metal#budget), including cases that add minutes. Download the [short](docs/studies/scoring-001/runs.csv) and [full](docs/studies/scoring-002/runs.csv) worker tables.
+- Filter [lessons and failures](https://dmoliveira.github.io/transformer-forge-llms-from-scratch/lessons.html) and export matching entries as CSV with links or JSON with evidence checksums. The [offline edition](datasets/README.md#keep-a-whole-task-in-view) adds deterministic ZIPs, checksums and resumable copies.
+
 ## Unreleased · Experiment planner
 
 - Choose among [20 controlled experiments](https://dmoliveira.github.io/transformer-forge-llms-from-scratch/strategies.html) across five goals. Try the interactive calculations and export one proposal or four related plans as JSON. The plans include implementation comparisons, metrics and failure checks.

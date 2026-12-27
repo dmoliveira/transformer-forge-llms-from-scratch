@@ -239,12 +239,18 @@ In 84 balanced draws from the seven task streams, only 45 included a complete re
 ```sh
 python -m gpt.checked_plans --output runs/whole-plans
 python -S -m gpt.checked_plans
-python -m gpt.study_bundle --output runs/offline-sampling --plans runs/whole-plans --evaluation runs/paired-006 --mirror datasets/extended
-(cd datasets/extended/lessons/sampling-001 && shasum -a 256 -c SHA256SUMS)
+python -m gpt.study_bundle --output runs/offline-scoring --plans runs/whole-plans --evaluation runs/paired-006 --archive --mirror datasets/extended
+(cd datasets/extended/lessons/scoring-002-archive && shasum -a 256 -c SHA256SUMS)
 ```
 
 The first command uses the linked library once to produce three 144,080-byte plans. It verifies their digests against the [published profiles](../docs/studies/coverage-001/report.json). An existing plan folder is checked in place. The second command needs only the repository, Python and the plans.
 
-Open `datasets/extended/lessons/sampling-001/index.html` for the searchable lessons and failures, interactive reports, raw measurements, CSV and the model, runtime, seed and device selectors. To run one lesson on a second machine, copy its `whole-plans` folder under `runs/` in the checkout. Use the commands shown in the offline guide. Both implementations load the same initial tensors and seed-specific plan. The optional `--evaluation` flag copies only 14 verified tensors into a separate `evaluation` folder. See the [benchmark protocol](../BENCHMARKS.md#three-ways-to-spend-56-updates) to repeat the full study with these inputs. Omit the flag if you only need to train.
+Open `runs/offline-scoring/index.html`, or unpack `lessons/scoring-002-archive/transformer-forge.zip` from the drive and open `transformer-forge/index.html`. The archive contains the searchable lessons and failures, four interactive reports, CSV and JSONL measurements and the model, runtime, seed and device selectors. The [scoring study](../BENCHMARKS.md#timing-frozen-checkpoint-evaluation) compares 96 and 1,421 windows with frozen weights. The ZIP has its own checksum. Its `SHA256SUMS` inside the folder covers every bundled file except the checksum list itself.
+
+The earlier `lessons/sampling-001/index.html` snapshot on the drive keeps its original notes and three reports. Leaving out `--archive` writes the new edition directly under `lessons/scoring-002` when mirroring. Choose a new local output path for reruns. The mirror will refuse to replace changed files.
+
+To run one lesson on a second machine, copy its `whole-plans` folder under `runs/` in the checkout. Use the commands shown in the offline guide. Both implementations load the same initial tensors and seed-specific plan. The optional `--evaluation` flag copies only 14 verified tensors into a separate `evaluation` folder. See the [benchmark protocol](../BENCHMARKS.md#three-ways-to-spend-56-updates) to repeat the full study with these inputs. Omit the flag if you only need to train.
+
+**If a transfer stops**, keep the local folder and use `python -m gpt.study_bundle --resume runs/offline-scoring-archive --mirror datasets/extended`. For an expanded copy, pass the original expanded folder instead. The check verifies the local files, compares the destination manifest and skips identical files. It stops if an existing file differs. After the transfer, rerun the checksum command on the drive. A manifest by itself does not prove that every file arrived.
 
 Keep bundles containing plans or evaluation inputs private. To make a portable copy of just the reports, omit `--plans`, `--evaluation` and `--mirror` and choose a fresh output path. The reports need no web server. External references, the online command builder and checkpoint downloads require internet access.

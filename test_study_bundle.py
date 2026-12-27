@@ -3,8 +3,18 @@ import json
 import unittest
 from pathlib import Path
 from tempfile import TemporaryDirectory
+from unittest.mock import patch
+from zipfile import ZipFile
 
-from gpt.study_bundle import CORE, SOURCES, include, package, private_inputs, publish
+from gpt.study_bundle import (
+    CORE,
+    SOURCES,
+    archive,
+    include,
+    package,
+    private_inputs,
+    publish,
+)
 
 
 class LocalStudy(unittest.TestCase):
@@ -59,3 +69,88 @@ class LocalStudy(unittest.TestCase):
                     target.symlink_to(root / "evaluation/pg19.safetensors")
                 with self.assertRaises(ValueError):
                     private_inputs(stage, reference, report)
+
+    def test_pack_and_validate_the_replay_archive(self):
+        with TemporaryDirectory() as tmp:
+            packages = []
+            root = Path(tmp)
+            for name in ("first", "second"):
+                src = root / name
+                src.mkdir()
+                data = b"<html>Offline</html>"
+                (src / "index.html").write_bytes(data)
+                (src / "SHA256SUMS").write_text(hashlib.sha256(data).hexdigest() + "  index.html\n")
+                folder = archive(src)
+                path = folder / "transformer-forge.zip"
+                packages.append(path.read_bytes())
+                with ZipFile(path) as z:
+                    self.assertEqual(
+                        z.namelist(), ["transformer-forge/SHA256SUMS", "transformer-forge/index.html"]
+                    )
+                    self.assertEqual(z.read("transformer-forge/index.html"), data)
+                self.assertEqual(
+                    (folder / "SHA256SUMS").read_text(),
+                    hashlib.sha256(packages[-1]).hexdigest() + "  transformer-forge.zip\n",
+                )
+                with self.assertRaises(FileExistsError):
+                    archive(src)
+            self.assertEqual(*packages)
+            bad = root / "bad"
+            bad.mkdir()
+            (bad / "SHA256SUMS").write_text("")
+            (bad / "untracked").write_text("changed")
+            with self.assertRaises(ValueError):
+                archive(bad)
+            (bad / "link").symlink_to(root / "first/index.html")
+            with self.assertRaises(ValueError):
+                archive(bad)
+
+    @patch("gpt.library.shutil.disk_usage")
+    def test_resume_stops_at_a_changed_file_and_keeps_earlier_editions(self, usage):
+        usage.return_value.free = 32 * 1024**3
+        with TemporaryDirectory() as tmp:
+            root = Path(tmp)
+            library = root / "library"
+            source = root / "bundle"
+            library.mkdir()
+            source.mkdir()
+            (library / "inventory.json").write_text("{}")
+            for page in ("index", "sampling", "scoring"):
+                (source / (page + ".html")).write_text("Report " + page)
+
+            def sign():
+                lines = [
+                    hashlib.sha256(f.read_bytes()).hexdigest() + "  " + f.name + "\n"
+                    for f in sorted(source.glob("*.html"))
+                ]
+                (source / "SHA256SUMS").write_text("".join(lines))
+
+            sign()
+            target = library / "lessons/scoring-002"
+            target.mkdir(parents=True)
+            (target / "SHA256SUMS").write_bytes((source / "SHA256SUMS").read_bytes())
+            first = target / "index.html"
+            first.write_bytes((source / "index.html").read_bytes())
+            stamp = first.stat().st_mtime_ns
+            publish(source, library)
+            self.assertEqual(first.stat().st_mtime_ns, stamp)
+            self.assertEqual((target / "sampling.html").read_text(), "Report sampling")
+            damaged = target / "scoring.html"
+            damaged.write_text("Different")
+            with self.assertRaises(FileExistsError):
+                publish(source, library)
+            self.assertEqual(damaged.read_text(), "Different")
+            (source / "sampling.html").write_text("New study")
+            with self.assertRaises(ValueError):
+                publish(source, library)
+            sign()
+            with self.assertRaises(FileExistsError):
+                publish(source, library)
+            self.assertEqual(first.stat().st_mtime_ns, stamp)
+            packed = archive(source)
+            publish(packed, library)
+            publish(packed, library)
+            self.assertEqual(
+                (library / "lessons/scoring-002-archive/transformer-forge.zip").read_bytes(),
+                (packed / "transformer-forge.zip").read_bytes(),
+            )

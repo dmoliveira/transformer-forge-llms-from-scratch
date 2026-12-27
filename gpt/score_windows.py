@@ -1,4 +1,4 @@
-"""Time complete next-token scores, keeping per-token losses and raw rankings local."""
+"""Time complete next-token scores, keeping raw rankings and input IDs local."""
 
 import argparse
 import json

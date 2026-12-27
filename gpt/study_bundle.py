@@ -1,12 +1,14 @@
 """Bundle the reviewed lessons and experiment log for local browsers with no web server or external dependencies."""
 
 import argparse
+import hashlib
 import html
 import json
 import re
 import shutil
 from pathlib import Path
 from tempfile import TemporaryDirectory
+from zipfile import ZIP_DEFLATED, ZipFile, ZipInfo
 
 from .checked_plans import verify
 from .library import checksum, mirror
@@ -18,9 +20,12 @@ PAGES = {
     "sampling": ("sampling-001", "packing-001", "whole-001", "coverage-001"),
     "records": ("coverage-001",),
     "lessons": (),
+    "scoring": ("scoring-001", "scoring-002"),
 }
 STATIC = (
     "assets/mini.png",
+    "assets/decoder.svg",
+    "assets/gpt2.svg",
     "assets/d3.v7.min.js",
     "assets/d3.LICENSE",
     "style.css",
@@ -35,6 +40,9 @@ STATIC = (
     "holdouts.js",
     "sampling.js",
     "records.js",
+    "batch-trace.js",
+    "scoring.js",
+    "scoring.css",
 )
 RUN_KEY = {
     "rescore-001": r"gpt[12]-(parent|base|literature|math|logic)-(python|rust)",
@@ -133,7 +141,8 @@ def private_inputs(stage, folder, report):
 <p class="label">Private / Reproduce the evaluation</p>
 <h2>Score the same questions</h2>
 <p>The <code>evaluation</code> folder holds the 12 test sets, the ordering questions and the generation prompts. Keep it separate from training. The scoring script verifies each file against the original experiment and removes the 115 excluded rows before scoring.</p>
-<p>To repeat the full study on a second machine, copy <code>evaluation</code> to <code>runs/lesson-evaluation</code> in a clean checkout. Link the complete training library and add <code>--reference runs/lesson-evaluation</code> to the first training command in the <a href="https://github.com/dmoliveira/transformer-forge-llms-from-scratch/blob/main/BENCHMARKS.md#three-ways-to-spend-56-updates">benchmark protocol</a>. Use a fresh output folder for the study.</p>
+<p>For the <a href="scoring.html">scoring experiment</a>, copy <code>evaluation</code> to <code>runs/lesson-evaluation</code>. Follow the <a href="https://github.com/dmoliveira/transformer-forge-llms-from-scratch/blob/main/BENCHMARKS.md#timing-frozen-checkpoint-evaluation">timing protocol</a> with <code>--reference runs/lesson-evaluation</code>. This requires the released weights and no training corpus.</p>
+<p>To repeat the training study on a second machine, copy <code>evaluation</code> to <code>runs/lesson-evaluation</code> in a clean checkout. Link the complete training library and add <code>--reference runs/lesson-evaluation</code> to the first training command in the <a href="https://github.com/dmoliveira/transformer-forge-llms-from-scratch/blob/main/BENCHMARKS.md#three-ways-to-spend-56-updates">benchmark protocol</a>. Use a fresh output folder for the study.</p>
 </section>"""
 
 
@@ -160,6 +169,8 @@ def package(site, dest, plans=None, evaluation=None):
             copy(name)
         for page, suites in PAGES.items():
             tables = {}
+            if page == "scoring":
+                tables["checkpoints.json"] = json.loads(copy("checkpoints.json").read_text())
             if page == "sampling":
                 tables["studies/sampling.csv"] = copy("studies/sampling.csv").read_text()
             for suite in suites:
@@ -167,6 +178,15 @@ def package(site, dest, plans=None, evaluation=None):
                 key = folder + "report.json"
                 data = json.loads(copy(key).read_text())
                 tables[key] = data
+                if page == "scoring":
+                    if len(data["runs"]) != 48:
+                        raise ValueError("Incomplete timing study")
+                    copy(folder + "runs.csv")
+                    copy(folder + "datasets.csv")
+                    key = folder + "observations.jsonl"
+                    tables[key] = copy(key).read_text()
+                    key = folder + "scores.jsonl"
+                    tables[key] = copy(key).read_text()
                 if suite == "packing-001":
                     copy(folder + "observations.jsonl")
                 if suite not in RUN_KEY:
@@ -220,6 +240,12 @@ def package(site, dest, plans=None, evaluation=None):
                     "What went wrong?",
                     "Search the lessons and failures, inspect the evidence and choose the next check.",
                 ),
+                (
+                    "scoring",
+                    "05 / Performance",
+                    "Does a faster test save time?",
+                    "Examine 96 workers, compare two test sizes and inspect changes in the loss at each position.",
+                ),
             )
         )
         body = f"""<!doctype html>
@@ -231,7 +257,7 @@ def package(site, dest, plans=None, evaluation=None):
 <body><nav><a href="index.html">Transformer Forge</a><a href="SHA256SUMS">Checksums</a></nav>
 <main><section><p class="label">Offline experiments / Python and Rust</p>
 <h1>What did the data change?</h1>
-<p>Explore the results for books, math, science and reasoning. The experiment log and three reports with charts and raw measurements work offline. Links to the full training guide, other experiments and model downloads require a connection.</p>
+<p>Explore the results for books, math, science and reasoning. The experiment log and four reports with charts and raw measurements work offline. Links to the full training guide, other experiments and model downloads require a connection.</p>
 <div class="lab-map">{links}</div></section>{private}</main>
 <footer><a href="{html.escape(SITE)}data.html?lesson=balanced-56#combined">Open the lesson online</a></footer>
 </body></html>"""
@@ -241,24 +267,97 @@ def package(site, dest, plans=None, evaluation=None):
         stage.rename(dest)
 
 
+def verified_files(source):
+    """Return only regular files covered by the local manifest, plus that manifest itself."""
+    manifest = source / "SHA256SUMS"
+    if source.is_symlink() or not manifest.is_file() or manifest.is_symlink():
+        raise ValueError("Expected a local study bundle with a checksum list")
+    members = entries(source)
+    if any(f.is_symlink() or not f.resolve().is_relative_to(source.resolve()) for f in members):
+        raise ValueError("Bundle contains a link")
+    actual = "".join(f"{checksum(f)}  {f.relative_to(source)}\n" for f in members if f != manifest)
+    if actual != manifest.read_text():
+        raise ValueError("Study files or checksum list changed")
+    return members
+
+
+def archive(source):
+    """Compress the verified bundle into a reproducible ZIP for high-latency drives."""
+    out = source.with_name(source.name + "-archive")
+    if out.exists() or out.is_symlink():
+        raise FileExistsError("Choose a fresh archive folder")
+    members = verified_files(source)
+    with TemporaryDirectory(dir=source.parent) as tmp:
+        stage = Path(tmp) / "archive"
+        stage.mkdir(mode=0o700)
+        path = stage / "transformer-forge.zip"
+        files = {f"transformer-forge/{f.relative_to(source).as_posix()}": f for f in members}
+        with ZipFile(path, "x") as z:
+            for name, f in files.items():
+                info = ZipInfo(name)
+                info.create_system = 3
+                info.external_attr = 0o100600 << 16
+                z.writestr(info, f.read_bytes(), compress_type=ZIP_DEFLATED)
+        with ZipFile(path) as z:
+            if z.namelist() != list(files) or any(
+                hashlib.sha256(z.read(name)).hexdigest() != checksum(f) for name, f in files.items()
+            ):
+                raise ValueError("Archive differs from the verified offline report")
+        (stage / "SHA256SUMS").write_text(f"{checksum(path)}  {path.name}\n")
+        stage.rename(out)
+    return out
+
+
 def publish(source, root):
     if not (root / "inventory.json").is_file():
         raise ValueError("Select the mounted Transformer Forge library root")
-    dest = root / "lessons/sampling-001"
+    # Each edition has an immutable location. A ZIP and the expanded pages can coexist.
+    members = verified_files(source)
+    if (source / "transformer-forge.zip").is_file() and len(members) == 2:
+        suffix = "scoring-002-archive"
+    elif (source / "index.html").is_file() and (source / "sampling.html").is_file():
+        suffix = "scoring-002" if (source / "scoring.html").is_file() else "sampling-001"
+    else:
+        raise ValueError("Expected a complete archived or expanded study")
+    dest = root / "lessons" / suffix
     if not dest.resolve().is_relative_to(root.resolve()):
         raise ValueError("Keep study files in the library")
     dest.mkdir(parents=True, exist_ok=True)
-    mirror(source, dest, files=entries)
+    # Reject a different edition before copying anything else. The sorted manifest
+    # is also the first mirrored file, so retries can identify a partial transfer.
+    target_list = dest / "SHA256SUMS"
+    if target_list.is_symlink() or (
+        target_list.exists() and checksum(target_list) != checksum(source / "SHA256SUMS")
+    ):
+        raise FileExistsError("A different bundle already occupies this version")
+    mirror(source, dest, files=lambda _: members)
 
 
 if __name__ == "__main__":
     p = argparse.ArgumentParser(description=__doc__)
-    p.add_argument("--output", type=Path, required=True)
+    mode = p.add_mutually_exclusive_group(required=True)
+    mode.add_argument("--output", type=Path)
+    mode.add_argument(
+        "--resume", type=Path, help="Recheck and finish mirroring an existing bundle or archive folder"
+    )
     p.add_argument("--mirror", type=Path)
+    p.add_argument(
+        "--archive",
+        action="store_true",
+        help="Also make a verified ZIP. Mirror only the ZIP and checksum if requested.",
+    )
     p.add_argument("--plans", type=Path, help="Include verified private whole-record plans under runs/")
     p.add_argument("--evaluation", type=Path, help="Include the 14 original private evaluation tensors")
     args = p.parse_args()
-    package(Path("docs"), args.output, args.plans, args.evaluation)
+    if args.resume:
+        if not args.mirror or args.plans or args.evaluation or args.archive:
+            p.error("Use --resume with --mirror only. Select the local output or archive folder.")
+        transfer = args.resume
+    else:
+        package(Path("docs"), args.output, args.plans, args.evaluation)
+        print(len(entries(args.output)), "files in the offline reports")
+        transfer = archive(args.output) if args.archive else args.output
+        if args.archive:
+            print("Verified archive", transfer / "transformer-forge.zip")
     if args.mirror:
-        publish(args.output, args.mirror)
-    print(len(entries(args.output)), "files in the offline reports")
+        publish(transfer, args.mirror)

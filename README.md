@@ -79,6 +79,24 @@ At seed 137, GPT-2 answered yes to every ordering question, then no to every que
 
 [Inspect the changed answers](https://dmoliveira.github.io/transformer-forge-llms-from-scratch/sampling.html?family=gpt2&seed=137#ordering) · [Browse lessons and failures](https://dmoliveira.github.io/transformer-forge-llms-from-scratch/lessons.html) · [CSV](docs/studies/lessons.csv) · [Evidence hashes](docs/studies/lessons.json)
 
+### ⏱️ Does faster scoring save time?
+
+Testing took 44 of 81 minutes in the sampling study. We froze the released twelve-source checkpoints and compared three settings. Both runtimes loaded the same weights. The **96 fresh workers** took **1h 1m 59s** in total. The two test sizes overlap.
+
+| Windows | Model | CPU 1 → 8, warm | CPU → GPU, warm | CPU → GPU, whole worker |
+|---:|---|---:|---:|---:|
+| 96 | GPT-1 | 1.76× / 1.58× | 2.63× / 2.45× | 1.05× / 1.14× |
+| 96 | GPT-2 | 0.86× / 1.31× | 3.30× / 3.35× | 0.92× / 0.89× |
+| 1,421 | GPT-1 | 0.68× / 1.13× | 8.66× / 6.13× | 3.40× / 3.32× |
+| 1,421 | GPT-2 | 1.00× / 1.23× | 6.18× / 5.62× | 2.64× / 3.64× |
+
+Each cell shows **Python / Rust**. Values divide prior time by new time within each trial. The median of four ratios is shown. Above 1× means less time. Device comparisons hold the batch at eight.
+
+- **A smaller job got slower.** On 96 windows, GPU scoring more than tripled GPT-2’s warmed rate in both runtimes. With loading, warmup and output included, both worker ratios fell below 1×. On all 1,421 windows the whole-worker GPT-2 ratios rose to 2.64× in Python and 3.64× in Rust. These measurements reflect a shared machine.
+- **The rankings held.** Both runtimes returned the same ordered top five at all 45,472 positions per model in the full test. GPU losses moved by over 0.0001 nats at 1,984 GPT-1 positions and 673 GPT-2 positions. No 32-target window mean crossed that marker.
+
+[Inspect batches and peak memory](https://dmoliveira.github.io/transformer-forge-llms-from-scratch/scoring.html?study=scoring-002#timings) · [Check each source](https://dmoliveira.github.io/transformer-forge-llms-from-scratch/scoring.html?study=scoring-002#precision) · [Inspect the latency spike](https://dmoliveira.github.io/transformer-forge-llms-from-scratch/scoring.html?family=gpt2&trace-policy=single&trace-trial=4&batch=58#trace) · [Dataset CSV](docs/studies/scoring-002/datasets.csv) · [Repeat the tests](BENCHMARKS.md#timing-frozen-checkpoint-evaluation)
+
 ### ⚡ Where did the compute savings come from?
 
 | Workload | Change | Python | Rust |

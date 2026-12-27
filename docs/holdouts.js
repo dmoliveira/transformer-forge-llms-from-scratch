@@ -80,6 +80,7 @@ function comparisons(){
 }
 function explain(){
   const i=Number(value("row-number")),s=value("inspect-source"),r=audit.sources[s];
+  el("row-link").href="?"+new URLSearchParams({family:value("family"),source:s,row:i})+"#inspect";
   const why=["training","validation","repeated","fixed"].filter(k=>r[k].includes(i)).map(k=>reasons[k]);
   el("row-readout").textContent=titles[s]+" · row "+i+" · "+(why.length?"Excluded · "+why.join(" · "):"Retained · 32 scored targets");
 }
@@ -118,14 +119,18 @@ async function init(){
     for(const id of ["source","inspect-source"])el(id).add(new Option(titles[s],s));
     audit.sources[s].fixed=audit.mixture_fixed_matches.map(i=>i-j*audit.source_size).filter(i=>i>=0&&i<audit.source_size);
   });
-  const requested=new URLSearchParams(location.search).get("family");
+  const params=new URLSearchParams(location.search);
+  const requested=params.get("family");
   if (requested==="gpt1" || requested==="gpt2") el("family").value=requested;
-  el("inspect-source").value="books";
-  el("row-number").value=audit.sources.books.fixed[0];
+  const chosen=params.get("source"),position=Number(params.get("row"));
+  const direct=sources.includes(chosen)&&params.has("row")&&Number.isInteger(position)&&position>=0&&position<audit.source_size;
+  el("inspect-source").value=direct?chosen:"books";
+  el("row-number").value=direct?position:audit.sources.books.fixed[0];
   el("row-number").addEventListener("input",inspect);
   overview();
   table("screen-table",["Source","Training","Validation","Test copies","All excluded","Retained"],sources.map(s=>
     [titles[s],...["training","validation","repeated","removed","keep"].map(k=>audit.sources[s][k].length)]));
   connectReview(()=>{comparisons();inspect()});
+  if(direct&&location.hash==="#inspect")el("inspect").scrollIntoView({behavior:"instant"});
 }
 init().catch(studyError);

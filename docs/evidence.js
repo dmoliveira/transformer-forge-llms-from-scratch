@@ -23,15 +23,16 @@ function cards(id,items){
   group.append("strong").text(r=>r[0]);
   group.append("small").text(r=>r[1]);
 }
+let inlineStudies;
 async function record(path){
   const local=el("study-data");
   if(local){
-    const doc=JSON.parse(local.textContent);
+    const doc=inlineStudies??=JSON.parse(local.textContent);
     if(Object.hasOwn(doc,path))return doc[path];
   }
   const r=await fetch(path);
   if(!r.ok)throw Error("Could not load "+path);
-  return path.endsWith(".csv")?r.text():r.json();
+  return (path.endsWith(".csv")||path.endsWith(".jsonl"))?r.text():r.json();
 }
 function studyError(error){
   el("progress").hidden=false;

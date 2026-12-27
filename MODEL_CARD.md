@@ -63,6 +63,24 @@ How much training material fits in a 256-token context? [Move a window](https://
 
 [Download the 36-row CSV](https://huggingface.co/dmztheone/transformer-forge-gpt1-2.7m/resolve/main/sampling.csv?download=true) · [Source counts](https://huggingface.co/dmztheone/transformer-forge-gpt1-2.7m/resolve/main/coverage-001.json?download=true) · [Proportional and balanced](https://huggingface.co/dmztheone/transformer-forge-gpt1-2.7m/resolve/main/sampling-001.json?download=true) · [Whole records](https://huggingface.co/dmztheone/transformer-forge-gpt1-2.7m/resolve/main/whole-001.json?download=true) · [Preparation timings](https://huggingface.co/dmztheone/transformer-forge-gpt1-2.7m/resolve/main/packing-001.json?download=true)
 
+### ⏱️ Test speed with frozen GPT-1 weights
+
+Both the Python and Rust scorers loaded `blend12-python.safetensors`. We measured 96 windows, then all 1,421 screened windows. Each run used FP32, one CPU thread and the original 40,478-token vocabulary. The GPU used Apple Metal. There were 48 GPT-1 workers across the two sizes, with four trials per condition.
+
+| Windows | Runtime | CPU 1 → 8, warm | CPU → GPU, warm | CPU → GPU, whole worker |
+|---:|---|---:|---:|---:|
+| 96 | Python | 1.76× | 2.63× | 1.05× |
+| 96 | Rust | 1.58× | 2.45× | 1.14× |
+| 1,421 | Python | 0.68× | 8.66× | 3.40× |
+| 1,421 | Rust | 1.13× | 6.13× | 3.32× |
+
+Ratios divide earlier time by new time in the same trial. Above 1× means the new setting took less time. We report the median of the four ratios. GPU comparisons use batch eight. The whole worker includes setup, warmup, scoring, output and shutdown. The host was shared.
+
+- **Prediction check.** The ordered top five matched across methods and runtimes at all 45,472 positions. There were 8,346 first-choice hits and 15,403 top-five hits. Each position counts once.
+- **Loss differences.** GPU scoring moved 1,984 individual target losses by more than 0.0001 nats. The largest gap was 0.0001968. No window mean moved by that much. The timing report pools positions. The language results above average sources equally.
+
+[View GPT-1 trials, latency and memory](https://dmoliveira.github.io/transformer-forge-llms-from-scratch/scoring.html?family=gpt1&study=scoring-002#timings) · [Check token losses](https://dmoliveira.github.io/transformer-forge-llms-from-scratch/scoring.html?family=gpt1&study=scoring-002#precision) · [Dataset CSV](https://dmoliveira.github.io/transformer-forge-llms-from-scratch/studies/scoring-002/datasets.csv) · [Short JSON](https://huggingface.co/dmztheone/transformer-forge-gpt1-2.7m/resolve/main/scoring-001.json?download=true) · [Short CSV](https://huggingface.co/dmztheone/transformer-forge-gpt1-2.7m/resolve/main/scoring-001.csv?download=true) · [Full JSON](https://huggingface.co/dmztheone/transformer-forge-gpt1-2.7m/resolve/main/scoring-002.json?download=true) · [Full CSV](https://huggingface.co/dmztheone/transformer-forge-gpt1-2.7m/resolve/main/scoring-002.csv?download=true)
+
 ## 📚 Twelve sources · paired-005
 
 [Compare the recipes](https://dmoliveira.github.io/transformer-forge-llms-from-scratch/mixtures.html) · [Every run and log](https://dmoliveira.github.io/transformer-forge-llms-from-scratch/benchmarks.html?experiment=paired-005#transfer) · [Results JSON](https://huggingface.co/dmztheone/transformer-forge-gpt1-2.7m/blob/main/paired-005.json) · [Source revisions and terms](https://github.com/dmoliveira/transformer-forge-llms-from-scratch/blob/main/datasets/extension.json)
