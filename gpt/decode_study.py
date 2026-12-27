@@ -21,7 +21,7 @@ METHODS = ("plain", "cache", "batch", "both")
 ENGINES = ("python", "rust")
 
 
-def analyze(records, settings, batch, vocabulary):
+def analyze(records, settings, batch, vocabulary, cpu=False):
     observations = []
     outputs = []
     for r in records:
@@ -45,15 +45,22 @@ def analyze(records, settings, batch, vocabulary):
                 output_sha256=hashlib.sha256(ids.astype("<u2").tobytes()).hexdigest(),
             )
         )
+        if cpu:
+            observations[-1]["cpu_ms"] = r["cpu_ms"]
     if len(outputs) != settings["requests"]:
         raise ValueError("Unexpected output count")
     latency = timing([r["ms"] for r in records])
     first = timing([r["first_ms"] for r in records])
     ids = np.array(outputs)
+    extra = {}
+    if cpu:
+        cost = timing([r["cpu_ms"] for r in records])
+        extra = dict(cpu=cost, cpu_us_per_token=cost["total_ms"] * 1000 / ids.size)
     return (
         dict(
             batch=batch,
             latency=latency,
+            **extra,
             first=first,
             tokens_per_s=ids.size * 1000 / latency["total_ms"],
             output_sha256=hashlib.sha256(ids.astype("<u2").tobytes()).hexdigest(),
@@ -67,6 +74,7 @@ def measurements(root, site):
     meta = read(root / "metadata.json")
     settings = meta["settings"]
     results, summaries = {}, {}
+    cpu = meta.get("process_cpu", False)
     folder = site / root.name
     folder.mkdir(exist_ok=True, parents=True)
     for name, config in meta["models"].items():
@@ -80,7 +88,11 @@ def measurements(root, site):
                 for trial in range(settings["trials"]):
                     key = f"{name}-{trial}-{method}-{backend}"
                     report, outputs, observations = analyze(
-                        rows(root / (key + ".jsonl")), settings, batch, config["config"]["vocab_size"]
+                        rows(root / (key + ".jsonl")),
+                        settings,
+                        batch,
+                        config["config"]["vocab_size"],
+                        cpu,
                     )
                     if reference is None:
                         reference = outputs
@@ -106,6 +118,16 @@ def measurements(root, site):
                     first_ms=median(r["first"]["p50"] for r in samples),
                     **{p: median(r["latency"][p] for r in samples) for p in ("p50", "p95", "p99")},
                 )
+                if cpu:
+                    costs = [r["cpu_us_per_token"] for r in samples]
+                    cost = median(costs)
+                    previous = summaries[name][backend]["plain"].get("cpu_us_per_token", cost)
+                    summaries[name][backend][method].update(
+                        cpu_us_per_token=cost,
+                        cpu_factor=previous / cost,
+                        cpu_min_us=min(costs),
+                        cpu_max_us=max(costs),
+                    )
     write(
         folder / "report.json",
         dict(
@@ -168,6 +190,7 @@ def run(args):
             k: dict(config=read(v / "config.json"), weights_sha256=digest(v / "weights.safetensors"))
             for k, v in parents.items()
         },
+        process_cpu=args.cpu_clock,
         warmup_batches=3,
         device="cpu",
         dtype="float32",
@@ -216,6 +239,8 @@ def run(args):
                             str(batch),
                         ]
                     )
+                    if args.cpu_clock:
+                        command.append("--cpu-clock")
                     if method in ("cache", "both"):
                         command.append("--kv-cache")
                     write(root / (key + ".json"), launch(command, root / (key + ".jsonl")))
@@ -230,6 +255,7 @@ if __name__ == "__main__":
     parser.add_argument("--output", type=Path, required=True)
     parser.add_argument("--site", type=Path, default=Path("docs/studies"))
     parser.add_argument("--report-only", action="store_true")
+    parser.add_argument("--cpu-clock", action="store_true")
     args = parser.parse_args()
     if args.report_only:
         measurements(args.output, args.site)

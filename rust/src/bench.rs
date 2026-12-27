@@ -19,6 +19,21 @@ pub struct Options {
     greedy: bool,
     #[arg(long)]
     kv_cache: bool,
+    /// Measure process CPU time around a complete greedy batch.
+    #[arg(long, requires = "greedy")]
+    cpu_clock: bool,
+}
+
+#[cfg(any(target_os = "linux", target_vendor = "apple"))]
+fn cpu_ms() -> Result<f64> {
+    use rustix::time::{clock_gettime, ClockId};
+    let value = clock_gettime(ClockId::ProcessCPUTime);
+    Ok(value.tv_sec as f64 * 1000. + value.tv_nsec as f64 * 1e-6)
+}
+
+#[cfg(not(any(target_os = "linux", target_vendor = "apple")))]
+fn cpu_ms() -> Result<f64> {
+    anyhow::bail!("This benchmark supports process CPU clocks on Linux and Apple platforms")
 }
 
 pub fn run(args: Options, model: &Decoder, config: &Config) -> Result<()> {
@@ -47,6 +62,7 @@ pub fn run(args: Options, model: &Decoder, config: &Config) -> Result<()> {
         for i in -3..rows / args.batch {
             let index = i.max(0) * args.batch;
             let mut state = ids.narrow(0, index, args.batch);
+            let cpu_start = args.cpu_clock.then(cpu_ms).transpose()?;
             let start = Instant::now();
             let mut cache = args.kv_cache.then(Vec::new);
             let mut first_ms = 0.;
@@ -58,12 +74,17 @@ pub fn run(args: Options, model: &Decoder, config: &Config) -> Result<()> {
                 }
             }
             let ms = start.elapsed().as_secs_f64() * 1000.;
+            let cpu_elapsed = match cpu_start {
+                Some(start) => Some(cpu_ms()? - start),
+                None => None,
+            };
             if i >= 0 {
                 let tokens = Vec::<Vec<i64>>::try_from(state.narrow(1, width, count as i64))?;
-                println!(
-                    "{}",
-                    json!({"ms":ms,"first_ms":first_ms,"index":index,"tokens":tokens})
-                );
+                let mut row = json!({"ms":ms,"first_ms":first_ms,"index":index,"tokens":tokens});
+                if let Some(elapsed) = cpu_elapsed {
+                    row["cpu_ms"] = json!(elapsed);
+                }
+                println!("{row}");
             }
         }
     } else if args.ordering {
