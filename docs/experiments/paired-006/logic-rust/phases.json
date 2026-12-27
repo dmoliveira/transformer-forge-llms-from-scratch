@@ -1,0 +1,77 @@
+{
+  "train": {
+    "wall_s": 713.0984628750011,
+    "peak_rss_mib": 230.25,
+    "rss_samples": 43438
+  },
+  "tinystories": {
+    "wall_s": 25.998623457970098,
+    "peak_rss_mib": 165.125,
+    "rss_samples": 1075
+  },
+  "wiki": {
+    "wall_s": 7.790851540979929,
+    "peak_rss_mib": 175.484375,
+    "rss_samples": 518
+  },
+  "books": {
+    "wall_s": 5.288141124998219,
+    "peak_rss_mib": 175.109375,
+    "rss_samples": 377
+  },
+  "edu": {
+    "wall_s": 7.4350295410258695,
+    "peak_rss_mib": 174.96875,
+    "rss_samples": 496
+  },
+  "gsm8k": {
+    "wall_s": 15.262806749960873,
+    "peak_rss_mib": 165.328125,
+    "rss_samples": 718
+  },
+  "arc_easy": {
+    "wall_s": 8.084876957989763,
+    "peak_rss_mib": 174.296875,
+    "rss_samples": 535
+  },
+  "arc_hard": {
+    "wall_s": 9.180494541011285,
+    "peak_rss_mib": 175.640625,
+    "rss_samples": 677
+  },
+  "synlogic": {
+    "wall_s": 7.148637750011403,
+    "peak_rss_mib": 164.25,
+    "rss_samples": 518
+  },
+  "finemath": {
+    "wall_s": 3.4057185419951566,
+    "peak_rss_mib": 165.375,
+    "rss_samples": 253
+  },
+  "pg19": {
+    "wall_s": 2.792138665972743,
+    "peak_rss_mib": 175.71875,
+    "rss_samples": 207
+  },
+  "openmath": {
+    "wall_s": 15.827274583978578,
+    "peak_rss_mib": 164.875,
+    "rss_samples": 924
+  },
+  "openbooks": {
+    "wall_s": 6.769173750013579,
+    "peak_rss_mib": 164.75,
+    "rss_samples": 497
+  },
+  "inference": {
+    "wall_s": 12.212597500008997,
+    "peak_rss_mib": 127.296875,
+    "rss_samples": 879
+  },
+  "ordering": {
+    "wall_s": 6.280188457982149,
+    "peak_rss_mib": 125.46875,
+    "rss_samples": 414
+  }
+}
