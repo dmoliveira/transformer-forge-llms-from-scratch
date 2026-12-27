@@ -1,0 +1,1613 @@
+{
+  "settings": {
+    "models": {
+      "gpt1": "configs/gpt1-256.json",
+      "gpt2": "configs/gpt2-256.json"
+    },
+    "seeds": [
+      73,
+      137,
+      211
+    ],
+    "steps": 56,
+    "eval_every": 14,
+    "eval_windows": 14,
+    "exclude_first": 8,
+    "micro_batch": 1,
+    "threads": 1,
+    "test_batch": 1,
+    "test_windows": 128,
+    "test_context": 32,
+    "requests": 100,
+    "prompt_tokens": 8,
+    "generated_tokens": 16,
+    "sampling_seed": 73,
+    "reference": "paired-006",
+    "screen": "window-audit-001",
+    "screen_sha256": "8394c71591bdaafb74d2ca8ff0a8899db379cc3733b04ea01dc06a110cf9a7a6"
+  },
+  "contexts": [
+    32,
+    64,
+    128,
+    256,
+    512,
+    1024,
+    2048,
+    4096,
+    8192
+  ],
+  "target_streams": [
+    "gsm8k",
+    "arc_easy",
+    "arc_hard",
+    "synlogic",
+    "openmath",
+    "ruletaker",
+    "proofs"
+  ],
+  "profiles": {
+    "tinystories": {
+      "records": 14020,
+      "tail": 165,
+      "median": 185.0,
+      "p95": 439,
+      "fit": {
+        "32": 0,
+        "64": 6,
+        "128": 880,
+        "256": 11701,
+        "512": 13661,
+        "1024": 14017,
+        "2048": 14020,
+        "4096": 14020,
+        "8192": 14020
+      }
+    },
+    "wiki": {
+      "records": 548,
+      "tail": 4007,
+      "median": 4249.5,
+      "p95": 15854,
+      "fit": {
+        "32": 0,
+        "64": 1,
+        "128": 8,
+        "256": 27,
+        "512": 55,
+        "1024": 98,
+        "2048": 176,
+        "4096": 267,
+        "8192": 430
+      }
+    },
+    "books": {
+      "records": 528,
+      "tail": 2112,
+      "median": 6145.0,
+      "p95": 6145,
+      "fit": {
+        "32": 0,
+        "64": 0,
+        "128": 1,
+        "256": 1,
+        "512": 5,
+        "1024": 12,
+        "2048": 33,
+        "4096": 54,
+        "8192": 528
+      }
+    },
+    "edu": {
+      "records": 3114,
+      "tail": 2437,
+      "median": 589.0,
+      "p95": 3279,
+      "fit": {
+        "32": 0,
+        "64": 0,
+        "128": 75,
+        "256": 533,
+        "512": 1371,
+        "1024": 2303,
+        "2048": 2795,
+        "4096": 3001,
+        "8192": 3114
+      }
+    },
+    "gsm8k": {
+      "records": 7217,
+      "tail": 0,
+      "median": 151.0,
+      "p95": 272,
+      "fit": {
+        "32": 0,
+        "64": 6,
+        "128": 2426,
+        "256": 6716,
+        "512": 7217,
+        "1024": 7217,
+        "2048": 7217,
+        "4096": 7217,
+        "8192": 7217
+      }
+    },
+    "arc_easy": {
+      "records": 1961,
+      "tail": 0,
+      "median": 60.0,
+      "p95": 107,
+      "fit": {
+        "32": 0,
+        "64": 1158,
+        "128": 1933,
+        "256": 1960,
+        "512": 1961,
+        "1024": 1961,
+        "2048": 1961,
+        "4096": 1961,
+        "8192": 1961
+      }
+    },
+    "arc_hard": {
+      "records": 851,
+      "tail": 0,
+      "median": 70.0,
+      "p95": 125,
+      "fit": {
+        "32": 0,
+        "64": 360,
+        "128": 815,
+        "256": 851,
+        "512": 851,
+        "1024": 851,
+        "2048": 851,
+        "4096": 851,
+        "8192": 851
+      }
+    },
+    "synlogic": {
+      "records": 2161,
+      "tail": 0,
+      "median": 307.0,
+      "p95": 988,
+      "fit": {
+        "32": 0,
+        "64": 1,
+        "128": 593,
+        "256": 987,
+        "512": 1614,
+        "1024": 2071,
+        "2048": 2161,
+        "4096": 2161,
+        "8192": 2161
+      }
+    },
+    "finemath": {
+      "records": 63743,
+      "tail": 0,
+      "median": 835.0,
+      "p95": 2049,
+      "fit": {
+        "32": 0,
+        "64": 76,
+        "128": 965,
+        "256": 4963,
+        "512": 15804,
+        "1024": 38408,
+        "2048": 63743,
+        "4096": 63743,
+        "8192": 63743
+      }
+    },
+    "pg19": {
+      "records": 2231,
+      "tail": 0,
+      "median": 8193.0,
+      "p95": 8193,
+      "fit": {
+        "32": 0,
+        "64": 0,
+        "128": 0,
+        "256": 0,
+        "512": 2,
+        "1024": 6,
+        "2048": 18,
+        "4096": 38,
+        "8192": 2231
+      }
+    },
+    "openmath": {
+      "records": 155296,
+      "tail": 0,
+      "median": 342.0,
+      "p95": 932,
+      "fit": {
+        "32": 0,
+        "64": 1,
+        "128": 5879,
+        "256": 51794,
+        "512": 112585,
+        "1024": 150644,
+        "2048": 155296,
+        "4096": 155296,
+        "8192": 155296
+      }
+    },
+    "openbooks": {
+      "records": 3731,
+      "tail": 0,
+      "median": 7704.0,
+      "p95": 8193,
+      "fit": {
+        "32": 0,
+        "64": 7,
+        "128": 16,
+        "256": 30,
+        "512": 52,
+        "1024": 119,
+        "2048": 250,
+        "4096": 390,
+        "8192": 3731
+      }
+    },
+    "ruletaker": {
+      "records": 326883,
+      "tail": 0,
+      "median": 119.0,
+      "p95": 212,
+      "fit": {
+        "32": 1884,
+        "64": 36951,
+        "128": 195099,
+        "256": 326633,
+        "512": 326883,
+        "1024": 326883,
+        "2048": 326883,
+        "4096": 326883,
+        "8192": 326883
+      }
+    },
+    "proofs": {
+      "records": 32601,
+      "tail": 0,
+      "median": 160.0,
+      "p95": 323,
+      "fit": {
+        "32": 47,
+        "64": 1935,
+        "128": 11285,
+        "256": 27575,
+        "512": 32587,
+        "1024": 32601,
+        "2048": 32601,
+        "4096": 32601,
+        "8192": 32601
+      }
+    }
+  },
+  "plans": {
+    "proportional-73": {
+      "streams": {
+        "tinystories": {
+          "windows": 1,
+          "with_record": 0,
+          "complete": 0,
+          "unique": 0,
+          "moved": 0,
+          "max_shift": 0,
+          "total_shift": 0
+        },
+        "wiki": {
+          "windows": 2,
+          "with_record": 0,
+          "complete": 0,
+          "unique": 0,
+          "moved": 0,
+          "max_shift": 0,
+          "total_shift": 0
+        },
+        "books": {
+          "windows": 0,
+          "with_record": 0,
+          "complete": 0,
+          "unique": 0,
+          "moved": 0,
+          "max_shift": 0,
+          "total_shift": 0
+        },
+        "edu": {
+          "windows": 1,
+          "with_record": 0,
+          "complete": 0,
+          "unique": 0,
+          "moved": 0,
+          "max_shift": 0,
+          "total_shift": 0
+        },
+        "gsm8k": {
+          "windows": 0,
+          "with_record": 0,
+          "complete": 0,
+          "unique": 0,
+          "moved": 0,
+          "max_shift": 0,
+          "total_shift": 0
+        },
+        "arc_easy": {
+          "windows": 0,
+          "with_record": 0,
+          "complete": 0,
+          "unique": 0,
+          "moved": 0,
+          "max_shift": 0,
+          "total_shift": 0
+        },
+        "arc_hard": {
+          "windows": 0,
+          "with_record": 0,
+          "complete": 0,
+          "unique": 0,
+          "moved": 0,
+          "max_shift": 0,
+          "total_shift": 0
+        },
+        "synlogic": {
+          "windows": 0,
+          "with_record": 0,
+          "complete": 0,
+          "unique": 0,
+          "moved": 0,
+          "max_shift": 0,
+          "total_shift": 0
+        },
+        "finemath": {
+          "windows": 15,
+          "with_record": 0,
+          "complete": 0,
+          "unique": 0,
+          "moved": 0,
+          "max_shift": 0,
+          "total_shift": 0
+        },
+        "pg19": {
+          "windows": 3,
+          "with_record": 0,
+          "complete": 0,
+          "unique": 0,
+          "moved": 0,
+          "max_shift": 0,
+          "total_shift": 0
+        },
+        "openmath": {
+          "windows": 13,
+          "with_record": 0,
+          "complete": 0,
+          "unique": 0,
+          "moved": 0,
+          "max_shift": 0,
+          "total_shift": 0
+        },
+        "openbooks": {
+          "windows": 9,
+          "with_record": 0,
+          "complete": 0,
+          "unique": 0,
+          "moved": 0,
+          "max_shift": 0,
+          "total_shift": 0
+        },
+        "ruletaker": {
+          "windows": 11,
+          "with_record": 8,
+          "complete": 11,
+          "unique": 11,
+          "moved": 0,
+          "max_shift": 0,
+          "total_shift": 0
+        },
+        "proofs": {
+          "windows": 1,
+          "with_record": 1,
+          "complete": 1,
+          "unique": 1,
+          "moved": 0,
+          "max_shift": 0,
+          "total_shift": 0
+        }
+      },
+      "repeated_windows": 0,
+      "tasks": {
+        "windows": 25,
+        "with_record": 9,
+        "complete": 12,
+        "unique": 12,
+        "moved": 0,
+        "total_shift": 0
+      },
+      "sha256": "01a2f70ce184f410904231964378b35e29fdd8599418ff26da8054c6d37866a1"
+    },
+    "balanced-73": {
+      "streams": {
+        "tinystories": {
+          "windows": 4,
+          "with_record": 1,
+          "complete": 1,
+          "unique": 1,
+          "moved": 0,
+          "max_shift": 0,
+          "total_shift": 0
+        },
+        "wiki": {
+          "windows": 4,
+          "with_record": 0,
+          "complete": 0,
+          "unique": 0,
+          "moved": 0,
+          "max_shift": 0,
+          "total_shift": 0
+        },
+        "books": {
+          "windows": 4,
+          "with_record": 0,
+          "complete": 0,
+          "unique": 0,
+          "moved": 0,
+          "max_shift": 0,
+          "total_shift": 0
+        },
+        "edu": {
+          "windows": 4,
+          "with_record": 0,
+          "complete": 0,
+          "unique": 0,
+          "moved": 0,
+          "max_shift": 0,
+          "total_shift": 0
+        },
+        "gsm8k": {
+          "windows": 4,
+          "with_record": 2,
+          "complete": 2,
+          "unique": 2,
+          "moved": 0,
+          "max_shift": 0,
+          "total_shift": 0
+        },
+        "arc_easy": {
+          "windows": 4,
+          "with_record": 4,
+          "complete": 10,
+          "unique": 10,
+          "moved": 0,
+          "max_shift": 0,
+          "total_shift": 0
+        },
+        "arc_hard": {
+          "windows": 4,
+          "with_record": 4,
+          "complete": 12,
+          "unique": 12,
+          "moved": 0,
+          "max_shift": 0,
+          "total_shift": 0
+        },
+        "synlogic": {
+          "windows": 4,
+          "with_record": 1,
+          "complete": 1,
+          "unique": 1,
+          "moved": 0,
+          "max_shift": 0,
+          "total_shift": 0
+        },
+        "finemath": {
+          "windows": 4,
+          "with_record": 0,
+          "complete": 0,
+          "unique": 0,
+          "moved": 0,
+          "max_shift": 0,
+          "total_shift": 0
+        },
+        "pg19": {
+          "windows": 4,
+          "with_record": 0,
+          "complete": 0,
+          "unique": 0,
+          "moved": 0,
+          "max_shift": 0,
+          "total_shift": 0
+        },
+        "openmath": {
+          "windows": 4,
+          "with_record": 0,
+          "complete": 0,
+          "unique": 0,
+          "moved": 0,
+          "max_shift": 0,
+          "total_shift": 0
+        },
+        "openbooks": {
+          "windows": 4,
+          "with_record": 0,
+          "complete": 0,
+          "unique": 0,
+          "moved": 0,
+          "max_shift": 0,
+          "total_shift": 0
+        },
+        "ruletaker": {
+          "windows": 4,
+          "with_record": 2,
+          "complete": 2,
+          "unique": 2,
+          "moved": 0,
+          "max_shift": 0,
+          "total_shift": 0
+        },
+        "proofs": {
+          "windows": 4,
+          "with_record": 2,
+          "complete": 3,
+          "unique": 3,
+          "moved": 0,
+          "max_shift": 0,
+          "total_shift": 0
+        }
+      },
+      "repeated_windows": 0,
+      "tasks": {
+        "windows": 28,
+        "with_record": 15,
+        "complete": 30,
+        "unique": 30,
+        "moved": 0,
+        "total_shift": 0
+      },
+      "sha256": "bea94186de61ea5513bcb16380e0b8959ae19eea60b7c5614e9e4e68b9083eed"
+    },
+    "whole-73": {
+      "streams": {
+        "tinystories": {
+          "windows": 4,
+          "with_record": 1,
+          "complete": 1,
+          "unique": 1,
+          "moved": 0,
+          "max_shift": 0,
+          "total_shift": 0
+        },
+        "wiki": {
+          "windows": 4,
+          "with_record": 0,
+          "complete": 0,
+          "unique": 0,
+          "moved": 0,
+          "max_shift": 0,
+          "total_shift": 0
+        },
+        "books": {
+          "windows": 4,
+          "with_record": 0,
+          "complete": 0,
+          "unique": 0,
+          "moved": 0,
+          "max_shift": 0,
+          "total_shift": 0
+        },
+        "edu": {
+          "windows": 4,
+          "with_record": 0,
+          "complete": 0,
+          "unique": 0,
+          "moved": 0,
+          "max_shift": 0,
+          "total_shift": 0
+        },
+        "gsm8k": {
+          "windows": 4,
+          "with_record": 4,
+          "complete": 4,
+          "unique": 4,
+          "moved": 2,
+          "max_shift": 37,
+          "total_shift": 53
+        },
+        "arc_easy": {
+          "windows": 4,
+          "with_record": 4,
+          "complete": 10,
+          "unique": 10,
+          "moved": 0,
+          "max_shift": 0,
+          "total_shift": 0
+        },
+        "arc_hard": {
+          "windows": 4,
+          "with_record": 4,
+          "complete": 12,
+          "unique": 12,
+          "moved": 0,
+          "max_shift": 0,
+          "total_shift": 0
+        },
+        "synlogic": {
+          "windows": 4,
+          "with_record": 4,
+          "complete": 4,
+          "unique": 4,
+          "moved": 3,
+          "max_shift": 4251,
+          "total_shift": 6181
+        },
+        "finemath": {
+          "windows": 4,
+          "with_record": 0,
+          "complete": 0,
+          "unique": 0,
+          "moved": 0,
+          "max_shift": 0,
+          "total_shift": 0
+        },
+        "pg19": {
+          "windows": 4,
+          "with_record": 0,
+          "complete": 0,
+          "unique": 0,
+          "moved": 0,
+          "max_shift": 0,
+          "total_shift": 0
+        },
+        "openmath": {
+          "windows": 4,
+          "with_record": 4,
+          "complete": 4,
+          "unique": 4,
+          "moved": 4,
+          "max_shift": 1686,
+          "total_shift": 3801
+        },
+        "openbooks": {
+          "windows": 4,
+          "with_record": 0,
+          "complete": 0,
+          "unique": 0,
+          "moved": 0,
+          "max_shift": 0,
+          "total_shift": 0
+        },
+        "ruletaker": {
+          "windows": 4,
+          "with_record": 4,
+          "complete": 4,
+          "unique": 4,
+          "moved": 2,
+          "max_shift": 81,
+          "total_shift": 128
+        },
+        "proofs": {
+          "windows": 4,
+          "with_record": 4,
+          "complete": 5,
+          "unique": 5,
+          "moved": 2,
+          "max_shift": 1933,
+          "total_shift": 1987
+        }
+      },
+      "repeated_windows": 0,
+      "tasks": {
+        "windows": 28,
+        "with_record": 28,
+        "complete": 43,
+        "unique": 43,
+        "moved": 13,
+        "total_shift": 12150
+      },
+      "sha256": "55f11489f95eb31474ba94ba1d5bec19a36272529e1556170fa5787c315b9d63"
+    },
+    "proportional-137": {
+      "streams": {
+        "tinystories": {
+          "windows": 0,
+          "with_record": 0,
+          "complete": 0,
+          "unique": 0,
+          "moved": 0,
+          "max_shift": 0,
+          "total_shift": 0
+        },
+        "wiki": {
+          "windows": 1,
+          "with_record": 0,
+          "complete": 0,
+          "unique": 0,
+          "moved": 0,
+          "max_shift": 0,
+          "total_shift": 0
+        },
+        "books": {
+          "windows": 1,
+          "with_record": 0,
+          "complete": 0,
+          "unique": 0,
+          "moved": 0,
+          "max_shift": 0,
+          "total_shift": 0
+        },
+        "edu": {
+          "windows": 1,
+          "with_record": 0,
+          "complete": 0,
+          "unique": 0,
+          "moved": 0,
+          "max_shift": 0,
+          "total_shift": 0
+        },
+        "gsm8k": {
+          "windows": 0,
+          "with_record": 0,
+          "complete": 0,
+          "unique": 0,
+          "moved": 0,
+          "max_shift": 0,
+          "total_shift": 0
+        },
+        "arc_easy": {
+          "windows": 0,
+          "with_record": 0,
+          "complete": 0,
+          "unique": 0,
+          "moved": 0,
+          "max_shift": 0,
+          "total_shift": 0
+        },
+        "arc_hard": {
+          "windows": 0,
+          "with_record": 0,
+          "complete": 0,
+          "unique": 0,
+          "moved": 0,
+          "max_shift": 0,
+          "total_shift": 0
+        },
+        "synlogic": {
+          "windows": 0,
+          "with_record": 0,
+          "complete": 0,
+          "unique": 0,
+          "moved": 0,
+          "max_shift": 0,
+          "total_shift": 0
+        },
+        "finemath": {
+          "windows": 13,
+          "with_record": 0,
+          "complete": 0,
+          "unique": 0,
+          "moved": 0,
+          "max_shift": 0,
+          "total_shift": 0
+        },
+        "pg19": {
+          "windows": 2,
+          "with_record": 0,
+          "complete": 0,
+          "unique": 0,
+          "moved": 0,
+          "max_shift": 0,
+          "total_shift": 0
+        },
+        "openmath": {
+          "windows": 16,
+          "with_record": 4,
+          "complete": 4,
+          "unique": 4,
+          "moved": 0,
+          "max_shift": 0,
+          "total_shift": 0
+        },
+        "openbooks": {
+          "windows": 13,
+          "with_record": 0,
+          "complete": 0,
+          "unique": 0,
+          "moved": 0,
+          "max_shift": 0,
+          "total_shift": 0
+        },
+        "ruletaker": {
+          "windows": 8,
+          "with_record": 7,
+          "complete": 11,
+          "unique": 11,
+          "moved": 0,
+          "max_shift": 0,
+          "total_shift": 0
+        },
+        "proofs": {
+          "windows": 1,
+          "with_record": 0,
+          "complete": 0,
+          "unique": 0,
+          "moved": 0,
+          "max_shift": 0,
+          "total_shift": 0
+        }
+      },
+      "repeated_windows": 0,
+      "tasks": {
+        "windows": 25,
+        "with_record": 11,
+        "complete": 15,
+        "unique": 15,
+        "moved": 0,
+        "total_shift": 0
+      },
+      "sha256": "2a22399d0578cf47f450340e881ea21776bda8c8165430bffad5f7159b97883e"
+    },
+    "balanced-137": {
+      "streams": {
+        "tinystories": {
+          "windows": 4,
+          "with_record": 2,
+          "complete": 2,
+          "unique": 2,
+          "moved": 0,
+          "max_shift": 0,
+          "total_shift": 0
+        },
+        "wiki": {
+          "windows": 4,
+          "with_record": 0,
+          "complete": 0,
+          "unique": 0,
+          "moved": 0,
+          "max_shift": 0,
+          "total_shift": 0
+        },
+        "books": {
+          "windows": 4,
+          "with_record": 0,
+          "complete": 0,
+          "unique": 0,
+          "moved": 0,
+          "max_shift": 0,
+          "total_shift": 0
+        },
+        "edu": {
+          "windows": 4,
+          "with_record": 0,
+          "complete": 0,
+          "unique": 0,
+          "moved": 0,
+          "max_shift": 0,
+          "total_shift": 0
+        },
+        "gsm8k": {
+          "windows": 4,
+          "with_record": 4,
+          "complete": 4,
+          "unique": 4,
+          "moved": 0,
+          "max_shift": 0,
+          "total_shift": 0
+        },
+        "arc_easy": {
+          "windows": 4,
+          "with_record": 4,
+          "complete": 11,
+          "unique": 11,
+          "moved": 0,
+          "max_shift": 0,
+          "total_shift": 0
+        },
+        "arc_hard": {
+          "windows": 4,
+          "with_record": 4,
+          "complete": 11,
+          "unique": 11,
+          "moved": 0,
+          "max_shift": 0,
+          "total_shift": 0
+        },
+        "synlogic": {
+          "windows": 4,
+          "with_record": 1,
+          "complete": 2,
+          "unique": 2,
+          "moved": 0,
+          "max_shift": 0,
+          "total_shift": 0
+        },
+        "finemath": {
+          "windows": 4,
+          "with_record": 0,
+          "complete": 0,
+          "unique": 0,
+          "moved": 0,
+          "max_shift": 0,
+          "total_shift": 0
+        },
+        "pg19": {
+          "windows": 4,
+          "with_record": 0,
+          "complete": 0,
+          "unique": 0,
+          "moved": 0,
+          "max_shift": 0,
+          "total_shift": 0
+        },
+        "openmath": {
+          "windows": 4,
+          "with_record": 0,
+          "complete": 0,
+          "unique": 0,
+          "moved": 0,
+          "max_shift": 0,
+          "total_shift": 0
+        },
+        "openbooks": {
+          "windows": 4,
+          "with_record": 0,
+          "complete": 0,
+          "unique": 0,
+          "moved": 0,
+          "max_shift": 0,
+          "total_shift": 0
+        },
+        "ruletaker": {
+          "windows": 4,
+          "with_record": 3,
+          "complete": 4,
+          "unique": 4,
+          "moved": 0,
+          "max_shift": 0,
+          "total_shift": 0
+        },
+        "proofs": {
+          "windows": 4,
+          "with_record": 2,
+          "complete": 3,
+          "unique": 3,
+          "moved": 0,
+          "max_shift": 0,
+          "total_shift": 0
+        }
+      },
+      "repeated_windows": 0,
+      "tasks": {
+        "windows": 28,
+        "with_record": 18,
+        "complete": 35,
+        "unique": 35,
+        "moved": 0,
+        "total_shift": 0
+      },
+      "sha256": "1570f778ed037450044c459e8bb8466118eab7e154e672ad46c34fd08375c8bb"
+    },
+    "whole-137": {
+      "streams": {
+        "tinystories": {
+          "windows": 4,
+          "with_record": 2,
+          "complete": 2,
+          "unique": 2,
+          "moved": 0,
+          "max_shift": 0,
+          "total_shift": 0
+        },
+        "wiki": {
+          "windows": 4,
+          "with_record": 0,
+          "complete": 0,
+          "unique": 0,
+          "moved": 0,
+          "max_shift": 0,
+          "total_shift": 0
+        },
+        "books": {
+          "windows": 4,
+          "with_record": 0,
+          "complete": 0,
+          "unique": 0,
+          "moved": 0,
+          "max_shift": 0,
+          "total_shift": 0
+        },
+        "edu": {
+          "windows": 4,
+          "with_record": 0,
+          "complete": 0,
+          "unique": 0,
+          "moved": 0,
+          "max_shift": 0,
+          "total_shift": 0
+        },
+        "gsm8k": {
+          "windows": 4,
+          "with_record": 4,
+          "complete": 4,
+          "unique": 4,
+          "moved": 0,
+          "max_shift": 0,
+          "total_shift": 0
+        },
+        "arc_easy": {
+          "windows": 4,
+          "with_record": 4,
+          "complete": 11,
+          "unique": 11,
+          "moved": 0,
+          "max_shift": 0,
+          "total_shift": 0
+        },
+        "arc_hard": {
+          "windows": 4,
+          "with_record": 4,
+          "complete": 11,
+          "unique": 11,
+          "moved": 0,
+          "max_shift": 0,
+          "total_shift": 0
+        },
+        "synlogic": {
+          "windows": 4,
+          "with_record": 4,
+          "complete": 5,
+          "unique": 5,
+          "moved": 3,
+          "max_shift": 1030,
+          "total_shift": 1340
+        },
+        "finemath": {
+          "windows": 4,
+          "with_record": 0,
+          "complete": 0,
+          "unique": 0,
+          "moved": 0,
+          "max_shift": 0,
+          "total_shift": 0
+        },
+        "pg19": {
+          "windows": 4,
+          "with_record": 0,
+          "complete": 0,
+          "unique": 0,
+          "moved": 0,
+          "max_shift": 0,
+          "total_shift": 0
+        },
+        "openmath": {
+          "windows": 4,
+          "with_record": 4,
+          "complete": 4,
+          "unique": 4,
+          "moved": 4,
+          "max_shift": 989,
+          "total_shift": 1568
+        },
+        "openbooks": {
+          "windows": 4,
+          "with_record": 0,
+          "complete": 0,
+          "unique": 0,
+          "moved": 0,
+          "max_shift": 0,
+          "total_shift": 0
+        },
+        "ruletaker": {
+          "windows": 4,
+          "with_record": 4,
+          "complete": 5,
+          "unique": 5,
+          "moved": 1,
+          "max_shift": 56,
+          "total_shift": 56
+        },
+        "proofs": {
+          "windows": 4,
+          "with_record": 4,
+          "complete": 5,
+          "unique": 5,
+          "moved": 2,
+          "max_shift": 306,
+          "total_shift": 316
+        }
+      },
+      "repeated_windows": 0,
+      "tasks": {
+        "windows": 28,
+        "with_record": 28,
+        "complete": 45,
+        "unique": 45,
+        "moved": 10,
+        "total_shift": 3280
+      },
+      "sha256": "1fa67eda412608ce4810cf32d28fd5b23a0418c51fb2ad77abdc7a6e958f94db"
+    },
+    "proportional-211": {
+      "streams": {
+        "tinystories": {
+          "windows": 0,
+          "with_record": 0,
+          "complete": 0,
+          "unique": 0,
+          "moved": 0,
+          "max_shift": 0,
+          "total_shift": 0
+        },
+        "wiki": {
+          "windows": 0,
+          "with_record": 0,
+          "complete": 0,
+          "unique": 0,
+          "moved": 0,
+          "max_shift": 0,
+          "total_shift": 0
+        },
+        "books": {
+          "windows": 0,
+          "with_record": 0,
+          "complete": 0,
+          "unique": 0,
+          "moved": 0,
+          "max_shift": 0,
+          "total_shift": 0
+        },
+        "edu": {
+          "windows": 1,
+          "with_record": 0,
+          "complete": 0,
+          "unique": 0,
+          "moved": 0,
+          "max_shift": 0,
+          "total_shift": 0
+        },
+        "gsm8k": {
+          "windows": 0,
+          "with_record": 0,
+          "complete": 0,
+          "unique": 0,
+          "moved": 0,
+          "max_shift": 0,
+          "total_shift": 0
+        },
+        "arc_easy": {
+          "windows": 0,
+          "with_record": 0,
+          "complete": 0,
+          "unique": 0,
+          "moved": 0,
+          "max_shift": 0,
+          "total_shift": 0
+        },
+        "arc_hard": {
+          "windows": 1,
+          "with_record": 1,
+          "complete": 2,
+          "unique": 2,
+          "moved": 0,
+          "max_shift": 0,
+          "total_shift": 0
+        },
+        "synlogic": {
+          "windows": 0,
+          "with_record": 0,
+          "complete": 0,
+          "unique": 0,
+          "moved": 0,
+          "max_shift": 0,
+          "total_shift": 0
+        },
+        "finemath": {
+          "windows": 12,
+          "with_record": 0,
+          "complete": 0,
+          "unique": 0,
+          "moved": 0,
+          "max_shift": 0,
+          "total_shift": 0
+        },
+        "pg19": {
+          "windows": 5,
+          "with_record": 0,
+          "complete": 0,
+          "unique": 0,
+          "moved": 0,
+          "max_shift": 0,
+          "total_shift": 0
+        },
+        "openmath": {
+          "windows": 16,
+          "with_record": 0,
+          "complete": 0,
+          "unique": 0,
+          "moved": 0,
+          "max_shift": 0,
+          "total_shift": 0
+        },
+        "openbooks": {
+          "windows": 8,
+          "with_record": 0,
+          "complete": 0,
+          "unique": 0,
+          "moved": 0,
+          "max_shift": 0,
+          "total_shift": 0
+        },
+        "ruletaker": {
+          "windows": 12,
+          "with_record": 9,
+          "complete": 11,
+          "unique": 11,
+          "moved": 0,
+          "max_shift": 0,
+          "total_shift": 0
+        },
+        "proofs": {
+          "windows": 1,
+          "with_record": 1,
+          "complete": 1,
+          "unique": 1,
+          "moved": 0,
+          "max_shift": 0,
+          "total_shift": 0
+        }
+      },
+      "repeated_windows": 0,
+      "tasks": {
+        "windows": 30,
+        "with_record": 11,
+        "complete": 14,
+        "unique": 14,
+        "moved": 0,
+        "total_shift": 0
+      },
+      "sha256": "786adbe2789789450008ac109a0a908d1fb3f5cd08f00386df490d6a4b5dcdca"
+    },
+    "balanced-211": {
+      "streams": {
+        "tinystories": {
+          "windows": 4,
+          "with_record": 1,
+          "complete": 1,
+          "unique": 1,
+          "moved": 0,
+          "max_shift": 0,
+          "total_shift": 0
+        },
+        "wiki": {
+          "windows": 4,
+          "with_record": 0,
+          "complete": 0,
+          "unique": 0,
+          "moved": 0,
+          "max_shift": 0,
+          "total_shift": 0
+        },
+        "books": {
+          "windows": 4,
+          "with_record": 0,
+          "complete": 0,
+          "unique": 0,
+          "moved": 0,
+          "max_shift": 0,
+          "total_shift": 0
+        },
+        "edu": {
+          "windows": 4,
+          "with_record": 0,
+          "complete": 0,
+          "unique": 0,
+          "moved": 0,
+          "max_shift": 0,
+          "total_shift": 0
+        },
+        "gsm8k": {
+          "windows": 4,
+          "with_record": 0,
+          "complete": 0,
+          "unique": 0,
+          "moved": 0,
+          "max_shift": 0,
+          "total_shift": 0
+        },
+        "arc_easy": {
+          "windows": 4,
+          "with_record": 4,
+          "complete": 11,
+          "unique": 11,
+          "moved": 0,
+          "max_shift": 0,
+          "total_shift": 0
+        },
+        "arc_hard": {
+          "windows": 4,
+          "with_record": 4,
+          "complete": 10,
+          "unique": 10,
+          "moved": 0,
+          "max_shift": 0,
+          "total_shift": 0
+        },
+        "synlogic": {
+          "windows": 4,
+          "with_record": 0,
+          "complete": 0,
+          "unique": 0,
+          "moved": 0,
+          "max_shift": 0,
+          "total_shift": 0
+        },
+        "finemath": {
+          "windows": 4,
+          "with_record": 0,
+          "complete": 0,
+          "unique": 0,
+          "moved": 0,
+          "max_shift": 0,
+          "total_shift": 0
+        },
+        "pg19": {
+          "windows": 4,
+          "with_record": 0,
+          "complete": 0,
+          "unique": 0,
+          "moved": 0,
+          "max_shift": 0,
+          "total_shift": 0
+        },
+        "openmath": {
+          "windows": 4,
+          "with_record": 0,
+          "complete": 0,
+          "unique": 0,
+          "moved": 0,
+          "max_shift": 0,
+          "total_shift": 0
+        },
+        "openbooks": {
+          "windows": 4,
+          "with_record": 0,
+          "complete": 0,
+          "unique": 0,
+          "moved": 0,
+          "max_shift": 0,
+          "total_shift": 0
+        },
+        "ruletaker": {
+          "windows": 4,
+          "with_record": 2,
+          "complete": 3,
+          "unique": 3,
+          "moved": 0,
+          "max_shift": 0,
+          "total_shift": 0
+        },
+        "proofs": {
+          "windows": 4,
+          "with_record": 2,
+          "complete": 2,
+          "unique": 2,
+          "moved": 0,
+          "max_shift": 0,
+          "total_shift": 0
+        }
+      },
+      "repeated_windows": 0,
+      "tasks": {
+        "windows": 28,
+        "with_record": 12,
+        "complete": 26,
+        "unique": 26,
+        "moved": 0,
+        "total_shift": 0
+      },
+      "sha256": "d83787d1f0093d91e6d597063c2c555639ac2fadf627652ab14989f877fb8f25"
+    },
+    "whole-211": {
+      "streams": {
+        "tinystories": {
+          "windows": 4,
+          "with_record": 1,
+          "complete": 1,
+          "unique": 1,
+          "moved": 0,
+          "max_shift": 0,
+          "total_shift": 0
+        },
+        "wiki": {
+          "windows": 4,
+          "with_record": 0,
+          "complete": 0,
+          "unique": 0,
+          "moved": 0,
+          "max_shift": 0,
+          "total_shift": 0
+        },
+        "books": {
+          "windows": 4,
+          "with_record": 0,
+          "complete": 0,
+          "unique": 0,
+          "moved": 0,
+          "max_shift": 0,
+          "total_shift": 0
+        },
+        "edu": {
+          "windows": 4,
+          "with_record": 0,
+          "complete": 0,
+          "unique": 0,
+          "moved": 0,
+          "max_shift": 0,
+          "total_shift": 0
+        },
+        "gsm8k": {
+          "windows": 4,
+          "with_record": 4,
+          "complete": 4,
+          "unique": 4,
+          "moved": 4,
+          "max_shift": 60,
+          "total_shift": 161
+        },
+        "arc_easy": {
+          "windows": 4,
+          "with_record": 4,
+          "complete": 11,
+          "unique": 11,
+          "moved": 0,
+          "max_shift": 0,
+          "total_shift": 0
+        },
+        "arc_hard": {
+          "windows": 4,
+          "with_record": 4,
+          "complete": 10,
+          "unique": 10,
+          "moved": 0,
+          "max_shift": 0,
+          "total_shift": 0
+        },
+        "synlogic": {
+          "windows": 4,
+          "with_record": 4,
+          "complete": 4,
+          "unique": 4,
+          "moved": 4,
+          "max_shift": 3079,
+          "total_shift": 8021
+        },
+        "finemath": {
+          "windows": 4,
+          "with_record": 0,
+          "complete": 0,
+          "unique": 0,
+          "moved": 0,
+          "max_shift": 0,
+          "total_shift": 0
+        },
+        "pg19": {
+          "windows": 4,
+          "with_record": 0,
+          "complete": 0,
+          "unique": 0,
+          "moved": 0,
+          "max_shift": 0,
+          "total_shift": 0
+        },
+        "openmath": {
+          "windows": 4,
+          "with_record": 4,
+          "complete": 4,
+          "unique": 4,
+          "moved": 4,
+          "max_shift": 1384,
+          "total_shift": 2420
+        },
+        "openbooks": {
+          "windows": 4,
+          "with_record": 0,
+          "complete": 0,
+          "unique": 0,
+          "moved": 0,
+          "max_shift": 0,
+          "total_shift": 0
+        },
+        "ruletaker": {
+          "windows": 4,
+          "with_record": 4,
+          "complete": 5,
+          "unique": 5,
+          "moved": 2,
+          "max_shift": 39,
+          "total_shift": 77
+        },
+        "proofs": {
+          "windows": 4,
+          "with_record": 4,
+          "complete": 4,
+          "unique": 4,
+          "moved": 2,
+          "max_shift": 385,
+          "total_shift": 676
+        }
+      },
+      "repeated_windows": 0,
+      "tasks": {
+        "windows": 28,
+        "with_record": 28,
+        "complete": 42,
+        "unique": 42,
+        "moved": 16,
+        "total_shift": 11355
+      },
+      "sha256": "6cf3171eb451a63c3ef94aff638f4fb17d49edecd8fbdfe7424f3cd86c6beb83"
+    }
+  },
+  "hashes": {
+    "tinystories": {
+      "train": "2d3b175cbc1639b4f6a5165d26472eeab5cb66aee3a74cefa76ce35245988ef6",
+      "validation": "8c32aa50c2173b183a7ad7cee9a10905a8ec73d02901552b6556f57760112446"
+    },
+    "wiki": {
+      "train": "4d2e63d1945dab60e8247b792d845fa52fa3fc787bae3fc645b33df74f3c4ff1",
+      "validation": "f4c7199c641c7d38b4603dcca76c76a344cad375386ec66264af39194f2be81b"
+    },
+    "books": {
+      "train": "01c9a84cebbb93842cc2ce4e3ead688cd339e785acab46406be5cdf6cc102bef",
+      "validation": "c0aa4f66016f6d1a403bce9c2b164ba6d2add7201a6a53534b6bd66c800be074"
+    },
+    "edu": {
+      "train": "d6eca50a79d170919f64ddcd7fec30e58fed1cca79c6380b39f4bc2718fdaf19",
+      "validation": "38af4bf9057a7201a742d114258b9ef69d7f82da75167a61c332809ea7c63f2c"
+    },
+    "gsm8k": {
+      "train": "0547714e364285f3cd24eedd28abab621097aab5b094805aba1559b96d671f96",
+      "validation": "564a15d07a3f5f806f2d1971459065c842557574cf7f7b8a4a07f972849b5258"
+    },
+    "arc_easy": {
+      "train": "7dbb1e61b475d416fd42f45570886abd36e7bef9420d459d4c1ba144fe1cf122",
+      "validation": "4815db79afa9e82a52f3e55c9da6c1feaae283e78d1b36176dabb68d1fb8cf80"
+    },
+    "arc_hard": {
+      "train": "6c8ccb77c8e721b1da0bf6d1f920c67c28d92fe76d63352145a7e31439456b49",
+      "validation": "5fae1b1a2e0ca1e26eca4004d29fa7144a7e220169126e44bfcf0f21cc0feb1e"
+    },
+    "synlogic": {
+      "train": "cf8eb8010d94d7d422f4a50226e364221d04ac55bb704cb0d0c46561d6d77563",
+      "validation": "6e1c0fef7c735d0b0efdf9eff5072bf6757d0b756cfc843ec633c6ddb0a86bf0"
+    },
+    "finemath": {
+      "train": "0d16118f286d13878cca81907a9afe1aef6a470e3a50aded41a37b51588929d3",
+      "validation": "d5f3d47911ec7302f4e5dd9a7c6b1855f70c82b6379ce970a54c7562805398dc"
+    },
+    "pg19": {
+      "train": "86fd49b1f712050e69818dcd3cfd29c736d08e386910d5cd9ccbf99ad6dc7f8d",
+      "validation": "e4f54d96524a362cefeed12d034fbf6cbfbab0c507f74ba1ec7457ac09c83e82"
+    },
+    "openmath": {
+      "train": "6994895ccacf2269ca19236aac092f808dcd41170b247949b5bf699bd2c2a89d",
+      "validation": "94714bbceaa4b738823a06e83591a81e4bbf5832ebe6232ca03fed7c2be07ef5"
+    },
+    "openbooks": {
+      "train": "68a520adcab08da8e2f814c5589117e09d257c7b82893b5611c6be3bc53f868e",
+      "validation": "262c1aaea573d234dbba4c906eddd18e49bcbab715cfca844300923b8d9c5743"
+    },
+    "ruletaker": {
+      "train": "a5b6f9652d4f29f3295cbd3a441c9a26ead39d64bbcd16f26da749da8f7c5f21",
+      "validation": "17e7a6634ec2341abc0ef1a88f3d867107190bd09d433422d506ca812ab7566e"
+    },
+    "proofs": {
+      "train": "232d5e4f11f8d302aae1d0842fa62af396cf52951ec734550bcf4b254227527f",
+      "validation": "060577b1b30043af9e287e6c3ad3ea0172a3bd7b90eef90f2b2d70ac8715c365"
+    }
+  },
+  "tokenizer_sha256": "ad8b2a00566d1cce8f64b3bb73243c716ddb130ef09ae073cecf217c84cc42d3",
+  "numpy": "2.5.5",
+  "torch": "2.15.0",
+  "script_sha256": "8e7d761b76c777dfddc8556f5f36d37b7fe937d9e8438dd1298c7f0b206c8609"
+}
