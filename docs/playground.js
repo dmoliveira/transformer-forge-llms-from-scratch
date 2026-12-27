@@ -1,9 +1,14 @@
 const el = id => document.getElementById(id);
 const local = document.body.hasAttribute("data-local");
+const hub2 = "https://huggingface.co/dmztheone/transformer-forge-gpt2-mini/resolve/cbec586698b83a25ed464866f7adec7eee84b78d/";
 const hub = "https://huggingface.co/dmztheone/transformer-forge-gpt1-2.7m/resolve/d02ef209b596ce8353c4ba636a6a824686f8856c/";
 let models, worker, controller;
 const labels = {
   "stories-10k":"TinyStories · Python · 10k",
+  "gpt2-rotary-python":"GPT-2 RoPE · Python",
+  "gpt2-rotary-rust":"GPT-2 RoPE · Rust",
+  "gpt2-python":"GPT-2 Mini · Python",
+  "gpt2-rust":"GPT-2 Mini · Rust",
   "mixed-python":"Four sources · Python",
   "mixed-rust":"Four sources · Rust",
   "baseline-python":"Baseline · Python",
@@ -13,7 +18,12 @@ const labels = {
 };
 function selectModel() {
   const {name,context,size,architecture} = models[el("model").selectedIndex];
-  el("family").textContent = architecture === "gpt2" || name.startsWith("gpt2-") ? "GPT-2 Mini" : "GPT-1 Mini";
+  const second = architecture === "gpt2" || name.startsWith("gpt2-");
+  const remote = second ? hub2 : hub;
+  const card = remote.split("/resolve/")[0];
+  document.querySelector("footer a").href = card;
+  document.querySelector('a[href$="/tree/main"]').href = card + "/tree/main";
+  el("family").textContent = second ? "GPT-2 Mini" : "GPT-1 Mini";
   if (!local) {
     const url = new URL(location.href);
     url.searchParams.set("model", name);
@@ -25,11 +35,13 @@ cargo build --locked --manifest-path rust/Cargo.toml
 python -m gpt.playground hf:${name}`;
   }
   el("description").textContent = name==="stories-10k" ? "10,000 updates on TinyStories" :
+    name.startsWith("gpt2-rotary-") ? "400 updates from scratch · four sources · rotary positions" :
+    name.startsWith("gpt2-") ? "400 updates from scratch · four sources · pre-norm and scaled residuals" :
     name.startsWith("mixed-") ? "10k story updates + 2k on stories, Wikipedia, books and educational web text" :
     labels[name] ? "300 updates on TinyStories + Wikipedia" : "Local checkpoint";
   el("size").textContent = (size/1e6).toFixed(2)+" MB · "+context+" token context";
-  el("download").href = local ? "/download/"+encodeURIComponent(name)+"/weights.safetensors" : hub+name+".safetensors?download=true";
-  el("config").href = local ? "/download/"+encodeURIComponent(name)+"/config.json" : hub+(name.startsWith("mixed-")?name:name.startsWith("lower")?"lower-lr":"config")+".json?download=true";
+  el("download").href = local ? "/download/"+encodeURIComponent(name)+"/weights.safetensors" : remote+name+".safetensors?download=true";
+  el("config").href = local ? "/download/"+encodeURIComponent(name)+"/config.json" : remote+(second || name.startsWith("mixed-")?name:name.startsWith("lower")?"lower-lr":"config")+".json?download=true";
   el("window").textContent = "Only the last "+context+" tokens fit in the model’s sliding window. "+(local ?
     "The selected engine runs locally on CPU." : "The browser uses JavaScript, English BPE normalization and its own random sampler. Results can differ from Python and Rust.");
 }
@@ -42,7 +54,8 @@ async function init() {
     for(const a of document.querySelectorAll('a[href$=".html"]:not([aria-current])'))
       a.href=new URL(a.getAttribute("href"),"https://dmoliveira.github.io/transformer-forge-llms-from-scratch/");
   } else {
-    models=Object.keys(labels).map(name=>({name,context:32,size:10772648}));
+    const sizes={"gpt2-rotary-python": 10773320, "gpt2-python": 10773320, "gpt2-rotary-rust": 10773320, "gpt2-rust": 10773320, "baseline-rust": 10772648, "stories-10k": 10772648, "baseline-python": 10772648, "mixed-python": 10772648, "mixed-rust": 10772648, "lower-lr-rust": 10772648, "lower-lr-python": 10772648};
+    models=Object.keys(labels).map(name=>({name,context:32,size:sizes[name]}));
     el("backend").add(new Option("Browser · JavaScript","browser"));
   }
   for(const model of models) el("model").add(new Option(labels[model.name]||model.name,model.name));

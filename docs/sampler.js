@@ -1,5 +1,6 @@
 // CPU inference for the published two-block Mini checkpoints only.
 // Run outside the UI thread. No prompts are sent to the model host.
+const hub2 = "https://huggingface.co/dmztheone/transformer-forge-gpt2-mini/resolve/cbec586698b83a25ed464866f7adec7eee84b78d/";
 const hub = "https://huggingface.co/dmztheone/transformer-forge-gpt1-2.7m/resolve/d02ef209b596ce8353c4ba636a6a824686f8856c/";
 const tokenizer = "https://huggingface.co/openai-community/openai-gpt/resolve/1e0d4f3028acbffb47fe933cea64619c5ec1a002/tokenizer.json";
 const bpeChecksum = "ad8b2a00566d1cce8f64b3bb73243c716ddb130ef09ae073cecf217c84cc42d3";
@@ -10,7 +11,11 @@ const hashes = {
   "lower-lr-rust.safetensors": "059865e1e8c819f1a1af42629547871825b504d84dbf90817d04b571dbd0c6e3",
   "mixed-python.safetensors": "bf9620522dac9092d5179da4ae68acbcc31c4d5802021a1e24aa5cbd685385e4",
   "mixed-rust.safetensors": "2b4e91423cf9bdc5fdd9c3727f36eb8ae615e4cd22ed75ffa58fac54484de9b4",
-  "stories-10k.safetensors": "ac28378de5b7f717d22b57a716b68e1a7522d43fd8f3af6b3b11fbda79bbace9"
+  "stories-10k.safetensors": "ac28378de5b7f717d22b57a716b68e1a7522d43fd8f3af6b3b11fbda79bbace9",
+  "gpt2-python.safetensors": "87cfe6ab80b9ad8afef59bcd25573dd427ae7b97de2640a7aa7c8b377f6b266c",
+  "gpt2-rotary-python.safetensors": "a8568f36be02f720d98df09cfc615c4e43ae3501d40cb3469ed389653d5106db",
+  "gpt2-rust.safetensors": "aeda59bf7a491562d29a7cb01f86dee3724a1157d10950a5e6cfb89b98eb88b4",
+  "gpt2-rotary-rust.safetensors": "0e71fb7852d3024f2e0b10aff7c5d3a6bae7bf1f5bbb01782a30d6ce83bff317"
 };
 async function verified(url, expected) {
   const response = await fetch(url);
@@ -139,7 +144,7 @@ self.onmessage=async ({data})=>{
   try {
     const start=performance.now();
     const file=data.name+".safetensors";
-    const [raw,tokenBytes]=await Promise.all([verified(hub+file,hashes[file]),
+    const [raw,tokenBytes]=await Promise.all([verified((file.startsWith("gpt2-") ? hub2 : hub)+file,hashes[file]),
       verified(tokenizer,bpeChecksum)]);
     const weights=tensors(raw);
     const {model}=JSON.parse(new TextDecoder().decode(tokenBytes));

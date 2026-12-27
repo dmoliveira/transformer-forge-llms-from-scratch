@@ -7,6 +7,7 @@ from pathlib import Path
 import requests
 
 HUB = "https://huggingface.co/dmztheone/transformer-forge-gpt1-2.7m/resolve/d02ef209b596ce8353c4ba636a6a824686f8856c/"
+GPT2_HUB = "https://huggingface.co/dmztheone/transformer-forge-gpt2-mini/resolve/cbec586698b83a25ed464866f7adec7eee84b78d/"
 HASHES = {name: digest for digest, name in
           (line.split() for line in Path(__file__).with_name("SHA256SUMS").read_text().splitlines())}
 
@@ -20,8 +21,9 @@ def download(name, cache=Path("runs/hub")):
         raise ValueError(f"Unknown checkpoint {name!r}. Choose from {', '.join(CHECKPOINTS)}")
     root = cache / name
     config = "lower-lr.json" if name.startswith("lower-lr") else "config.json"
-    if name.startswith("mixed-"):
+    if name.startswith(("mixed-", "gpt2-")):
         config = name + ".json"
+    base = GPT2_HUB if name.startswith("gpt2-") else HUB
     for remote, local in [(config, "config.json"), (name + ".safetensors", "weights.safetensors")]:
         path = root / local
         if path.exists():
@@ -29,7 +31,7 @@ def download(name, cache=Path("runs/hub")):
                 raise ValueError(f"Checksum mismatch at {path}. Move the file before retrying.")
             continue
         print(f"Downloading {remote} from Hugging Face", file=sys.stderr)
-        response = requests.get(HUB + remote, timeout=90)
+        response = requests.get(base + remote, timeout=90)
         response.raise_for_status()
         if hashlib.sha256(response.content).hexdigest() != HASHES[remote]:
             raise ValueError(f"Checksum mismatch for {remote}")

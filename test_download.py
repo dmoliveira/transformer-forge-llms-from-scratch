@@ -31,6 +31,20 @@ class DownloadTests(unittest.TestCase):
             self.assertEqual(weights.read_bytes(), b"changed")
 
     @patch("gpt.download.requests.get")
+    def test_rotary_download_uses_gpt2_and_matching_config(self, get):
+        name = "gpt2-rotary-python"
+        get.return_value.content = b"fixture"
+        digest = hashlib.sha256(b"fixture").hexdigest()
+        with TemporaryDirectory() as folder, patch.dict(HASHES, {
+            name + ".json": digest, name + ".safetensors": digest
+        }):
+            download(name, Path(folder))
+            config, weights = [call.args[0] for call in get.call_args_list]
+            self.assertIn("/transformer-forge-gpt2-mini/resolve/", config)
+            self.assertTrue(config.endswith("/" + name + ".json"))
+            self.assertEqual(config[:-5] + ".safetensors", weights)
+
+    @patch("gpt.download.requests.get")
     def test_invalid_response_is_never_saved(self, get):
         get.return_value.content = b"wrong"
         with TemporaryDirectory() as folder, self.assertRaises(ValueError):
