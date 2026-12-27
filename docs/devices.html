@@ -36,6 +36,17 @@
         <p class="fine">Each pass contributes to the same gradient. A larger microbatch can reduce overhead while increasing the memory needed for activations.</p>
       </div>
     </header>
+    <!-- BEGIN REVIEWED LESSONS -->
+<div class="report-notes">
+  <div class="notes-nav"><strong>Lessons and failures</strong><a href="lessons.html">Browse the log →</a></div>
+  <details>
+    <summary><span class="finding-kind f-trade">Tradeoff</span> A small microbatch lost the GPU advantage</summary>
+    <p>In GPT-2 Python, four windows per pass reached 811 targets per second on the Apple GPU versus 939 on one CPU thread. With 16 windows per pass, the rates were 6,944 versus 494. Both cases used 512 targets per update.</p>
+    <p>Compare devices at the same microbatch. Across the two model families and runtimes, the 16-window medians gave 10.61× to 15.70× the one-thread CPU throughput.</p>
+    <p><strong>Next check</strong> · Repeat on an idle host. Keep warmup, sustained throughput, validation and memory separate. GPU allocations may exceed sampled process RSS. <a href="lessons.html#note-batch-shape">Evidence ↗</a></p>
+  </details>
+</div>
+<!-- END REVIEWED LESSONS -->
     <p id="progress" role="status">Loading training measurements…</p>
     <div id="ready" hidden>
       <section id="rates">
@@ -93,6 +104,7 @@
         </div>
       </section>
     </div>
+    <p><a href="speed.html#budget">Estimate time saved over a full job →</a></p>
   </main>
   <footer><a href="speed.html">Generation speed</a><a href="https://github.com/dmoliveira/transformer-forge-llms-from-scratch">Code on GitHub</a></footer>
 </body>

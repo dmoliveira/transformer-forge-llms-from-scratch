@@ -144,6 +144,41 @@ python -m gpt.rescore --output runs/rescore-001
 python -m gpt.screen_report runs/rescore-001 --site runs/reproduced
 ```
 
+## Three ways to spend 56 updates
+
+[Compare the runs](https://dmoliveira.github.io/transformer-forge-llms-from-scratch/sampling.html) · [Explore record lengths](https://dmoliveira.github.io/transformer-forge-llms-from-scratch/records.html) · [Settings](configs/sampling.json) · [Flat data](docs/studies/sampling.csv)
+
+**From the public logs.** Run these checks from the repository root using Python 3.11 or newer. They use the standard library. The second command compares the existing CSV text or creates it if missing.
+
+```sh
+python -S -m gpt.review_holdouts
+python -S -m gpt.review_samples --csv docs/studies/sampling.csv
+```
+
+Each row describes one worker run. Compare the same model, seed and policy across runtimes using `delta_python_loss` (Rust minus Python). Compare the same model, seed and runtime across adjacent policies using `delta_previous_loss` (next minus previous). Blank cells have no corresponding baseline. The validator reads all four observation logs for each run. It checks step and question counts, recomputes losses, nearest-rank p50, p95 and p99, recounts correct decisions and compares generation hashes.
+
+**From local training data.** Set up [the linked training library](datasets/README.md#add-the-proof-steps-to-a-mixed-run) first. Keep the original twelve test tensors, ordering pairs and prompts in `runs/paired-006`. The runner checks their digests against the earlier report. Use the same Rust binary throughout. The following example uses Apple Metal on a Mac. To run on CPU, change **both** training commands to `--device cpu` and keep the results separate. Use fresh output directories. The published run used a checksum-matched local copy of the linked data to avoid timing the removable drive.
+
+```sh
+source rust/env.sh
+cargo build --locked --manifest-path rust/Cargo.toml --bin transformer-forge
+python -m gpt.sampling_study --device mps --output runs/sampling-001
+python -m gpt.screen_report runs/sampling-001 --site runs/reproduced
+python -m gpt.packing_study --reference runs/sampling-001/metadata.json --output runs/packing-001
+python -m gpt.checked_plans --output runs/whole-plans
+python -m gpt.whole_study --device mps --control runs/reproduced/sampling-001/report.json --output runs/whole-001
+python -m gpt.screen_report runs/whole-001 --site runs/reproduced
+```
+
+For a fresh build, choose a `runs/whole-plans` path that does not exist yet. An existing folder must contain the verified plans. The whole-study runner also needs its local `records.json`. The smaller offline lesson includes the plans for direct replay and keeps the public length profile under `studies/coverage-001/report.json`.
+
+1. **Hold the budget fixed.** Each model starts from scratch at seeds 73, 137 and 211. The same initial weights, training slots and 14 fixed validation windows go to both implementations. Each of 56 updates predicts 256 tokens, for 14,336 targets. Evaluate validation at step zero and every 14 steps. Compare the final checkpoint of every trial. The larger continuations above have different contexts, training histories and budgets.
+2. **Vary source exposure.** A proportional draw samples uniformly among legal training starts. A balanced draw assigns four windows per stream and shuffles the slots. The first 24 runs compare these policies. Report how often each stream was seen. A proof trace and its RuleTaker theory can teach the same fact.
+3. **Vary alignment.** Keep all balanced assignments. In the seven task streams, if a draw contains no complete record, shift it to the closest legal start that fits one. Break ties toward earlier text. A record ends with token 40477. A window holds 257 IDs including the final target. Fragments can still appear at either end. This favors short examples. Long problems can remain entirely out of reach. The 12 new workers reuse the balanced controls and keep their earlier timings separate.
+4. **Check the inputs and outcomes.** Reject any complete screened test sequence appearing anywhere in a training or validation draw. Score the same 1,421 windows across 12 streams, with equal weight per source for the main loss. Include pooled scores. The two RuleTaker streams have validation results only. Compare the two logits for each of 256 ordering questions in one call. Count each answer and each complete reversed pair separately. No ordering labels are used to update the models.
+5. **Account for timing.** Sum train, test, ordering and generation worker wall times including startup once per run. Exclude the first eight training updates from steady throughput. Score each CPU test window separately. Time 100 eight-token prompts with 16 sampled outputs each after three warmups. Persist only counts, timings and checksums for completions. Sample peak process RSS every 10 ms. GPU allocations and short peaks may be missed. Measurements on a shared host cannot establish a runtime ranking.
+6. **Measure preparation separately.** Compare six independent extractions with one combined sweep of the same training files. Exclude the common validation read, use one combined warmup and alternate the order across four pairs. Include selection, checksum verification and serialization in memory. Require all 48 plan hashes to match. Logical file bytes can be served by the operating system cache. The whole-record scan is outside this comparison.
+
 ## Closed-choice decisions
 
 The [decision lab](https://dmoliveira.github.io/transformer-forge-llms-from-scratch/decisions.html) uses a separate supervised objective. The binary loss is cross-entropy after selecting the yes and no logits. It is on a different scale from language loss.

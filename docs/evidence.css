@@ -37,3 +37,6 @@
   .plot .pulse { animation:show-point .42s ease-out both }
   @keyframes show-point { from { opacity:.1 } }
 }
+.sliders label select { display:block; width:100%; max-width:100%; color:var(--ink); background:#142131; font:inherit; padding:.52rem .7rem; border:1px solid #42546a; border-radius:8px; margin:.4rem 0 }
+#align:disabled { background:#273c4c; color:#cddde8; cursor:default }
+#ready #fit-table td { font-size:.8rem; padding:.5rem .6rem }

@@ -23,6 +23,7 @@
   <main>
     <article>
       <h1>Research and implementation</h1>
+      <p>Check the <a href="lessons.html">lessons and failures</a> for measured results and remaining open problems. The <a href="speed.html#budget">speed calculator</a> applies <a href="https://hpc.llnl.gov/documentation/tutorials/introduction-parallel-computing-tutorial">Amdahl’s law</a> to one stage at a time.</p>
       <p>Search the <a href="techniques.html#catalog">technique atlas</a> by method or paper, then compare the evidence with the <a href="techniques.html#queue">implementation roadmap</a>. The <a href="corpora.html#candidates">dataset recommendations</a> separate training material from external tests.</p>
       <h2>Research paths</h2>
       <ul>
@@ -36,6 +37,8 @@
       <p><a href="https://www.youtube.com/watch?v=kCc8FmEb1nY">Let’s build GPT from scratch</a> · Andrej Karpathy. Build a character model and add attention, residuals and training. Compare the teaching model with our byte lesson and then the GPT-1 implementation.</p>
       <p><a href="https://www.youtube.com/watch?v=l8pRSuU81PU">Let’s reproduce GPT-2 (124M)</a> · Andrej Karpathy. Follow the residual stream and weight initialization, then compare the full-scale training recipe with our controlled Mini runs.</p>
       <p><a href="https://www.youtube.com/watch?v=EfM546A79aM">Stanford CS336 · Inference</a> · Spring 2026, lecture 10. Connect the cost of processing a prompt with the cost of producing each new token.</p>
+      <p><a href="https://www.youtube.com/watch?v=-qm0ln33G24">Stanford CS336 · Data sources and datasets</a> · Spring 2026, lecture 13. Compare the choices behind a pretraining collection with the <a href="data.html">sources in the Forge library</a>.</p>
+      <p><a href="https://www.youtube.com/watch?v=5sxHosTLPF8">Stanford CS336 · Filtering, deduplication and mixing</a> · Spring 2026, lecture 14. Try the <a href="holdouts.html#inspect">overlap explorer</a>, then change the <a href="sampling.html">sampling policy</a> without changing the number of training targets.</p>
       <h2>Inference and test-time computation</h2>
       <p>Use the <a href="speed.html#calculator">generation calculator</a> to estimate repeated work, then see what <a href="speed.html">actual CPU measurements</a> show. The <a href="decisions.html">decision lab</a> examines a different shortcut when only two answers are possible.</p>
       <p><a href="https://huggingface.co/docs/transformers/en/cache_explanation">How caching works</a> · Track keys and values per layer. Then compare the prefix and incremental paths in both implementations.</p>
@@ -67,7 +70,7 @@
       <p><a href="data.html">The training library</a> links the source cards, pinned revisions, terms and measured sample sizes.</p>
       <h2>How should we sample and evaluate text?</h2>
       <p><a href="https://aclanthology.org/2022.acl-long.577/">Deduplicating Training Data Makes Language Models Better</a> · Lee et al., 2022. The authors investigate repeated passages and evaluation overlap. Inspect the <a href="holdouts.html">exact 33-token matches</a> in our own test and check how much they move the scores.</p>
-      <p><a href="https://arxiv.org/abs/2305.10429">DoReMi</a> · Xie et al., 2023. A smaller model estimates how much weight to give each domain. Try two simpler policies in the <a href="data.html#combined">command builder</a>. Sample by size or give streams the same number of windows.</p>
+      <p><a href="https://arxiv.org/abs/2305.10429">DoReMi</a> · Xie et al., 2023. A smaller model estimates how much weight to give each domain. Our <a href="sampling.html">56-step study</a> starts with two simpler policies, sampling by stream size and giving each stream an equal number of windows.</p>
       <h2>Data and the next model</h2>
       <p><a href="https://arxiv.org/abs/1506.06724">BookCorpus</a> · Zhu et al., 2015. The GPT-1 paper used unpublished books. See the <a href="data.html">dataset catalog</a> for the collections used here.</p>
       <p><a href="https://arxiv.org/abs/2305.07759">TinyStories</a> · Eldan and Li, 2023. Short synthetic narratives are useful for studying the capacity of small models.</p>

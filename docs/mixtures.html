@@ -34,6 +34,29 @@
         <p class="fine">Each bar is a four-million-token pool. Every run starts again from its own family’s parent and samples 204,800 training targets. No stage inherits updates from the preceding row.</p>
       </div>
     </header>
+    <!-- BEGIN REVIEWED LESSONS -->
+<div class="report-notes">
+  <div class="notes-nav"><strong>Lessons and failures</strong><a href="lessons.html">Browse the log →</a></div>
+  <details>
+    <summary><span class="finding-kind f-fixed">Corrected</span> One validation window matched 28 test rows</summary>
+    <p>The original test had 1,536 rows. A scan found 114 full matches in training material, 48 in validation and 38 later repetitions. The groups overlapped. None of the 25,600 sampled continuation windows matched an entire test row.</p>
+    <p>Exclude the union of 115 rows for every model. Re-evaluate the same weights on 45,472 targets. Keep the original 49,152-target results for comparison.</p>
+    <p><strong>Next check</strong> · Inspect shorter duplicates and excerpts from the same book. The exact 33-ID screen cannot detect paraphrases or guarantee that earlier pretraining was disjoint. <a href="lessons.html#note-overlap">Evidence ↗</a></p>
+  </details>
+  <details>
+    <summary><span class="finding-kind f-trade">Tradeoff</span> Math text improved while familiar sources regressed</summary>
+    <p>Going from four to twelve sources lowered screened math loss by 1.846 nats for GPT-1 and 1.914 for GPT-2. The original four streams got worse by 0.102 and 0.155. Extra books alone barely changed the average. Python and Rust agreed at this precision.</p>
+    <p>Keep equal-source and pooled results alongside the original control. Both twelve-source mixtures won on validation within their families.</p>
+    <p><strong>Next check</strong> · Repeat across seeds at the same initial training budget before drawing a conclusion about the architecture. <a href="lessons.html#note-math-transfer">Evidence ↗</a></p>
+  </details>
+  <details>
+    <summary><span class="finding-kind f-open">Open</span> Better next-token scores left decisions near chance</summary>
+    <p>The twelve-source GPT-1 and GPT-2 checkpoints scored 512 and 508 of 1,024 frozen two-choice questions. Only 0 and 15 of 512 pairs were entirely correct, respectively. Both implementations agreed.</p>
+    <p>Keep frozen decisions separate from language loss and supervised classifiers. The public checkpoints produce text completions.</p>
+    <p><strong>Next check</strong> · Test free-form answers on held-out problems and report exact answers separately from choices between two logits. <a href="lessons.html#note-frozen-decisions">Evidence ↗</a></p>
+  </details>
+</div>
+<!-- END REVIEWED LESSONS -->
     <p class="signal"><strong>Original test set.</strong> This page preserves all 1,536 test windows. We found 115 repeated or overlapping rows. <a href="holdouts.html#sensitivity">Compare the screened scores</a> on the remaining 1,421 windows and <a href="holdouts.html#inspect">inspect each exclusion</a>.</p>
     <p id="progress" role="status">Matching both test sets…</p>
     <div id="ready" hidden>

@@ -47,10 +47,13 @@ Promise.all([d3.json("combined.json"),d3.json("proofs.json")]).then(([info,proof
     const directory=stepsIncluded?"datasets/with-proofs":"datasets/combined";
     byId("derived-note").hidden=!stepsIncluded;
     const windows=d3.sum(chosen,windowCount);
-    const balanced=byId("read-mode").value==="balanced";
+    const whole=byId("read-mode").value==="whole";
+    const balanced=whole||byId("read-mode").value==="balanced";
+    byId("whole-note").hidden=!whole;
     const count=byId("steps");
     const enough=!balanced||count.valueAsNumber>=chosen.length;
-    const ready=count.checkValidity()&&enough;
+    const mismatch=whole&&(chosen.length!==keys.length||count.valueAsNumber!==56);
+    const ready=count.checkValidity()&&enough&&!mismatch;
     const rows=[chosen.length,d3.sum(chosen,k=>sources[k].tokens.train),d3.sum(chosen,k=>sources[k].documents.train),
       ready && windows?256*count.valueAsNumber:0];
     values.text((_,i)=>comma(rows[i]));
@@ -82,19 +85,20 @@ Promise.all([d3.json("combined.json"),d3.json("proofs.json")]).then(([info,proof
     const validation=balanced?chosen.length:4;
     const budget=" --step-seed 73 --steps "+count.valueAsNumber+" --eval-windows "+validation;
     const path=lesson?"runs/lesson-balanced":(balanced?"runs/balanced-":"runs/windows-")+count.valueAsNumber+"-"+chosen.join("-");
-    const plan="python -m gpt.pack_windows --config configs/"+model+"-256.json"+raw+budget+(balanced?" --balanced":"")+" --output "+path;
-    const input=replay?" --batch-plan "+path+"/windows.safetensors":raw;
+    const plan=whole?"python -m gpt.checked_plans --output runs/whole-plans":
+      "python -m gpt.pack_windows --config configs/"+model+"-256.json"+raw+budget+(balanced?" --balanced":"")+" --output "+path;
+    const input=whole?" --batch-plan runs/whole-plans/whole-73.safetensors":replay?" --batch-plan "+path+"/windows.safetensors":raw;
     const output="runs/"+(lesson?"lesson-56":stepsIncluded?"with-proofs":"combined")+"-"+model+"-"+engine+
-      (device==="cpu"?"":"-mps")+(balanced?"-balanced":replay?"-replay":"");
+      (device==="cpu"?"":"-mps")+(whole?"-whole":balanced?"-balanced":replay?"-replay":"");
     copy.disabled=!chosen.length||!ready;
     note.hidden=!replay||copy.disabled;
     if(!note.hidden){
       const bytes=(count.valueAsNumber+validation)*257*8;
       const intro=balanced?"The percentages show the exact planned shares. Every stream gets a window per round and one validation window. An incomplete round starts at the top of the list. ":"";
-      note.textContent=intro+"The first command verifies each file it needs and saves "+comma(bytes)+
+      note.textContent=whole?"The first command verifies or prepares three 144,080-byte plans. The training command uses seed 73. Reuse the same plans for both trainers. Keep them private.":intro+"The first command verifies each file it needs and saves "+comma(bytes)+
         " bytes of token IDs plus a small header. Both trainers can reuse the same windows. Once prepared, only the training command needs to run. Keep these files private.";
     }
-    command.textContent=!chosen.length?"Choose at least one source.":!count.checkValidity()?"Use 1 to 1,000,000 whole updates.":!enough?"Choose at least "+chosen.length+" updates for balanced replay.":
+    command.textContent=mismatch?"This preset needs all 14 streams and 56 updates. Choose Keep task records whole to restore it.":!chosen.length?"Choose at least one source.":!count.checkValidity()?"Use 1 to 1,000,000 whole updates.":!enough?"Choose at least "+chosen.length+" updates for balanced replay.":
       (replay?plan+" &&\n":"")+(lesson?init+" &&\n":"")+executable+input+budget+
       (lesson?" --eval-every 14":"")+" --micro-batch 1 --metrics --output "+output;
     byId("copy-status").textContent="";
@@ -112,14 +116,17 @@ Promise.all([d3.json("combined.json"),d3.json("proofs.json")]).then(([info,proof
       byId("copy-status").textContent="Command selected. Use the copy shortcut on your device.";
     }
   };
-  function loadLesson(){
+  function loadLesson(mode){
     inputs.property("checked",true);
     byId("steps").value="56";
-    byId("read-mode").value="balanced";
+    byId("read-mode").value=mode;
     draw();
   }
-  byId("load-lesson").addEventListener("click",loadLesson);
-  if(new URLSearchParams(location.search).get("lesson")==="balanced-56")loadLesson();
+  byId("load-lesson").addEventListener("click",()=>loadLesson("balanced"));
+  byId("load-whole").addEventListener("click",()=>loadLesson("whole"));
+  const preset=new URLSearchParams(location.search).get("lesson");
+  if(preset==="balanced-56")loadLesson("balanced");
+  else if(preset==="whole-56")loadLesson("whole");
   else draw();
   byId("recipe-status").hidden=true;
   byId("builder").hidden=false;

@@ -36,7 +36,7 @@ source rust/env.sh
 cargo build --locked --manifest-path rust/Cargo.toml
 python -m gpt.generate hf:stories-10k "Once upon a time" --rust rust/target/debug/transformer-forge</pre>
       <h2 id="twelve">Try the twelve-source checkpoints</h2>
-      <p><a href="holdouts.html">Check the screened test results</a></p>
+      <p><a href="lessons.html">Review lessons and failures</a> · <a href="holdouts.html">Check the screened test results</a> · <a href="sampling.html">Compare 14-stream sampling policies</a> · <a href="records.html">Explore complete records</a> · <a href="sampling.html#efficiency">Time six plans together</a></p>
       <p><a href="mixtures.html">Inspect the original four training recipes</a> · <a href="playground.html?model=blend12-python">Stream GPT-1</a> · <a href="playground.html?model=gpt2-rotary-blend12-rust">Stream GPT-2</a> · <a href="https://huggingface.co/dmztheone/transformer-forge-gpt2-mini">GPT-2 card and weights</a></p>
       <p>Each model is about 10.77 MB. The name identifies the trainer. You can load the same weights in either runtime. After the setup above, try one prompt twice and compare the continuations.</p>
       <pre>python -m gpt.download blend12-python

@@ -1,0 +1,178 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>56 steps, 14 streams · Transformer Forge</title>
+  <meta name="description" content="Try proportional, balanced and whole-record sampling on GPT-1 and GPT-2 Mini. Compare coverage, training cost, language loss and paired questions across 36 Python and Rust runs.">
+  <link rel="icon" href="assets/mini.png">
+  <link rel="stylesheet" href="style.css">
+  <link rel="stylesheet" href="studies.css">
+  <link rel="stylesheet" href="evidence.css">
+  <script defer src="assets/d3.v7.min.js"></script>
+  <script defer src="study-tools.js"></script>
+  <script defer src="evidence.js"></script>
+  <script defer src="sampling.js"></script>
+</head>
+<body>
+  <nav aria-label="Main">
+    <a href="index.html">Transformer Forge</a><a href="data.html">Training data</a>
+    <a href="sampling.html" aria-current="page">Sampling</a><a href="holdouts.html">Test audit</a>
+    <a href="devices.html">Training speed</a>
+  </nav>
+  <main>
+    <header class="lab-hero">
+      <div>
+        <p class="label">Data / Matched experiments</p>
+        <h1>Which sources get a turn?</h1>
+        <p>Pick 56 training windows from 232 million tokens. If larger streams get more chances, the model may never see a single example from some subjects. What changes if each stream gets four turns?</p>
+        <div class="jump-links">
+          <a href="#quality">See the results ↓</a><a href="records.html">Explore whole records</a><a href="#efficiency">Speed up preparation</a><a href="studies/sampling.csv" download>Get CSV ↓</a>
+          <a href="data.html?lesson=balanced-56#combined">Try the lesson →</a>
+        </div>
+      </div>
+      <div class="exhibit">
+        <div id="coverage" class="plot"></div>
+        <small>Each square is a stream. Filled squares received at least one training window.</small>
+      </div>
+    </header>
+    <!-- BEGIN REVIEWED LESSONS -->
+<div class="report-notes">
+  <div class="notes-nav"><strong>Lessons and failures</strong><a href="lessons.html">Browse the log →</a></div>
+  <details>
+    <summary><span class="finding-kind f-open">Open</span> The same 50% score hid 256 changed decisions</summary>
+    <p>With GPT-2 at seed 137, balancing the sources flipped every ordering decision. Both runtimes lost 128 previously correct answers and gained 128 others. Each policy still scored 128 of 256 and solved zero pairs in both directions.</p>
+    <p>Keep a one-call record for every question and compare both directions. A constant answer passes half the questions by construction.</p>
+    <p><strong>Next check</strong> · Test new relation words and longer chains. Count previously correct items lost as well as gains. <a href="lessons.html#note-answer-switch">Evidence ↗</a></p>
+  </details>
+  <details>
+    <summary><span class="finding-kind f-trade">Tradeoff</span> Short runs skipped entire subjects</summary>
+    <p>All three size-proportional plans skipped GSM8K, ARC Easy and SynLogic. Four windows per stream reached all 14. Over three seeds, mean screened loss fell by 0.0633 for GPT-1 and 0.0580 for GPT-2 in both runtimes. Top-1 accuracy fell by 0.122 and 0.033 percentage points.</p>
+    <p>Track actual draws and both quality metrics. This 56-update exercise measures early learning at 14,336 targets per run.</p>
+    <p><strong>Next check</strong> · Compare intermediate weights for the streams at a longer, fixed budget. Use validation to choose a policy. <a href="lessons.html#note-source-balance">Evidence ↗</a></p>
+  </details>
+  <details>
+    <summary><span class="finding-kind f-fixed">Corrected</span> Rust stopped on a valid short test</summary>
+    <p>The first 256-context pilot stopped in Rust with “Expected one extra target” when given 33 IDs for 32 predictions. An incomplete pair could not support a runtime comparison.</p>
+    <p>Commit a8438ff made both scorers accept shorter rows within the configured context and reject oversized ones. The study restarted from the beginning. Both backends matched on all 1,200 sampled continuations and 3,072 ordering decisions in the first 24 runs.</p>
+    <p><strong>Next check</strong> · Run the short-row integration test whenever a new evaluation context is added. Exclude the interrupted pilot from training totals. <a href="lessons.html#note-short-tests">Evidence ↗</a></p>
+  </details>
+  <details>
+    <summary><span class="finding-kind f-gain">Measured gain</span> Six plans shared the same input files</summary>
+    <p>Separate extraction performed 68 training-file reads. A combined sweep needed 14. Median process CPU time fell from 2.046 to 0.353 seconds and median elapsed time from 9.996 to 1.584 seconds on a local copy.</p>
+    <p>Verify all 48 plan hashes across eight timed trials. Reuse each prepared plan in Python and Rust. The shared preparation step has one implementation.</p>
+    <p><strong>Next check</strong> · Time the mounted volume separately. File bytes handled by the reader may already be in the filesystem cache. <a href="lessons.html#note-prepare-once">Evidence ↗</a></p>
+  </details>
+</div>
+<!-- END REVIEWED LESSONS -->
+    <p role="status" id="progress">Loading paired runs and checking plan hashes…</p>
+    <div id="ready" hidden>
+      <div class="figures" id="totals"></div>
+      <section id="quality">
+        <p class="label">01 / Three fresh starts</p>
+        <h2>Did more coverage help?</h2>
+        <div class="filters">
+          <label>Choose a comparison<select id="comparison">
+            <option value="balanced">1 · Proportional → balanced</option>
+            <option value="whole">2 · Balanced → whole records</option>
+          </select></label>
+          <a id="lesson" href="data.html?lesson=balanced-56#combined">Load this lesson →</a>
+        </div>
+        <p id="method-note" class="signal" aria-live="polite"></p>
+        <p>Each model starts from the same random weights for both recipes at a given seed. We measure the final step, even on runs that got worse. Loss is in nats per token. Lower values indicate better predictions.</p>
+        <ul id="findings"></ul>
+        <div class="panel">
+          <h3>Test loss by seed</h3>
+          <div id="loss-key" class="topic-legend"></div>
+          <div class="plot" id="loss-seeds"></div>
+          <p class="fine">Each pair connects the two sampling policies selected above for one model, seed and runtime. Python and Rust share training inputs. Repeating the same seed in another language does not add an independent trial.</p>
+        </div>
+        <div class="scroll" id="summary-table" role="region" aria-label="Mean results across three seeds" tabindex="0"></div>
+        <p class="fine">Means across seeds 73, 137 and 211. Each test covers 45,472 next-token predictions. The score weights each of the <a href="holdouts.html">12 screened text sources</a> equally. The validation score includes all 14 streams. Compare against the other policy at this same budget. The <a href="mixtures.html">longer continuations</a> start from trained weights.</p>
+      </section>
+      <section id="explore">
+        <p class="label">02 / Inspect a matched pair</p>
+        <h2>Follow the training windows</h2>
+        <p>Choose one pair to inspect its inputs, learning curves, decisions and costs. Each training step predicts 256 tokens. The plots follow the <a href="#quality">comparison selected above</a>. Use the <a href="records.html">context-length exercise</a> to see which examples fit.</p>
+        <div class="filters">
+          <label>Model<select id="family"><option value="gpt1">GPT-1 Mini</option><option value="gpt2">GPT-2 Mini · RoPE</option></select></label>
+          <label>Seed<select id="seed"><option>73</option><option>137</option><option>211</option></select></label>
+          <label>Runtime<select id="backend"><option value="python">Python</option><option value="rust">Rust</option></select></label>
+        </div>
+        <p class="signal" id="selection" aria-live="polite"></p>
+        <div class="split-plots">
+          <div class="panel">
+            <h3>Windows per stream</h3>
+            <div class="topic-legend" id="window-key"></div>
+            <div id="exposure" class="bar-grid"></div>
+          </div>
+          <div class="panel">
+            <h3>Loss by subject</h3>
+            <div class="filters">
+              <label>Measure<select id="metric"><option value="test">Test · 12 sources</option><option value="validation">Validation · 14 streams</option></select></label>
+            </div>
+            <p class="fine" id="direction"></p>
+            <div id="shifts" class="plot"></div>
+            <p class="fine">One 256-target window per stream supplies the validation check. RuleTaker and its derived proof steps appear only in training and validation here. The separate <a href="rules.html">RuleTaker evaluation</a> scores deductions.</p>
+          </div>
+        </div>
+        <details><summary>Open exact counts, losses and next-token accuracy for the selected pair</summary>
+          <div id="source-table" class="scroll" role="region" aria-label="Dataset sizes and test outcomes" tabindex="0"></div>
+        </details>
+        <div class="split-plots">
+          <div class="panel">
+            <h3>Training loss</h3><div class="topic-legend" id="train-key"></div><div class="plot" id="training"></div>
+            <p class="fine">One point per update. Each recipe sees different examples, so use validation and test data to compare learning.</p>
+          </div>
+          <div class="panel">
+            <h3>Validation loss</h3><div class="topic-legend" id="valid-key"></div><div class="plot" id="validation"></div>
+            <p class="fine">The same 14 windows for all 36 runs. The first point measures the shared initialization.</p>
+          </div>
+        </div>
+        <h3>Can the model reverse an ordering?</h3>
+        <p>Two facts establish who is taller. We ask about the same pair in both directions, comparing the logits for yes and no. Always giving the same answer scores 128 out of 256 but gets zero complete pairs right.</p>
+        <p id="answer-bias" class="signal"></p>
+        <div class="scroll" id="decision-table" role="region" aria-label="Decisions by runtime and policy" tabindex="0"></div>
+        <p id="parity" class="fine"></p>
+      </section>
+      <section id="clocks">
+        <p class="label">03 / Timing and memory</p>
+        <h2>What did each run cost?</h2>
+        <p id="profile"></p>
+        <div id="phase-table" class="scroll" role="region" aria-label="Worker timings, memory and throughput" tabindex="0"></div>
+        <p class="fine">Wall time includes process startup. Training rate and percentiles use updates 9–56. The test times each 32-target forward pass and loss calculation. Inference times 100 requests after three warmups, with eight prompt tokens and 16 generated tokens each. Dashes mark unmeasured values. Peak RSS samples process memory every 10 ms and can miss brief peaks or GPU allocations.</p>
+        <details>
+          <summary>View model settings, raw observations and output checksums</summary>
+          <p id="settings" class="notes"></p>
+          <div id="log-table" class="scroll" role="region" aria-label="Configuration and raw logs" tabindex="0"></div>
+          <p class="fine">The JSONL logs retain counts and hashes for generated text. Prompts, token sequences and model weights for this teaching exercise stay local. The <a href="playground.html">playground</a> offers the longer trained models.</p>
+        </details>
+      </section>
+      <section id="efficiency">
+        <p class="label">04 / Shared input preparation</p>
+        <h2>Read once, build six plans</h2>
+        <p>Both trainers consume the same files. We timed their common Python preparation step on a local copy. Preparing plans separately reopens each requested training file. Combining the selections reads and checks every required file once, placing windows directly in their assigned slots.</p>
+        <div class="figures" id="packing-cards"></div>
+        <div class="panel">
+          <h3>Time for six plans</h3><div class="topic-legend" id="packing-key"></div>
+          <div class="plot" id="packing-chart"></div>
+          <p class="fine">Points show the median, lines show the full range. Four trials per method followed a combined warmup. Each method ran first in two pairs. The operating system could cache files between trials.</p>
+        </div>
+        <div id="packing-table" class="scroll" role="region" aria-label="Read volume, time and memory to extract the same six plans" tabindex="0"></div>
+        <p class="fine">Read volume counts file bytes processed by the verified reader. Physical disk or network traffic may differ. Both methods reuse one fixed validation block. Timing includes selection, training reads, verification, serialization and hashing in memory. These six plans cover the proportional and balanced runs. The whole-record intervention required an additional scan and is outside this timing comparison.</p>
+        <p><a href="data.html?lesson=balanced-56#combined">Prepare the 56-step lesson</a> · <a href="devices.html">Compare GPU and CPU training</a> · <a href="speed.html">Explore decoding speed</a> · <a href="speed.html#budget">Estimate time saved</a></p>
+      </section>
+    </div>
+    <div class="report-links">
+      <a href="studies/sampling.csv" download>All 36 runs · CSV</a>
+      <a href="studies/sampling-001/report.json" download>24 proportional and balanced runs</a>
+      <a href="studies/whole-001/report.json" download>12 whole-record runs</a>
+      <a href="studies/coverage-001/report.json" download>Lengths and window counts</a>
+      <a href="studies/packing-001/report.json" download>Preparation trials</a>
+      <a href="studies/packing-001/observations.jsonl" download>Raw timing log</a>
+      <a href="https://github.com/dmoliveira/transformer-forge-llms-from-scratch/blob/main/BENCHMARKS.md">Reproduction guide</a>
+    </div>
+  </main>
+  <footer><a href="data.html">Data catalog</a><a href="holdouts.html">Test audit</a><a href="references.html">Reading guide</a></footer>
+</body>
+</html>

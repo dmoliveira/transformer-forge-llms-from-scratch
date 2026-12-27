@@ -528,6 +528,9 @@ function render() {
   $("config").textContent = JSON.stringify({metadata:m, models:Object.fromEntries(keys.map(k => [k,report.runs[k].config]))}, null, 2);
   $("status").hidden = true;
   $("results").hidden = false;
+  for(const note of document.querySelectorAll("[data-lesson-suite]")){
+    note.hidden=note.dataset.lessonSuite!==report.id;
+  }
   runtimeChart(); mix(); curves(); bars(); metrics(); impact(); diagnostics();
   setLinks();
 }

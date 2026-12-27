@@ -1,0 +1,101 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>How much of a problem fits? · Transformer Forge</title>
+  <meta name="description" content="Inspect the context lengths of all 14 training streams. Slide a training window over packed examples and measure how many questions and proofs fit in 256 targets.">
+  <link rel="icon" href="assets/mini.png">
+  <link rel="stylesheet" href="style.css">
+  <link rel="stylesheet" href="studies.css">
+  <link rel="stylesheet" href="evidence.css">
+  <script defer src="assets/d3.v7.min.js"></script>
+  <script defer src="study-tools.js"></script>
+  <script defer src="evidence.js"></script>
+  <script defer src="records.js"></script>
+</head>
+<body>
+  <nav aria-label="Main">
+    <a href="index.html">Transformer Forge</a><a href="data.html">Training data</a>
+    <a href="records.html" aria-current="page">Context length</a><a href="sampling.html">Sampling</a><a href="holdouts.html">Test audit</a>
+  </nav>
+  <main>
+    <header class="lab-hero">
+      <div>
+        <p class="label">Context length / 14 streams</p>
+        <h1>How much of a problem fits?</h1>
+        <p>A training window can contain the end of a solution and the beginning of the next question. In the balanced lesson, 39 of 84 task windows had no complete record. Moving their starts fixed that at the same token budget.</p>
+        <div class="jump-links"><a href="#demo">Move a window ↓</a><a href="#lengths">Compare lengths</a><a href="#measured">Inspect the draws</a></div>
+      </div>
+      <div class="exhibit">
+        <div class="plot" id="task-cells"></div>
+        <small>Each square is one measured task window. Color marks a window containing at least one complete record.</small>
+      </div>
+    </header>
+    <!-- BEGIN REVIEWED LESSONS -->
+<div class="report-notes">
+  <div class="notes-nav"><strong>Lessons and failures</strong><a href="lessons.html">Browse the log →</a></div>
+  <details>
+    <summary><span class="finding-kind f-trade">Tradeoff</span> A sampled window can miss the entire question</summary>
+    <p>Only 45 of 84 balanced task windows contained a complete record. Shifting the 39 clipped windows to the nearest valid starts raised coverage to 84 of 84. Those windows held 130 complete records, up from 91.</p>
+    <p>Preserve the four draws per stream, all 14 validation windows and the starting weights. Measure coverage by problem length as well as source.</p>
+    <p><strong>Next check</strong> · Report accuracy by length. Aligning to a complete record can favor short tasks and still leave fragments at either end. <a href="lessons.html#note-record-coverage">Evidence ↗</a></p>
+  </details>
+</div>
+<!-- END REVIEWED LESSONS -->
+    <p role="status" id="progress">Reading the verified lengths and plan counts…</p>
+    <div id="ready" hidden>
+      <section id="demo">
+        <p class="label">01 / Try it yourself</p>
+        <h2>One more token than targets</h2>
+        <p>A decoder uses the first ID to predict the second, the second to predict the third, and so on. Eight predictions use nine IDs. Slide the frame to include a whole example, including its end marker.</p>
+        <div class="panel">
+          <h3>Five records in a toy stream</h3>
+          <div class="plot" id="toy"></div>
+          <div class="sliders">
+            <label>Window starts at ID position <strong id="offset"></strong><input id="offset-slider" type="range" min="0" max="29" step="1" value="15"></label>
+            <button id="align" type="button">Find nearest complete record</button>
+          </div>
+          <p class="explain" id="where" aria-live="polite"></p>
+          <p class="fine">Each outlined tile ends a record. Record C has eleven IDs, so no position can fit all of C in a nine-ID window. Positions start at zero.</p>
+        </div>
+      </section>
+      <section id="lengths">
+        <p class="label">02 / Measure the training library</p>
+        <h2>Which streams fit a longer context?</h2>
+        <p>Explore the length of the packed records. A record fits if its tokens and the end marker fit anywhere in one window. The percentage describes possible coverage. The actual training draws can land in the middle of a record.</p>
+        <div class="panel">
+          <div class="sliders">
+            <label>Context length · <strong id="context-count"></strong> prediction targets
+              <input type="range" id="context-index" min="0" max="8" value="3" step="1">
+            </label>
+            <label>Inspect a stream<select id="focus-stream"></select></label>
+          </div>
+          <p id="context-note" class="signal" aria-live="polite"></p>
+          <div id="fit-bars" class="plot"></div>
+          <p class="fine">Moving the slider changes the length calculation only. We trained the short lessons with a context of 256. Longer contexts would change memory use and compute.</p>
+        </div>
+        <details>
+          <summary>Show the full length heatmap and record counts</summary>
+          <div class="scroll" id="fit-table" tabindex="0" role="region" aria-label="Record counts and percent fitting each context"></div>
+        </details>
+        <p class="fine">Here a record ends at token 40477. The four capped core files can have an unfinished final record, which we exclude from these denominators. Books can be excerpts and some math documents are capped. The proof stream reuses RuleTaker facts. A complete packed record can still be incomplete as a source document.</p>
+      </section>
+      <section id="measured">
+        <p class="label">03 / Three matched seeds</p>
+        <h2>Same subjects, more complete examples</h2>
+        <p>For each of seven task streams, keep the original start if the window already contains a full record. Otherwise move to the closest valid start. Break ties by choosing the earlier position. The other seven streams, training order, validation windows and initial weights stay fixed.</p>
+        <div class="filters"><label>Training plan<select id="plan-seed"><option value="all">All three seeds</option><option>73</option><option>137</option><option>211</option></select></label></div>
+        <div class="figures" id="record-totals"></div>
+        <div class="scroll" id="record-table" tabindex="0" role="region" aria-label="Complete records and shifts in the task streams"></div>
+        <p class="fine">Window counts and packed record counts answer different questions. One 257-ID window can hold several short records. Counts sum draws across seeds. The same windows are shared by both trainers and models and are counted only once.</p>
+        <p class="signal">Shifting the starts favors examples short enough to fit. It changes which text is seen and cannot recover the longest solutions. Check the <a href="sampling.html?comparison=whole#quality">matched loss and ordering results</a> to see what changed in the model.</p>
+        <div class="jump-links"><a href="data.html?lesson=whole-56#combined">Try the whole-record lesson →</a>
+          <a href="studies/coverage-001/report.json" download>Save all counts and plan hashes</a>
+          <a href="https://github.com/dmoliveira/transformer-forge-llms-from-scratch/blob/main/gpt/whole_windows.py">Read the sampler</a></div>
+      </section>
+    </div>
+  </main>
+  <footer><a href="sampling.html">Compare sampling</a><a href="rules.html">Test a deduction</a><a href="proofs.html">Find a missing premise</a></footer>
+</body>
+</html>

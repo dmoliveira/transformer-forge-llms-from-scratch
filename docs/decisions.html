@@ -27,6 +27,23 @@
       </div>
       <div class="panel" id="speed-chart"></div>
     </header>
+    <!-- BEGIN REVIEWED LESSONS -->
+<div class="report-notes">
+  <div class="notes-nav"><strong>Lessons and failures</strong><a href="lessons.html">Browse the log →</a></div>
+  <details>
+    <summary><span class="finding-kind f-trade">Tradeoff</span> Reversing the facts turned 100% into 0%</summary>
+    <p>Renaming entities collapsed ordinary ordering items to four patterns. In the regularized run, both implementations got every ordinary example right and every reversed example wrong at all three seeds.</p>
+    <p>Varying premise order during training restored 256 of 256 on each tested format. The training set now includes both formats.</p>
+    <p><strong>Next check</strong> · Reserve an unseen relation and a new chain length. Measure the generalization gap before calling the pattern robust. <a href="lessons.html#note-reversal">Evidence ↗</a></p>
+  </details>
+  <details>
+    <summary><span class="finding-kind f-gain">Measured gain</span> A closed vocabulary made the optimizer cheaper</summary>
+    <p>For the constrained two-answer exercise, training 68 active rows gave 1.34× the CPU efficiency in Python and 1.56× in Rust. Restoring the full table reproduced the full-table weights in all six comparisons.</p>
+    <p>Derive the active set only from training and validation. Keep the full output vocabulary for free-text generation.</p>
+    <p><strong>Next check</strong> · Include preparation and restoration costs when sizing a short job. This saving applies only to a known vocabulary. <a href="lessons.html#note-active-rows">Evidence ↗</a></p>
+  </details>
+</div>
+<!-- END REVIEWED LESSONS -->
     <p id="progress" role="status">Reading the benchmark files…</p>
     <div hidden id="ready">
       <section id="speed">

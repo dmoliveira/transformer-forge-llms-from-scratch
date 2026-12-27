@@ -37,7 +37,7 @@
       <div id="composition" role="img" aria-label="Training tokens by subject"></div>
     </header>
     <div id="receipt" class="figures" aria-live="polite"></div>
-    <p><a href="data.html?lesson=balanced-56#combined">Load the 56-step lesson</a> · <a href="holdouts.html">Check test overlap</a></p>
+    <p><a href="sampling.html">Compare 36 sampling runs</a> · <a href="data.html?lesson=balanced-56#combined">Load the 56-step lesson</a> · <a href="sampling.html#efficiency">Prepare six plans in one pass</a> · <a href="records.html">Explore context length</a> · <a href="holdouts.html">Check test overlap</a></p>
     <aside class="atlas-links" aria-label="Dataset research">
       <p class="label">Data atlas / 13 streams</p>
       <h2>What should the model read next?</h2>
@@ -148,6 +148,7 @@
         <div hidden id="builder">
           <div class="jump-links">
             <button type="button" id="load-lesson">Load the 56-step lesson</button>
+            <button type="button" id="load-whole">Keep task records whole</button>
             <a href="data.html?lesson=balanced-56#combined">Link to lesson</a>
           </div>
           <p id="lesson-info" hidden><strong>One start, two trainers.</strong> Each of the 14 streams supplies four training windows and one validation window. The setup verifies the saved plan and the initial weights. Choose a model, then run the command once in Python and once in Rust. For a ready-made copy, open <code>datasets/extended/lessons/balanced-56/index.html</code> on your mounted library or <a href="https://github.com/dmoliveira/transformer-forge-llms-from-scratch/blob/main/datasets/README.md#offline-lesson">build the offline guide</a>.</p>
@@ -159,9 +160,10 @@
             <label>Implementation <select id="engine"><option value="python">Python</option><option value="rust">Rust</option></select></label>
             <label>Model <select id="architecture"><option value="gpt2">GPT-2 Mini · 256</option><option value="gpt1">GPT-1 Mini · 256</option></select></label>
             <label>Device <select id="train-device"><option value="cpu">CPU · one thread</option><option value="mps">Apple GPU · MPS</option></select></label>
-            <label>Input <select id="read-mode"><option value="live">Read mounted files</option><option value="replay">Save windows for replay</option><option value="balanced">Balance streams and replay</option></select></label>
+            <label>Input <select id="read-mode"><option value="live">Read mounted files</option><option value="replay">Save windows for replay</option><option value="balanced">Balance streams and replay</option><option value="whole">Whole task records · fixed lesson</option></select></label>
             <label>Training updates <input type="number" id="steps" min="1" max="1000000" step="1" value="50" required></label>
           </div>
+          <p id="whole-note" hidden>Seven question, theory and proof streams use a nearby window with a complete record. The other streams keep the same draws. <a href="records.html">See why starts move</a> or <a href="sampling.html?comparison=whole#quality">compare the runs</a>.</p>
           <p id="replay-note" hidden></p>
           <pre id="training-command" aria-live="polite"></pre>
           <div class="jump-links"><button type="button" id="copy-recipe">Copy command</button><span id="copy-status" role="status"></span></div>

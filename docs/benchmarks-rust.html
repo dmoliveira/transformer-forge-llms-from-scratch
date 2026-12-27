@@ -41,6 +41,98 @@
       </header>
       <div id="budget"></div>
       <ul id="highlights"></ul>
+    <!-- BEGIN REVIEWED LESSONS -->
+<div class="report-notes" data-lesson-suite="paired-001" hidden>
+  <div class="notes-nav"><strong>Lessons and failures</strong><a href="lessons.html?study=paired-001">Browse the log →</a></div>
+  <details>
+    <summary><span class="finding-kind f-trade">Tradeoff</span> A lower learning rate left both short runs behind</summary>
+    <p>After 300 two-source steps, reducing the peak rate from 0.002 to 0.001 raised test loss from 6.9427 to 7.0873. In the separate four-source continuation, increasing the peak from 0.0005 to 0.0015 lowered it from 5.9190 to 5.8414.</p>
+    <p>Select within a suite by validation. Both implementations agreed on the direction, but the two suites use different documents and starting points.</p>
+    <p><strong>Next check</strong> · Repeat several seeds and compare equal-budget schedules. These runs do not establish a universal learning rate. <a href="lessons.html#note-learning-rate">Evidence ↗</a></p>
+  </details>
+</div>
+<div class="report-notes" data-lesson-suite="paired-002" hidden>
+  <div class="notes-nav"><strong>Lessons and failures</strong><a href="lessons.html?study=paired-002">Browse the log →</a></div>
+  <details>
+    <summary><span class="finding-kind f-trade">Tradeoff</span> A lower learning rate left both short runs behind</summary>
+    <p>After 300 two-source steps, reducing the peak rate from 0.002 to 0.001 raised test loss from 6.9427 to 7.0873. In the separate four-source continuation, increasing the peak from 0.0005 to 0.0015 lowered it from 5.9190 to 5.8414.</p>
+    <p>Select within a suite by validation. Both implementations agreed on the direction, but the two suites use different documents and starting points.</p>
+    <p><strong>Next check</strong> · Repeat several seeds and compare equal-budget schedules. These runs do not establish a universal learning rate. <a href="lessons.html#note-learning-rate">Evidence ↗</a></p>
+  </details>
+</div>
+<div class="report-notes" data-lesson-suite="paired-003" hidden>
+  <div class="notes-nav"><strong>Lessons and failures</strong><a href="lessons.html?study=paired-003">Browse the log →</a></div>
+  <details>
+    <summary><span class="finding-kind f-trade">Tradeoff</span> Rotary positions behaved differently across starting points</summary>
+    <p>In the 400-step GPT-1 continuation, control to rotary test loss rose from 5.8474 to 5.8628. In the fresh GPT-2 suite it fell from 7.2262 to 7.1855. Python and Rust gave the same rounded results.</p>
+    <p>Compare within each family. The earlier training histories and normalization choices differ between suites.</p>
+    <p><strong>Next check</strong> · Use matched fresh starts and several context lengths before attributing the difference to rotary positions. <a href="lessons.html#note-rotary-context">Evidence ↗</a></p>
+  </details>
+  <details>
+    <summary><span class="finding-kind f-open">Open</span> A second pass spent more work and raised loss</summary>
+    <p>Reusing the same blocks twice raised GPT-1 test loss from 5.8628 to 5.9538 and GPT-2 from 7.1855 to 7.1999. Neither looped model solved a complete ordering pair in either runtime.</p>
+    <p>Report passes alongside parameter counts. Four hundred optimizer steps with two passes cost more than 400 single-pass steps.</p>
+    <p><strong>Next check</strong> · Compare at equal elapsed time and training compute, then test whether recurrent depth helps longer reasoning chains. <a href="lessons.html#note-shared-depth">Evidence ↗</a></p>
+  </details>
+</div>
+<div class="report-notes" data-lesson-suite="paired-004" hidden>
+  <div class="notes-nav"><strong>Lessons and failures</strong><a href="lessons.html?study=paired-004">Browse the log →</a></div>
+  <details>
+    <summary><span class="finding-kind f-trade">Tradeoff</span> Rotary positions behaved differently across starting points</summary>
+    <p>In the 400-step GPT-1 continuation, control to rotary test loss rose from 5.8474 to 5.8628. In the fresh GPT-2 suite it fell from 7.2262 to 7.1855. Python and Rust gave the same rounded results.</p>
+    <p>Compare within each family. The earlier training histories and normalization choices differ between suites.</p>
+    <p><strong>Next check</strong> · Use matched fresh starts and several context lengths before attributing the difference to rotary positions. <a href="lessons.html#note-rotary-context">Evidence ↗</a></p>
+  </details>
+  <details>
+    <summary><span class="finding-kind f-open">Open</span> A second pass spent more work and raised loss</summary>
+    <p>Reusing the same blocks twice raised GPT-1 test loss from 5.8628 to 5.9538 and GPT-2 from 7.1855 to 7.1999. Neither looped model solved a complete ordering pair in either runtime.</p>
+    <p>Report passes alongside parameter counts. Four hundred optimizer steps with two passes cost more than 400 single-pass steps.</p>
+    <p><strong>Next check</strong> · Compare at equal elapsed time and training compute, then test whether recurrent depth helps longer reasoning chains. <a href="lessons.html#note-shared-depth">Evidence ↗</a></p>
+  </details>
+</div>
+<div class="report-notes" data-lesson-suite="paired-005" hidden>
+  <div class="notes-nav"><strong>Lessons and failures</strong><a href="lessons.html?study=paired-005">Browse the log →</a></div>
+  <details>
+    <summary><span class="finding-kind f-fixed">Corrected</span> One validation window matched 28 test rows</summary>
+    <p>The original test had 1,536 rows. A scan found 114 full matches in training material, 48 in validation and 38 later repetitions. The groups overlapped. None of the 25,600 sampled continuation windows matched an entire test row.</p>
+    <p>Exclude the union of 115 rows for every model. Re-evaluate the same weights on 45,472 targets. Keep the original 49,152-target results for comparison.</p>
+    <p><strong>Next check</strong> · Inspect shorter duplicates and excerpts from the same book. The exact 33-ID screen cannot detect paraphrases or guarantee that earlier pretraining was disjoint. <a href="lessons.html#note-overlap">Evidence ↗</a></p>
+  </details>
+  <details>
+    <summary><span class="finding-kind f-trade">Tradeoff</span> Math text improved while familiar sources regressed</summary>
+    <p>Going from four to twelve sources lowered screened math loss by 1.846 nats for GPT-1 and 1.914 for GPT-2. The original four streams got worse by 0.102 and 0.155. Extra books alone barely changed the average. Python and Rust agreed at this precision.</p>
+    <p>Keep equal-source and pooled results alongside the original control. Both twelve-source mixtures won on validation within their families.</p>
+    <p><strong>Next check</strong> · Repeat across seeds at the same initial training budget before drawing a conclusion about the architecture. <a href="lessons.html#note-math-transfer">Evidence ↗</a></p>
+  </details>
+  <details>
+    <summary><span class="finding-kind f-open">Open</span> Better next-token scores left decisions near chance</summary>
+    <p>The twelve-source GPT-1 and GPT-2 checkpoints scored 512 and 508 of 1,024 frozen two-choice questions. Only 0 and 15 of 512 pairs were entirely correct, respectively. Both implementations agreed.</p>
+    <p>Keep frozen decisions separate from language loss and supervised classifiers. The public checkpoints produce text completions.</p>
+    <p><strong>Next check</strong> · Test free-form answers on held-out problems and report exact answers separately from choices between two logits. <a href="lessons.html#note-frozen-decisions">Evidence ↗</a></p>
+  </details>
+</div>
+<div class="report-notes" data-lesson-suite="paired-006" hidden>
+  <div class="notes-nav"><strong>Lessons and failures</strong><a href="lessons.html?study=paired-006">Browse the log →</a></div>
+  <details>
+    <summary><span class="finding-kind f-fixed">Corrected</span> One validation window matched 28 test rows</summary>
+    <p>The original test had 1,536 rows. A scan found 114 full matches in training material, 48 in validation and 38 later repetitions. The groups overlapped. None of the 25,600 sampled continuation windows matched an entire test row.</p>
+    <p>Exclude the union of 115 rows for every model. Re-evaluate the same weights on 45,472 targets. Keep the original 49,152-target results for comparison.</p>
+    <p><strong>Next check</strong> · Inspect shorter duplicates and excerpts from the same book. The exact 33-ID screen cannot detect paraphrases or guarantee that earlier pretraining was disjoint. <a href="lessons.html#note-overlap">Evidence ↗</a></p>
+  </details>
+  <details>
+    <summary><span class="finding-kind f-trade">Tradeoff</span> Math text improved while familiar sources regressed</summary>
+    <p>Going from four to twelve sources lowered screened math loss by 1.846 nats for GPT-1 and 1.914 for GPT-2. The original four streams got worse by 0.102 and 0.155. Extra books alone barely changed the average. Python and Rust agreed at this precision.</p>
+    <p>Keep equal-source and pooled results alongside the original control. Both twelve-source mixtures won on validation within their families.</p>
+    <p><strong>Next check</strong> · Repeat across seeds at the same initial training budget before drawing a conclusion about the architecture. <a href="lessons.html#note-math-transfer">Evidence ↗</a></p>
+  </details>
+  <details>
+    <summary><span class="finding-kind f-open">Open</span> Better next-token scores left decisions near chance</summary>
+    <p>The twelve-source GPT-1 and GPT-2 checkpoints scored 512 and 508 of 1,024 frozen two-choice questions. Only 0 and 15 of 512 pairs were entirely correct, respectively. Both implementations agreed.</p>
+    <p>Keep frozen decisions separate from language loss and supervised classifiers. The public checkpoints produce text completions.</p>
+    <p><strong>Next check</strong> · Test free-form answers on held-out problems and report exact answers separately from choices between two logits. <a href="lessons.html#note-frozen-decisions">Evidence ↗</a></p>
+  </details>
+</div>
+<!-- END REVIEWED LESSONS -->
       <section id="stages" hidden>
         <h2>One change at a time</h2>
         <p>Compare each stage with the previous row in its column. Lower loss is better. “Both” counts pairs of ordering questions answered correctly in both directions. Each row is a separate training run.</p>
@@ -48,7 +140,7 @@
         <p id="starts"></p>
         <a href="#ordering">Inspect the ordering probe ↓</a>
       </section>
-      <div class="jump"><a href="#runtime">Run time</a><a href="#learning">Learning curves</a><a href="#data">Datasets</a><a href="#test">Test quality</a><a href="#performance">Latency &amp; memory</a><a href="#changes">Comparisons</a><a href="#logs">Logs &amp; settings</a><a href="decisions.html">Decisions</a><a href="mixtures.html">Data mixtures</a><a href="holdouts.html">Test audit</a><a href="devices.html">Training speed</a><a href="speed.html">Generation speed</a></div>
+      <div class="jump"><a href="lessons.html">Lessons and failures</a><a href="#runtime">Run time</a><a href="#learning">Learning curves</a><a href="#data">Datasets</a><a href="#test">Test quality</a><a href="#performance">Latency &amp; memory</a><a href="#changes">Comparisons</a><a href="#logs">Logs &amp; settings</a><a href="decisions.html">Decisions</a><a href="mixtures.html">Data mixtures</a><a href="holdouts.html">Test audit</a><a href="sampling.html">Sampling</a><a href="devices.html">Training speed</a><a href="speed.html">Generation speed</a></div>
       <section id="runtime">
         <div class="heading"><h2>Where the time went</h2><a href="playground.html">Try the checkpoints →</a></div>
         <p>Each bar adds up the measured worker times, including startup and loading. Training includes validation. Totals exclude preparation, gaps and superseded runs.</p>

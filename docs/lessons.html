@@ -1,0 +1,232 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="What went wrong while training GPT-1 and GPT-2 in Python and Rust. Inspect failed reasoning tests, data overlaps, engineering fixes and verified gains.">
+  <title>Lessons and failures · Transformer Forge</title>
+  <link rel="icon" href="assets/mini.png">
+  <link rel="stylesheet" href="style.css">
+  <link rel="stylesheet" href="studies.css">
+  <link rel="stylesheet" href="lessons.css">
+  <script defer src="lessons.js"></script>
+</head>
+<body>
+  <nav aria-label="Main"><a href="index.html">Transformer Forge</a><a href="benchmarks.html">Benchmarks</a>
+    <a href="lessons.html" aria-current="page">Lessons and failures</a><a href="sampling.html">Sampling</a><a href="holdouts.html">Test audit</a>
+  </nav>
+  <main>
+    <header class="lab-hero">
+      <div>
+        <p class="label">Experiment log / Python × Rust</p>
+        <h1>Lessons and failures</h1>
+        <p>GPT-2 scored 50% twice. Changing the sampling policy flipped every answer. The score alone hid the failure.</p>
+        <div class="jump-links"><a href="#notes">Browse the log ↓</a><a href="#note-answer-switch">Inspect the example</a><a href="studies/lessons.csv" download>Save CSV ↓</a></div>
+      </div>
+      <figure class="switch-flow">
+        <svg viewBox="0 0 360 200" role="img" aria-labelledby="switch-name switch-desc">
+          <title id="switch-name">GPT-2 Mini at seed 137, Python and Rust</title>
+          <desc id="switch-desc">With proportional sampling GPT-2 answered yes to all 256 questions. Balanced sampling changed every prediction to no. Each policy answered 128 correctly. None stayed correct.</desc>
+          <g fill="currentColor" font-size="14" font-weight="650">
+            <text x="3" y="18">Proportional</text><text x="357" y="18" text-anchor="end">Balanced</text>
+          </g>
+          <g fill="#b6cddd" font-size="13">
+            <text x="3" y="38">All yes</text><text x="357" y="38" text-anchor="end">All no</text>
+          </g>
+          <g fill="none" stroke-linecap="butt">
+            <path stroke="#ffac79" stroke-width="27" opacity=".74" d="M85 78 C170 78 190 167 275 167"/>
+            <path stroke="#101f2b" stroke-width="34" d="M85 167 C170 167 190 78 275 78"/>
+            <path stroke="#61e4cd" stroke-width="27" opacity=".82" d="M85 167 C170 167 190 78 275 78"/>
+            <path class="flow-dash" stroke="#edfffe" stroke-opacity=".8" stroke-width="2" stroke-dasharray="3 9" d="M85 167 C170 167 190 78 275 78"/>
+          </g>
+          <g fill="#61e4cd" font-size="13"><text x="3" y="86">Correct</text><text x="357" y="86" text-anchor="end">Correct</text></g>
+          <g fill="#ffb082" font-size="13"><text x="3" y="176">Missed</text><text x="357" y="176" text-anchor="end">Missed</text></g>
+          <g fill="#f8f8f3" font-size="18" font-weight="700">
+            <text x="3" y="69">128</text><text x="357" y="69" text-anchor="end">128</text>
+            <text x="3" y="159">128</text><text x="357" y="159" text-anchor="end">128</text>
+          </g>
+        </svg>
+        <figcaption>Seed 137 · 256 decisions per runtime · 0 stayed correct</figcaption>
+      </figure>
+    </header>
+    <section id="notes">
+      <p class="label">Review the evidence</p>
+      <h2>What happened and what to check next</h2>
+      <p>Open questions need more evidence. A correction addresses a specific implementation or evaluation problem. A tradeoff helps one measure while hurting another. Measured gains apply to the recorded workload.</p>
+      <noscript>All entries appear below. Turn on JavaScript to search or filter them.</noscript>
+      <!-- BEGIN REVIEWED LESSONS -->
+<div class="finding-controls" id="filters" hidden>
+  <div class="finding-switch" role="group" aria-label="Filter by outcome">
+    <button type="button" data-filter="all" aria-pressed="true">All <b>19</b></button><button type="button" data-filter="open" aria-pressed="false" class="f-open">Open <b>5</b></button><button type="button" data-filter="fixed" aria-pressed="false" class="f-fixed">Corrected <b>3</b></button><button type="button" data-filter="trade" aria-pressed="false" class="f-trade">Tradeoff <b>8</b></button><button type="button" data-filter="gain" aria-pressed="false" class="f-gain">Measured gain <b>3</b></button>
+  </div>
+  <div class="filters">
+    <label>Search the notes<input id="search-notes" type="search" placeholder="Try ordering, CPU or context"></label>
+    <label>Topic<select id="note-topic"><option value="">All topics</option><option>Architecture</option><option>Compute</option><option>Data</option><option>Engineering</option><option>Evaluation</option><option>Reasoning</option><option>Training</option></select></label>
+    <label>Study<select id="note-study"><option value="">All 21 reports</option><option>active-001</option><option>arithmetic-001</option><option>arithmetic-002</option><option>coverage-001</option><option>decisions-001</option><option>decisions-002</option><option>decoding-001</option><option>decoding-002</option><option>devices-001</option><option>packing-001</option><option>paired-001</option><option>paired-002</option><option>paired-003</option><option>paired-004</option><option>paired-005</option><option>paired-006</option><option>rescore-001</option><option>rules-001</option><option>sampling-001</option><option>steps-001</option><option>window-audit-001</option></select></label>
+    <button type="button" id="clear-notes">Reset</button>
+  </div>
+  <p role="status" id="match-count"></p>
+</div>
+<div id="finding-list"><article class="finding" id="note-answer-switch" data-topic="Reasoning" data-status="open" data-studies="sampling-001">
+  <div class="finding-meta"><span class="finding-kind f-open">Open</span><span>Reasoning</span><a href="#note-answer-switch" aria-label="Link to The same 50% score hid 256 changed decisions">#</a></div>
+  <h3>The same 50% score hid 256 changed decisions</h3>
+  <p>With GPT-2 at seed 137, balancing the sources flipped every ordering decision. Both runtimes lost 128 previously correct answers and gained 128 others. Each policy still scored 128 of 256 and solved zero pairs in both directions.</p>
+  <dl><dt>What we learned</dt><dd>Keep a one-call record for every question and compare both directions. A constant answer passes half the questions by construction.</dd>
+  <dt>Next check</dt><dd>Test new relation words and longer chains. Count previously correct items lost as well as gains.</dd></dl>
+  <div class="finding-links"><a href="sampling.html#quality">sampling-001 ↗</a></div>
+</article>
+<article class="finding" id="note-overlap" data-topic="Evaluation" data-status="fixed" data-studies="window-audit-001 rescore-001 paired-005 paired-006">
+  <div class="finding-meta"><span class="finding-kind f-fixed">Corrected</span><span>Evaluation</span><a href="#note-overlap" aria-label="Link to One validation window matched 28 test rows">#</a></div>
+  <h3>One validation window matched 28 test rows</h3>
+  <p>The original test had 1,536 rows. A scan found 114 full matches in training material, 48 in validation and 38 later repetitions. The groups overlapped. None of the 25,600 sampled continuation windows matched an entire test row.</p>
+  <dl><dt>What we learned</dt><dd>Exclude the union of 115 rows for every model. Re-evaluate the same weights on 45,472 targets. Keep the original 49,152-target results for comparison.</dd>
+  <dt>Next check</dt><dd>Inspect shorter duplicates and excerpts from the same book. The exact 33-ID screen cannot detect paraphrases or guarantee that earlier pretraining was disjoint.</dd></dl>
+  <div class="finding-links"><a href="holdouts.html#inspect">window-audit-001 ↗</a> <a href="holdouts.html#sensitivity">rescore-001 ↗</a> <a href="benchmarks.html?experiment=paired-005">paired-005 ↗</a> <a href="benchmarks.html?experiment=paired-006">paired-006 ↗</a></div>
+</article>
+<article class="finding" id="note-source-balance" data-topic="Data" data-status="trade" data-studies="sampling-001">
+  <div class="finding-meta"><span class="finding-kind f-trade">Tradeoff</span><span>Data</span><a href="#note-source-balance" aria-label="Link to Short runs skipped entire subjects">#</a></div>
+  <h3>Short runs skipped entire subjects</h3>
+  <p>All three size-proportional plans skipped GSM8K, ARC Easy and SynLogic. Four windows per stream reached all 14. Over three seeds, mean screened loss fell by 0.0633 for GPT-1 and 0.0580 for GPT-2 in both runtimes. Top-1 accuracy fell by 0.122 and 0.033 percentage points.</p>
+  <dl><dt>What we learned</dt><dd>Track actual draws and both quality metrics. This 56-update exercise measures early learning at 14,336 targets per run.</dd>
+  <dt>Next check</dt><dd>Compare intermediate weights for the streams at a longer, fixed budget. Use validation to choose a policy.</dd></dl>
+  <div class="finding-links"><a href="sampling.html#quality">sampling-001 ↗</a></div>
+</article>
+<article class="finding" id="note-record-coverage" data-topic="Data" data-status="trade" data-studies="coverage-001">
+  <div class="finding-meta"><span class="finding-kind f-trade">Tradeoff</span><span>Data</span><a href="#note-record-coverage" aria-label="Link to A sampled window can miss the entire question">#</a></div>
+  <h3>A sampled window can miss the entire question</h3>
+  <p>Only 45 of 84 balanced task windows contained a complete record. Shifting the 39 clipped windows to the nearest valid starts raised coverage to 84 of 84. Those windows held 130 complete records, up from 91.</p>
+  <dl><dt>What we learned</dt><dd>Preserve the four draws per stream, all 14 validation windows and the starting weights. Measure coverage by problem length as well as source.</dd>
+  <dt>Next check</dt><dd>Report accuracy by length. Aligning to a complete record can favor short tasks and still leave fragments at either end.</dd></dl>
+  <div class="finding-links"><a href="records.html">coverage-001 ↗</a></div>
+</article>
+<article class="finding" id="note-short-tests" data-topic="Engineering" data-status="fixed" data-studies="sampling-001">
+  <div class="finding-meta"><span class="finding-kind f-fixed">Corrected</span><span>Engineering</span><a href="#note-short-tests" aria-label="Link to Rust stopped on a valid short test">#</a></div>
+  <h3>Rust stopped on a valid short test</h3>
+  <p>The first 256-context pilot stopped in Rust with “Expected one extra target” when given 33 IDs for 32 predictions. An incomplete pair could not support a runtime comparison.</p>
+  <dl><dt>What we learned</dt><dd>Commit a8438ff made both scorers accept shorter rows within the configured context and reject oversized ones. The study restarted from the beginning. Both backends matched on all 1,200 sampled continuations and 3,072 ordering decisions in the first 24 runs.</dd>
+  <dt>Next check</dt><dd>Run the short-row integration test whenever a new evaluation context is added. Exclude the interrupted pilot from training totals.</dd></dl>
+  <div class="finding-links"><a href="sampling.html#quality">sampling-001 ↗</a> <a href="https://github.com/dmoliveira/transformer-forge-llms-from-scratch/commit/a8438ff864a7e41254b0a4e2f84630f3b7df4e5e">Rust fix ↗</a></div>
+</article>
+<article class="finding" id="note-math-transfer" data-topic="Data" data-status="trade" data-studies="rescore-001 paired-005 paired-006">
+  <div class="finding-meta"><span class="finding-kind f-trade">Tradeoff</span><span>Data</span><a href="#note-math-transfer" aria-label="Link to Math text improved while familiar sources regressed">#</a></div>
+  <h3>Math text improved while familiar sources regressed</h3>
+  <p>Going from four to twelve sources lowered screened math loss by 1.846 nats for GPT-1 and 1.914 for GPT-2. The original four streams got worse by 0.102 and 0.155. Extra books alone barely changed the average. Python and Rust agreed at this precision.</p>
+  <dl><dt>What we learned</dt><dd>Keep equal-source and pooled results alongside the original control. Both twelve-source mixtures won on validation within their families.</dd>
+  <dt>Next check</dt><dd>Repeat across seeds at the same initial training budget before drawing a conclusion about the architecture.</dd></dl>
+  <div class="finding-links"><a href="holdouts.html#sensitivity">rescore-001 ↗</a> <a href="benchmarks.html?experiment=paired-005">paired-005 ↗</a> <a href="benchmarks.html?experiment=paired-006">paired-006 ↗</a></div>
+</article>
+<article class="finding" id="note-frozen-decisions" data-topic="Reasoning" data-status="open" data-studies="paired-005 paired-006">
+  <div class="finding-meta"><span class="finding-kind f-open">Open</span><span>Reasoning</span><a href="#note-frozen-decisions" aria-label="Link to Better next-token scores left decisions near chance">#</a></div>
+  <h3>Better next-token scores left decisions near chance</h3>
+  <p>The twelve-source GPT-1 and GPT-2 checkpoints scored 512 and 508 of 1,024 frozen two-choice questions. Only 0 and 15 of 512 pairs were entirely correct, respectively. Both implementations agreed.</p>
+  <dl><dt>What we learned</dt><dd>Keep frozen decisions separate from language loss and supervised classifiers. The public checkpoints produce text completions.</dd>
+  <dt>Next check</dt><dd>Test free-form answers on held-out problems and report exact answers separately from choices between two logits.</dd></dl>
+  <div class="finding-links"><a href="benchmarks.html?experiment=paired-005">paired-005 ↗</a> <a href="benchmarks.html?experiment=paired-006">paired-006 ↗</a></div>
+</article>
+<article class="finding" id="note-reversal" data-topic="Reasoning" data-status="trade" data-studies="decisions-001 decisions-002">
+  <div class="finding-meta"><span class="finding-kind f-trade">Tradeoff</span><span>Reasoning</span><a href="#note-reversal" aria-label="Link to Reversing the facts turned 100% into 0%">#</a></div>
+  <h3>Reversing the facts turned 100% into 0%</h3>
+  <p>Renaming entities collapsed ordinary ordering items to four patterns. In the regularized run, both implementations got every ordinary example right and every reversed example wrong at all three seeds.</p>
+  <dl><dt>What we learned</dt><dd>Varying premise order during training restored 256 of 256 on each tested format. The training set now includes both formats.</dd>
+  <dt>Next check</dt><dd>Reserve an unseen relation and a new chain length. Measure the generalization gap before calling the pattern robust.</dd></dl>
+  <div class="finding-links"><a href="decisions.html">decisions-001 ↗</a> <a href="decisions.html">decisions-002 ↗</a></div>
+</article>
+<article class="finding" id="note-rule-context" data-topic="Reasoning" data-status="open" data-studies="rules-001">
+  <div class="finding-meta"><span class="finding-kind f-open">Open</span><span>Reasoning</span><a href="#note-rule-context" aria-label="Link to Visible facts did not lead to deductions">#</a></div>
+  <h3>Visible facts did not lead to deductions</h3>
+  <p>With 32 tokens, only 13 of 512 RuleTaker questions fit. At 256 tokens all 512 fit. Both trained models still got 256 correct and solved zero complete pairs. At 256 tokens they rejected every claim.</p>
+  <dl><dt>What we learned</dt><dd>Record visible evidence and class-specific accuracy. The separate grammar-based reference solved the fixed-format questions using explicit rules.</dd>
+  <dt>Next check</dt><dd>Train on balanced intermediate deductions and test unseen theory structures. Continue to report the rule engine separately.</dd></dl>
+  <div class="finding-links"><a href="rules.html">rules-001 ↗</a></div>
+</article>
+<article class="finding" id="note-missing-premise" data-topic="Reasoning" data-status="trade" data-studies="steps-001">
+  <div class="finding-meta"><span class="finding-kind f-trade">Tradeoff</span><span>Reasoning</span><a href="#note-missing-premise" aria-label="Link to One extra fact broke the clean proof score">#</a></div>
+  <h3>One extra fact broke the clean proof score</h3>
+  <p>Renamed one-step tasks reached 100% on clean cases in both runtimes. With an unrelated fact, the same runs scored 128, 84 and 172 of 256 at the three seeds, averaging 50%.</p>
+  <dl><dt>What we learned</dt><dd>Introducing distractors during training restored 256 of 256 on the tested variants. The grammar contains few templates.</dd>
+  <dt>Next check</dt><dd>Hold out new templates with multiple irrelevant facts. Check that the prediction changes when a necessary fact is removed.</dd></dl>
+  <div class="finding-links"><a href="proofs.html">steps-001 ↗</a></div>
+</article>
+<article class="finding" id="note-addends" data-topic="Reasoning" data-status="open" data-studies="arithmetic-002">
+  <div class="finding-meta"><span class="finding-kind f-open">Open</span><span>Reasoning</span><a href="#note-addends" aria-label="Link to Larger numbers exposed a shortcut">#</a></div>
+  <h3>Larger numbers exposed a shortcut</h3>
+  <p>With explicit number features and wider training thresholds, both runtimes got 768 of 768 comparisons on new in-range pairs across three seeds. With larger addends they got 494 of 768. Some methods infer the reverse answer by symmetry.</p>
+  <dl><dt>What we learned</dt><dd>Publish both ranges and the number of independent queries. The input features already encode magnitude.</dd>
+  <dt>Next check</dt><dd>Hold out a new numeric range and vary the operation. Test generated answers without inferring the reversed response.</dd></dl>
+  <div class="finding-links"><a href="arithmetic.html">arithmetic-002 ↗</a></div>
+</article>
+<article class="finding" id="note-optimizer-order" data-topic="Engineering" data-status="fixed" data-studies="arithmetic-001 arithmetic-002">
+  <div class="finding-meta"><span class="finding-kind f-fixed">Corrected</span><span>Engineering</span><a href="#note-optimizer-order" aria-label="Link to Tiny optimizer differences grew over 900 steps">#</a></div>
+  <h3>Tiny optimizer differences grew over 900 steps</h3>
+  <p>The first arithmetic runs produced 622 different decisions across 12 paired settings, counting all 512 outputs per setting. Differences occurred in seven pairs of runs that shared starts and inputs.</p>
+  <dl><dt>What we learned</dt><dd>Align Adam operations, parameter order and gradient clipping. All twelve repeats matched on final parameters and decisions. The accuracy limits on larger values remained.</dd>
+  <dt>Next check</dt><dd>Check per-update losses before interpreting backend gaps. Repeat numerical checks on each new device.</dd></dl>
+  <div class="finding-links"><a href="arithmetic.html#precision">arithmetic-001 ↗</a> <a href="arithmetic.html">arithmetic-002 ↗</a></div>
+</article>
+<article class="finding" id="note-batch-shape" data-topic="Compute" data-status="trade" data-studies="devices-001">
+  <div class="finding-meta"><span class="finding-kind f-trade">Tradeoff</span><span>Compute</span><a href="#note-batch-shape" aria-label="Link to A small microbatch lost the GPU advantage">#</a></div>
+  <h3>A small microbatch lost the GPU advantage</h3>
+  <p>In GPT-2 Python, four windows per pass reached 811 targets per second on the Apple GPU versus 939 on one CPU thread. With 16 windows per pass, the rates were 6,944 versus 494. Both cases used 512 targets per update.</p>
+  <dl><dt>What we learned</dt><dd>Compare devices at the same microbatch. Across the two model families and runtimes, the 16-window medians gave 10.61× to 15.70× the one-thread CPU throughput.</dd>
+  <dt>Next check</dt><dd>Repeat on an idle host. Keep warmup, sustained throughput, validation and memory separate. GPU allocations may exceed sampled process RSS.</dd></dl>
+  <div class="finding-links"><a href="devices.html">devices-001 ↗</a></div>
+</article>
+<article class="finding" id="note-cache-batch" data-topic="Compute" data-status="gain" data-studies="decoding-001 decoding-002">
+  <div class="finding-meta"><span class="finding-kind f-gain">Measured gain</span><span>Compute</span><a href="#note-cache-batch" aria-label="Link to Batching accounted for most of the decoding savings">#</a></div>
+  <h3>Batching accounted for most of the decoding savings</h3>
+  <p>Caching alone reduced CPU time per output token by a factor of 1.05–1.20. With 16 prompts together and caching, GPT-1 reached 5.99× in Python and 5.07× in Rust. GPT-2 reached 6.66× and 5.87×. Every greedy token matched.</p>
+  <dl><dt>What we learned</dt><dd>The follow-up added a process CPU timer to the original wall clock. Compare identical work and report first-token latency separately.</dd>
+  <dt>Next check</dt><dd>Measure queueing with real arrivals. A batch throughput ratio cannot predict the latency of one browser request.</dd></dl>
+  <div class="finding-links"><a href="speed.html?run=001#measured">decoding-001 ↗</a> <a href="speed.html?run=002#measured">decoding-002 ↗</a></div>
+</article>
+<article class="finding" id="note-prepare-once" data-topic="Compute" data-status="gain" data-studies="packing-001">
+  <div class="finding-meta"><span class="finding-kind f-gain">Measured gain</span><span>Compute</span><a href="#note-prepare-once" aria-label="Link to Six plans shared the same input files">#</a></div>
+  <h3>Six plans shared the same input files</h3>
+  <p>Separate extraction performed 68 training-file reads. A combined sweep needed 14. Median process CPU time fell from 2.046 to 0.353 seconds and median elapsed time from 9.996 to 1.584 seconds on a local copy.</p>
+  <dl><dt>What we learned</dt><dd>Verify all 48 plan hashes across eight timed trials. Reuse each prepared plan in Python and Rust. The shared preparation step has one implementation.</dd>
+  <dt>Next check</dt><dd>Time the mounted volume separately. File bytes handled by the reader may already be in the filesystem cache.</dd></dl>
+  <div class="finding-links"><a href="sampling.html#efficiency">packing-001 ↗</a></div>
+</article>
+<article class="finding" id="note-active-rows" data-topic="Compute" data-status="gain" data-studies="active-001 decisions-002">
+  <div class="finding-meta"><span class="finding-kind f-gain">Measured gain</span><span>Compute</span><a href="#note-active-rows" aria-label="Link to A closed vocabulary made the optimizer cheaper">#</a></div>
+  <h3>A closed vocabulary made the optimizer cheaper</h3>
+  <p>For the constrained two-answer exercise, training 68 active rows gave 1.34× the CPU efficiency in Python and 1.56× in Rust. Restoring the full table reproduced the full-table weights in all six comparisons.</p>
+  <dl><dt>What we learned</dt><dd>Derive the active set only from training and validation. Keep the full output vocabulary for free-text generation.</dd>
+  <dt>Next check</dt><dd>Include preparation and restoration costs when sizing a short job. This saving applies only to a known vocabulary.</dd></dl>
+  <div class="finding-links"><a href="decisions.html#active-cost">active-001 ↗</a> <a href="decisions.html">decisions-002 ↗</a></div>
+</article>
+<article class="finding" id="note-rotary-context" data-topic="Architecture" data-status="trade" data-studies="paired-003 paired-004">
+  <div class="finding-meta"><span class="finding-kind f-trade">Tradeoff</span><span>Architecture</span><a href="#note-rotary-context" aria-label="Link to Rotary positions behaved differently across starting points">#</a></div>
+  <h3>Rotary positions behaved differently across starting points</h3>
+  <p>In the 400-step GPT-1 continuation, control to rotary test loss rose from 5.8474 to 5.8628. In the fresh GPT-2 suite it fell from 7.2262 to 7.1855. Python and Rust gave the same rounded results.</p>
+  <dl><dt>What we learned</dt><dd>Compare within each family. The earlier training histories and normalization choices differ between suites.</dd>
+  <dt>Next check</dt><dd>Use matched fresh starts and several context lengths before attributing the difference to rotary positions.</dd></dl>
+  <div class="finding-links"><a href="benchmarks.html?experiment=paired-003">paired-003 ↗</a> <a href="benchmarks.html?experiment=paired-004">paired-004 ↗</a></div>
+</article>
+<article class="finding" id="note-shared-depth" data-topic="Architecture" data-status="open" data-studies="paired-003 paired-004">
+  <div class="finding-meta"><span class="finding-kind f-open">Open</span><span>Architecture</span><a href="#note-shared-depth" aria-label="Link to A second pass spent more work and raised loss">#</a></div>
+  <h3>A second pass spent more work and raised loss</h3>
+  <p>Reusing the same blocks twice raised GPT-1 test loss from 5.8628 to 5.9538 and GPT-2 from 7.1855 to 7.1999. Neither looped model solved a complete ordering pair in either runtime.</p>
+  <dl><dt>What we learned</dt><dd>Report passes alongside parameter counts. Four hundred optimizer steps with two passes cost more than 400 single-pass steps.</dd>
+  <dt>Next check</dt><dd>Compare at equal elapsed time and training compute, then test whether recurrent depth helps longer reasoning chains.</dd></dl>
+  <div class="finding-links"><a href="benchmarks.html?experiment=paired-003">paired-003 ↗</a> <a href="benchmarks.html?experiment=paired-004">paired-004 ↗</a></div>
+</article>
+<article class="finding" id="note-learning-rate" data-topic="Training" data-status="trade" data-studies="paired-001 paired-002">
+  <div class="finding-meta"><span class="finding-kind f-trade">Tradeoff</span><span>Training</span><a href="#note-learning-rate" aria-label="Link to A lower learning rate left both short runs behind">#</a></div>
+  <h3>A lower learning rate left both short runs behind</h3>
+  <p>After 300 two-source steps, reducing the peak rate from 0.002 to 0.001 raised test loss from 6.9427 to 7.0873. In the separate four-source continuation, increasing the peak from 0.0005 to 0.0015 lowered it from 5.9190 to 5.8414.</p>
+  <dl><dt>What we learned</dt><dd>Select within a suite by validation. Both implementations agreed on the direction, but the two suites use different documents and starting points.</dd>
+  <dt>Next check</dt><dd>Repeat several seeds and compare equal-budget schedules. These runs do not establish a universal learning rate.</dd></dl>
+  <div class="finding-links"><a href="benchmarks.html?experiment=paired-001">paired-001 ↗</a> <a href="benchmarks.html?experiment=paired-002">paired-002 ↗</a></div>
+</article></div>
+<!-- END REVIEWED LESSONS -->
+    </section>
+    <section id="sources">
+      <h2>Follow a result back to the run</h2>
+      <p>Use the links on each entry to check its measurements. The JSON archive records the full report paths and their SHA-256 digests. Each entry distinguishes an observation, the response and a proposed next test. Proposed tests are future work.</p>
+      <div class="jump-links"><a href="studies/lessons.json" download>Evidence and checksums · JSON</a><a href="studies/lessons.csv" download>All entries · CSV</a><a href="https://github.com/dmoliveira/transformer-forge-llms-from-scratch/blob/main/BENCHMARKS.md">Benchmark protocol ↗</a></div>
+    </section>
+  </main>
+  <footer><a href="index.html">Transformer Forge</a><a href="references.html">Research and videos</a></footer>
+</body>
+</html>

@@ -34,6 +34,17 @@
         <details><summary>Does it follow?</summary><p>Yes. Apply the rule to the jay. A search for “the jay is quiet” among the facts misses that step.</p></details>
       </div>
     </header>
+    <!-- BEGIN REVIEWED LESSONS -->
+<div class="report-notes">
+  <div class="notes-nav"><strong>Lessons and failures</strong><a href="lessons.html">Browse the log →</a></div>
+  <details>
+    <summary><span class="finding-kind f-open">Open</span> Visible facts did not lead to deductions</summary>
+    <p>With 32 tokens, only 13 of 512 RuleTaker questions fit. At 256 tokens all 512 fit. Both trained models still got 256 correct and solved zero complete pairs. At 256 tokens they rejected every claim.</p>
+    <p>Record visible evidence and class-specific accuracy. The separate grammar-based reference solved the fixed-format questions using explicit rules.</p>
+    <p><strong>Next check</strong> · Train on balanced intermediate deductions and test unseen theory structures. Continue to report the rule engine separately. <a href="lessons.html#note-rule-context">Evidence ↗</a></p>
+  </details>
+</div>
+<!-- END REVIEWED LESSONS -->
     <p id="progress" role="status">Reading the paired runs…</p>
     <div id="ready" hidden>
       <div id="totals" class="figures"></div>

@@ -130,3 +130,16 @@ summary { cursor:pointer; color:var(--blue) }
 #cost-bars p { display:flex; flex-wrap:wrap; justify-content:space-between; gap:0 .6rem; font-size:.88rem; font-variant-numeric:tabular-nums }
 #cost-bars > div { margin:0 0 1rem }
 #cost-cards strong { font-size:clamp(1rem,1.6vw,1.52rem) }
+#budget .filters label[hidden] { display:none }
+#budget .label { margin-top:0 }
+.budget-key { display:flex; flex-wrap:wrap; gap:.45rem 1.2rem; margin:.9rem 0 1.1rem; font-size:.85rem }
+.budget-key span::before { content:""; display:inline-block; margin-right:.4rem; width:.72rem; height:.72rem; border-radius:2px }
+.budget-row { margin-bottom:1.4rem; font-variant-numeric:tabular-nums }
+.budget-row > div { display:flex; height:1.3rem; margin:.34rem 0; border-radius:5px; overflow:hidden }
+.budget-row small { color:#bdd3e4; display:block; line-height:1.4 }
+.budget-key span:first-child::before, .budget-row span:first-child { background:#879db5 }
+.budget-key span:nth-child(2)::before, .budget-row span:nth-child(2) { background:#baa1ff }
+.budget-key span:last-child::before, .budget-row span:last-child {
+  background:repeating-linear-gradient(-45deg,#59e3c2 0 4px,#248677 4px 8px)
+}
+@media(prefers-reduced-motion:no-preference) { .budget-row span { transition:width .16s ease-out } }

@@ -215,3 +215,22 @@ python -m gpt.lesson --output runs/balanced-56 --mirror datasets/extended
 ```
 
 Open `datasets/extended/lessons/balanced-56/index.html` to choose GPT-1 or GPT-2 and Python or Rust. The guide links to each source manifest on the drive. The five files add 171,307 bytes to this snapshot. The balanced plan already contains the selected windows, so a second machine can copy the verified plan locally and run with the project and its dependencies. Keep token data private. The browser playground uses the separate, trained checkpoints.
+
+### Keep a whole task in view
+
+[Inspect all 14 length profiles](https://dmoliveira.github.io/transformer-forge-llms-from-scratch/records.html) · [Build a whole-record command](https://dmoliveira.github.io/transformer-forge-llms-from-scratch/data.html?lesson=whole-56#combined) · [Compare the results](https://dmoliveira.github.io/transformer-forge-llms-from-scratch/sampling.html?comparison=whole#quality)
+
+In 84 balanced draws from the seven task streams, only 45 included a complete record. Moving 39 starts to the nearest valid position brought coverage to 84 of 84. The other 129 training windows across the three seeds stayed fixed. There are still partial neighboring records. A 256-token context favors shorter problems, and a complete record can contain an incomplete explanation.
+
+```sh
+python -m gpt.checked_plans --output runs/whole-plans
+python -S -m gpt.checked_plans
+python -m gpt.study_bundle --output runs/offline-sampling --plans runs/whole-plans --mirror datasets/extended
+(cd datasets/extended/lessons/sampling-001 && shasum -a 256 -c SHA256SUMS)
+```
+
+The first command uses the linked library once to produce three 144,080-byte plans. It verifies their digests against the [published profiles](../docs/studies/coverage-001/report.json). An existing plan folder is checked in place. The second command needs only the repository, Python and the plans.
+
+Open `datasets/extended/lessons/sampling-001/index.html` for the interactive reports, raw measurements, CSV and the model, runtime, seed and device selectors. To run one lesson on a second machine, copy its `whole-plans` folder under `runs/` in the checkout. Use the commands shown in the offline guide. Both implementations load the same initial tensors and seed-specific plan. Full training and evaluation across every method also need the original evaluation inputs listed in the [benchmark protocol](../BENCHMARKS.md#three-ways-to-spend-56-updates).
+
+Keep the bundle with the plans private. To make a portable copy of just the reports, omit both `--plans` and `--mirror` and choose a fresh output path. The reports need no web server. External references, the online command builder and checkpoint downloads require internet access.

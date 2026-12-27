@@ -17,7 +17,7 @@
 <body>
   <nav aria-label="Main">
     <a href="index.html">Transformer Forge</a><a href="mixtures.html">Data mixtures</a>
-    <a href="holdouts.html" aria-current="page">Test audit</a>
+    <a href="holdouts.html" aria-current="page">Test audit</a><a href="sampling.html">Sampling</a>
     <a href="benchmarks.html">Benchmarks</a>
   </nav>
   <main>
@@ -33,6 +33,23 @@
         <small>Each arc represents one of 12 sources</small>
       </div>
     </header>
+    <!-- BEGIN REVIEWED LESSONS -->
+<div class="report-notes">
+  <div class="notes-nav"><strong>Lessons and failures</strong><a href="lessons.html">Browse the log →</a></div>
+  <details>
+    <summary><span class="finding-kind f-fixed">Corrected</span> One validation window matched 28 test rows</summary>
+    <p>The original test had 1,536 rows. A scan found 114 full matches in training material, 48 in validation and 38 later repetitions. The groups overlapped. None of the 25,600 sampled continuation windows matched an entire test row.</p>
+    <p>Exclude the union of 115 rows for every model. Re-evaluate the same weights on 45,472 targets. Keep the original 49,152-target results for comparison.</p>
+    <p><strong>Next check</strong> · Inspect shorter duplicates and excerpts from the same book. The exact 33-ID screen cannot detect paraphrases or guarantee that earlier pretraining was disjoint. <a href="lessons.html#note-overlap">Evidence ↗</a></p>
+  </details>
+  <details>
+    <summary><span class="finding-kind f-trade">Tradeoff</span> Math text improved while familiar sources regressed</summary>
+    <p>Going from four to twelve sources lowered screened math loss by 1.846 nats for GPT-1 and 1.914 for GPT-2. The original four streams got worse by 0.102 and 0.155. Extra books alone barely changed the average. Python and Rust agreed at this precision.</p>
+    <p>Keep equal-source and pooled results alongside the original control. Both twelve-source mixtures won on validation within their families.</p>
+    <p><strong>Next check</strong> · Repeat across seeds at the same initial training budget before drawing a conclusion about the architecture. <a href="lessons.html#note-math-transfer">Evidence ↗</a></p>
+  </details>
+</div>
+<!-- END REVIEWED LESSONS -->
     <p role="status" id="progress">Checking the two study records…</p>
     <div id="ready" hidden>
       <div class="figures" id="totals"></div>
@@ -104,7 +121,7 @@
           <p class="fine">The worker wall clock includes startup and all 1,536 rows. Percentiles time forward evaluation and cross-entropy for a single row. Peak resident memory is sampled every 10 ms. The machine was shared.</p>
           <div id="cost" class="scroll" role="region" aria-label="CPU evaluation cost by recipe and backend" tabindex="0"></div>
         </details>
-        <p>Read about overlap in <a href="https://aclanthology.org/2022.acl-long.577/">Lee et al. (2022)</a>.</p>
+        <p>Read about overlap in <a href="https://aclanthology.org/2022.acl-long.577/">Lee et al. (2022)</a>. Continue to the <a href="sampling.html">14-stream comparison</a> to try a different sampling policy.</p>
       </section>
     </div>
     <div class="report-links">

@@ -9,6 +9,7 @@
   <link rel="stylesheet" href="style.css">
   <link rel="stylesheet" href="studies.css">
   <script defer src="assets/d3.v7.min.js"></script>
+  <script defer src="budget.js"></script>
   <script defer src="speed.js"></script>
 </head>
 <body>
@@ -23,7 +24,7 @@
         <p class="label">Performance / Inference</p>
         <h1>The cost of the next token</h1>
         <p>Each new token depends on the prefix. Follow the positions computed at every step, then compare the predicted work with timings from two real decoders.</p>
-        <div class="jump-links"><a href="#calculator">Run the calculator</a><a href="#measured">See measured results</a></div>
+        <div class="jump-links"><a href="#calculator">Run the calculator</a><a href="#measured">See measured results</a><a href="#budget">Estimate time saved</a></div>
       </div>
       <div class="panel" id="token-strip">
         <h3>One prompt, four strategies</h3>
@@ -33,6 +34,17 @@
         <p><strong>04</strong> · Batch and reuse keys and values.</p>
       </div>
     </header>
+    <!-- BEGIN REVIEWED LESSONS -->
+<div class="report-notes">
+  <div class="notes-nav"><strong>Lessons and failures</strong><a href="lessons.html">Browse the log →</a></div>
+  <details>
+    <summary><span class="finding-kind f-gain">Measured gain</span> Batching accounted for most of the decoding savings</summary>
+    <p>Caching alone reduced CPU time per output token by a factor of 1.05–1.20. With 16 prompts together and caching, GPT-1 reached 5.99× in Python and 5.07× in Rust. GPT-2 reached 6.66× and 5.87×. Every greedy token matched.</p>
+    <p>The follow-up added a process CPU timer to the original wall clock. Compare identical work and report first-token latency separately.</p>
+    <p><strong>Next check</strong> · Measure queueing with real arrivals. A batch throughput ratio cannot predict the latency of one browser request. <a href="lessons.html#note-cache-batch">Evidence ↗</a></p>
+  </details>
+</div>
+<!-- END REVIEWED LESSONS -->
     <section id="calculator">
       <p class="label">01 / Compute estimate</p>
       <h2>When does the cache help?</h2>
@@ -89,6 +101,51 @@
         <div class="jump-links"><a id="report-link" href="studies/decoding-001/report.json" download>Save selected JSON</a><a href="references.html">Read the research</a><a href="https://github.com/dmoliveira/transformer-forge-llms-from-scratch/blob/main/BENCHMARKS.md">Protocol</a></div>
       </div>
     </section>
+    <section id="budget">
+      <p class="label">03 / Whole-job estimate</p>
+      <h2>How much time would I save?</h2>
+      <p>A stage can get ten times faster while the job barely changes. Choose one measured improvement, then tell the calculator how much of your original budget went to that stage. The minutes and share are examples you can edit.</p>
+      <p id="budget-status" role="status">Loading training, generation and preparation measurements…</p>
+      <div id="budget-ready" hidden>
+        <div class="filters">
+          <label>Change one stage
+            <select id="budget-stage">
+              <option value="training">Training · CPU → Apple GPU</option>
+              <option value="micro">GPU · 4 → 16 per pass</option>
+              <option value="cache">Generate · cache</option>
+              <option value="batch">Generate · batch 16</option>
+              <option value="both">Generate · cache + batch 16</option>
+              <option value="packing">Prepare · one read per file</option>
+            </select>
+          </label>
+          <label id="budget-family">Family
+            <select id="budget-model"><option value="gpt1">GPT-1 Mini</option><option value="gpt2">GPT-2 Mini</option></select>
+          </label>
+        </div>
+        <div class="panel">
+          <p id="budget-clock" class="label"></p>
+          <div class="sliders">
+            <label>Original budget · <output id="budget-input" for="budget-length">60</output> min
+              <input id="budget-length" type="range" min="1" max="720" value="60">
+            </label>
+            <label>Share in this stage · <output id="budget-percent" for="budget-share">60%</output>
+              <input id="budget-share" type="range" min="0" max="100" value="60">
+            </label>
+          </div>
+          <div class="budget-key"><span>Unchanged work</span><span>Selected stage</span><span>Time saved</span></div>
+          <div id="budget-bars" aria-live="polite" aria-atomic="true"></div>
+          <p id="budget-floor" class="fine"></p>
+        </div>
+        <p id="budget-scope"></p>
+        <p><a id="budget-evidence" href="devices.html">See the measurements →</a></p>
+        <details>
+          <summary>How the estimate works</summary>
+          <p>Let <em>f</em> be the original fraction spent in this stage and <em>s</em> its measured speedup. The estimated fraction of time left is <code>1 − f + f / s</code>. The whole-job factor is its reciprocal. At a 60% share, even a 10× stage improvement saves only 54% overall. This is an application of <a href="https://hpc.llnl.gov/documentation/tutorials/introduction-parallel-computing-tutorial">Amdahl’s law</a>.</p>
+          <p>Each runtime starts with the same hypothetical minutes. We apply measured ratios within that runtime. This assumes serial stages, the same amount of work, unchanged overheads and steady throughput. The bars illustrate what might happen on a similar workload. A shared machine, a shorter run, or queueing can change the actual result. Keep CPU time and wall time separate.</p>
+        </details>
+      </div>
+    </section>
+    <p><a href="sampling.html#efficiency">Prepare six training plans in one pass</a> · <a href="devices.html">Compare CPU and GPU updates</a></p>
   </main>
   <footer><a href="https://github.com/dmoliveira/transformer-forge-llms-from-scratch">Source on GitHub</a><a href="data.html">Datasets</a></footer>
 </body>

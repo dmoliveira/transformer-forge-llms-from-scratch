@@ -31,7 +31,7 @@ async function record(path){
   }
   const r=await fetch(path);
   if(!r.ok)throw Error("Could not load "+path);
-  return r.json();
+  return path.endsWith(".csv")?r.text():r.json();
 }
 function studyError(error){
   el("progress").hidden=false;

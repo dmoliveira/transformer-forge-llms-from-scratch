@@ -35,6 +35,17 @@
         <p>The jay is calm by the first rule. That gives us the missing fact for the second rule.</p>
       </div>
     </header>
+    <!-- BEGIN REVIEWED LESSONS -->
+<div class="report-notes">
+  <div class="notes-nav"><strong>Lessons and failures</strong><a href="lessons.html">Browse the log →</a></div>
+  <details>
+    <summary><span class="finding-kind f-trade">Tradeoff</span> One extra fact broke the clean proof score</summary>
+    <p>Renamed one-step tasks reached 100% on clean cases in both runtimes. With an unrelated fact, the same runs scored 128, 84 and 172 of 256 at the three seeds, averaging 50%.</p>
+    <p>Introducing distractors during training restored 256 of 256 on the tested variants. The grammar contains few templates.</p>
+    <p><strong>Next check</strong> · Hold out new templates with multiple irrelevant facts. Check that the prediction changes when a necessary fact is removed. <a href="lessons.html#note-missing-premise">Evidence ↗</a></p>
+  </details>
+</div>
+<!-- END REVIEWED LESSONS -->
     <section id="try">
       <p class="label">01 / Worked example</p>
       <h2>Change the evidence</h2>

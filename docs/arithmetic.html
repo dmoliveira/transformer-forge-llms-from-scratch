@@ -34,6 +34,23 @@
         <p>Every comparison in this study is one or two units away at test time. Getting the direction right is different from generating the sum yourself.</p>
       </div>
     </header>
+    <!-- BEGIN REVIEWED LESSONS -->
+<div class="report-notes">
+  <div class="notes-nav"><strong>Lessons and failures</strong><a href="lessons.html">Browse the log →</a></div>
+  <details>
+    <summary><span class="finding-kind f-open">Open</span> Larger numbers exposed a shortcut</summary>
+    <p>With explicit number features and wider training thresholds, both runtimes got 768 of 768 comparisons on new in-range pairs across three seeds. With larger addends they got 494 of 768. Some methods infer the reverse answer by symmetry.</p>
+    <p>Publish both ranges and the number of independent queries. The input features already encode magnitude.</p>
+    <p><strong>Next check</strong> · Hold out a new numeric range and vary the operation. Test generated answers without inferring the reversed response. <a href="lessons.html#note-addends">Evidence ↗</a></p>
+  </details>
+  <details>
+    <summary><span class="finding-kind f-fixed">Corrected</span> Tiny optimizer differences grew over 900 steps</summary>
+    <p>The first arithmetic runs produced 622 different decisions across 12 paired settings, counting all 512 outputs per setting. Differences occurred in seven pairs of runs that shared starts and inputs.</p>
+    <p>Align Adam operations, parameter order and gradient clipping. All twelve repeats matched on final parameters and decisions. The accuracy limits on larger values remained.</p>
+    <p><strong>Next check</strong> · Check per-update losses before interpreting backend gaps. Repeat numerical checks on each new device. <a href="lessons.html#note-optimizer-order">Evidence ↗</a></p>
+  </details>
+</div>
+<!-- END REVIEWED LESSONS -->
     <section id="encoding">
       <p class="label">01 / Interactive example</p>
       <h2>Give each number a coordinate</h2>

@@ -1,0 +1,353 @@
+{
+  "version": 1,
+  "reports": {
+    "paired-001": {
+      "report": "experiments/paired-001/report.json",
+      "sha256": "289bb9f5d8d6b559f82cda78a5819b6a7d6d808dc48c44123e31571c66ef9ff1",
+      "page": "benchmarks.html?experiment=paired-001"
+    },
+    "paired-002": {
+      "report": "experiments/paired-002/report.json",
+      "sha256": "55d91d402762d5f36e36fd0dd9f58be174f6f9369ab5a4b708b45782e92f5b01",
+      "page": "benchmarks.html?experiment=paired-002"
+    },
+    "paired-003": {
+      "report": "experiments/paired-003/report.json",
+      "sha256": "338a1dca810d4153805ed6008f32bc6776f39018e3fe63dad3ddd3673bd15baa",
+      "page": "benchmarks.html?experiment=paired-003"
+    },
+    "paired-004": {
+      "report": "experiments/paired-004/report.json",
+      "sha256": "6ec8f1d90104652f8108f550d17f3859f6772a56886f628dea78fd5dc364f072",
+      "page": "benchmarks.html?experiment=paired-004"
+    },
+    "paired-005": {
+      "report": "experiments/paired-005/report.json",
+      "sha256": "275263df4300848628099c6bbc21fba5ee7976951c5990966ca3144968a489d0",
+      "page": "benchmarks.html?experiment=paired-005"
+    },
+    "paired-006": {
+      "report": "experiments/paired-006/report.json",
+      "sha256": "980f9a2ea53a70d9ade5d6cb51f2d5dcd70d2b5bdf30b11cd8242de21f20785e",
+      "page": "benchmarks.html?experiment=paired-006"
+    },
+    "active-001": {
+      "report": "studies/active-001/report.json",
+      "sha256": "8b0345bb88e43fdf595ccd56724e95412aec2d0fd325af48712ac58c30d79c71",
+      "page": "decisions.html#active-cost"
+    },
+    "arithmetic-001": {
+      "report": "studies/arithmetic-001/report.json",
+      "sha256": "ffde823f845aae98100366f2805ebd603dac0126854d2fc51562b3962a1fe12b",
+      "page": "arithmetic.html#precision"
+    },
+    "arithmetic-002": {
+      "report": "studies/arithmetic-002/report.json",
+      "sha256": "84b607565bbb8b40ac2b4a46d4069a9f9dc227a00a06b0f635e595b6c0d0bcd6",
+      "page": "arithmetic.html"
+    },
+    "coverage-001": {
+      "report": "studies/coverage-001/report.json",
+      "sha256": "dc15bd0dd2b615233070729fd683a78b4a377c9c83787c171d303446e86bb27a",
+      "page": "records.html"
+    },
+    "decisions-001": {
+      "report": "studies/decisions-001/report.json",
+      "sha256": "5fffab07ee58c6c2eb0b9e6dcf81b4ed8f93ec81852fecf40f446b55ec188312",
+      "page": "decisions.html"
+    },
+    "decisions-002": {
+      "report": "studies/decisions-002/report.json",
+      "sha256": "f52d2400d38a1c49be768d9fab0ebc8e82595971935ac0c696bfbabae6432173",
+      "page": "decisions.html"
+    },
+    "decoding-001": {
+      "report": "studies/decoding-001/report.json",
+      "sha256": "e593be3380f21adf63359951a533e53a74210eba34c0f3823487ab175a8f76bb",
+      "page": "speed.html?run=001#measured"
+    },
+    "decoding-002": {
+      "report": "studies/decoding-002/report.json",
+      "sha256": "759c0944e3a07d43a0861a72c59f79370f929624b506eb49bf13ce64c986c688",
+      "page": "speed.html?run=002#measured"
+    },
+    "devices-001": {
+      "report": "studies/devices-001/report.json",
+      "sha256": "eac728da99315482c6d77f678c03d6a05cd8d67581a7d739c3ab6f6a1c828c3b",
+      "page": "devices.html"
+    },
+    "packing-001": {
+      "report": "studies/packing-001/report.json",
+      "sha256": "d3a0206c313cec3d42c69a4eaa75376187405e9a438563493db02fa3064d42ca",
+      "page": "sampling.html#efficiency"
+    },
+    "rescore-001": {
+      "report": "studies/rescore-001/report.json",
+      "sha256": "ea1094fd3ccee76f67d005229435ac000a18329e135a625e6adfd86fa1a448b9",
+      "page": "holdouts.html#sensitivity"
+    },
+    "rules-001": {
+      "report": "studies/rules-001/report.json",
+      "sha256": "ab767eb804c276a6fd00b00fd243b4c4c4dab7a1ea201d6c235dc1493313c1f2",
+      "page": "rules.html"
+    },
+    "sampling-001": {
+      "report": "studies/sampling-001/report.json",
+      "sha256": "2d9c4c902cf82dcbf3b0e19704ebf3c38ea0a1dbc2c4032bd624b11e7a816d89",
+      "page": "sampling.html#quality"
+    },
+    "steps-001": {
+      "report": "studies/steps-001/report.json",
+      "sha256": "178ef863f2edfbd50d846d843f3a096f4135d6332092eb247f49e01a8148af8f",
+      "page": "proofs.html"
+    },
+    "window-audit-001": {
+      "report": "studies/window-audit-001/report.json",
+      "sha256": "8394c71591bdaafb74d2ca8ff0a8899db379cc3733b04ea01dc06a110cf9a7a6",
+      "page": "holdouts.html#inspect"
+    }
+  },
+  "entries": [
+    {
+      "id": "answer-switch",
+      "topic": "Reasoning",
+      "status": "Open",
+      "title": "The same 50% score hid 256 changed decisions",
+      "observed": "With GPT-2 at seed 137, balancing the sources flipped every ordering decision. Both runtimes lost 128 previously correct answers and gained 128 others. Each policy still scored 128 of 256 and solved zero pairs in both directions.",
+      "response": "Keep a one-call record for every question and compare both directions. A constant answer passes half the questions by construction.",
+      "next": "Test new relation words and longer chains. Count previously correct items lost as well as gains.",
+      "studies": [
+        "sampling-001"
+      ]
+    },
+    {
+      "id": "overlap",
+      "topic": "Evaluation",
+      "status": "Corrected",
+      "title": "One validation window matched 28 test rows",
+      "observed": "The original test had 1,536 rows. A scan found 114 full matches in training material, 48 in validation and 38 later repetitions. The groups overlapped. None of the 25,600 sampled continuation windows matched an entire test row.",
+      "response": "Exclude the union of 115 rows for every model. Re-evaluate the same weights on 45,472 targets. Keep the original 49,152-target results for comparison.",
+      "next": "Inspect shorter duplicates and excerpts from the same book. The exact 33-ID screen cannot detect paraphrases or guarantee that earlier pretraining was disjoint.",
+      "studies": [
+        "window-audit-001",
+        "rescore-001",
+        "paired-005",
+        "paired-006"
+      ]
+    },
+    {
+      "id": "source-balance",
+      "topic": "Data",
+      "status": "Tradeoff",
+      "title": "Short runs skipped entire subjects",
+      "observed": "All three size-proportional plans skipped GSM8K, ARC Easy and SynLogic. Four windows per stream reached all 14. Over three seeds, mean screened loss fell by 0.0633 for GPT-1 and 0.0580 for GPT-2 in both runtimes. Top-1 accuracy fell by 0.122 and 0.033 percentage points.",
+      "response": "Track actual draws and both quality metrics. This 56-update exercise measures early learning at 14,336 targets per run.",
+      "next": "Compare intermediate weights for the streams at a longer, fixed budget. Use validation to choose a policy.",
+      "studies": [
+        "sampling-001"
+      ]
+    },
+    {
+      "id": "record-coverage",
+      "topic": "Data",
+      "status": "Tradeoff",
+      "title": "A sampled window can miss the entire question",
+      "observed": "Only 45 of 84 balanced task windows contained a complete record. Shifting the 39 clipped windows to the nearest valid starts raised coverage to 84 of 84. Those windows held 130 complete records, up from 91.",
+      "response": "Preserve the four draws per stream, all 14 validation windows and the starting weights. Measure coverage by problem length as well as source.",
+      "next": "Report accuracy by length. Aligning to a complete record can favor short tasks and still leave fragments at either end.",
+      "studies": [
+        "coverage-001"
+      ]
+    },
+    {
+      "id": "short-tests",
+      "topic": "Engineering",
+      "status": "Corrected",
+      "title": "Rust stopped on a valid short test",
+      "observed": "The first 256-context pilot stopped in Rust with “Expected one extra target” when given 33 IDs for 32 predictions. An incomplete pair could not support a runtime comparison.",
+      "response": "Commit a8438ff made both scorers accept shorter rows within the configured context and reject oversized ones. The study restarted from the beginning. Both backends matched on all 1,200 sampled continuations and 3,072 ordering decisions in the first 24 runs.",
+      "next": "Run the short-row integration test whenever a new evaluation context is added. Exclude the interrupted pilot from training totals.",
+      "studies": [
+        "sampling-001"
+      ]
+    },
+    {
+      "id": "math-transfer",
+      "topic": "Data",
+      "status": "Tradeoff",
+      "title": "Math text improved while familiar sources regressed",
+      "observed": "Going from four to twelve sources lowered screened math loss by 1.846 nats for GPT-1 and 1.914 for GPT-2. The original four streams got worse by 0.102 and 0.155. Extra books alone barely changed the average. Python and Rust agreed at this precision.",
+      "response": "Keep equal-source and pooled results alongside the original control. Both twelve-source mixtures won on validation within their families.",
+      "next": "Repeat across seeds at the same initial training budget before drawing a conclusion about the architecture.",
+      "studies": [
+        "rescore-001",
+        "paired-005",
+        "paired-006"
+      ]
+    },
+    {
+      "id": "frozen-decisions",
+      "topic": "Reasoning",
+      "status": "Open",
+      "title": "Better next-token scores left decisions near chance",
+      "observed": "The twelve-source GPT-1 and GPT-2 checkpoints scored 512 and 508 of 1,024 frozen two-choice questions. Only 0 and 15 of 512 pairs were entirely correct, respectively. Both implementations agreed.",
+      "response": "Keep frozen decisions separate from language loss and supervised classifiers. The public checkpoints produce text completions.",
+      "next": "Test free-form answers on held-out problems and report exact answers separately from choices between two logits.",
+      "studies": [
+        "paired-005",
+        "paired-006"
+      ]
+    },
+    {
+      "id": "reversal",
+      "topic": "Reasoning",
+      "status": "Tradeoff",
+      "title": "Reversing the facts turned 100% into 0%",
+      "observed": "Renaming entities collapsed ordinary ordering items to four patterns. In the regularized run, both implementations got every ordinary example right and every reversed example wrong at all three seeds.",
+      "response": "Varying premise order during training restored 256 of 256 on each tested format. The training set now includes both formats.",
+      "next": "Reserve an unseen relation and a new chain length. Measure the generalization gap before calling the pattern robust.",
+      "studies": [
+        "decisions-001",
+        "decisions-002"
+      ]
+    },
+    {
+      "id": "rule-context",
+      "topic": "Reasoning",
+      "status": "Open",
+      "title": "Visible facts did not lead to deductions",
+      "observed": "With 32 tokens, only 13 of 512 RuleTaker questions fit. At 256 tokens all 512 fit. Both trained models still got 256 correct and solved zero complete pairs. At 256 tokens they rejected every claim.",
+      "response": "Record visible evidence and class-specific accuracy. The separate grammar-based reference solved the fixed-format questions using explicit rules.",
+      "next": "Train on balanced intermediate deductions and test unseen theory structures. Continue to report the rule engine separately.",
+      "studies": [
+        "rules-001"
+      ]
+    },
+    {
+      "id": "missing-premise",
+      "topic": "Reasoning",
+      "status": "Tradeoff",
+      "title": "One extra fact broke the clean proof score",
+      "observed": "Renamed one-step tasks reached 100% on clean cases in both runtimes. With an unrelated fact, the same runs scored 128, 84 and 172 of 256 at the three seeds, averaging 50%.",
+      "response": "Introducing distractors during training restored 256 of 256 on the tested variants. The grammar contains few templates.",
+      "next": "Hold out new templates with multiple irrelevant facts. Check that the prediction changes when a necessary fact is removed.",
+      "studies": [
+        "steps-001"
+      ]
+    },
+    {
+      "id": "addends",
+      "topic": "Reasoning",
+      "status": "Open",
+      "title": "Larger numbers exposed a shortcut",
+      "observed": "With explicit number features and wider training thresholds, both runtimes got 768 of 768 comparisons on new in-range pairs across three seeds. With larger addends they got 494 of 768. Some methods infer the reverse answer by symmetry.",
+      "response": "Publish both ranges and the number of independent queries. The input features already encode magnitude.",
+      "next": "Hold out a new numeric range and vary the operation. Test generated answers without inferring the reversed response.",
+      "studies": [
+        "arithmetic-002"
+      ]
+    },
+    {
+      "id": "optimizer-order",
+      "topic": "Engineering",
+      "status": "Corrected",
+      "title": "Tiny optimizer differences grew over 900 steps",
+      "observed": "The first arithmetic runs produced 622 different decisions across 12 paired settings, counting all 512 outputs per setting. Differences occurred in seven pairs of runs that shared starts and inputs.",
+      "response": "Align Adam operations, parameter order and gradient clipping. All twelve repeats matched on final parameters and decisions. The accuracy limits on larger values remained.",
+      "next": "Check per-update losses before interpreting backend gaps. Repeat numerical checks on each new device.",
+      "studies": [
+        "arithmetic-001",
+        "arithmetic-002"
+      ]
+    },
+    {
+      "id": "batch-shape",
+      "topic": "Compute",
+      "status": "Tradeoff",
+      "title": "A small microbatch lost the GPU advantage",
+      "observed": "In GPT-2 Python, four windows per pass reached 811 targets per second on the Apple GPU versus 939 on one CPU thread. With 16 windows per pass, the rates were 6,944 versus 494. Both cases used 512 targets per update.",
+      "response": "Compare devices at the same microbatch. Across the two model families and runtimes, the 16-window medians gave 10.61× to 15.70× the one-thread CPU throughput.",
+      "next": "Repeat on an idle host. Keep warmup, sustained throughput, validation and memory separate. GPU allocations may exceed sampled process RSS.",
+      "studies": [
+        "devices-001"
+      ]
+    },
+    {
+      "id": "cache-batch",
+      "topic": "Compute",
+      "status": "Measured gain",
+      "title": "Batching accounted for most of the decoding savings",
+      "observed": "Caching alone reduced CPU time per output token by a factor of 1.05–1.20. With 16 prompts together and caching, GPT-1 reached 5.99× in Python and 5.07× in Rust. GPT-2 reached 6.66× and 5.87×. Every greedy token matched.",
+      "response": "The follow-up added a process CPU timer to the original wall clock. Compare identical work and report first-token latency separately.",
+      "next": "Measure queueing with real arrivals. A batch throughput ratio cannot predict the latency of one browser request.",
+      "studies": [
+        "decoding-001",
+        "decoding-002"
+      ]
+    },
+    {
+      "id": "prepare-once",
+      "topic": "Compute",
+      "status": "Measured gain",
+      "title": "Six plans shared the same input files",
+      "observed": "Separate extraction performed 68 training-file reads. A combined sweep needed 14. Median process CPU time fell from 2.046 to 0.353 seconds and median elapsed time from 9.996 to 1.584 seconds on a local copy.",
+      "response": "Verify all 48 plan hashes across eight timed trials. Reuse each prepared plan in Python and Rust. The shared preparation step has one implementation.",
+      "next": "Time the mounted volume separately. File bytes handled by the reader may already be in the filesystem cache.",
+      "studies": [
+        "packing-001"
+      ]
+    },
+    {
+      "id": "active-rows",
+      "topic": "Compute",
+      "status": "Measured gain",
+      "title": "A closed vocabulary made the optimizer cheaper",
+      "observed": "For the constrained two-answer exercise, training 68 active rows gave 1.34× the CPU efficiency in Python and 1.56× in Rust. Restoring the full table reproduced the full-table weights in all six comparisons.",
+      "response": "Derive the active set only from training and validation. Keep the full output vocabulary for free-text generation.",
+      "next": "Include preparation and restoration costs when sizing a short job. This saving applies only to a known vocabulary.",
+      "studies": [
+        "active-001",
+        "decisions-002"
+      ]
+    },
+    {
+      "id": "rotary-context",
+      "topic": "Architecture",
+      "status": "Tradeoff",
+      "title": "Rotary positions behaved differently across starting points",
+      "observed": "In the 400-step GPT-1 continuation, control to rotary test loss rose from 5.8474 to 5.8628. In the fresh GPT-2 suite it fell from 7.2262 to 7.1855. Python and Rust gave the same rounded results.",
+      "response": "Compare within each family. The earlier training histories and normalization choices differ between suites.",
+      "next": "Use matched fresh starts and several context lengths before attributing the difference to rotary positions.",
+      "studies": [
+        "paired-003",
+        "paired-004"
+      ]
+    },
+    {
+      "id": "shared-depth",
+      "topic": "Architecture",
+      "status": "Open",
+      "title": "A second pass spent more work and raised loss",
+      "observed": "Reusing the same blocks twice raised GPT-1 test loss from 5.8628 to 5.9538 and GPT-2 from 7.1855 to 7.1999. Neither looped model solved a complete ordering pair in either runtime.",
+      "response": "Report passes alongside parameter counts. Four hundred optimizer steps with two passes cost more than 400 single-pass steps.",
+      "next": "Compare at equal elapsed time and training compute, then test whether recurrent depth helps longer reasoning chains.",
+      "studies": [
+        "paired-003",
+        "paired-004"
+      ]
+    },
+    {
+      "id": "learning-rate",
+      "topic": "Training",
+      "status": "Tradeoff",
+      "title": "A lower learning rate left both short runs behind",
+      "observed": "After 300 two-source steps, reducing the peak rate from 0.002 to 0.001 raised test loss from 6.9427 to 7.0873. In the separate four-source continuation, increasing the peak from 0.0005 to 0.0015 lowered it from 5.9190 to 5.8414.",
+      "response": "Select within a suite by validation. Both implementations agreed on the direction, but the two suites use different documents and starting points.",
+      "next": "Repeat several seeds and compare equal-budget schedules. These runs do not establish a universal learning rate.",
+      "studies": [
+        "paired-001",
+        "paired-002"
+      ]
+    }
+  ]
+}

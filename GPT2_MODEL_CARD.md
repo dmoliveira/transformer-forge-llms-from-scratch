@@ -31,18 +31,45 @@ tags:
 
 Compare the first 400 steps with a 1,600-step continuation on books, mathematics, science and logic. The newer models use rotary positions. All checkpoints use a small custom decoder and a 32-token context. Expect repetition and unreliable answers.
 
+## 🔎 Screened results for the downloadable weights
+
+[Inspect the exclusions](https://dmoliveira.github.io/transformer-forge-llms-from-scratch/holdouts.html#inspect) · [Recomputed scores](https://huggingface.co/dmztheone/transformer-forge-gpt2-mini/resolve/main/rescore-001.json?download=true) · [Row selection](https://huggingface.co/dmztheone/transformer-forge-gpt2-mini/resolve/main/window-audit-001.json?download=true)
+
+We kept the weights chosen by validation loss and evaluated them again. The original test contained 115 repeated windows or exact matches in training or validation material. The table below uses the remaining **1,421 windows and 45,472 next-token predictions**. Each of the twelve sources has equal weight. Lower loss in nats per token is better.
+
+| Training recipe | Python loss | Rust loss | Python top 1 | Rust top 1 |
+|---|---:|---:|---:|---:|
+| Original four | 6.8521 | 6.8521 | 8.59% | 8.59% |
+| Add books | 6.8519 | 6.8519 | 8.37% | 8.37% |
+| Add math | 6.3339 | 6.3339 | 10.51% | 10.51% |
+| Add logic and science | 6.2097 | 6.2097 | 12.20% | 12.20% |
+
+- **Twelve versus four sources.** Loss fell by 0.642 nats. The paired 95% interval for the change was −0.664 to −0.620, resampling test rows within each source at fixed weights.
+- **Tradeoff.** Loss fell by 1.914 on math and 0.884 on logic and science. It rose by 0.155 on the original four streams and 0.033 on the extra books.
+- **Reasoning.** Each runtime got 508 of 1,024 decisions and 15 of 512 complete pairs right on a separate two-choice test. Next-token prediction alone does not show that the model can solve math problems.
+
+The earlier validation set included one window that matched 28 original test rows. None of the four continuation schedules drew a complete matching test sequence during training. This exact-match check cannot rule out shared fragments, paraphrases or earlier exposure. We preserved the original tables below so readers can follow the selection.
+
+**[Lessons and failures](https://dmoliveira.github.io/transformer-forge-llms-from-scratch/lessons.html)** · Follow the corrected evaluation, cases where model accuracy collapsed and the next tests. [Download the log](https://huggingface.co/dmztheone/transformer-forge-gpt2-mini/resolve/main/lessons.csv?download=true) or [inspect the evidence hashes](https://huggingface.co/dmztheone/transformer-forge-gpt2-mini/resolve/main/lessons.json?download=true).
+
+### 🧪 Separate lesson on sampling
+
+How much training material fits in a 256-token context? [Move a window](https://dmoliveira.github.io/transformer-forge-llms-from-scratch/records.html) and [compare three sampling policies](https://dmoliveira.github.io/transformer-forge-llms-from-scratch/sampling.html) across 36 short runs. These models start from scratch with 56 updates each. The weights available here come from the longer 32-token runs.
+
+[Download the 36-row CSV](https://huggingface.co/dmztheone/transformer-forge-gpt2-mini/resolve/main/sampling.csv?download=true) · [Source counts](https://huggingface.co/dmztheone/transformer-forge-gpt2-mini/resolve/main/coverage-001.json?download=true) · [Proportional and balanced](https://huggingface.co/dmztheone/transformer-forge-gpt2-mini/resolve/main/sampling-001.json?download=true) · [Whole records](https://huggingface.co/dmztheone/transformer-forge-gpt2-mini/resolve/main/whole-001.json?download=true) · [Preparation timings](https://huggingface.co/dmztheone/transformer-forge-gpt2-mini/resolve/main/packing-001.json?download=true)
+
 ## 📚 Twelve sources · paired-006
 
 [Compare the recipes](https://dmoliveira.github.io/transformer-forge-llms-from-scratch/mixtures.html) · [Every run and log](https://dmoliveira.github.io/transformer-forge-llms-from-scratch/benchmarks.html?experiment=paired-006#transfer) · [Results JSON](https://huggingface.co/dmztheone/transformer-forge-gpt2-mini/blob/main/paired-006.json) · [Source revisions and terms](https://github.com/dmoliveira/transformer-forge-llms-from-scratch/blob/main/datasets/extension.json)
 
-| Download weights | Stream | Config | Validation | Test | Top 1 |
+| Download weights | Stream | Config | Validation | Original test | Original top 1 |
 |---|---:|---:|---:|---:|---:|
 | [gpt2-rotary-blend12-python](https://huggingface.co/dmztheone/transformer-forge-gpt2-mini/resolve/main/gpt2-rotary-blend12-python.safetensors?download=true) | [Run](https://dmoliveira.github.io/transformer-forge-llms-from-scratch/playground.html?model=gpt2-rotary-blend12-python) | [JSON](https://huggingface.co/dmztheone/transformer-forge-gpt2-mini/resolve/main/gpt2-rotary-blend12-python.json) | 6.0525 | 6.1769 | 12.43% |
 | [gpt2-rotary-blend12-rust](https://huggingface.co/dmztheone/transformer-forge-gpt2-mini/resolve/main/gpt2-rotary-blend12-rust.safetensors?download=true) | [Run](https://dmoliveira.github.io/transformer-forge-llms-from-scratch/playground.html?model=gpt2-rotary-blend12-rust) | [JSON](https://huggingface.co/dmztheone/transformer-forge-gpt2-mini/resolve/main/gpt2-rotary-blend12-rust.json) | 6.0525 | 6.1769 | 12.43% |
 
 **What changed?** Both implementations continued from the same `gpt2-rotary-python` checkpoint after 400 earlier updates. We chose the twelve-source recipe by final validation loss. Each row below starts from that same parent with a fresh optimizer. The full eight-run comparison recorded 85.7 minutes of worker time across training, test and generation. Test loss is in nats per token, lower is better.
 
-| Fixed-budget recipe | Python validation | Python test | Rust validation | Rust test |
+| Original evaluation | Python validation | Python test | Rust validation | Rust test |
 |---|---:|---:|---:|---:|
 | Original four | 6.690 | 6.824 | 6.690 | 6.824 |
 | Add literature | 6.687 | 6.824 | 6.687 | 6.824 |
@@ -51,9 +78,9 @@ Compare the first 400 steps with a 1,600-step continuation on books, mathematics
 
 - Each run used a pool of 4 million token IDs, with 1,600 Adam updates of 128 targets each. That is 204,800 sampled training targets. Seed 73, peak learning rate 0.001, five warmup steps, cosine decay and dropout 0.1.
 - The final pool is 55% original data, 10% additional English-PD and PG-19 books, 25% FineMath, OpenMathInstruct-2 and GSM8K, and 10% SynLogic and ARC. Both ARC subsets count separately.
-- The 12 streams each provide 128 separate test windows, for 49,152 targets. The table compares the twelve-source recipe with the four-source control on the same inputs. Negative values mean the model predicted the text better.
+- The original test used 128 windows per stream for 49,152 targets, including the repeated windows. The table compares the twelve-source recipe with the four-source control on the same inputs. Negative values mean the model predicted the text better.
 
-| Test loss change | Python | Rust |
+| Original test loss change | Python | Rust |
 |---|---:|---:|
 | Original four | +0.166 | +0.166 |
 | Additional literature | +0.032 | +0.032 |

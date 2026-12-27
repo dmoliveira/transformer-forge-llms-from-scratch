@@ -162,8 +162,10 @@ Promise.all(["001","002"].map(t=>d3.json("studies/decoding-"+t+"/report.json")))
   el("status").hidden=true;
   el("ready").hidden=false;
   render();
+  setupBudget(b);
 }).catch(e=>{
   console.error(e);
+  el("budget-status").textContent="The estimate needs the generation study. Please check the data files.";
   el("status").hidden=false;
   el("status").textContent="The timing data is unavailable. The calculator above works without the measured runs.";
 });
