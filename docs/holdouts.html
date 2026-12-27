@@ -1,0 +1,118 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Do the gains survive an overlap check? · Transformer Forge</title>
+  <meta name="description" content="Inspect exact training and test overlap across 12 text sources, then compare GPT-1 and GPT-2 Mini on 1,421 distinct held-out examples in Python and Rust.">
+  <link rel="icon" href="assets/mini.png">
+  <link rel="stylesheet" href="style.css">
+  <link rel="stylesheet" href="studies.css">
+  <link rel="stylesheet" href="evidence.css">
+  <script defer src="assets/d3.v7.min.js"></script>
+  <script defer src="study-tools.js"></script>
+  <script defer src="evidence.js"></script>
+  <script defer src="holdouts.js"></script>
+</head>
+<body>
+  <nav aria-label="Main">
+    <a href="index.html">Transformer Forge</a><a href="mixtures.html">Data mixtures</a>
+    <a href="holdouts.html" aria-current="page">Test audit</a>
+    <a href="benchmarks.html">Benchmarks</a>
+  </nav>
+  <main>
+    <header class="lab-hero">
+      <div>
+        <p class="label">Evaluation / Exact matches</p>
+        <h1>Did the gains survive?</h1>
+        <p>Different documents can contain the same text. We checked all 1,536 test windows against the training and validation material, then scored the same models again on the 1,421 that passed.</p>
+        <div class="jump-links"><a href="#sensitivity">See the results ↓</a><a href="#inspect">Inspect a test row</a><a href="#method">How we checked</a></div>
+      </div>
+      <div class="exhibit">
+        <div class="plot" id="ring"></div>
+        <small>Each arc represents one of 12 sources</small>
+      </div>
+    </header>
+    <p role="status" id="progress">Checking the two study records…</p>
+    <div id="ready" hidden>
+      <div class="figures" id="totals"></div>
+      <section id="sensitivity">
+        <p class="label">01 / Same weights, revised test</p>
+        <h2>From four sources to twelve</h2>
+        <p>The markers show average next-token loss in nats. Lower is better. Each source contributes one twelfth of the overall loss even when fewer windows survived. The two models began with different amounts of training, so compare recipes within one model.</p>
+        <div class="filters">
+          <label>Model<select id="family"><option value="gpt1">GPT-1 Mini</option><option value="gpt2">GPT-2 Mini · RoPE</option></select></label>
+          <label>Runtime<select id="backend"><option value="python">Python</option><option value="rust">Rust</option></select></label>
+          <label>Test data<select id="source"><option value="all">All 12 · equal weight</option></select></label>
+        </div>
+        <div class="panel">
+          <h3 id="comparison"></h3>
+          <div id="compare-key" class="topic-legend"></div>
+          <div class="plot" id="scores-plot"></div>
+          <p id="takeaway" class="fine" aria-live="polite"></p>
+        </div>
+        <p class="signal" id="conclusion"></p>
+        <div id="recipe-table" class="scroll" tabindex="0" role="region" aria-label="Loss and next-token accuracy by recipe and backend"></div>
+        <p class="fine">The first row for each runtime is the starting checkpoint. Each recipe independently trained for 1,600 updates from that start. The last column compares consecutive recipes on the screened rows. Top-1 and top-5 count correct next-token predictions.</p>
+        <h3>Where did the extra data help?</h3>
+        <div id="source-table" class="scroll" tabindex="0" role="region" aria-label="Change from four to twelve sources"></div>
+        <p class="fine">Both columns of changes use the screened windows. A positive change means predictions got worse. The <a href="mixtures.html">original study</a> also tests paired decisions about order.</p>
+      </section>
+      <section id="inspect">
+        <p class="label">02 / Find the repeated rows</p>
+        <h2>What did we leave out?</h2>
+        <p>Each cell is one sequence of 33 token IDs. The first token starts the prompt and the next 32 are prediction targets. Select a reason to highlight matching rows. A row can match several reasons at once.</p>
+        <div class="panel">
+          <div class="filters">
+            <label>Highlight<select id="reason">
+              <option value="removed">All excluded rows</option><option value="training">Available training data</option>
+              <option value="validation">Validation material</option><option value="repeated">Repeat inside test set</option>
+              <option value="fixed">Used during validation</option>
+            </select></label>
+            <label>Inspect source<select id="inspect-source"></select></label>
+          </div>
+          <div id="row-map" class="plot"></div>
+          <div class="topic-legend"><span style="color:#ffb377">■ Selected reason</span><span style="color:#acb7c7">■ Other exclusion</span><span style="color:#63dcc9">■ Retained</span></div>
+          <p class="fine" id="reason-note"></p>
+          <p><label for="row-number">Inspect a row in the selected source</label></p>
+          <input type="range" id="row-number" min="0" max="127" value="9">
+          <div id="row-readout" aria-live="polite"></div>
+        </div>
+        <div id="screen-table" class="scroll" tabindex="0" role="region" aria-label="Counts and exclusions per dataset"></div>
+        <div class="split-plots">
+          <div class="panel">
+            <p class="label">Training</p><h3>0 matches in 25,600 draws</h3>
+            <p class="fine">114 original rows appear somewhere in the available training material. We replayed the exact 6,400 draws in each of the four recipes. No drawn window matched a complete test row. Both models and runtimes shared these draws.</p>
+          </div>
+          <div class="panel">
+            <p class="label">Validation</p><h3>1 window matched 28 rows</h3>
+            <p class="fine">48 rows appear in the broader validation material. One of the 96 fixed validation windows actually used for these recipes matched 28 English-PD test rows. The revised test excludes them. The original validation choice and the weights remain unchanged.</p>
+          </div>
+        </div>
+      </section>
+      <section id="method">
+        <p class="label">03 / Reproduce the result</p>
+        <h2>What the screen can tell us</h2>
+        <ul>
+          <li>We scanned every 33-token sequence in the listed files, including sequences that straddle read buffers. A match requires all 33 token IDs to be identical. The scan also drops copies after the first occurrence within the test set.</li>
+          <li>The rule uses only data and row numbers. We froze the list before rescoring. Shorter shared phrases, related documents, paraphrases and untracked prior exposure may remain.</li>
+          <li>The 95% interval resamples matched rows within each source 4,000 times with seed 73. It describes sensitivity to the chosen test windows. Rows from the same book can be correlated. The interval leaves training seeds and checkpoints fixed.</li>
+        </ul>
+        <p id="replay"></p>
+        <details>
+          <summary>CPU evaluation, memory and raw loss records for the selected model</summary>
+          <p class="fine">The worker wall clock includes startup and all 1,536 rows. Percentiles time forward evaluation and cross-entropy for a single row. Peak resident memory is sampled every 10 ms. The machine was shared.</p>
+          <div id="cost" class="scroll" role="region" aria-label="CPU evaluation cost by recipe and backend" tabindex="0"></div>
+        </details>
+        <p>Read about overlap in <a href="https://aclanthology.org/2022.acl-long.577/">Lee et al. (2022)</a>.</p>
+      </section>
+    </div>
+    <div class="report-links">
+      <a href="studies/window-audit-001/report.json" download>Row numbers and hashes</a>
+      <a href="studies/rescore-001/report.json" download>Per-source scores and settings</a>
+      <a href="https://github.com/dmoliveira/transformer-forge-llms-from-scratch/blob/main/BENCHMARKS.md">Reproduce on GitHub</a>
+    </div>
+  </main>
+  <footer><a href="data.html">Training library</a><a href="playground.html">Try a model</a><a href="references.html">Reading guide</a></footer>
+</body>
+</html>

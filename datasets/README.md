@@ -77,6 +77,8 @@ Open `datasets/extended/index.html` offline. The raw Parquet files, packed data,
 
 The ordinary trainer reads a source’s entire validation file. The extension stores test records in the second half of those files. Use [the combined directory](#train-on-all-13-sources) for ordinary training or use the paired protocol in [BENCHMARKS.md](../BENCHMARKS.md) to split them before evaluating.
 
+The [held-out audit](https://dmoliveira.github.io/transformer-forge-llms-from-scratch/holdouts.html) found that separate documents sometimes shared an exact 33-token sequence. Use the [frozen row list](../docs/studies/window-audit-001/report.json) for the screened 12-source evaluation. It excludes matches anywhere in the checked training and validation material and retains a single occurrence within the test set. Keep validation and test records separate when repacking new material.
+
 ### How the extension is packed
 
 1. Verify all files against the pinned hashes. Read batches in round-robin order across shards. Collapse whitespace, group exact duplicates by case-folded text or question, and exclude normalized GSM8K training questions from OpenMath. Counts in the inventory combine repeat and exclusion matches.

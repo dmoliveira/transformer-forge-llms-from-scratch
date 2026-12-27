@@ -21,6 +21,8 @@ STUDIES = {
     "decoding-001": "bcb04cf",
     "decoding-002": "53f3e53",
     "devices-001": "9bb5592",
+    "rescore-001": "7fae1cd",
+    "packing-001": "a31a511",
 }
 # paired-006 recorded the entire source tree. These edits were present during
 # collection, outside the model/training/runtime modules.
@@ -71,6 +73,11 @@ def audit():
 
     if not (ROOT / ".git").exists():
         raise SystemExit("Run in a Git checkout with the full history.")
+    screen = ROOT / "docs/studies/window-audit-001/report.json"
+    script = json.loads(screen.read_text())["script_sha256"]
+    if check("7fae1cd", {"gpt/window_audit.py": script}):
+        raise ValueError("Window screen differs from the recorded revision")
+    print("window-audit-001 · 7fae1cd · screen matches")
     for study, rev in STUDIES.items():
         hashes = read("studies", study)["sources"]
         mismatch = check(rev, hashes)

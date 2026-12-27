@@ -1,0 +1,39 @@
+.plot svg { display:block; width:100%; font:12px/1.4 system-ui,sans-serif; color:var(--muted); font-variant-numeric:tabular-nums }
+.plot .tick line,.plot .domain { stroke:#31455a }
+.plot .strong { font-size:13px; font-weight:670 }
+.plot .halo { paint-order:stroke; stroke:#0f1a26; stroke-width:4px }
+.plot { min-width:0 }
+.panel .fine { margin:.8rem 0 0; max-width:none }
+.panel>h3 + .topic-legend { justify-content:flex-start; margin-bottom:.8rem }
+.panel>p.label { margin-top:0 }
+.exhibit { min-width:0; display:flex; flex-direction:column; align-items:stretch; gap:.6rem }
+.exhibit small { text-align:center; color:#cadeed }
+.signal { background:linear-gradient(115deg,#152b36,#142336); border:1px solid #325363; border-left:4px solid #61dfc4; border-radius:12px; padding:1rem 1.25rem; margin:1.4rem 0; max-width:none }
+.signal a { font-weight:620 }
+.split-plots { display:grid; grid-template-columns:repeat(2,minmax(0,1fr)); gap:1rem; margin:1.25rem 0 }
+.explain { color:#cbe3ec; margin:.65rem 0; font-size:.94rem }
+#ready table a { text-decoration:none }
+#ready table a:hover { text-decoration:underline }
+.report-links { display:flex; gap:.5rem 1rem; flex-wrap:wrap; font-size:.9rem }
+.report-links a { min-width:0; overflow-wrap:anywhere }
+.notes { font-size:.89rem }
+.bar-grid { display:grid; gap:.95rem }
+.bar-grid>div { display:grid; grid-template-columns:minmax(125px,1fr) 2.1fr; align-items:center; gap:.75rem }
+.bar-grid>div>div { display:grid; gap:.4rem }
+.bar-grid b { font-size:.87rem; line-height:1.2; word-break:normal; overflow-wrap:anywhere }
+.bar-grid span { display:flex; align-items:center; gap:.7rem; font:600 .86rem/1.2 ui-monospace,monospace }
+.bar-grid i { height:.7rem; background:var(--tone); width:var(--width); border-radius:3px; flex:none }
+#row-map { cursor:crosshair; touch-action:pan-y }
+#row-readout { display:block; color:var(--ink); font-size:.89rem; font-variant-numeric:tabular-nums; min-height:2.6em }
+#row-readout + input { width:100%; accent-color:#5bdbc2 }
+#row-number { width:100%; accent-color:#66e7c8 }
+@media (max-width:800px) {
+  .split-plots { grid-template-columns:1fr }
+  .lab-hero { grid-template-columns:1fr }
+  .bar-grid>div { grid-template-columns:minmax(104px,1fr) 1.4fr }
+}
+@media (prefers-reduced-motion:no-preference) {
+  .bar-grid i { transform-origin:left; animation:fill-in .36s ease-out }
+  .plot .pulse { animation:show-point .42s ease-out both }
+  @keyframes show-point { from { opacity:.1 } }
+}

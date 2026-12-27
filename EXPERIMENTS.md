@@ -61,7 +61,11 @@ Python constructs one initial state per normalization and scaling choice and sha
 
 ## 4 · Books, math and logic
 
-[Compare the mixtures](https://dmoliveira.github.io/transformer-forge-llms-from-scratch/mixtures.html) · [GPT-1 results](docs/experiments/paired-005/report.json) · [GPT-2 results](docs/experiments/paired-006/report.json) · [Commands](BENCHMARKS.md#twelve-source-mixtures)
+[Review the screened results](https://dmoliveira.github.io/transformer-forge-llms-from-scratch/holdouts.html) · [Recompute from the public logs](BENCHMARKS.md#held-out-window-review)
+
+We found 115 repeated or overlapping test rows. The original figures below document the selection. With the same weights and 1,421 screened windows, GPT-1 top-1 accuracy rose from 13.16% on four sources to 18.70% on twelve. GPT-2 rose from 8.59% to 12.20%. The 95% paired intervals for the loss changes span −0.699 to −0.653 and −0.664 to −0.620 nats respectively. They describe resampling of test rows within sources at fixed weights.
+
+[Compare the original mixtures](https://dmoliveira.github.io/transformer-forge-llms-from-scratch/mixtures.html) · [GPT-1 results](docs/experiments/paired-005/report.json) · [GPT-2 results](docs/experiments/paired-006/report.json) · [Commands](BENCHMARKS.md#twelve-source-mixtures)
 
 **Question.** Under a fixed training budget, does replacing some of four familiar sources help on new ones? Each family has one parent. GPT-1 starts after 12,000 earlier updates and GPT-2 rotary after 400. Both trainers receive the same starting tensors at every stage, restart Adam, and sample the same 6,400 windows. These stages are separate experiments. Do not continue training from one row into the next.
 

@@ -34,20 +34,21 @@ Build a Transformer language model from scratch in **Python and Rust**. Start wi
 
 ### 📊 What did the extra data change?
 
-[Compare mixtures](https://dmoliveira.github.io/transformer-forge-llms-from-scratch/mixtures.html) · [GPT-1 runs](https://dmoliveira.github.io/transformer-forge-llms-from-scratch/benchmarks.html?experiment=paired-005) · [GPT-2 runs](https://dmoliveira.github.io/transformer-forge-llms-from-scratch/benchmarks.html?experiment=paired-006) · [Python](https://dmoliveira.github.io/transformer-forge-llms-from-scratch/benchmarks-python.html?experiment=paired-006) · [Rust](https://dmoliveira.github.io/transformer-forge-llms-from-scratch/benchmarks-rust.html?experiment=paired-006)
+[🔎 Screened results](https://dmoliveira.github.io/transformer-forge-llms-from-scratch/holdouts.html) · [Original mixtures](https://dmoliveira.github.io/transformer-forge-llms-from-scratch/mixtures.html) · [GPT-1 runs](https://dmoliveira.github.io/transformer-forge-llms-from-scratch/benchmarks.html?experiment=paired-005) · [GPT-2 runs](https://dmoliveira.github.io/transformer-forge-llms-from-scratch/benchmarks.html?experiment=paired-006) · [Python](https://dmoliveira.github.io/transformer-forge-llms-from-scratch/benchmarks-python.html?experiment=paired-006) · [Rust](https://dmoliveira.github.io/transformer-forge-llms-from-scratch/benchmarks-rust.html?experiment=paired-006)
 
 The separate [10B-token plan](https://dmoliveira.github.io/transformer-forge-llms-from-scratch/data.html#next-steps) tracks a larger collection in progress. Its sources overlap with this library. The numbers below use the completed 12-source runs.
 
-We restarted each row from one parent per family. Every run took 1,600 updates and saw 204,800 sampled targets. We selected the final mixture by validation loss. Here is the **test loss** in nats per token over the same 49,152 held-out targets in each run. Lower is better.
+Each recipe starts from the same parent within its family. Every run took 1,600 updates and saw 204,800 targets. We chose the 12-source models by validation loss. The table shows **screened test loss** in nats per token across 45,472 predictions. Each source gets equal weight. Lower is better.
 
 | Training mixture | GPT-1 Python | GPT-1 Rust | GPT-2 Python | GPT-2 Rust |
 |---|---:|---:|---:|---:|
-| Original four | 6.418 | 6.418 | 6.824 | 6.824 |
-| Add books | 6.420 | 6.420 | 6.824 | 6.824 |
-| Add math | 5.920 | 5.920 | 6.298 | 6.298 |
-| Add logic and science | **5.743** | **5.743** | **6.177** | **6.177** |
+| Original four | 6.459 | 6.459 | 6.852 | 6.852 |
+| Add books | 6.460 | 6.460 | 6.852 | 6.852 |
+| Add math | 5.971 | 5.971 | 6.334 | 6.334 |
+| Add logic and science | **5.782** | **5.782** | **6.210** | **6.210** |
 
-- **Biggest gain on math text.** Test loss fell by 1.878 for GPT-1 and 1.946 for GPT-2 on those sources. It rose on the original four by 0.118 and 0.166. Compare within a family because the two parent models had different training budgets.
+- **Why the scores changed.** We excluded 115 rows that repeated or appeared in training or validation material. One validation window matched 28 original test rows. No complete test sequence matched a sampled window in the four continuations. [Inspect every exclusion](https://dmoliveira.github.io/transformer-forge-llms-from-scratch/holdouts.html#inspect) or [download the 20 evaluations](docs/studies/rescore-001/report.json).
+- **Biggest gain on math text.** Four to twelve sources reduced math loss by 1.846 for GPT-1 and 1.914 for GPT-2. Loss rose on the original four by 0.102 and 0.155. Compare within a family because the parent models had different training budgets.
 - **Reasoning remains difficult.** The 12-source models scored 512/1,024 and 508/1,024 on separate yes/no questions. Only 0 and 15 of 512 pairs had both answers right. Examine [ordering shortcuts](https://dmoliveira.github.io/transformer-forge-llms-from-scratch/decisions.html), [arithmetic](https://dmoliveira.github.io/transformer-forge-llms-from-scratch/arithmetic.html), [RuleTaker](https://dmoliveira.github.io/transformer-forge-llms-from-scratch/rules.html) and [missing premises](https://dmoliveira.github.io/transformer-forge-llms-from-scratch/proofs.html).
 - **Python and Rust matched 800/800 sampled continuations** across the two studies. Download the validation-selected weights or [try GPT-1](https://dmoliveira.github.io/transformer-forge-llms-from-scratch/playground.html?model=blend12-python) and [GPT-2](https://dmoliveira.github.io/transformer-forge-llms-from-scratch/playground.html?model=gpt2-rotary-blend12-rust) in the browser.
 

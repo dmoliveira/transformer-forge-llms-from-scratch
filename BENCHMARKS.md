@@ -120,6 +120,30 @@ The 4,000,000-ID pool starts with interleaved blocks of 5,000 IDs. Each interven
 - No ordering examples enter these pools. The ordering probe scores the same 256 decisions as paired-004. A lower loss on the end of worked solutions does not establish arithmetic accuracy.
 - The full planned run order is GPT-1 then GPT-2, alternating backend order on successive stages. One CPU thread, FP32, seed 73, 1,600 steps, four sequences per step. At 200-step intervals the trainers evaluate 96 windows. The parent evaluation has separate wall times. Public charts exclude the parent from training totals.
 
+## Held-out window review
+
+The [interactive audit](https://dmoliveira.github.io/transformer-forge-llms-from-scratch/holdouts.html) compares original and screened next-token scores. The simplest way to verify the numbers requires only the Python standard library, the repository and its public JSON files.
+
+```sh
+python -m gpt.review_holdouts
+```
+
+The check reads the [frozen screen](docs/studies/window-audit-001/report.json), verifies the log hashes, reconstructs all exclusions from their reasons and recomputes per-source loss, top-1 and top-5, pooled scores, equal-source averages and the four-to-twelve change for both implementations. It verifies the arithmetic on the published records. Repeating the data scan or model forward passes also requires local artifacts.
+
+1. **Detect exact matches.** For each original test row, look for all 33 consecutive IDs at any start within every listed token file. Verify all IDs after filtering candidates. The screen removes 114 training matches, 48 validation matches and 38 repetitions after their first occurrence. These groups overlap. Their union is 115 rows. Earlier batches and the full 49,152-target test remain in the original reports.
+2. **Separate exposure from availability.** Replay all 6,400 draws per recipe against the recorded hash of training starts. Zero full-window training matches occurred in those four continuations. One of the 96 fixed validation windows actually used matched 28 English-PD rows. The original choice used validation loss and remains unchanged. This exact-match screen cannot rule out shorter shared phrases, paraphrases or prior exposure.
+3. **Replay fixed weights.** Score the parent and all four recipes per model and runtime on one CPU thread. Reconstruct all original source losses to within 0.0001 nats before applying the same row list to every run. The largest discrepancy was 0.000000194. Each of 1,421 retained windows contributes 32 targets. Report the equal mean of the 12 source losses and the pooled score separately. The interval resamples paired rows within each source 4,000 times at seed 73. It treats rows as independent, which can understate uncertainty for multiple excerpts from a book.
+4. **Keep timing visible.** Each test log keeps one forward pass plus cross-entropy time per row. Worker time includes startup and the top-k calculation. The 20 CPU workers took 1,198.7 seconds in total on a shared host.
+
+For an exact rerun, retain the full local TinyStories snapshot, 14-stream inventory, paired-002 and paired-006 data, and the original paired-005 and paired-006 checkpoints. The Hub provides the selected weights. The intermediate runs and raw corpora stay local. A new training run can change weight hashes, so give it its own report and input references. Preserve the existing study IDs.
+
+```sh
+python -m gpt.window_audit --output runs/check-screen.json
+cmp runs/check-screen.json docs/studies/window-audit-001/report.json
+python -m gpt.rescore --output runs/rescore-001
+python -m gpt.screen_report runs/rescore-001 --site runs/reproduced
+```
+
 ## Closed-choice decisions
 
 The [decision lab](https://dmoliveira.github.io/transformer-forge-llms-from-scratch/decisions.html) uses a separate supervised objective. The binary loss is cross-entropy after selecting the yes and no logits. It is on a different scale from language loss.
@@ -288,7 +312,10 @@ Run `python -m gpt.audit_sources` from a full Git clone. It reads file contents 
 | decoding-001 | `bcb04cf` | Greedy output equality and wall time |
 | decoding-002 | `53f3e53` | Process CPU time per output |
 | devices-001 | `9bb5592` | CPU and Metal, accumulated and full batches |
+| window-audit-001 | `7fae1cd` | Exact row screen and replay of training draws |
+| rescore-001 | `7fae1cd` | Single-window CPU evaluation |
+| packing-001 | `a31a511` | Separate and combined training file reads |
 
-All 98 source entries across the ten studies match the recorded revisions. For paired-005, all 30 files match `831765b`. For paired-006, 31 of 39 match `68b879f`, including the Python and Rust model, trainer, measurement code and benchmark runner. Eight reporting, diagnostic and other experiment modules were in progress outside that base revision. The audit lists each one. The original hashes remain in the report. Reproduce the language model with the recorded settings and use this release for the additional reports. Do not assume that a checkout of the paired-006 base reproduces the entire analysis directory.
+All 112 source entries across twelve studies and the separate screening script match the recorded revisions. For paired-005, all 30 files match `831765b`. For paired-006, 31 of 39 match `68b879f`, including the Python and Rust model, trainer, measurement code and benchmark runner. Eight reporting, diagnostic and other experiment modules were in progress outside that base revision. The audit lists each one. The original hashes remain in the report. Reproduce the language model with the recorded settings and use this release for the additional reports. Do not assume that a checkout of the paired-006 base reproduces the entire analysis directory.
 
 When comparing methods, count each model query, including the second question in joint scoring. The matched efficiency check flagged examples where individual successes regressed despite higher aggregate accuracy in the arithmetic and ordering studies. Optimizer alignment is a numerical reproducibility result. A two-question score can consume two calls for one decision. The active-table change kept the call count and all outputs fixed.

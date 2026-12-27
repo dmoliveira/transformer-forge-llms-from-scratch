@@ -1,5 +1,11 @@
 # Release notes
 
+## Unreleased · Test overlap and reproducible results
+
+- Inspect all 1,536 original rows in the [test audit](https://dmoliveira.github.io/transformer-forge-llms-from-scratch/holdouts.html). The screen retains 1,421 windows. Four to twelve sources lowered loss by 0.677 for GPT-1 and 0.642 for GPT-2, with a regression on the original four sources.
+- Publish 30,720 individual loss records across 20 evaluations, paired intervals, CPU latency and sampled RSS. Anyone can verify these scores with `python -m gpt.review_holdouts` using standard Python.
+- Match initial weights for the 56-step lesson. Allow short test sequences on longer-context models in both Python and Rust. Preserve the existing 15 public weight files.
+
 ## Unreleased · Research atlas
 
 - Link 40 existing techniques to code and evidence. Organize 80 experiments into 26 [prioritized implementation issues](https://dmoliveira.github.io/transformer-forge-llms-from-scratch/techniques.html#queue) with papers and completion tests.

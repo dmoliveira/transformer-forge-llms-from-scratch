@@ -8,6 +8,7 @@
   <link rel="icon" href="assets/mini.png">
   <link rel="stylesheet" href="style.css">
   <link rel="stylesheet" href="studies.css">
+  <link rel="stylesheet" href="evidence.css">
   <script defer src="assets/d3.v7.min.js"></script>
   <script defer src="study-tools.js"></script>
   <script defer src="mixtures.js"></script>
@@ -33,6 +34,7 @@
         <p class="fine">Each bar is a four-million-token pool. Every run starts again from its own family’s parent and samples 204,800 training targets. No stage inherits updates from the preceding row.</p>
       </div>
     </header>
+    <p class="signal"><strong>Original test set.</strong> This page preserves all 1,536 test windows. We found 115 repeated or overlapping rows. <a href="holdouts.html#sensitivity">Compare the screened scores</a> on the remaining 1,421 windows and <a href="holdouts.html#inspect">inspect each exclusion</a>.</p>
     <p id="progress" role="status">Matching both test sets…</p>
     <div id="ready" hidden>
       <section id="effect">
