@@ -1,0 +1,2645 @@
+{
+  "metadata": {
+    "settings": {
+      "initial": "hf:gpt2-rotary-python",
+      "methods": [
+        "words",
+        "rename",
+        "distractors"
+      ],
+      "seeds": [
+        73,
+        137,
+        211
+      ],
+      "data_seed": 1627,
+      "held_out": 16,
+      "steps": 750,
+      "eval_every": 150,
+      "batch": 16,
+      "threads": 1,
+      "warmup": 35,
+      "dropout": 0,
+      "peak_lr": 0.001
+    },
+    "config": {
+      "architecture": "gpt2",
+      "vocab_size": 40478,
+      "context": 32,
+      "layers": 2,
+      "width": 64,
+      "heads": 4,
+      "dropout": 0,
+      "peak_lr": 0.001,
+      "warmup": 35,
+      "batch_size": 16,
+      "epochs": 1,
+      "rotary": true,
+      "passes": 1,
+      "scale_residual": true
+    },
+    "requirements_sha256": "2506bd5c601cd0cf69f7959f0c80705920189de3e31ed52a7a85163159ad21e4",
+    "tokenizer_sha256": "ad8b2a00566d1cce8f64b3bb73243c716ddb130ef09ae073cecf217c84cc42d3",
+    "counts": {
+      "train": 59,
+      "validation": 16,
+      "test": 16
+    },
+    "inputs": {
+      "words": {
+        "train": {
+          "rows": 944,
+          "sha256": "9bd80036667ad4642817f3923fa02c269cf0bc1f6563f0954552741108fe7d50",
+          "unique": 708
+        },
+        "validation": {
+          "rows": 256,
+          "sha256": "7c44e364a4f076d0926e6538a6db934983959069d0733390ffed202008559714",
+          "unique": 192
+        },
+        "test": {
+          "rows": 512,
+          "sha256": "fa2e7ee4cc01d0a822e2a2be69a0b5b90983658ed958fd882d5690a8c82d86e2",
+          "unique": 446
+        }
+      },
+      "rename": {
+        "train": {
+          "rows": 944,
+          "sha256": "748f1f189ff179dff020af9da8fac5c74f5804daf894ebfcdb8f1e587735c7a2",
+          "unique": 6
+        },
+        "validation": {
+          "rows": 256,
+          "sha256": "d941a89af9fdbebe5ca4cd41482ad3e525f587767ce128e5dd1ce5b5feb9583c",
+          "unique": 6
+        },
+        "test": {
+          "rows": 512,
+          "sha256": "60cfa15cc6e15520bd24475824d2856caf069d34ce0a5f5f712ff2c4c1e39108",
+          "unique": 18
+        }
+      },
+      "distractors": {
+        "train": {
+          "rows": 1888,
+          "sha256": "c0c6bfa4ecd28d54c86ac1edd25eeacf6d39e53e950d5bcca116e490fd47dad8",
+          "unique": 18
+        },
+        "validation": {
+          "rows": 256,
+          "sha256": "d941a89af9fdbebe5ca4cd41482ad3e525f587767ce128e5dd1ce5b5feb9583c",
+          "unique": 6
+        },
+        "test": {
+          "rows": 512,
+          "sha256": "60cfa15cc6e15520bd24475824d2856caf069d34ce0a5f5f712ff2c4c1e39108",
+          "unique": 18
+        }
+      }
+    },
+    "input_width": 14,
+    "group_size": 16,
+    "active_rows": 24,
+    "initial": "a8568f36be02f720d98df09cfc615c4e43ae3501d40cb3469ed389653d5106db",
+    "compact": "b6c9280952d90feeb56b864f5032fd2e6bc4100e6ac17e85f37bf38d7385fee5",
+    "vocabulary": "d67184a72120f304f378e8f7767d2b87c8132d1ab1216c8f3d32a4b573301275",
+    "sources": {
+      "gpt/step_study.py": "a1fcfdde580db3569b80ed073de370fa808359893ffc363e4b84087b5751dea6",
+      "gpt/proof.py": "f511292357dd2a2c48938560a1806a859b03d16bada83b3b93532854b5a82aa6",
+      "gpt/proof_data.py": "c13ff974df5e6088b947270b2332e71fcb0ccc722c61d9715f8b898a32dd4351",
+      "gpt/tasks.py": "36d8023a668c49fedfa7ffd931a756b5bd16194eb59b7bb830d711d0869900f6",
+      "gpt/rule_study.py": "74a5178efaf903f4152981628f0f910f43d3ad912e5b307f6f31fe7254abda64",
+      "gpt/adapt.py": "1ceef01eea10525f917db2d8eb4f7eb4429e6dbde104dc460af82fc33062b972",
+      "gpt/model.py": "be1464973156ab4447633432ead460f04a6d873104572a4ff91123d91d1f0b05",
+      "gpt/train.py": "3f38fbc6a74287ff13f748167c7909b2bb5371a79e64507d84d1960de58ab1f3",
+      "gpt/decide.py": "853b2f52934b3b064b3ac1cd5bac2bb838b5dd42cf832cf18bae6416680dd38e",
+      "rust/src/decide.rs": "e24b40f5dcf699af0c86e94511d18e92fbc3380c1e3764df2300c1f823b112e4",
+      "rust/src/model.rs": "e303df7279d514eb323746a4f5b28849faebd407889a3391d83f1f3209a83ed3",
+      "rust/src/main.rs": "77ef3768330bb37c118c596e53c1891c85eca19879e3233b3e3147565dd521c5",
+      "rust/Cargo.lock": "90ab36eca6d4d33d142f963b6e7f050ad23ed16c997288c129f60f6fa67eb0ff"
+    },
+    "binary": "a67c849679ea7c83739d6a6f6fd34e84fdb6fff96a6724f82d05b2f37e85c464",
+    "device": "cpu",
+    "dtype": "float32",
+    "system": "Darwin",
+    "machine": "arm64",
+    "torch": "2.15.0",
+    "python": "3.12.16",
+    "rust": "rustc 1.100.1 (20ddd0171 2026-11-25) (Homebrew)",
+    "optimizer": "Adam",
+    "betas": [
+      0.9,
+      0.999
+    ],
+    "epsilon": 1e-08,
+    "grad_clip": 1.0,
+    "schedule": "linear warmup, cosine decay",
+    "label": "yes/no",
+    "warmup_batches": 3,
+    "rss_interval_ms": 10,
+    "objective": "two required properties"
+  },
+  "runs": {
+    "words-73-python": {
+      "train": {
+        "train_loss": 0.6881848254998525,
+        "last25": 0.6602935147285461,
+        "timing": {
+          "n": 750,
+          "mean_ms": 53.681060947206184,
+          "total_ms": 40260.795710404636,
+          "p50": 21.93095799884759,
+          "p95": 210.6722079915926,
+          "p99": 403.67445899755694
+        },
+        "validation": [
+          {
+            "step": 0,
+            "task": "ruletaker",
+            "validation_ms": 101.58895899076015,
+            "val_loss": 1.4933905601501465,
+            "correct": 128,
+            "n": 256
+          },
+          {
+            "step": 150,
+            "task": "ruletaker",
+            "validation_ms": 169.27545799990185,
+            "val_loss": 0.6999629735946655,
+            "correct": 128,
+            "n": 256
+          },
+          {
+            "step": 300,
+            "task": "ruletaker",
+            "validation_ms": 53.13833401305601,
+            "val_loss": 0.7085593342781067,
+            "correct": 128,
+            "n": 256
+          },
+          {
+            "step": 450,
+            "task": "ruletaker",
+            "validation_ms": 129.92224999470636,
+            "val_loss": 0.7037445902824402,
+            "correct": 115,
+            "n": 256
+          },
+          {
+            "step": 600,
+            "task": "ruletaker",
+            "validation_ms": 37.95699999318458,
+            "val_loss": 0.7295367121696472,
+            "correct": 133,
+            "n": 256
+          },
+          {
+            "step": 750,
+            "task": "ruletaker",
+            "validation_ms": 1021.3351249985863,
+            "val_loss": 0.7134473323822021,
+            "correct": 132,
+            "n": 256
+          }
+        ],
+        "validation_timing": {
+          "n": 6,
+          "mean_ms": 252.2028543316992,
+          "total_ms": 1513.2171259901952,
+          "p50": 101.58895899076015,
+          "p95": 1021.3351249985863,
+          "p99": 1021.3351249985863
+        },
+        "examples_per_s": 298.0567022647997
+      },
+      "evaluation": {
+        "inputs": 512,
+        "input_tokens": 7168,
+        "outputs": 512,
+        "timing": {
+          "n": 32,
+          "mean_ms": 11.184511784449569,
+          "total_ms": 357.9043771023862,
+          "p50": 3.5238330019637942,
+          "p95": 45.95154200796969,
+          "p99": 108.09570801211521
+        },
+        "test": {
+          "n": 256,
+          "correct": 142,
+          "accuracy": 55.46875,
+          "loss": 0.6844523315931382,
+          "both": 13.28125,
+          "ties": 0,
+          "all_correct": 0.0,
+          "supported": 31.25,
+          "missing": 79.6875
+        },
+        "extra": {
+          "n": 256,
+          "correct": 135,
+          "accuracy": 52.734375,
+          "loss": 0.7470003770620189,
+          "both": 7.8125,
+          "ties": 0,
+          "all_correct": 0.0,
+          "supported": 18.75,
+          "missing": 86.71875
+        }
+      }
+    },
+    "words-73-rust": {
+      "train": {
+        "train_loss": 0.6881848322153091,
+        "last25": 0.6602935528755188,
+        "timing": {
+          "n": 750,
+          "mean_ms": 71.74279899333334,
+          "total_ms": 53807.099245,
+          "p50": 18.192916999999998,
+          "p95": 299.357084,
+          "p99": 508.94683299999997
+        },
+        "validation": [
+          {
+            "correct": 128,
+            "n": 256,
+            "step": 0,
+            "task": "ruletaker",
+            "val_loss": 1.4933905601501465,
+            "validation_ms": 320.018166
+          },
+          {
+            "correct": 128,
+            "n": 256,
+            "step": 150,
+            "task": "ruletaker",
+            "val_loss": 0.699962854385376,
+            "validation_ms": 268.291375
+          },
+          {
+            "correct": 128,
+            "n": 256,
+            "step": 300,
+            "task": "ruletaker",
+            "val_loss": 0.7085593342781067,
+            "validation_ms": 273.08725
+          },
+          {
+            "correct": 115,
+            "n": 256,
+            "step": 450,
+            "task": "ruletaker",
+            "val_loss": 0.703744649887085,
+            "validation_ms": 50.713958000000005
+          },
+          {
+            "correct": 133,
+            "n": 256,
+            "step": 600,
+            "task": "ruletaker",
+            "val_loss": 0.7295368909835815,
+            "validation_ms": 383.710875
+          },
+          {
+            "correct": 132,
+            "n": 256,
+            "step": 750,
+            "task": "ruletaker",
+            "val_loss": 0.7134473323822021,
+            "validation_ms": 285.91104099999995
+          }
+        ],
+        "validation_timing": {
+          "n": 6,
+          "mean_ms": 263.62211083333335,
+          "total_ms": 1581.732665,
+          "p50": 273.08725,
+          "p95": 383.710875,
+          "p99": 383.710875
+        },
+        "examples_per_s": 223.01889840521545
+      },
+      "evaluation": {
+        "inputs": 512,
+        "input_tokens": 7168,
+        "outputs": 512,
+        "timing": {
+          "n": 32,
+          "mean_ms": 12.33608721875,
+          "total_ms": 394.754791,
+          "p50": 3.349125,
+          "p95": 36.361666,
+          "p99": 199.56437499999998
+        },
+        "test": {
+          "n": 256,
+          "correct": 142,
+          "accuracy": 55.46875,
+          "loss": 0.6844523899998325,
+          "both": 13.28125,
+          "ties": 0,
+          "all_correct": 0.0,
+          "supported": 31.25,
+          "missing": 79.6875
+        },
+        "extra": {
+          "n": 256,
+          "correct": 135,
+          "accuracy": 52.734375,
+          "loss": 0.7470003805390353,
+          "both": 7.8125,
+          "ties": 0,
+          "all_correct": 0.0,
+          "supported": 18.75,
+          "missing": 86.71875
+        }
+      }
+    },
+    "rename-73-python": {
+      "train": {
+        "train_loss": 0.04623203207773622,
+        "last25": 0.0001876436185557395,
+        "timing": {
+          "n": 750,
+          "mean_ms": 49.725875163140394,
+          "total_ms": 37294.4063723553,
+          "p50": 23.267041018698364,
+          "p95": 177.07337500178255,
+          "p99": 295.15508402255364
+        },
+        "validation": [
+          {
+            "step": 0,
+            "task": "ruletaker",
+            "validation_ms": 768.1976250023581,
+            "val_loss": 1.4554284811019897,
+            "correct": 128,
+            "n": 256
+          },
+          {
+            "step": 150,
+            "task": "ruletaker",
+            "validation_ms": 235.47454201616347,
+            "val_loss": 0.000986272469162941,
+            "correct": 256,
+            "n": 256
+          },
+          {
+            "step": 300,
+            "task": "ruletaker",
+            "validation_ms": 227.94970800168812,
+            "val_loss": 0.0003701395762618631,
+            "correct": 256,
+            "n": 256
+          },
+          {
+            "step": 450,
+            "task": "ruletaker",
+            "validation_ms": 360.72054199757986,
+            "val_loss": 0.00023402046645060182,
+            "correct": 256,
+            "n": 256
+          },
+          {
+            "step": 600,
+            "task": "ruletaker",
+            "validation_ms": 285.00537501531653,
+            "val_loss": 0.00019536160107236356,
+            "correct": 256,
+            "n": 256
+          },
+          {
+            "step": 750,
+            "task": "ruletaker",
+            "validation_ms": 147.61870799702592,
+            "val_loss": 0.00018961109162773937,
+            "correct": 256,
+            "n": 256
+          }
+        ],
+        "validation_timing": {
+          "n": 6,
+          "mean_ms": 337.49441667168867,
+          "total_ms": 2024.966500030132,
+          "p50": 235.47454201616347,
+          "p95": 768.1976250023581,
+          "p99": 768.1976250023581
+        },
+        "examples_per_s": 321.76407046647813
+      },
+      "evaluation": {
+        "inputs": 512,
+        "input_tokens": 7168,
+        "outputs": 512,
+        "timing": {
+          "n": 32,
+          "mean_ms": 27.26854690536129,
+          "total_ms": 872.5935009715613,
+          "p50": 5.9027499810326844,
+          "p95": 166.0997079743538,
+          "p99": 200.74874997953884
+        },
+        "test": {
+          "n": 256,
+          "correct": 256,
+          "accuracy": 100.0,
+          "loss": 0.00018959308112635097,
+          "both": 100.0,
+          "ties": 0,
+          "all_correct": 100.0,
+          "supported": 100.0,
+          "missing": 100.0
+        },
+        "extra": {
+          "n": 256,
+          "correct": 128,
+          "accuracy": 50.0,
+          "loss": 4.557121905590397,
+          "both": 0.0,
+          "ties": 0,
+          "all_correct": 0.0,
+          "supported": 0.0,
+          "missing": 100.0
+        }
+      }
+    },
+    "rename-73-rust": {
+      "train": {
+        "train_loss": 0.04623202714188179,
+        "last25": 0.0001876436185557395,
+        "timing": {
+          "n": 750,
+          "mean_ms": 50.413881656,
+          "total_ms": 37810.411242,
+          "p50": 18.468583,
+          "p95": 202.58362499999998,
+          "p99": 344.382458
+        },
+        "validation": [
+          {
+            "correct": 128,
+            "n": 256,
+            "step": 0,
+            "task": "ruletaker",
+            "val_loss": 1.4554284811019897,
+            "validation_ms": 428.84304099999997
+          },
+          {
+            "correct": 256,
+            "n": 256,
+            "step": 150,
+            "task": "ruletaker",
+            "val_loss": 0.000986272469162941,
+            "validation_ms": 345.02491699999996
+          },
+          {
+            "correct": 256,
+            "n": 256,
+            "step": 300,
+            "task": "ruletaker",
+            "val_loss": 0.0003701395762618631,
+            "validation_ms": 139.017459
+          },
+          {
+            "correct": 256,
+            "n": 256,
+            "step": 450,
+            "task": "ruletaker",
+            "val_loss": 0.00023402046645060182,
+            "validation_ms": 388.953917
+          },
+          {
+            "correct": 256,
+            "n": 256,
+            "step": 600,
+            "task": "ruletaker",
+            "val_loss": 0.00019536160107236356,
+            "validation_ms": 181.20708299999998
+          },
+          {
+            "correct": 256,
+            "n": 256,
+            "step": 750,
+            "task": "ruletaker",
+            "val_loss": 0.00018961109162773937,
+            "validation_ms": 181.429167
+          }
+        ],
+        "validation_timing": {
+          "n": 6,
+          "mean_ms": 277.41259733333334,
+          "total_ms": 1664.4755839999998,
+          "p50": 181.429167,
+          "p95": 428.84304099999997,
+          "p99": 428.84304099999997
+        },
+        "examples_per_s": 317.3729035422481
+      },
+      "evaluation": {
+        "inputs": 512,
+        "input_tokens": 7168,
+        "outputs": 512,
+        "timing": {
+          "n": 32,
+          "mean_ms": 35.55141915625,
+          "total_ms": 1137.645413,
+          "p50": 3.4095000000000004,
+          "p95": 280.446833,
+          "p99": 360.49150000000003
+        },
+        "test": {
+          "n": 256,
+          "correct": 256,
+          "accuracy": 100.0,
+          "loss": 0.00018959306796142127,
+          "both": 100.0,
+          "ties": 0,
+          "all_correct": 100.0,
+          "supported": 100.0,
+          "missing": 100.0
+        },
+        "extra": {
+          "n": 256,
+          "correct": 128,
+          "accuracy": 50.0,
+          "loss": 4.557121916749265,
+          "both": 0.0,
+          "ties": 0,
+          "all_correct": 0.0,
+          "supported": 0.0,
+          "missing": 100.0
+        }
+      }
+    },
+    "distractors-73-python": {
+      "train": {
+        "train_loss": 0.08614265219651861,
+        "last25": 0.0002208585001062602,
+        "timing": {
+          "n": 750,
+          "mean_ms": 60.64869910106063,
+          "total_ms": 45486.52432579547,
+          "p50": 23.943290987517685,
+          "p95": 217.28645800612867,
+          "p99": 443.9506659982726
+        },
+        "validation": [
+          {
+            "step": 0,
+            "task": "ruletaker",
+            "validation_ms": 766.4940420072526,
+            "val_loss": 1.4554284811019897,
+            "correct": 128,
+            "n": 256
+          },
+          {
+            "step": 150,
+            "task": "ruletaker",
+            "validation_ms": 96.07374999905005,
+            "val_loss": 0.002406237181276083,
+            "correct": 256,
+            "n": 256
+          },
+          {
+            "step": 300,
+            "task": "ruletaker",
+            "validation_ms": 481.6550000105053,
+            "val_loss": 0.0005004904232919216,
+            "correct": 256,
+            "n": 256
+          },
+          {
+            "step": 450,
+            "task": "ruletaker",
+            "validation_ms": 464.4218329922296,
+            "val_loss": 0.0002855481579899788,
+            "correct": 256,
+            "n": 256
+          },
+          {
+            "step": 600,
+            "task": "ruletaker",
+            "validation_ms": 115.49495800863951,
+            "val_loss": 0.00023105600848793983,
+            "correct": 256,
+            "n": 256
+          },
+          {
+            "step": 750,
+            "task": "ruletaker",
+            "validation_ms": 805.1371669862419,
+            "val_loss": 0.00022316047397907823,
+            "correct": 256,
+            "n": 256
+          }
+        ],
+        "validation_timing": {
+          "n": 6,
+          "mean_ms": 454.8794583339865,
+          "total_ms": 2729.276750003919,
+          "p50": 464.4218329922296,
+          "p95": 805.1371669862419,
+          "p99": 805.1371669862419
+        },
+        "examples_per_s": 263.8143972938109
+      },
+      "evaluation": {
+        "inputs": 512,
+        "input_tokens": 7168,
+        "outputs": 512,
+        "timing": {
+          "n": 32,
+          "mean_ms": 19.855431029100146,
+          "total_ms": 635.3737929312047,
+          "p50": 3.462166991084814,
+          "p95": 85.79487499082461,
+          "p99": 178.21883299620822
+        },
+        "test": {
+          "n": 256,
+          "correct": 256,
+          "accuracy": 100.0,
+          "loss": 0.0002231857702121615,
+          "both": 100.0,
+          "ties": 0,
+          "all_correct": 100.0,
+          "supported": 100.0,
+          "missing": 100.0
+        },
+        "extra": {
+          "n": 256,
+          "correct": 256,
+          "accuracy": 100.0,
+          "loss": 0.00022318200587328297,
+          "both": 100.0,
+          "ties": 0,
+          "all_correct": 100.0,
+          "supported": 100.0,
+          "missing": 100.0
+        }
+      }
+    },
+    "distractors-73-rust": {
+      "train": {
+        "train_loss": 0.0861425637078355,
+        "last25": 0.00022085999022237958,
+        "timing": {
+          "n": 750,
+          "mean_ms": 14.816941281333333,
+          "total_ms": 11112.705961,
+          "p50": 9.514667,
+          "p95": 42.46075,
+          "p99": 93.988041
+        },
+        "validation": [
+          {
+            "correct": 128,
+            "n": 256,
+            "step": 0,
+            "task": "ruletaker",
+            "val_loss": 1.4554284811019897,
+            "validation_ms": 40.82525
+          },
+          {
+            "correct": 256,
+            "n": 256,
+            "step": 150,
+            "task": "ruletaker",
+            "val_loss": 0.0024061184376478195,
+            "validation_ms": 50.480125
+          },
+          {
+            "correct": 256,
+            "n": 256,
+            "step": 300,
+            "task": "ruletaker",
+            "val_loss": 0.0005004904232919216,
+            "validation_ms": 41.79675
+          },
+          {
+            "correct": 256,
+            "n": 256,
+            "step": 450,
+            "task": "ruletaker",
+            "val_loss": 0.00028556305915117264,
+            "validation_ms": 49.553332999999995
+          },
+          {
+            "correct": 256,
+            "n": 256,
+            "step": 600,
+            "task": "ruletaker",
+            "val_loss": 0.00023105600848793983,
+            "validation_ms": 160.57470800000002
+          },
+          {
+            "correct": 256,
+            "n": 256,
+            "step": 750,
+            "task": "ruletaker",
+            "val_loss": 0.00022316047397907823,
+            "validation_ms": 129.00375
+          }
+        ],
+        "validation_timing": {
+          "n": 6,
+          "mean_ms": 78.70565266666667,
+          "total_ms": 472.233916,
+          "p50": 49.553332999999995,
+          "p95": 160.57470800000002,
+          "p99": 160.57470800000002
+        },
+        "examples_per_s": 1079.8450028385485
+      },
+      "evaluation": {
+        "inputs": 512,
+        "input_tokens": 7168,
+        "outputs": 512,
+        "timing": {
+          "n": 32,
+          "mean_ms": 7.00570946875,
+          "total_ms": 224.182703,
+          "p50": 2.248375,
+          "p95": 17.03425,
+          "p99": 59.16075
+        },
+        "test": {
+          "n": 256,
+          "correct": 256,
+          "accuracy": 100.0,
+          "loss": 0.00022318698687784008,
+          "both": 100.0,
+          "ties": 0,
+          "all_correct": 100.0,
+          "supported": 100.0,
+          "missing": 100.0
+        },
+        "extra": {
+          "n": 256,
+          "correct": 256,
+          "accuracy": 100.0,
+          "loss": 0.00022318198905814433,
+          "both": 100.0,
+          "ties": 0,
+          "all_correct": 100.0,
+          "supported": 100.0,
+          "missing": 100.0
+        }
+      }
+    },
+    "words-137-python": {
+      "train": {
+        "train_loss": 0.6752520887454351,
+        "last25": 0.6287876331806183,
+        "timing": {
+          "n": 750,
+          "mean_ms": 25.252130233178224,
+          "total_ms": 18939.09767488367,
+          "p50": 18.935250001959503,
+          "p95": 59.310165990609676,
+          "p99": 147.32470799935982
+        },
+        "validation": [
+          {
+            "step": 0,
+            "task": "ruletaker",
+            "validation_ms": 152.90950000053272,
+            "val_loss": 1.4933905601501465,
+            "correct": 128,
+            "n": 256
+          },
+          {
+            "step": 150,
+            "task": "ruletaker",
+            "validation_ms": 93.96200001356192,
+            "val_loss": 0.7112680673599243,
+            "correct": 128,
+            "n": 256
+          },
+          {
+            "step": 300,
+            "task": "ruletaker",
+            "validation_ms": 165.38545800722204,
+            "val_loss": 0.7097892761230469,
+            "correct": 128,
+            "n": 256
+          },
+          {
+            "step": 450,
+            "task": "ruletaker",
+            "validation_ms": 70.43845800217241,
+            "val_loss": 0.7313901782035828,
+            "correct": 122,
+            "n": 256
+          },
+          {
+            "step": 600,
+            "task": "ruletaker",
+            "validation_ms": 81.13087501260452,
+            "val_loss": 0.8007626533508301,
+            "correct": 138,
+            "n": 256
+          },
+          {
+            "step": 750,
+            "task": "ruletaker",
+            "validation_ms": 112.28775000199676,
+            "val_loss": 0.7697203159332275,
+            "correct": 150,
+            "n": 256
+          }
+        ],
+        "validation_timing": {
+          "n": 6,
+          "mean_ms": 112.6856735063484,
+          "total_ms": 676.1140410380904,
+          "p50": 93.96200001356192,
+          "p95": 165.38545800722204,
+          "p99": 165.38545800722204
+        },
+        "examples_per_s": 633.6099114116696
+      },
+      "evaluation": {
+        "inputs": 512,
+        "input_tokens": 7168,
+        "outputs": 512,
+        "timing": {
+          "n": 32,
+          "mean_ms": 4.7819492838243605,
+          "total_ms": 153.02237708237953,
+          "p50": 3.9046669844537973,
+          "p95": 8.972792013082653,
+          "p99": 13.614125025924295
+        },
+        "test": {
+          "n": 256,
+          "correct": 149,
+          "accuracy": 58.203125,
+          "loss": 0.6937146162675631,
+          "both": 19.53125,
+          "ties": 0,
+          "all_correct": 0.0,
+          "supported": 51.5625,
+          "missing": 64.84375
+        },
+        "extra": {
+          "n": 256,
+          "correct": 146,
+          "accuracy": 57.03125,
+          "loss": 0.7922086699045592,
+          "both": 16.40625,
+          "ties": 0,
+          "all_correct": 0.0,
+          "supported": 35.15625,
+          "missing": 78.90625
+        }
+      }
+    },
+    "words-137-rust": {
+      "train": {
+        "train_loss": 0.6752539245684942,
+        "last25": 0.6288154256343842,
+        "timing": {
+          "n": 750,
+          "mean_ms": 18.29726678933333,
+          "total_ms": 13722.950092,
+          "p50": 13.890291000000001,
+          "p95": 48.859,
+          "p99": 117.062417
+        },
+        "validation": [
+          {
+            "correct": 128,
+            "n": 256,
+            "step": 0,
+            "task": "ruletaker",
+            "val_loss": 1.4933905601501465,
+            "validation_ms": 37.763625000000005
+          },
+          {
+            "correct": 128,
+            "n": 256,
+            "step": 150,
+            "task": "ruletaker",
+            "val_loss": 0.7112680673599243,
+            "validation_ms": 57.898125
+          },
+          {
+            "correct": 128,
+            "n": 256,
+            "step": 300,
+            "task": "ruletaker",
+            "val_loss": 0.7097892761230469,
+            "validation_ms": 74.16179100000001
+          },
+          {
+            "correct": 122,
+            "n": 256,
+            "step": 450,
+            "task": "ruletaker",
+            "val_loss": 0.7313905358314514,
+            "validation_ms": 61.203209
+          },
+          {
+            "correct": 138,
+            "n": 256,
+            "step": 600,
+            "task": "ruletaker",
+            "val_loss": 0.8007163405418396,
+            "validation_ms": 103.603333
+          },
+          {
+            "correct": 150,
+            "n": 256,
+            "step": 750,
+            "task": "ruletaker",
+            "val_loss": 0.7697857618331909,
+            "validation_ms": 157.042916
+          }
+        ],
+        "validation_timing": {
+          "n": 6,
+          "mean_ms": 81.94549983333333,
+          "total_ms": 491.672999,
+          "p50": 61.203209,
+          "p95": 157.042916,
+          "p99": 157.042916
+        },
+        "examples_per_s": 874.4475436805371
+      },
+      "evaluation": {
+        "inputs": 512,
+        "input_tokens": 7168,
+        "outputs": 512,
+        "timing": {
+          "n": 32,
+          "mean_ms": 4.139134125,
+          "total_ms": 132.452292,
+          "p50": 3.113041,
+          "p95": 8.090166,
+          "p99": 11.530834
+        },
+        "test": {
+          "n": 256,
+          "correct": 149,
+          "accuracy": 58.203125,
+          "loss": 0.6938445055449811,
+          "both": 19.53125,
+          "ties": 0,
+          "all_correct": 0.0,
+          "supported": 51.5625,
+          "missing": 64.84375
+        },
+        "extra": {
+          "n": 256,
+          "correct": 146,
+          "accuracy": 57.03125,
+          "loss": 0.7923073558967971,
+          "both": 16.40625,
+          "ties": 0,
+          "all_correct": 0.0,
+          "supported": 35.15625,
+          "missing": 78.90625
+        }
+      }
+    },
+    "rename-137-python": {
+      "train": {
+        "train_loss": 0.03953641290589197,
+        "last25": 0.0001458746413118206,
+        "timing": {
+          "n": 750,
+          "mean_ms": 18.621684230010334,
+          "total_ms": 13966.263172507752,
+          "p50": 10.260875016683713,
+          "p95": 60.28758399770595,
+          "p99": 134.39741701586172
+        },
+        "validation": [
+          {
+            "step": 0,
+            "task": "ruletaker",
+            "validation_ms": 221.36841699830256,
+            "val_loss": 1.4554284811019897,
+            "correct": 128,
+            "n": 256
+          },
+          {
+            "step": 150,
+            "task": "ruletaker",
+            "validation_ms": 105.69387499708682,
+            "val_loss": 0.0007706393953412771,
+            "correct": 256,
+            "n": 256
+          },
+          {
+            "step": 300,
+            "task": "ruletaker",
+            "validation_ms": 34.68170799897052,
+            "val_loss": 0.0002849810407496989,
+            "correct": 256,
+            "n": 256
+          },
+          {
+            "step": 450,
+            "task": "ruletaker",
+            "validation_ms": 225.1370419980958,
+            "val_loss": 0.0001799717138055712,
+            "correct": 256,
+            "n": 256
+          },
+          {
+            "step": 600,
+            "task": "ruletaker",
+            "validation_ms": 117.92104199412279,
+            "val_loss": 0.00014987727627158165,
+            "correct": 256,
+            "n": 256
+          },
+          {
+            "step": 750,
+            "task": "ruletaker",
+            "validation_ms": 40.78204199322499,
+            "val_loss": 0.00014554178051184863,
+            "correct": 256,
+            "n": 256
+          }
+        ],
+        "validation_timing": {
+          "n": 6,
+          "mean_ms": 124.26402099663392,
+          "total_ms": 745.5841259798035,
+          "p50": 105.69387499708682,
+          "p95": 225.1370419980958,
+          "p99": 225.1370419980958
+        },
+        "examples_per_s": 859.2133666521269
+      },
+      "evaluation": {
+        "inputs": 512,
+        "input_tokens": 7168,
+        "outputs": 512,
+        "timing": {
+          "n": 32,
+          "mean_ms": 7.989781252035755,
+          "total_ms": 255.67300006514415,
+          "p50": 6.062666012439877,
+          "p95": 18.728166993241757,
+          "p99": 23.798375012120232
+        },
+        "test": {
+          "n": 256,
+          "correct": 256,
+          "accuracy": 100.0,
+          "loss": 0.00014553159798732102,
+          "both": 100.0,
+          "ties": 0,
+          "all_correct": 100.0,
+          "supported": 100.0,
+          "missing": 100.0
+        },
+        "extra": {
+          "n": 256,
+          "correct": 84,
+          "accuracy": 32.8125,
+          "loss": 5.965936988469245,
+          "both": 0.0,
+          "ties": 0,
+          "all_correct": 0.0,
+          "supported": 34.375,
+          "missing": 31.25
+        }
+      }
+    },
+    "rename-137-rust": {
+      "train": {
+        "train_loss": 0.03953646339040521,
+        "last25": 0.00014587493933504447,
+        "timing": {
+          "n": 750,
+          "mean_ms": 23.690319773333332,
+          "total_ms": 17767.73983,
+          "p50": 17.163083,
+          "p95": 63.162166000000006,
+          "p99": 147.156958
+        },
+        "validation": [
+          {
+            "correct": 128,
+            "n": 256,
+            "step": 0,
+            "task": "ruletaker",
+            "val_loss": 1.4554284811019897,
+            "validation_ms": 260.128333
+          },
+          {
+            "correct": 256,
+            "n": 256,
+            "step": 150,
+            "task": "ruletaker",
+            "val_loss": 0.0007706393953412771,
+            "validation_ms": 134.467667
+          },
+          {
+            "correct": 256,
+            "n": 256,
+            "step": 300,
+            "task": "ruletaker",
+            "val_loss": 0.0002849810407496989,
+            "validation_ms": 86.947917
+          },
+          {
+            "correct": 256,
+            "n": 256,
+            "step": 450,
+            "task": "ruletaker",
+            "val_loss": 0.0001799717138055712,
+            "validation_ms": 86.08749999999999
+          },
+          {
+            "correct": 256,
+            "n": 256,
+            "step": 600,
+            "task": "ruletaker",
+            "val_loss": 0.00014987727627158165,
+            "validation_ms": 64.998791
+          },
+          {
+            "correct": 256,
+            "n": 256,
+            "step": 750,
+            "task": "ruletaker",
+            "val_loss": 0.00014554178051184863,
+            "validation_ms": 136.203625
+          }
+        ],
+        "validation_timing": {
+          "n": 6,
+          "mean_ms": 128.13897216666666,
+          "total_ms": 768.833833,
+          "p50": 86.947917,
+          "p95": 260.128333,
+          "p99": 260.128333
+        },
+        "examples_per_s": 675.3813436494922
+      },
+      "evaluation": {
+        "inputs": 512,
+        "input_tokens": 7168,
+        "outputs": 512,
+        "timing": {
+          "n": 32,
+          "mean_ms": 8.01394140625,
+          "total_ms": 256.446125,
+          "p50": 4.794042,
+          "p95": 34.084791,
+          "p99": 39.278792
+        },
+        "test": {
+          "n": 256,
+          "correct": 256,
+          "accuracy": 100.0,
+          "loss": 0.0001455315355120753,
+          "both": 100.0,
+          "ties": 0,
+          "all_correct": 100.0,
+          "supported": 100.0,
+          "missing": 100.0
+        },
+        "extra": {
+          "n": 256,
+          "correct": 84,
+          "accuracy": 32.8125,
+          "loss": 5.965937513605748,
+          "both": 0.0,
+          "ties": 0,
+          "all_correct": 0.0,
+          "supported": 34.375,
+          "missing": 31.25
+        }
+      }
+    },
+    "distractors-137-python": {
+      "train": {
+        "train_loss": 0.05533767211536179,
+        "last25": 0.00017216712760273367,
+        "timing": {
+          "n": 750,
+          "mean_ms": 18.430968823027797,
+          "total_ms": 13823.226617270848,
+          "p50": 14.681292028399184,
+          "p95": 37.018290982814506,
+          "p99": 98.65487497881986
+        },
+        "validation": [
+          {
+            "step": 0,
+            "task": "ruletaker",
+            "validation_ms": 128.95191699499264,
+            "val_loss": 1.4554284811019897,
+            "correct": 128,
+            "n": 256
+          },
+          {
+            "step": 150,
+            "task": "ruletaker",
+            "validation_ms": 84.26249999320135,
+            "val_loss": 0.0010771946981549263,
+            "correct": 256,
+            "n": 256
+          },
+          {
+            "step": 300,
+            "task": "ruletaker",
+            "validation_ms": 81.79570798529312,
+            "val_loss": 0.000347230292391032,
+            "correct": 256,
+            "n": 256
+          },
+          {
+            "step": 450,
+            "task": "ruletaker",
+            "validation_ms": 62.23137499182485,
+            "val_loss": 0.00021305959671735764,
+            "correct": 256,
+            "n": 256
+          },
+          {
+            "step": 600,
+            "task": "ruletaker",
+            "validation_ms": 45.03070798818953,
+            "val_loss": 0.00017591958749108016,
+            "correct": 256,
+            "n": 256
+          },
+          {
+            "step": 750,
+            "task": "ruletaker",
+            "validation_ms": 41.16941601387225,
+            "val_loss": 0.00017060093523468822,
+            "correct": 256,
+            "n": 256
+          }
+        ],
+        "validation_timing": {
+          "n": 6,
+          "mean_ms": 73.90693732789562,
+          "total_ms": 443.44162396737374,
+          "p50": 62.23137499182485,
+          "p95": 128.95191699499264,
+          "p99": 128.95191699499264
+        },
+        "examples_per_s": 868.1041215809271
+      },
+      "evaluation": {
+        "inputs": 512,
+        "input_tokens": 7168,
+        "outputs": 512,
+        "timing": {
+          "n": 32,
+          "mean_ms": 4.017688846033707,
+          "total_ms": 128.56604307307862,
+          "p50": 2.824124996550381,
+          "p95": 8.690042013768107,
+          "p99": 22.754292003810406
+        },
+        "test": {
+          "n": 256,
+          "correct": 256,
+          "accuracy": 100.0,
+          "loss": 0.0001705858888673152,
+          "both": 100.0,
+          "ties": 0,
+          "all_correct": 100.0,
+          "supported": 100.0,
+          "missing": 100.0
+        },
+        "extra": {
+          "n": 256,
+          "correct": 256,
+          "accuracy": 100.0,
+          "loss": 0.00017327416701393817,
+          "both": 100.0,
+          "ties": 0,
+          "all_correct": 100.0,
+          "supported": 100.0,
+          "missing": 100.0
+        }
+      }
+    },
+    "distractors-137-rust": {
+      "train": {
+        "train_loss": 0.055337652401727,
+        "last25": 0.00017216742562595755,
+        "timing": {
+          "n": 750,
+          "mean_ms": 11.055988922666666,
+          "total_ms": 8291.991692,
+          "p50": 7.235290999999999,
+          "p95": 31.697208999999997,
+          "p99": 57.340083
+        },
+        "validation": [
+          {
+            "correct": 128,
+            "n": 256,
+            "step": 0,
+            "task": "ruletaker",
+            "val_loss": 1.4554284811019897,
+            "validation_ms": 113.179375
+          },
+          {
+            "correct": 256,
+            "n": 256,
+            "step": 150,
+            "task": "ruletaker",
+            "val_loss": 0.0010771946981549263,
+            "validation_ms": 45.933166
+          },
+          {
+            "correct": 256,
+            "n": 256,
+            "step": 300,
+            "task": "ruletaker",
+            "val_loss": 0.000347230292391032,
+            "validation_ms": 37.018083
+          },
+          {
+            "correct": 256,
+            "n": 256,
+            "step": 450,
+            "task": "ruletaker",
+            "val_loss": 0.00021305959671735764,
+            "validation_ms": 102.96600000000001
+          },
+          {
+            "correct": 256,
+            "n": 256,
+            "step": 600,
+            "task": "ruletaker",
+            "val_loss": 0.00017591958749108016,
+            "validation_ms": 29.300417
+          },
+          {
+            "correct": 256,
+            "n": 256,
+            "step": 750,
+            "task": "ruletaker",
+            "val_loss": 0.00017060093523468822,
+            "validation_ms": 38.391084
+          }
+        ],
+        "validation_timing": {
+          "n": 6,
+          "mean_ms": 61.13135416666667,
+          "total_ms": 366.788125,
+          "p50": 38.391084,
+          "p95": 113.179375,
+          "p99": 113.179375
+        },
+        "examples_per_s": 1447.179452866244
+      },
+      "evaluation": {
+        "inputs": 512,
+        "input_tokens": 7168,
+        "outputs": 512,
+        "timing": {
+          "n": 32,
+          "mean_ms": 3.52694790625,
+          "total_ms": 112.862333,
+          "p50": 1.7970830000000002,
+          "p95": 9.246,
+          "p99": 24.76625
+        },
+        "test": {
+          "n": 256,
+          "correct": 256,
+          "accuracy": 100.0,
+          "loss": 0.00017058648656757022,
+          "both": 100.0,
+          "ties": 0,
+          "all_correct": 100.0,
+          "supported": 100.0,
+          "missing": 100.0
+        },
+        "extra": {
+          "n": 256,
+          "correct": 256,
+          "accuracy": 100.0,
+          "loss": 0.0001732741335818534,
+          "both": 100.0,
+          "ties": 0,
+          "all_correct": 100.0,
+          "supported": 100.0,
+          "missing": 100.0
+        }
+      }
+    },
+    "words-211-python": {
+      "train": {
+        "train_loss": 0.6785749311844508,
+        "last25": 0.6378743386268616,
+        "timing": {
+          "n": 750,
+          "mean_ms": 36.56162321171723,
+          "total_ms": 27421.217408787925,
+          "p50": 19.94058399577625,
+          "p95": 139.89958399906754,
+          "p99": 318.23454101686366
+        },
+        "validation": [
+          {
+            "step": 0,
+            "task": "ruletaker",
+            "validation_ms": 230.66929099150002,
+            "val_loss": 1.4933905601501465,
+            "correct": 128,
+            "n": 256
+          },
+          {
+            "step": 150,
+            "task": "ruletaker",
+            "validation_ms": 209.5263340161182,
+            "val_loss": 0.6943581700325012,
+            "correct": 128,
+            "n": 256
+          },
+          {
+            "step": 300,
+            "task": "ruletaker",
+            "validation_ms": 880.0562079995871,
+            "val_loss": 0.6984850168228149,
+            "correct": 129,
+            "n": 256
+          },
+          {
+            "step": 450,
+            "task": "ruletaker",
+            "validation_ms": 717.9133750032634,
+            "val_loss": 0.7139595150947571,
+            "correct": 110,
+            "n": 256
+          },
+          {
+            "step": 600,
+            "task": "ruletaker",
+            "validation_ms": 242.69262500456534,
+            "val_loss": 0.7378497123718262,
+            "correct": 131,
+            "n": 256
+          },
+          {
+            "step": 750,
+            "task": "ruletaker",
+            "validation_ms": 40.21400000783615,
+            "val_loss": 0.724472165107727,
+            "correct": 136,
+            "n": 256
+          }
+        ],
+        "validation_timing": {
+          "n": 6,
+          "mean_ms": 386.8453055038117,
+          "total_ms": 2321.07183302287,
+          "p50": 230.66929099150002,
+          "p95": 880.0562079995871,
+          "p99": 880.0562079995871
+        },
+        "examples_per_s": 437.6173319042448
+      },
+      "evaluation": {
+        "inputs": 512,
+        "input_tokens": 7168,
+        "outputs": 512,
+        "timing": {
+          "n": 32,
+          "mean_ms": 12.675914060309879,
+          "total_ms": 405.6292499299161,
+          "p50": 4.921791987726465,
+          "p95": 17.99312498769723,
+          "p99": 200.3921249997802
+        },
+        "test": {
+          "n": 256,
+          "correct": 145,
+          "accuracy": 56.640625,
+          "loss": 0.7062975614299576,
+          "both": 13.28125,
+          "ties": 0,
+          "all_correct": 0.0,
+          "supported": 32.8125,
+          "missing": 80.46875
+        },
+        "extra": {
+          "n": 256,
+          "correct": 138,
+          "accuracy": 53.90625,
+          "loss": 0.7376710640484244,
+          "both": 7.8125,
+          "ties": 0,
+          "all_correct": 0.0,
+          "supported": 18.75,
+          "missing": 89.0625
+        }
+      }
+    },
+    "words-211-rust": {
+      "train": {
+        "train_loss": 0.6785767803589503,
+        "last25": 0.6378706991672516,
+        "timing": {
+          "n": 750,
+          "mean_ms": 24.330162268,
+          "total_ms": 18247.621701,
+          "p50": 15.517375,
+          "p95": 65.168375,
+          "p99": 197.525
+        },
+        "validation": [
+          {
+            "correct": 128,
+            "n": 256,
+            "step": 0,
+            "task": "ruletaker",
+            "val_loss": 1.4933905601501465,
+            "validation_ms": 82.721167
+          },
+          {
+            "correct": 128,
+            "n": 256,
+            "step": 150,
+            "task": "ruletaker",
+            "val_loss": 0.6943581104278564,
+            "validation_ms": 184.634209
+          },
+          {
+            "correct": 129,
+            "n": 256,
+            "step": 300,
+            "task": "ruletaker",
+            "val_loss": 0.6984850168228149,
+            "validation_ms": 116.50087500000001
+          },
+          {
+            "correct": 110,
+            "n": 256,
+            "step": 450,
+            "task": "ruletaker",
+            "val_loss": 0.7139665484428406,
+            "validation_ms": 248.856334
+          },
+          {
+            "correct": 131,
+            "n": 256,
+            "step": 600,
+            "task": "ruletaker",
+            "val_loss": 0.7378513216972351,
+            "validation_ms": 194.802625
+          },
+          {
+            "correct": 136,
+            "n": 256,
+            "step": 750,
+            "task": "ruletaker",
+            "val_loss": 0.724474310874939,
+            "validation_ms": 78.91425000000001
+          }
+        ],
+        "validation_timing": {
+          "n": 6,
+          "mean_ms": 151.07157666666666,
+          "total_ms": 906.4294600000001,
+          "p50": 116.50087500000001,
+          "p95": 248.856334,
+          "p99": 248.856334
+        },
+        "examples_per_s": 657.6199461293293
+      },
+      "evaluation": {
+        "inputs": 512,
+        "input_tokens": 7168,
+        "outputs": 512,
+        "timing": {
+          "n": 32,
+          "mean_ms": 4.61594675,
+          "total_ms": 147.710296,
+          "p50": 3.7348749999999997,
+          "p95": 8.533084,
+          "p99": 9.930875
+        },
+        "test": {
+          "n": 256,
+          "correct": 145,
+          "accuracy": 56.640625,
+          "loss": 0.7063045306201967,
+          "both": 13.28125,
+          "ties": 0,
+          "all_correct": 0.0,
+          "supported": 32.8125,
+          "missing": 80.46875
+        },
+        "extra": {
+          "n": 256,
+          "correct": 138,
+          "accuracy": 53.90625,
+          "loss": 0.7376735272941843,
+          "both": 7.8125,
+          "ties": 0,
+          "all_correct": 0.0,
+          "supported": 18.75,
+          "missing": 89.0625
+        }
+      }
+    },
+    "rename-211-python": {
+      "train": {
+        "train_loss": 0.038104719679181775,
+        "last25": 0.00016655122337397188,
+        "timing": {
+          "n": 750,
+          "mean_ms": 45.9823655297126,
+          "total_ms": 34486.77414728445,
+          "p50": 19.781667011557147,
+          "p95": 192.0770000142511,
+          "p99": 385.5428340029903
+        },
+        "validation": [
+          {
+            "step": 0,
+            "task": "ruletaker",
+            "validation_ms": 96.30875001312234,
+            "val_loss": 1.4554284811019897,
+            "correct": 128,
+            "n": 256
+          },
+          {
+            "step": 150,
+            "task": "ruletaker",
+            "validation_ms": 66.6667920013424,
+            "val_loss": 0.0008582378504797816,
+            "correct": 256,
+            "n": 256
+          },
+          {
+            "step": 300,
+            "task": "ruletaker",
+            "validation_ms": 467.3387079965323,
+            "val_loss": 0.00031718635000288486,
+            "correct": 256,
+            "n": 256
+          },
+          {
+            "step": 450,
+            "task": "ruletaker",
+            "validation_ms": 113.64720898563974,
+            "val_loss": 0.00019948800036218017,
+            "correct": 256,
+            "n": 256
+          },
+          {
+            "step": 600,
+            "task": "ruletaker",
+            "validation_ms": 94.99070802121423,
+            "val_loss": 0.000166161305969581,
+            "correct": 256,
+            "n": 256
+          },
+          {
+            "step": 750,
+            "task": "ruletaker",
+            "validation_ms": 817.242624994833,
+            "val_loss": 0.00016125979891512543,
+            "correct": 256,
+            "n": 256
+          }
+        ],
+        "validation_timing": {
+          "n": 6,
+          "mean_ms": 276.03246533544734,
+          "total_ms": 1656.194792012684,
+          "p50": 96.30875001312234,
+          "p95": 817.242624994833,
+          "p99": 817.242624994833
+        },
+        "examples_per_s": 347.95948002416753
+      },
+      "evaluation": {
+        "inputs": 512,
+        "input_tokens": 7168,
+        "outputs": 512,
+        "timing": {
+          "n": 32,
+          "mean_ms": 13.355160065657401,
+          "total_ms": 427.36512210103683,
+          "p50": 9.583875013049692,
+          "p95": 25.46129102120176,
+          "p99": 99.53458298696205
+        },
+        "test": {
+          "n": 256,
+          "correct": 256,
+          "accuracy": 100.0,
+          "loss": 0.00016127055412148197,
+          "both": 100.0,
+          "ties": 0,
+          "all_correct": 100.0,
+          "supported": 100.0,
+          "missing": 100.0
+        },
+        "extra": {
+          "n": 256,
+          "correct": 172,
+          "accuracy": 67.1875,
+          "loss": 3.053813829874434,
+          "both": 34.375,
+          "ties": 0,
+          "all_correct": 0.0,
+          "supported": 34.375,
+          "missing": 100.0
+        }
+      }
+    },
+    "rename-211-rust": {
+      "train": {
+        "train_loss": 0.03810471665176252,
+        "last25": 0.00016655122337397188,
+        "timing": {
+          "n": 750,
+          "mean_ms": 28.912102985333334,
+          "total_ms": 21684.077239,
+          "p50": 15.344166,
+          "p95": 101.870542,
+          "p99": 237.327125
+        },
+        "validation": [
+          {
+            "correct": 128,
+            "n": 256,
+            "step": 0,
+            "task": "ruletaker",
+            "val_loss": 1.4554284811019897,
+            "validation_ms": 129.725
+          },
+          {
+            "correct": 256,
+            "n": 256,
+            "step": 150,
+            "task": "ruletaker",
+            "val_loss": 0.0008582378504797816,
+            "validation_ms": 177.32779200000002
+          },
+          {
+            "correct": 256,
+            "n": 256,
+            "step": 300,
+            "task": "ruletaker",
+            "val_loss": 0.00031718635000288486,
+            "validation_ms": 335.088375
+          },
+          {
+            "correct": 256,
+            "n": 256,
+            "step": 450,
+            "task": "ruletaker",
+            "val_loss": 0.00019948800036218017,
+            "validation_ms": 215.95979200000002
+          },
+          {
+            "correct": 256,
+            "n": 256,
+            "step": 600,
+            "task": "ruletaker",
+            "val_loss": 0.000166161305969581,
+            "validation_ms": 47.952084
+          },
+          {
+            "correct": 256,
+            "n": 256,
+            "step": 750,
+            "task": "ruletaker",
+            "val_loss": 0.00016125979891512543,
+            "validation_ms": 248.951166
+          }
+        ],
+        "validation_timing": {
+          "n": 6,
+          "mean_ms": 192.5007015,
+          "total_ms": 1155.004209,
+          "p50": 177.32779200000002,
+          "p95": 335.088375,
+          "p99": 335.088375
+        },
+        "examples_per_s": 553.4014598701642
+      },
+      "evaluation": {
+        "inputs": 512,
+        "input_tokens": 7168,
+        "outputs": 512,
+        "timing": {
+          "n": 32,
+          "mean_ms": 117.77502343750001,
+          "total_ms": 3768.8007500000003,
+          "p50": 24.052958,
+          "p95": 376.656958,
+          "p99": 1748.581959
+        },
+        "test": {
+          "n": 256,
+          "correct": 256,
+          "accuracy": 100.0,
+          "loss": 0.0001612704772050426,
+          "both": 100.0,
+          "ties": 0,
+          "all_correct": 100.0,
+          "supported": 100.0,
+          "missing": 100.0
+        },
+        "extra": {
+          "n": 256,
+          "correct": 172,
+          "accuracy": 67.1875,
+          "loss": 3.0538138596308038,
+          "both": 34.375,
+          "ties": 0,
+          "all_correct": 0.0,
+          "supported": 34.375,
+          "missing": 100.0
+        }
+      }
+    },
+    "distractors-211-python": {
+      "train": {
+        "train_loss": 0.06934668328810949,
+        "last25": 0.00023262467235326767,
+        "timing": {
+          "n": 750,
+          "mean_ms": 15.821502484264784,
+          "total_ms": 11866.126863198588,
+          "p50": 11.51279199984856,
+          "p95": 38.52308398927562,
+          "p99": 90.75908301747404
+        },
+        "validation": [
+          {
+            "step": 0,
+            "task": "ruletaker",
+            "validation_ms": 68.5124579758849,
+            "val_loss": 1.4554284811019897,
+            "correct": 128,
+            "n": 256
+          },
+          {
+            "step": 150,
+            "task": "ruletaker",
+            "validation_ms": 52.96216599526815,
+            "val_loss": 0.0019606922287493944,
+            "correct": 256,
+            "n": 256
+          },
+          {
+            "step": 300,
+            "task": "ruletaker",
+            "validation_ms": 78.27454200014472,
+            "val_loss": 0.000489052152261138,
+            "correct": 256,
+            "n": 256
+          },
+          {
+            "step": 450,
+            "task": "ruletaker",
+            "validation_ms": 79.8083329864312,
+            "val_loss": 0.0002825093106366694,
+            "correct": 256,
+            "n": 256
+          },
+          {
+            "step": 600,
+            "task": "ruletaker",
+            "validation_ms": 36.16283301380463,
+            "val_loss": 0.0002291193959536031,
+            "correct": 256,
+            "n": 256
+          },
+          {
+            "step": 750,
+            "task": "ruletaker",
+            "validation_ms": 56.55679199844599,
+            "val_loss": 0.00022149199503473938,
+            "correct": 256,
+            "n": 256
+          }
+        ],
+        "validation_timing": {
+          "n": 6,
+          "mean_ms": 62.04618732832993,
+          "total_ms": 372.2771239699796,
+          "p50": 56.55679199844599,
+          "p95": 79.8083329864312,
+          "p99": 79.8083329864312
+        },
+        "examples_per_s": 1011.2819573180701
+      },
+      "evaluation": {
+        "inputs": 512,
+        "input_tokens": 7168,
+        "outputs": 512,
+        "timing": {
+          "n": 32,
+          "mean_ms": 4.908660246655927,
+          "total_ms": 157.07712789298967,
+          "p50": 3.500833990983665,
+          "p95": 15.60016701114364,
+          "p99": 17.5496669835411
+        },
+        "test": {
+          "n": 256,
+          "correct": 256,
+          "accuracy": 100.0,
+          "loss": 0.00022146221070371643,
+          "both": 100.0,
+          "ties": 0,
+          "all_correct": 100.0,
+          "supported": 100.0,
+          "missing": 100.0
+        },
+        "extra": {
+          "n": 256,
+          "correct": 256,
+          "accuracy": 100.0,
+          "loss": 0.00023104914884026606,
+          "both": 100.0,
+          "ties": 0,
+          "all_correct": 100.0,
+          "supported": 100.0,
+          "missing": 100.0
+        }
+      }
+    },
+    "distractors-211-rust": {
+      "train": {
+        "train_loss": 0.06934686579044987,
+        "last25": 0.00023262497037649155,
+        "timing": {
+          "n": 750,
+          "mean_ms": 22.877013122666668,
+          "total_ms": 17157.759842,
+          "p50": 11.979083,
+          "p95": 85.073083,
+          "p99": 192.77629199999998
+        },
+        "validation": [
+          {
+            "correct": 128,
+            "n": 256,
+            "step": 0,
+            "task": "ruletaker",
+            "val_loss": 1.4554284811019897,
+            "validation_ms": 54.21525
+          },
+          {
+            "correct": 256,
+            "n": 256,
+            "step": 150,
+            "task": "ruletaker",
+            "val_loss": 0.0019606922287493944,
+            "validation_ms": 67.018
+          },
+          {
+            "correct": 256,
+            "n": 256,
+            "step": 300,
+            "task": "ruletaker",
+            "val_loss": 0.000489052152261138,
+            "validation_ms": 131.852209
+          },
+          {
+            "correct": 256,
+            "n": 256,
+            "step": 450,
+            "task": "ruletaker",
+            "val_loss": 0.0002825093106366694,
+            "validation_ms": 49.405249999999995
+          },
+          {
+            "correct": 256,
+            "n": 256,
+            "step": 600,
+            "task": "ruletaker",
+            "val_loss": 0.0002291193959536031,
+            "validation_ms": 59.592166
+          },
+          {
+            "correct": 256,
+            "n": 256,
+            "step": 750,
+            "task": "ruletaker",
+            "val_loss": 0.00022149199503473938,
+            "validation_ms": 89.758166
+          }
+        ],
+        "validation_timing": {
+          "n": 6,
+          "mean_ms": 75.30684016666666,
+          "total_ms": 451.84104099999996,
+          "p50": 59.592166,
+          "p95": 131.852209,
+          "p99": 131.852209
+        },
+        "examples_per_s": 699.392001665948
+      },
+      "evaluation": {
+        "inputs": 512,
+        "input_tokens": 7168,
+        "outputs": 512,
+        "timing": {
+          "n": 32,
+          "mean_ms": 4.21414325,
+          "total_ms": 134.852584,
+          "p50": 2.447625,
+          "p95": 12.470666999999999,
+          "p99": 20.471208
+        },
+        "test": {
+          "n": 256,
+          "correct": 256,
+          "accuracy": 100.0,
+          "loss": 0.00022146243683638845,
+          "both": 100.0,
+          "ties": 0,
+          "all_correct": 100.0,
+          "supported": 100.0,
+          "missing": 100.0
+        },
+        "extra": {
+          "n": 256,
+          "correct": 256,
+          "accuracy": 100.0,
+          "loss": 0.00023104940178889655,
+          "both": 100.0,
+          "ties": 0,
+          "all_correct": 100.0,
+          "supported": 100.0,
+          "missing": 100.0
+        }
+      }
+    }
+  },
+  "phases": {
+    "train-words-73-python": {
+      "wall_s": 72.42261529198731,
+      "peak_rss_mib": 306.21875,
+      "rss_samples": 3918,
+      "weights": "b6c9280952d90feeb56b864f5032fd2e6bc4100e6ac17e85f37bf38d7385fee5",
+      "log": "67849dd7d366fff6edc58ff5b7f9bbba339407c8632f1eff6b88daf9eadfa14b"
+    },
+    "test-words-73-python": {
+      "wall_s": 24.531947500014212,
+      "peak_rss_mib": 228.1875,
+      "rss_samples": 1401,
+      "weights": "1cbbd3aa6ebc9e61e684f4c14b4c3520b88ccc0f1ac7edaaa23f28cbe5153647",
+      "log": "870213a8e05cf994563c03920ac7f663989284e33a87c5f3768238c9ff8a06d6"
+    },
+    "train-words-73-rust": {
+      "wall_s": 60.7865386249905,
+      "peak_rss_mib": 113.328125,
+      "rss_samples": 3592,
+      "weights": "b6c9280952d90feeb56b864f5032fd2e6bc4100e6ac17e85f37bf38d7385fee5",
+      "log": "2579b3ef4ed8d72cfab949021da096b043fb3779f73d82e25e0ace9e58957a36"
+    },
+    "test-words-73-rust": {
+      "wall_s": 3.4577687089913525,
+      "peak_rss_mib": 136.53125,
+      "rss_samples": 190,
+      "weights": "05f199c4e5fa736104e2c4f7731bc78ee88f8c25002830be2996b47565895ca1",
+      "log": "9fdf980ab09ce9bbe7ad4fd8bd4f1f6396e4662708e25383721824c2024781bc"
+    },
+    "train-rename-73-python": {
+      "wall_s": 88.39160891601932,
+      "peak_rss_mib": 312.265625,
+      "rss_samples": 5450,
+      "weights": "b6c9280952d90feeb56b864f5032fd2e6bc4100e6ac17e85f37bf38d7385fee5",
+      "log": "3d04458313818f2872d83047f58fbe3e2d760fc925d31dbbb4d530f9a28a9b7e"
+    },
+    "test-rename-73-python": {
+      "wall_s": 9.660523084021406,
+      "peak_rss_mib": 229.78125,
+      "rss_samples": 711,
+      "weights": "8f807460c7090af2025b26eed14c0e47ea1dfec19d6575fa426dd19a2adf7fa0",
+      "log": "cb824ab865c25f12f9203f3332efa1881b1e4b73a333978010f3d64c9ca1fb0d"
+    },
+    "train-rename-73-rust": {
+      "wall_s": 43.08087645799969,
+      "peak_rss_mib": 112.3125,
+      "rss_samples": 2850,
+      "weights": "b6c9280952d90feeb56b864f5032fd2e6bc4100e6ac17e85f37bf38d7385fee5",
+      "log": "3e13022c049ef4b1aa4520f63bd86bdcc9089be347e49787bee48599655a09c9"
+    },
+    "test-rename-73-rust": {
+      "wall_s": 5.92530595799326,
+      "peak_rss_mib": 136.125,
+      "rss_samples": 376,
+      "weights": "ce7ceb7e251608d600fb0a5366ff8ff82c57a03f29ae8682b5fac661ae814d75",
+      "log": "1e9584c9693b56da5abcc08eac88ea7add5c5a4778e7a9f6121815e3d33539d7"
+    },
+    "train-distractors-73-python": {
+      "wall_s": 65.85013358300785,
+      "peak_rss_mib": 302.640625,
+      "rss_samples": 4035,
+      "weights": "b6c9280952d90feeb56b864f5032fd2e6bc4100e6ac17e85f37bf38d7385fee5",
+      "log": "f8c65a0948ce796dfc7f0a78b0a7de3c0751a0135f980820bfc84775c28a66b7"
+    },
+    "test-distractors-73-python": {
+      "wall_s": 24.355742624989944,
+      "peak_rss_mib": 229.578125,
+      "rss_samples": 1171,
+      "weights": "6523e67e618620d13d34745f2bf4078fd4bb7648ce929d141f84ebd59cfac413",
+      "log": "bc7b2bbb65096783406bdcaae7c7dd958e1a9bba1f41f0a6aa141fb41e6a6590"
+    },
+    "train-distractors-73-rust": {
+      "wall_s": 12.576695374998963,
+      "peak_rss_mib": 114.046875,
+      "rss_samples": 807,
+      "weights": "b6c9280952d90feeb56b864f5032fd2e6bc4100e6ac17e85f37bf38d7385fee5",
+      "log": "644d2ff4898abd0a6b9fdffbe50a5bcf0754731f4ecd0a6879b53ee578885bec"
+    },
+    "test-distractors-73-rust": {
+      "wall_s": 0.8213542910234537,
+      "peak_rss_mib": 136.34375,
+      "rss_samples": 59,
+      "weights": "aec1502ae0a3fa9f1c196522dd5c680ea6ec5d5c30740e7f5a57c7dc9e94a3f9",
+      "log": "8ca02631cb86e6f57324ed98063a41ffe180f89bbdba792ec50198a01f9d24df"
+    },
+    "train-words-137-python": {
+      "wall_s": 32.42599662501016,
+      "peak_rss_mib": 313.265625,
+      "rss_samples": 1885,
+      "weights": "b6c9280952d90feeb56b864f5032fd2e6bc4100e6ac17e85f37bf38d7385fee5",
+      "log": "010828e67e65e54c9e3cab0bc30008aa7895bfedba0ab4c05cc971c7b592defb"
+    },
+    "test-words-137-python": {
+      "wall_s": 4.801721540978178,
+      "peak_rss_mib": 229.140625,
+      "rss_samples": 302,
+      "weights": "a8abc4d5fb628ef995cadf2c1f74375eed083bf15c2610da6434439d643456df",
+      "log": "c73e31208fe520de26d8aeae3adbe1b3a21842933708cf15f2c8f222d0a0b953"
+    },
+    "train-words-137-rust": {
+      "wall_s": 15.167626625014236,
+      "peak_rss_mib": 113.59375,
+      "rss_samples": 977,
+      "weights": "b6c9280952d90feeb56b864f5032fd2e6bc4100e6ac17e85f37bf38d7385fee5",
+      "log": "47d8b318c4f2153c8ca18fce2faa320bcc2b3dbc7935d691825bc560f61a921b"
+    },
+    "test-words-137-rust": {
+      "wall_s": 0.925456666998798,
+      "peak_rss_mib": 135.765625,
+      "rss_samples": 60,
+      "weights": "a35006204d7be78de5307b3d6aa56afa08a8aa625dec14667937b68325d89fa0",
+      "log": "3e1220026e80c993cb7a8cb5b5f114be99bc16f809b9f223d3e3eae314627b95"
+    },
+    "train-rename-137-python": {
+      "wall_s": 33.025648125010775,
+      "peak_rss_mib": 306.59375,
+      "rss_samples": 2186,
+      "weights": "b6c9280952d90feeb56b864f5032fd2e6bc4100e6ac17e85f37bf38d7385fee5",
+      "log": "ebc38dca6750bf8b376be30cc751ea37e615556074d412521c301d9b07235e9e"
+    },
+    "test-rename-137-python": {
+      "wall_s": 8.354829209012678,
+      "peak_rss_mib": 229.421875,
+      "rss_samples": 520,
+      "weights": "af5c0c8d7ed44efea7f9ca7577b0ad3017bdb52ebd8211668e1d39b0ee339bff",
+      "log": "5f3f7c37461e140e3986e1f65f7ac1168f6eb6fbd69acd5de5e8f27cb979aae4"
+    },
+    "train-rename-137-rust": {
+      "wall_s": 20.09690562498872,
+      "peak_rss_mib": 111.953125,
+      "rss_samples": 1188,
+      "weights": "b6c9280952d90feeb56b864f5032fd2e6bc4100e6ac17e85f37bf38d7385fee5",
+      "log": "a4669885c6550496446df6ad42a17052362b7bee783281af0c840f0ba2c6f89a"
+    },
+    "test-rename-137-rust": {
+      "wall_s": 1.221067916980246,
+      "peak_rss_mib": 136.453125,
+      "rss_samples": 76,
+      "weights": "691fcf28c598b611cd2a8c34d99ee16db6914bebafda932c5084db921df4c0b1",
+      "log": "83158a50a74400efb0d29e6243f9ec4e32c2c936121ba6a6b0f9cb876e3daec0"
+    },
+    "train-distractors-137-python": {
+      "wall_s": 24.200078583002323,
+      "peak_rss_mib": 312.890625,
+      "rss_samples": 1467,
+      "weights": "b6c9280952d90feeb56b864f5032fd2e6bc4100e6ac17e85f37bf38d7385fee5",
+      "log": "4ada7cdeff115b050541d33367162c1f8bed450c65565d1232d4f970904188da"
+    },
+    "test-distractors-137-python": {
+      "wall_s": 6.012348167016171,
+      "peak_rss_mib": 229.59375,
+      "rss_samples": 371,
+      "weights": "74c03706df386f433b7f6875d7cba83c0bfbf12b058a00881d8f1987b42103f8",
+      "log": "2bed4e7ccd1724725b66e11937e32e80a3b64f114bae4411063518c614d91fd6"
+    },
+    "train-distractors-137-rust": {
+      "wall_s": 9.935045208985684,
+      "peak_rss_mib": 114.796875,
+      "rss_samples": 668,
+      "weights": "b6c9280952d90feeb56b864f5032fd2e6bc4100e6ac17e85f37bf38d7385fee5",
+      "log": "7e1161211265ce61f1ceee1d11fc8befaeb3ba3625b9d1f2394fad56e3275183"
+    },
+    "test-distractors-137-rust": {
+      "wall_s": 0.5564062909979839,
+      "peak_rss_mib": 137.21875,
+      "rss_samples": 42,
+      "weights": "fa867ea72767c457beec09a6cd46afe369d5f158481bf91bb16e9105e28cd75f",
+      "log": "5738716dae378e3e98f5115d665963234a1b9bfcd1c429d1a3c70a2f0d2d7b00"
+    },
+    "train-words-211-python": {
+      "wall_s": 40.2363314589893,
+      "peak_rss_mib": 312.0625,
+      "rss_samples": 2280,
+      "weights": "b6c9280952d90feeb56b864f5032fd2e6bc4100e6ac17e85f37bf38d7385fee5",
+      "log": "f6c040df260d15e581b9a332a4ba49063dc89400933b018e812dc5137c613edd"
+    },
+    "test-words-211-python": {
+      "wall_s": 6.82812754198676,
+      "peak_rss_mib": 229.6875,
+      "rss_samples": 488,
+      "weights": "d4d8292fdcfbf23b9b4905607a9a15f9a0bebd707cfc44766f22fff2acd4f4fd",
+      "log": "a5c2961eb7b5da286b2720376d7a7c55a8aa6f111417b5f0976f186b81234c1d"
+    },
+    "train-words-211-rust": {
+      "wall_s": 20.732271458022296,
+      "peak_rss_mib": 112.53125,
+      "rss_samples": 1151,
+      "weights": "b6c9280952d90feeb56b864f5032fd2e6bc4100e6ac17e85f37bf38d7385fee5",
+      "log": "b07fd9527527402b92d375907388671d7987b863603096df4b08087dc526b893"
+    },
+    "test-words-211-rust": {
+      "wall_s": 1.4342417920124717,
+      "peak_rss_mib": 136.140625,
+      "rss_samples": 86,
+      "weights": "3bee04d14d8e967e9bd1579af10c31c3ba42377afb82c93bd0ab2a0601e8bec2",
+      "log": "cd0acdaf127ad7d247269a7c929bbfd7986af312e185a85ff85ecb22da39746f"
+    },
+    "train-rename-211-python": {
+      "wall_s": 87.89118037500884,
+      "peak_rss_mib": 312.484375,
+      "rss_samples": 4362,
+      "weights": "b6c9280952d90feeb56b864f5032fd2e6bc4100e6ac17e85f37bf38d7385fee5",
+      "log": "1097e751d1585811988cb44f9ba600842399de9a9740f57d5d9f0b68947be0be"
+    },
+    "test-rename-211-python": {
+      "wall_s": 17.171077832987066,
+      "peak_rss_mib": 228.984375,
+      "rss_samples": 879,
+      "weights": "939a91f8bf4460e85ac5c4cc77c58cd5497f4c8daa6f54d7a1d14958d9250f19",
+      "log": "9878ba3046fe82016a1ce248950d2f9fea2029d62d7b115f9060b5d22aee644d"
+    },
+    "train-rename-211-rust": {
+      "wall_s": 26.63102762500057,
+      "peak_rss_mib": 112.390625,
+      "rss_samples": 1518,
+      "weights": "b6c9280952d90feeb56b864f5032fd2e6bc4100e6ac17e85f37bf38d7385fee5",
+      "log": "395f9734326b6233413c3b11f4fb80e246f596373e9db4f8488716118f8f740b"
+    },
+    "test-rename-211-rust": {
+      "wall_s": 5.910140291991411,
+      "peak_rss_mib": 126.671875,
+      "rss_samples": 148,
+      "weights": "f61c045a57b67918730a595d53eae23c5a9d080b21a6237b53867c631af841e9",
+      "log": "411e1586bcfd2c16de56cac78333e686f2cc121827f363d4a1b7451b60076d6e"
+    },
+    "train-distractors-211-python": {
+      "wall_s": 29.5760533749999,
+      "peak_rss_mib": 315.640625,
+      "rss_samples": 1760,
+      "weights": "b6c9280952d90feeb56b864f5032fd2e6bc4100e6ac17e85f37bf38d7385fee5",
+      "log": "dd6339698ed529bf0f4380c283d0a341b7bea18b8e71a967cdf59b03d4ca7179"
+    },
+    "test-distractors-211-python": {
+      "wall_s": 8.52455512501183,
+      "peak_rss_mib": 229.03125,
+      "rss_samples": 531,
+      "weights": "44075b387f81a1f0ec37621bae8e7fb7e685952970a167292936e5316f959ad9",
+      "log": "394be269630d04e4d6bb8dfd92d4113f35a5e5bf4af4cc8b8a4e8ee1690246a2"
+    },
+    "train-distractors-211-rust": {
+      "wall_s": 19.315259374998277,
+      "peak_rss_mib": 114.421875,
+      "rss_samples": 1300,
+      "weights": "b6c9280952d90feeb56b864f5032fd2e6bc4100e6ac17e85f37bf38d7385fee5",
+      "log": "352d22fb5cc7431ef1143843fc645510f2414c74f02224b6842aa518e92eefe7"
+    },
+    "test-distractors-211-rust": {
+      "wall_s": 0.866632249992108,
+      "peak_rss_mib": 136.328125,
+      "rss_samples": 51,
+      "weights": "6dec4d24fbed4a3dbc1280c15f8032984f19e45ce37e619930cbea0af1207d81",
+      "log": "fd76d72010ee846df29c8803eb7e360dbd7b90c2f82ac1b60a41a4aeb65cee08"
+    }
+  },
+  "changes": {
+    "rename-73-python": {
+      "base": "words-73-python",
+      "n": 512,
+      "changed": 155,
+      "max_margin_gap": 9.912066042423248,
+      "train_factor": 1.07953979233326,
+      "test": {
+        "delta_pp": 44.53125,
+        "interval_pp": [
+          38.28125,
+          49.609375
+        ]
+      },
+      "extra": {
+        "delta_pp": -2.734375,
+        "interval_pp": [
+          -6.640625,
+          0.78125
+        ]
+      }
+    },
+    "rename-73-rust": {
+      "base": "words-73-rust",
+      "n": 512,
+      "changed": 155,
+      "max_margin_gap": 9.912067234516144,
+      "train_factor": 1.4230762765476295,
+      "test": {
+        "delta_pp": 44.53125,
+        "interval_pp": [
+          38.28125,
+          49.609375
+        ]
+      },
+      "extra": {
+        "delta_pp": -2.734375,
+        "interval_pp": [
+          -6.640625,
+          0.78125
+        ]
+      }
+    },
+    "distractors-73-python": {
+      "base": "rename-73-python",
+      "n": 512,
+      "changed": 128,
+      "max_margin_gap": 17.168665885925293,
+      "train_factor": 0.8199001116294476,
+      "test": {
+        "delta_pp": 0.0,
+        "interval_pp": [
+          0.0,
+          0.0
+        ]
+      },
+      "extra": {
+        "delta_pp": 50.0,
+        "interval_pp": [
+          50.0,
+          50.0
+        ]
+      }
+    },
+    "distractors-73-rust": {
+      "base": "rename-73-rust",
+      "n": 512,
+      "changed": 128,
+      "max_margin_gap": 17.16866683959961,
+      "train_factor": 3.402448636245348,
+      "test": {
+        "delta_pp": 0.0,
+        "interval_pp": [
+          0.0,
+          0.0
+        ]
+      },
+      "extra": {
+        "delta_pp": 50.0,
+        "interval_pp": [
+          50.0,
+          50.0
+        ]
+      }
+    },
+    "rename-137-python": {
+      "base": "words-137-python",
+      "n": 512,
+      "changed": 247,
+      "max_margin_gap": 11.660784721374512,
+      "train_factor": 1.3560604895491888,
+      "test": {
+        "delta_pp": 41.796875,
+        "interval_pp": [
+          36.71875,
+          47.265625
+        ]
+      },
+      "extra": {
+        "delta_pp": -24.21875,
+        "interval_pp": [
+          -30.078125,
+          -18.75
+        ]
+      }
+    },
+    "rename-137-rust": {
+      "base": "words-137-rust",
+      "n": 512,
+      "changed": 247,
+      "max_margin_gap": 11.660941123962402,
+      "train_factor": 0.7723520393308235,
+      "test": {
+        "delta_pp": 41.796875,
+        "interval_pp": [
+          36.71875,
+          47.265625
+        ]
+      },
+      "extra": {
+        "delta_pp": -24.21875,
+        "interval_pp": [
+          -30.078125,
+          -18.75
+        ]
+      }
+    },
+    "distractors-137-python": {
+      "base": "rename-137-python",
+      "n": 512,
+      "changed": 172,
+      "max_margin_gap": 17.747565269470215,
+      "train_factor": 1.010347551928158,
+      "test": {
+        "delta_pp": 0.0,
+        "interval_pp": [
+          0.0,
+          0.0
+        ]
+      },
+      "extra": {
+        "delta_pp": 67.1875,
+        "interval_pp": [
+          63.28125,
+          70.3125
+        ]
+      }
+    },
+    "distractors-137-rust": {
+      "base": "rename-137-rust",
+      "n": 512,
+      "changed": 172,
+      "max_margin_gap": 17.747563362121582,
+      "train_factor": 2.142759000487431,
+      "test": {
+        "delta_pp": 0.0,
+        "interval_pp": [
+          0.0,
+          0.0
+        ]
+      },
+      "extra": {
+        "delta_pp": 67.1875,
+        "interval_pp": [
+          63.28125,
+          70.3125
+        ]
+      }
+    },
+    "rename-211-python": {
+      "base": "words-211-python",
+      "n": 512,
+      "changed": 181,
+      "max_margin_gap": 10.359086990356445,
+      "train_factor": 0.7951227125992913,
+      "test": {
+        "delta_pp": 43.359375,
+        "interval_pp": [
+          38.28125,
+          47.65625
+        ]
+      },
+      "extra": {
+        "delta_pp": 13.28125,
+        "interval_pp": [
+          7.421875,
+          19.53125
+        ]
+      }
+    },
+    "rename-211-rust": {
+      "base": "words-211-rust",
+      "n": 512,
+      "changed": 181,
+      "max_margin_gap": 10.359097242355347,
+      "train_factor": 0.8415217073743241,
+      "test": {
+        "delta_pp": 43.359375,
+        "interval_pp": [
+          38.28125,
+          47.65625
+        ]
+      },
+      "extra": {
+        "delta_pp": 13.28125,
+        "interval_pp": [
+          7.421875,
+          19.53125
+        ]
+      }
+    },
+    "distractors-211-python": {
+      "base": "rename-211-python",
+      "n": 512,
+      "changed": 84,
+      "max_margin_gap": 17.367237091064453,
+      "train_factor": 2.9063210384376696,
+      "test": {
+        "delta_pp": 0.0,
+        "interval_pp": [
+          0.0,
+          0.0
+        ]
+      },
+      "extra": {
+        "delta_pp": 32.8125,
+        "interval_pp": [
+          28.125,
+          37.5
+        ]
+      }
+    },
+    "distractors-211-rust": {
+      "base": "rename-211-rust",
+      "n": 512,
+      "changed": 84,
+      "max_margin_gap": 17.367233276367188,
+      "train_factor": 1.2638058487052695,
+      "test": {
+        "delta_pp": 0.0,
+        "interval_pp": [
+          0.0,
+          0.0
+        ]
+      },
+      "extra": {
+        "delta_pp": 32.8125,
+        "interval_pp": [
+          28.125,
+          37.5
+        ]
+      }
+    }
+  },
+  "parity": {
+    "words-73": {
+      "n": 512,
+      "changed": 0,
+      "max_margin_gap": 2.1696090698242188e-05
+    },
+    "rename-73": {
+      "n": 512,
+      "changed": 0,
+      "max_margin_gap": 1.9073486328125e-06
+    },
+    "distractors-73": {
+      "n": 512,
+      "changed": 0,
+      "max_margin_gap": 2.956390380859375e-05
+    },
+    "words-137": {
+      "n": 512,
+      "changed": 0,
+      "max_margin_gap": 0.011270523071289062
+    },
+    "rename-137": {
+      "n": 512,
+      "changed": 0,
+      "max_margin_gap": 2.86102294921875e-06
+    },
+    "distractors-137": {
+      "n": 512,
+      "changed": 0,
+      "max_margin_gap": 1.33514404296875e-05
+    },
+    "words-211": {
+      "n": 512,
+      "changed": 0,
+      "max_margin_gap": 0.0005750656127929688
+    },
+    "rename-211": {
+      "n": 512,
+      "changed": 0,
+      "max_margin_gap": 1.9073486328125e-06
+    },
+    "distractors-211": {
+      "n": 512,
+      "changed": 0,
+      "max_margin_gap": 8.58306884765625e-06
+    }
+  },
+  "total_s": 833.701139501034
+}

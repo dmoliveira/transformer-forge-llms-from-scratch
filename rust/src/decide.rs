@@ -9,6 +9,14 @@ use serde_json::json;
 use std::{path::PathBuf, time::Instant};
 use tch::{nn, nn::OptimizerConfig, Device, Kind, Tensor};
 
+#[derive(Clone, Copy, clap::ValueEnum)]
+enum SingleTask {
+    Ordering,
+    Boolean,
+    Addition,
+    Ruletaker,
+}
+
 #[derive(Parser)]
 pub struct Options {
     #[arg(long)]
@@ -23,9 +31,9 @@ pub struct Options {
     steps: usize,
     #[arg(long)]
     alias: bool,
-    /// Use the separate RuleTaker entailment task.
+    /// Select just one training and evaluation task.
     #[arg(long, conflicts_with = "alias")]
-    ruletaker: bool,
+    task: Option<SingleTask>,
     #[arg(long)]
     shortlist: bool,
     /// Update a remapped tied token table during shortlist training.
@@ -54,10 +62,12 @@ impl Options {
 
     fn load(&self, split: &str, config: &Config) -> Result<Vec<Task>> {
         let mut tasks = Vec::new();
-        let names: &[&'static str] = if self.ruletaker {
-            &["ruletaker"]
-        } else {
-            &["ordering", "boolean", "addition", "reversed"]
+        let names: &[&'static str] = match self.task {
+            Some(SingleTask::Ordering) => &["ordering"],
+            Some(SingleTask::Boolean) => &["boolean"],
+            Some(SingleTask::Addition) => &["addition"],
+            Some(SingleTask::Ruletaker) => &["ruletaker"],
+            None => &["ordering", "boolean", "addition", "reversed"],
         };
         for &name in names {
             if name == "reversed" && split != "test" {

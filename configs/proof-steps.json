@@ -1,0 +1,14 @@
+{
+  "initial": "hf:gpt2-rotary-python",
+  "methods": ["words", "rename", "distractors"],
+  "seeds": [73, 137, 211],
+  "data_seed": 1627,
+  "held_out": 16,
+  "steps": 750,
+  "eval_every": 150,
+  "batch": 16,
+  "threads": 1,
+  "warmup": 35,
+  "dropout": 0,
+  "peak_lr": 0.001
+}

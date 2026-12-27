@@ -229,7 +229,7 @@ def worker(root, width, kind, engine, meta, binary, checkpoint, extra):
     ]
     if engine == "rust":
         cmd.append("decide")
-    cmd += ["--ruletaker", "--shortlist", "--data", p, "--batch", str(settings["batch"]), *extra]
+    cmd += ["--task", "ruletaker", "--shortlist", "--data", p, "--batch", str(settings["batch"]), *extra]
     info = launch(cmd, log)
     info.update(weights=digest(checkpoint), log=digest(log))
     write(receipt, info)
