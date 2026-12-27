@@ -62,12 +62,14 @@ const INIT: nn::Init = nn::Init::Randn {
     stdev: 0.02,
 };
 
-fn rotate(x: &Tensor) -> Tensor {
+pub type Cache = Vec<Option<(Tensor, Tensor)>>;
+
+fn rotate(x: &Tensor, offset: i64) -> Tensor {
     let (_, _, time, width) = x.size4().unwrap();
     let options = (Kind::Float, x.device());
     let frequency =
         (Tensor::arange(width / 2, options) * (-2. * 10000_f64.ln() / width as f64)).exp();
-    let angle = Tensor::arange(time, options).unsqueeze(1) * frequency;
+    let angle = Tensor::arange_start(offset, offset + time, options).unsqueeze(1) * frequency;
     let (cos, sin) = (angle.cos(), angle.sin());
     let a = x.slice(-1, 0, width, 2);
     let b = x.slice(-1, 1, width, 2);
@@ -117,7 +119,12 @@ impl Block {
         }
     }
 
-    fn forward(&self, x: &Tensor, train: bool) -> Tensor {
+    fn forward(
+        &self,
+        x: &Tensor,
+        train: bool,
+        memory: Option<&mut Option<(Tensor, Tensor)>>,
+    ) -> Tensor {
         let (batch, time, width) = x.size3().unwrap();
         let input = if self.pre {
             x.apply(&self.norm1)
@@ -129,9 +136,20 @@ impl Block {
             .view([batch, time, 3, self.heads, width / self.heads])
             .permute([2, 0, 3, 1, 4])
             .unbind(0);
+        let previous = memory
+            .as_deref()
+            .and_then(|slot| slot.as_ref())
+            .map_or(0, |(k, _)| k.size()[2]);
         if self.rotary {
-            qkv[0] = rotate(&qkv[0]);
-            qkv[1] = rotate(&qkv[1]);
+            qkv[0] = rotate(&qkv[0], previous);
+            qkv[1] = rotate(&qkv[1], previous);
+        }
+        if let Some(slot) = memory {
+            if let Some((k, v)) = slot.take() {
+                qkv[1] = Tensor::cat(&[&k, &qkv[1]], 2);
+                qkv[2] = Tensor::cat(&[&v, &qkv[2]], 2);
+            }
+            *slot = Some((qkv[1].shallow_clone(), qkv[2].shallow_clone()));
         }
         let p = if train { self.dropout } else { 0. };
         let attention = Tensor::scaled_dot_product_attention(
@@ -140,7 +158,7 @@ impl Block {
             &qkv[2],
             None::<&Tensor>,
             p,
-            true,
+            previous == 0,
             None,
             false,
         );
@@ -206,16 +224,31 @@ impl Decoder {
         last_only: bool,
         candidates: Option<&Tensor>,
     ) -> Tensor {
+        self.decode(ids, train, last_only, candidates, None, 0)
+    }
+
+    fn decode(
+        &self,
+        ids: &Tensor,
+        train: bool,
+        last_only: bool,
+        candidates: Option<&Tensor>,
+        mut cache: Option<&mut Cache>,
+        offset: i64,
+    ) -> Tensor {
         let time = ids.size()[1];
-        let positions = Tensor::arange(time, (Kind::Int64, ids.device()));
+        let positions = Tensor::arange_start(offset, offset + time, (Kind::Int64, ids.device()));
         let mut x = ids.apply(&self.tokens);
         if !self.rotary {
             x = x + positions.apply(&self.positions);
         }
         x = x.dropout(self.dropout, train);
-        for _ in 0..self.passes {
-            for block in &self.blocks {
-                x = block.forward(&x, train);
+        for repeat in 0..self.passes {
+            for (i, block) in self.blocks.iter().enumerate() {
+                let memory = cache
+                    .as_deref_mut()
+                    .map(|slots| &mut slots[repeat * self.blocks.len() + i]);
+                x = block.forward(&x, train, memory);
             }
         }
         if last_only {
@@ -230,6 +263,38 @@ impl Decoder {
         }
     }
 
+    /// One cache per request. Pre-fill a prefix, then append one token at a time.
+    pub fn next_logits(&self, ids: &Tensor, cache: Option<&mut Cache>) -> Tensor {
+        let n = ids.size()[1];
+        if let Some(slots) = cache {
+            if n > self.context {
+                // Eviction also changes earlier hidden states. Re-evaluate the window.
+                slots.clear();
+            } else if slots.is_empty() {
+                slots.resize_with(self.passes * self.blocks.len(), || None);
+                return self
+                    .decode(ids, false, true, None, Some(slots), 0)
+                    .squeeze_dim(1);
+            } else {
+                let prior = &slots[0].as_ref().unwrap().0;
+                assert_eq!(prior.size()[2], n - 1);
+                assert_eq!(prior.size()[0], ids.size()[0]);
+                return self
+                    .decode(
+                        &ids.narrow(1, n - 1, 1),
+                        false,
+                        true,
+                        None,
+                        Some(slots),
+                        n - 1,
+                    )
+                    .squeeze_dim(1);
+            }
+        }
+        let input = ids.narrow(1, (n - self.context).max(0), n.min(self.context));
+        self.forward(&input, false, true).squeeze_dim(1)
+    }
+
     pub fn loss(&self, window: &Tensor, train: bool) -> Tensor {
         let length = window.size()[1] - 1;
         let logits = self.forward(&window.narrow(1, 0, length), train, false);
@@ -238,15 +303,20 @@ impl Decoder {
             .cross_entropy_for_logits(&window.narrow(1, 1, length).reshape([-1]))
     }
 
-    pub fn sample(&self, mut ids: Tensor, count: usize, temperature: f64, top_k: i64) -> Tensor {
+    pub fn sample(&self, ids: Tensor, count: usize, temperature: f64, top_k: i64) -> Tensor {
+        self.sample_with_cache(ids, count, temperature, top_k, None)
+    }
+
+    pub fn sample_with_cache(
+        &self,
+        mut ids: Tensor,
+        count: usize,
+        temperature: f64,
+        top_k: i64,
+        mut cache: Option<&mut Cache>,
+    ) -> Tensor {
         for _ in 0..count {
-            let current = ids.size()[1];
-            let input = ids.narrow(
-                1,
-                (current - self.context).max(0),
-                current.min(self.context),
-            );
-            let scores = self.forward(&input, false, true).squeeze_dim(1) / temperature;
+            let scores = self.next_logits(&ids, cache.as_deref_mut()) / temperature;
             let (scores, indices) = scores.topk(top_k, -1, true, true);
             let choice = scores.softmax(-1, Kind::Float).multinomial(1, false);
             ids = Tensor::cat(&[ids, indices.gather(1, &choice, false)], 1);

@@ -15,6 +15,10 @@ pub struct Options {
     generate: Option<usize>,
     #[arg(long, default_value_t = 4)]
     batch: i64,
+    #[arg(long)]
+    greedy: bool,
+    #[arg(long)]
+    kv_cache: bool,
 }
 
 pub fn run(args: Options, model: &Decoder, config: &Config) -> Result<()> {
@@ -30,7 +34,39 @@ pub fn run(args: Options, model: &Decoder, config: &Config) -> Result<()> {
         ids.min().int64_value(&[]) >= 0 && ids.max().int64_value(&[]) < config.vocab_size,
         "Invalid ID"
     );
-    if args.ordering {
+    ensure!(
+        !args.kv_cache || args.greedy,
+        "Use --kv-cache with --greedy"
+    );
+    if args.greedy {
+        let count = args.generate.unwrap_or(0);
+        ensure!(
+            count > 0 && !args.ordering && width <= config.context && rows % args.batch == 0,
+            "Invalid greedy batch"
+        );
+        for i in -3..rows / args.batch {
+            let index = i.max(0) * args.batch;
+            let mut state = ids.narrow(0, index, args.batch);
+            let start = Instant::now();
+            let mut cache = args.kv_cache.then(Vec::new);
+            let mut first_ms = 0.;
+            for step in 0..count {
+                let token = model.next_logits(&state, cache.as_mut()).argmax(1, true);
+                state = Tensor::cat(&[state, token], 1);
+                if step == 0 {
+                    first_ms = start.elapsed().as_secs_f64() * 1000.;
+                }
+            }
+            let ms = start.elapsed().as_secs_f64() * 1000.;
+            if i >= 0 {
+                let tokens = Vec::<Vec<i64>>::try_from(state.narrow(1, width, count as i64))?;
+                println!(
+                    "{}",
+                    json!({"ms":ms,"first_ms":first_ms,"index":index,"tokens":tokens})
+                );
+            }
+        }
+    } else if args.ordering {
         ensure!(
             width > 3 && width - 3 <= config.context,
             "Invalid ordering prompt"

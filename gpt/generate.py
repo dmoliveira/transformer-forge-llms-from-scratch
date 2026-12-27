@@ -24,6 +24,7 @@ def main():
     parser.add_argument("--top-k", type=int, default=40)
     parser.add_argument("--seed", type=int, default=42)
     parser.add_argument("--rust", type=Path, help="use this Rust executable for sampling")
+    parser.add_argument("--kv-cache", action="store_true", help="Reuse attention until the context window slides")
     args = parser.parse_args()
     try:
         args.run = resolve_run(args.run)
@@ -41,14 +42,14 @@ def main():
             args.rust, "--config", args.run / "config.json", "--weights", weights,
             "--seed", str(args.seed), "sample", "--ids", ",".join(map(str, ids)),
             "--length", str(args.length), "--temperature", str(args.temperature),
-            "--top-k", str(args.top_k),
+            "--top-k", str(args.top_k), *(["--kv-cache"] if args.kv_cache else []),
         ])
         tokens = json.loads(result)
     else:
         model = build_model(config)
         model.load_state_dict(load_file(weights))
         torch.manual_seed(args.seed)
-        tokens = model.sample(torch.tensor([ids]), args.length, args.temperature, args.top_k)[0].tolist()
+        tokens = model.sample(torch.tensor([ids]), args.length, args.temperature, args.top_k, cache=[] if args.kv_cache else None)[0].tolist()
     print(tokenizer.decode(tokens))
 
 

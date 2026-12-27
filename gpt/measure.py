@@ -22,7 +22,13 @@ def main():
     parser.add_argument("--batch", type=int, default=4)
     parser.add_argument("--threads", type=int, default=4)
     parser.add_argument("--seed", type=int, default=42)
+    parser.add_argument("--greedy", action="store_true", help="Measure greedy generation in batches")
+    parser.add_argument("--kv-cache", action="store_true")
     args = parser.parse_args()
+    if args.kv_cache and not args.greedy:
+        parser.error("--kv-cache requires --greedy")
+    if args.greedy and (args.ordering or not args.generate or args.generate < 1 or args.batch < 1):
+        parser.error("Choose greedy decoding with positive batch and generation sizes")
     torch.set_num_threads(args.threads)
     model = build_model(Config.load(args.config))
     model.load_state_dict(load_file(args.weights))
@@ -35,6 +41,23 @@ def main():
             choices = scores.gather(1, batch[:, -3:-1])
             for margin, answer in zip((choices[:, 0]-choices[:, 1]).tolist(), batch[:, -1].tolist()):
                 print(json.dumps(dict(margin=margin, answer=answer)))
+    elif args.greedy:
+        if len(ids) % args.batch or ids.ndim != 2 or not 0 < ids.size(1) <= model.config.context:
+            parser.error("Use complete equal-sized prompt batches")
+        for i in range(-3, len(ids)//args.batch):
+            start_idx = max(i,0)*args.batch
+            state = ids[start_idx:start_idx+args.batch]
+            start = time.perf_counter()
+            cache = [] if args.kv_cache else None
+            for j in range(args.generate):
+                token = model.next_logits(state,cache).argmax(1, keepdim=True)
+                state = torch.cat([state,token],1)
+                if not j:
+                    first = (time.perf_counter()-start)*1000
+            ms = (time.perf_counter()-start)*1000
+            if i>=0:
+                print(json.dumps(dict(ms=ms, first_ms=first, index=start_idx,
+                                      tokens=state[:, -args.generate:].tolist())))
     elif args.generate:
         for i in range(-3, len(ids)):
             prompt = ids[max(0, i)].unsqueeze(0)
