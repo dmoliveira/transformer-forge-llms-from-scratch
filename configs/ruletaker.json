@@ -1,0 +1,13 @@
+{
+  "initial": "hf:gpt2-rotary-python",
+  "contexts": [32, 128, 256],
+  "theories": {"train": 8192, "validation": 128, "test": 256},
+  "seed": 73,
+  "threads": 1,
+  "steps": 600,
+  "batch": 8,
+  "eval_every": 150,
+  "warmup": 30,
+  "peak_lr": 0.0005,
+  "dropout": 0.0
+}

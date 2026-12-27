@@ -23,6 +23,9 @@ pub struct Options {
     steps: usize,
     #[arg(long)]
     alias: bool,
+    /// Use the separate RuleTaker entailment task.
+    #[arg(long, conflicts_with = "alias")]
+    ruletaker: bool,
     #[arg(long)]
     shortlist: bool,
     /// Update a remapped tied token table during shortlist training.
@@ -51,7 +54,12 @@ impl Options {
 
     fn load(&self, split: &str, config: &Config) -> Result<Vec<Task>> {
         let mut tasks = Vec::new();
-        for name in ["ordering", "boolean", "addition", "reversed"] {
+        let names: &[&'static str] = if self.ruletaker {
+            &["ruletaker"]
+        } else {
+            &["ordering", "boolean", "addition", "reversed"]
+        };
+        for &name in names {
             if name == "reversed" && split != "test" {
                 continue;
             }

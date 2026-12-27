@@ -19,9 +19,10 @@ def choices(model, inputs, answers, shortlist):
     return logits if shortlist else logits.index_select(1, answers)
 
 
-def load(root, split, alias, config):
+def load(root, split, alias, config, ruletaker=False):
     result = {}
-    for name in (*TASKS, *(("reversed",) if split == "test" else ())):
+    names = ("ruletaker",) if ruletaker else (*TASKS, *(("reversed",) if split == "test" else ()))
+    for name in names:
         key = {"ordering": "aliased", "reversed": "aliased_reversed"}.get(name, name) if alias else name
         rows = load_file(root / f"{key}-{split}.safetensors")["ids"]
         if (rows.dtype != torch.int64 or rows.ndim != 2 or rows.size(0) < 2
@@ -39,14 +40,15 @@ def log(**entry):
 
 
 def train(model, args):
-    data = load(args.data, "train", args.alias, model.config)
-    validation = load(args.data, "validation", args.alias, model.config)
+    data = load(args.data, "train", args.alias, model.config, args.ruletaker)
+    validation = load(args.data, "validation", args.alias, model.config, args.ruletaker)
+    cycle = tuple(data)
     # A fixed table is the default. Active training can use an explicitly remapped vocabulary.
     model.tokens.weight.requires_grad_(args.active_rows is not None)
     optimizer = torch.optim.Adam(model.parameters(), lr=model.config.peak_lr)
     for step in range(args.steps + 1):
         if step:
-            name = TASKS[(step-1) % len(TASKS)]
+            name = cycle[(step-1) % len(cycle)]
             x, answers, y = data[name]
             model.train()
             start = time.perf_counter()
@@ -77,7 +79,7 @@ def train(model, args):
 @torch.inference_mode()
 def evaluate(model, args):
     model.eval()
-    for name, (x, answers, y) in load(args.data, "test", args.alias, model.config).items():
+    for name, (x, answers, y) in load(args.data, "test", args.alias, model.config, args.ruletaker).items():
         for _ in range(3):
             choices(model, x[:args.batch], answers, args.shortlist)
         for i in range(0, len(x), args.batch):
@@ -102,10 +104,13 @@ def main():
     parser.add_argument("--threads", type=int, default=1)
     parser.add_argument("--seed", type=int, default=73)
     parser.add_argument("--alias", action="store_true")
+    parser.add_argument("--ruletaker", action="store_true", help="Use the separate entailment task")
     parser.add_argument("--shortlist", action="store_true")
     parser.add_argument("--active-rows", type=int,
                         help="Train the tied table of this size on already remapped IDs")
     args = parser.parse_args()
+    if args.ruletaker and args.alias:
+        parser.error("RuleTaker uses original entity names")
     if (min(args.eval_every, args.batch, args.threads) < 1 or args.steps < 0
             or bool(args.steps) != bool(args.output) or (args.output and args.output.exists())):
         parser.error("Use positive batch size, threads and interval, and a fresh training output.")

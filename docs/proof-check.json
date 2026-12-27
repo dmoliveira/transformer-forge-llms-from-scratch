@@ -1,0 +1,20 @@
+{
+  "method": "Fixed English grammar and exhaustive forward inference",
+  "data_sha256": "15c2dae1d627f5c089b7e869a0b6526d216f6854d1f3f8415093240b03ed4c3e",
+  "tokenizer_sha256": "ad8b2a00566d1cce8f64b3bb73243c716ddb130ef09ae073cecf217c84cc42d3",
+  "questions": 512,
+  "correct": 512,
+  "both_correct": 256,
+  "theories": 256,
+  "abstentions": 0,
+  "categories": {
+    "rejected": 256,
+    "fact": 85,
+    "absent_positive": 102,
+    "derived": 69
+  },
+  "code": {
+    "gpt/proof.py": "f511292357dd2a2c48938560a1806a859b03d16bada83b3b93532854b5a82aa6",
+    "gpt/proof_check.py": "51101bec810972d774965f2b43785ec37cc4a0659fc767e27c5bd178c396cce6"
+  }
+}
