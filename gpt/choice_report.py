@@ -75,6 +75,26 @@ def compare(a, b):
                 max_margin_gap=float(np.abs(a-b).max()))
 
 
+def weight_difference(full_path, restored_path):
+    """Compare parameters after scattering active rows into the full vocabulary."""
+    full = load_file(full_path)
+    restored = load_file(restored_path)
+    if full.keys() != restored.keys():
+        raise ValueError("Checkpoint tensor names differ")
+    peak, changed, count = 0.0, 0, 0
+    for name, a in full.items():
+        b = restored[name]
+        if a.shape != b.shape or a.dtype != b.dtype:
+            raise ValueError("Checkpoint tensor formats differ")
+        difference = np.abs(a - b)
+        if not np.isfinite(difference).all():
+            raise ValueError("Nonfinite weights")
+        peak = max(peak, float(difference.max()))
+        changed += int(np.count_nonzero(difference))
+        count += int(a.size)
+    return dict(parameters=count, changed=changed, max_abs=peak)
+
+
 def report(root, data, site):
     meta = read(root / "metadata.json")
     settings = meta["settings"]
@@ -122,6 +142,10 @@ def report(root, data, site):
                     train_factor=q["train"]["examples_per_s"]/p["train"]["examples_per_s"],
                     accuracy_pp={task:q["test"]["tasks"][task]["accuracy"] -
                                       p["test"]["tasks"][task]["accuracy"] for task in PROBES})
+                if before == "full" and after == "compact":
+                    changes[candidate]["weights"] = weight_difference(
+                        root / f"{base}.safetensors", root / f"{candidate}.safetensors"
+                    )
     rates = {}
     for backend in BACKENDS if settings["trials"] else () :
         rates[backend] = {}
