@@ -42,6 +42,10 @@
         <p class="label">01 / Same weights, revised test</p>
         <h2>From four sources to twelve</h2>
         <p>The markers show average next-token loss in nats. Lower is better. Each source contributes one twelfth of the overall loss even when fewer windows survived. The two models began with different amounts of training, so compare recipes within one model.</p>
+        <aside class="reading-context" id="interpretation" aria-label="Interpretation and sources">
+          <p><strong>What the screen can establish.</strong> This retrospective check excludes exact 33-ID matches and repeated test windows. It cannot rule out paraphrases or undo earlier checkpoint selection. Correlated windows and a single training seed limit the intervals.</p>
+          <div><a href="https://arxiv.org/abs/2107.06499" title="Deduplicating Training Data Makes Language Models Better">Training duplicates · 2021 ↗</a><a href="https://aclanthology.org/W04-3250/" title="Statistical Significance Tests for Machine Translation Evaluation">Paired resampling · 2004 ↗</a><a href="techniques.html#t-B41">Trace the screen →</a></div>
+        </aside>
         <div class="filters">
           <label>Model<select id="family"><option value="gpt1">GPT-1 Mini</option><option value="gpt2">GPT-2 Mini · RoPE</option></select></label>
           <label>Runtime<select id="backend"><option value="python">Python</option><option value="rust">Rust</option></select></label>

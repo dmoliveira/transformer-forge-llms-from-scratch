@@ -143,14 +143,20 @@ async function evidence() {
     byId("to-raw").href=study.raw;
     byId("to-report").hidden=byId("to-raw").hidden=false;
     const table=node("table","");
+    // Keep the same row and column semantics when CSS stacks cells on small screens.
+    table.setAttribute("role","table");
     table.append(node("caption","Held-out loss · nats per target token ↓"));
     const head=table.createTHead().insertRow();
+    table.tHead.setAttribute("role","rowgroup");
+    head.setAttribute("role","row");
     for (const title of ["Test set","Runtime","4 sources","12 sources","Change"]) {
       const th=node("th",title);
       th.scope="col";
+      th.setAttribute("role","columnheader");
       head.append(th);
     }
     const body=table.createTBody();
+    body.setAttribute("role","rowgroup");
     const differences={};
     for(const [id,label] of [["all","All 12"],["gsm8k","GSM8K"],["tinystories","TinyStories"]]){
       differences[id]=[];
@@ -162,10 +168,19 @@ async function evidence() {
         differences[id].push(diff);
         const row=body.insertRow();
         const th=node("th",label);
+        row.setAttribute("role","row");
+        th.setAttribute("role","rowheader");
         th.scope="row";
         row.append(th,node("td",runtime==="python"?"Python":"Rust"),
           node("td",a.loss.toFixed(4)),node("td",b.loss.toFixed(4)),
           node("td",(diff>0?"+":"")+diff.toFixed(4),diff<0?"rs":diff>0?"py":""));
+        for (const cell of row.querySelectorAll("td")) {
+          cell.setAttribute("role","cell");
+          if (cell.cellIndex<2) continue;
+          const key=node("span",head.cells[cell.cellIndex].textContent,"mobile-key");
+          key.setAttribute("aria-hidden","true");
+          cell.prepend(key);
+        }
       }
     }
     const run=runs["logic-python"];

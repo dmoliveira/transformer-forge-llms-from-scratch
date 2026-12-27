@@ -143,3 +143,15 @@ function csv(id, name, records) {
   a.href=URL.createObjectURL(new Blob([payload],{type:"text/csv;charset=utf-8"}));
   a.download=name+".csv";
 }
+
+// A reference can supply a method for one experiment and context for another.
+function authorYear(ref) {
+  if (!ref.authors) return ref.publisher;
+  const surnames = ref.authors.map(name => name.split(",")[0]);
+  const label = surnames.length > 2 ? surnames[0]+" et al." : surnames.join(" & ");
+  return label + " · " + ref.year;
+}
+function sourceRole(method, id) {
+  if (atlas.references[id].kind === "Guide") return "API guide";
+  return method.methodSources.includes(id) ? "Method" : "Background";
+}

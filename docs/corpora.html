@@ -43,6 +43,10 @@
       <p class="label">01 / Available streams</p>
       <h2>What’s ready for training?</h2>
       <p>Counts come from the <a href="combined.json">combined inventory</a>. A record can be a passage, question or article. These counts measure availability. The <a href="mixtures.html#draws">exposure table</a> shows what the model actually read. Two English-PD samples and the two ARC configurations use separate streams. Source names link to their upstream cards.</p>
+      <aside class="reading-context" id="interpretation" aria-label="Interpretation and sources">
+        <p><strong>Where the counts come from.</strong> Use the inventory for local token counts and the linked dataset revision for upstream provenance. Related papers explain how a collection was made or why a check matters. They do not certify these local splits.</p>
+        <div><a href="https://arxiv.org/abs/2312.10523" title="Paloma: A Benchmark for Evaluating Language Model Fit">Per-domain evaluation · 2023 ↗</a><a href="https://arxiv.org/abs/2305.10429" title="DoReMi: Optimizing Data Mixtures Speeds Up Language Model Pretraining">Mixture selection · 2023 ↗</a><a href="techniques.html#t-B15">Verify exposure →</a></div>
+      </aside>
       <div class="toolbox">
         <label>Domain<select id="domain"></select></label>
         <label>Rank by<select id="sort"><option value="tokens">Training tokens</option><option value="documents">Training records</option><option value="average">Tokens per record</option><option value="name">Source name</option></select></label>

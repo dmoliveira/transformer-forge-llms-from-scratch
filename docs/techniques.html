@@ -32,7 +32,7 @@
         <p>Trace a method from the paper to the code. See what happened in a matched run, or find the next experiment and the evidence it needs.</p>
         <div class="shortcuts">
           <a class="cta" href="#catalog">Explore techniques ↓</a>
-          <a href="#queue">Priorities</a><a href="#results">Results</a>
+          <a href="#position-check">RoPE case study</a><a href="#queue">Priorities</a><a href="#results">Results</a>
           <a href="#diagrams">Diagrams</a><a href="#capacity">Calculator</a><a href="workshop.html">Visual workshop</a>
         </div>
       </div>
@@ -56,14 +56,15 @@
     <section id="catalog">
       <p class="label">01 / Field guide</p>
       <h2>What’s in the model?</h2>
-      <p>Search a method, paper title or arXiv identifier. Open a row for the mechanism, a concrete test, a companion video and the supporting evidence. Codes starting with B describe existing work. Numbers 01–80 identify the proposed experiments.</p>
+      <p>Open a row to follow a method from the paper to a test. Entries beginning with B document existing work. Numbers 01–80 describe experiments that remain open. A partial entry links to the narrower implementation.</p>
       <div class="shortcuts paths"><strong>Quick paths</strong><a href="#t-B33">First byte model</a><a href="#t-B01">GPT-1</a><a href="#t-B02">GPT-2</a><a href="#t-37">GPT-3 Mini</a><a href="#t-28">SubQ</a><a href="#t-31">JEPA</a><a href="#t-57">Arithmetic</a></div>
+      <p class="fine">Code links open the reviewed source snapshot. Each historical run has its own version record and settings. See the <a href="https://github.com/dmoliveira/transformer-forge-llms-from-scratch/blob/main/BENCHMARKS.md#study-source-revisions">source audit</a> for the eight files that differed in paired-006. Select an author to see the citation and its other uses.</p>
       <div class="twocol">
         <div id="areas" aria-label="Filter by topic"></div>
         <div class="key" id="key"></div>
       </div>
       <div class="toolbox">
-        <label>Find a technique<input type="search" id="query" placeholder="Search RoPE, JEPA, SubQ…" autocomplete="off"></label>
+        <label>Find a technique<input type="search" id="query" placeholder="Try RoPE, Radford, model.rs…" autocomplete="off"></label>
         <label>Collection<select id="scope"><option value="">All entries</option><option value="existing">Existing work</option><option value="proposals">Roadmap</option></select></label>
         <label>Status<select id="status"></select></label>
         <label>Priority<select id="priority"></select></label>
@@ -78,7 +79,7 @@
       <p class="label">02 / Measured evidence</p>
       <h2>Which change lowered test loss?</h2>
       <p>The 12-source comparisons default to a screen that excludes 115 overlapping or repeated test windows. <a href="holdouts.html#sensitivity">Compare their screened results</a> on 1,421 distinct windows.</p>
-      <p>Follow one experiment from left to right. Each step shows the change from its immediate predecessor. Compare implementations within a suite because starting checkpoints, training budgets and tests vary across suites.</p>
+      <p>Compare neighbors within one suite. Each point represents a separate run. Its change is measured against the previous entry in the table. The first-to-last change combines several choices and cannot identify which one mattered.</p>
       <div class="toolbox"><label>Experiment<select id="suite"></select></label><label id="which-rows" hidden>Test windows<select id="sample"><option value="screened">1,421 · screened</option><option value="original">1,536 · original</option></select></label><a id="report">Full comparison ↗</a><a id="raw">Run JSON ↓</a><a id="trial-csv">Results CSV ↓</a></div>
       <div class="instrument">
         <div class="line legend"><strong>Test loss · nats per token ↓</strong><span><i class="py">●</i> Python &nbsp; <i class="rs">◆</i> Rust</span></div>
@@ -87,6 +88,15 @@
       </div>
       <div id="measurements" class="scroll"></div>
       <p class="take" id="finding"></p>
+      <article id="position-check" class="instrument">
+        <p class="label">Worked comparison / Position encoding</p>
+        <h3>Did rotary positions help?</h3>
+        <p>Read the <a href="https://arxiv.org/abs/2104.09864">RoFormer paper, §3.2</a>, then inspect the <a href="#t-B06">Python and Rust rotations</a>. Compare the learned-position control with the rotary variant inside each report. Each run uses seed 73, 400 updates, 51,200 training targets and 16,384 test targets. Loss is in nats per token.</p>
+        <div id="position-grid"></div>
+        <p class="fine" id="position-state" role="status">Reading the two experiment files…</p>
+        <p><strong>What this leaves open.</strong> GPT-1 switched position mechanisms after pretraining. GPT-2 learned them from scratch. Both studies used the same tokenizer and four test sets, but the sizes of their training pools also differed. The opposite signs cannot be attributed to model family alone.</p>
+        <p><strong>Next check.</strong> Train each family both ways from scratch on the same windows and repeat across seeds. Keep context extension as a <a href="#t-23">separate experiment</a>.</p>
+      </article>
     </section>
     <section id="capacity">
       <p class="label">03 / Parameter calculator</p>

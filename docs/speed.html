@@ -61,6 +61,10 @@
       <p class="label">02 / Measured CPU results</p>
       <h2>How much faster did it run?</h2>
       <p>Each trial generates 16 tokens from the same 96 eight-token prompts, eight per dataset. Greedy selection keeps the decision rule fixed. We rotate method order across four trials and alternate which implementation runs first. Parent checkpoints and greedy selection differ from the sampled generation in the training reports.</p>
+      <aside class="reading-context" id="interpretation" aria-label="Interpretation and sources">
+        <p><strong>Separate latency from throughput.</strong> Batching 16 prompts spreads work across requests. It can raise throughput without reducing the wait for one user. Check the first-token delay and output agreement. A sliding context forces this implementation to rebuild its cache.</p>
+        <div><a href="https://arxiv.org/abs/1911.02150" title="Fast Transformer Decoding: One Write-Head is All You Need">Incremental decoding · 2019 ↗</a><a href="https://huggingface.co/docs/transformers/en/cache_explanation" title="Transformers cache explanation">KV cache guide ↗</a><a href="techniques.html#t-B22">Inspect cache eviction →</a></div>
+      </aside>
       <p id="status" role="status">Loading the measured runs…</p>
       <div id="ready" hidden>
         <div id="summary" class="figures"></div>

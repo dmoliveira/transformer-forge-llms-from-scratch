@@ -129,3 +129,23 @@ img[width][height] { height:auto; }
 }
 .training-guide .tool-note {margin:1.25rem 0;border:1px solid var(--line);border-radius:10px;padding:1rem}
 .training-guide .tool-note summary {color:var(--blue);cursor:pointer;font-size:.92rem;overflow-wrap:anywhere}
+
+/* Short reading notes beside the results they qualify. */
+main .reading-context {
+  grid-column:1/-1;display:block;margin:1.25rem 0 1.55rem;padding:.92rem 1.15rem;
+  border:1px solid #314451;border-left:3px solid #ffb476;border-radius:0 .6rem .6rem 0;
+  background:linear-gradient(108deg,#16222b,#101a23);scroll-margin-top:1.5rem;
+}
+main .reading-context p {
+  font:400 .9rem/1.55 system-ui,sans-serif;letter-spacing:0;text-transform:none;
+  color:#d3dde6;margin:0;max-width:99ch;text-wrap:pretty
+}
+main .reading-context strong {font-size:inherit;color:#ffd2a1;font-weight:650}
+main .reading-context div {display:flex;flex-wrap:wrap;gap:.32rem 1.22rem;margin-top:.7rem}
+main .reading-context div a {
+  display:inline;color:#95dfec;font:500 .8rem/1.6 system-ui,sans-serif;letter-spacing:0;
+  text-decoration:underline;text-decoration-color:#588b95;text-underline-offset:3px;overflow-wrap:anywhere
+}
+main .reading-context div a:last-child {color:#87e2c6;text-decoration-color:#518c7c}
+main .reading-context div a:hover {color:var(--ink);text-decoration-color:currentColor}
+@media(max-width:500px){main .reading-context {padding:.88rem}main .reading-context div {display:grid;gap:.43rem}}

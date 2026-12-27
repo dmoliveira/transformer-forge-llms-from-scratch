@@ -32,6 +32,10 @@
       </div>
       <a href="assets/decoder.svg"><img src="assets/decoder.svg" alt="GPT-1 Mini with two post-normalized decoder blocks, four heads and tied token embeddings"></a>
       <p>In GPT-1 Mini each token becomes a 64-number vector. Each head sees 16 channels and only the current and earlier tokens. After two blocks the model scores every possible next token. Click the diagram for a larger view.</p>
+      <aside class="reading-context" id="interpretation" aria-label="Interpretation and sources">
+        <p><strong>Before comparing runs.</strong> Use the same tokenizer, split, starting tensors and update budget. Reusing a seed alone can still produce different initial weights. Keep test examples out of checkpoint selection.</p>
+        <div><a href="https://cdn.openai.com/research-covers/language-unsupervised/language_understanding_paper.pdf" title="Improving Language Understanding by Generative Pre-Training">GPT-1 pretraining · 2018 ↗</a><a href="https://arxiv.org/abs/2002.04745" title="On Layer Normalization in the Transformer Architecture">Normalization order · 2020 ↗</a><a href="techniques.html#t-B43">Check the shared start →</a></div>
+      </aside>
       <h2 id="setup">Set up the project once</h2>
       <p>These commands use a POSIX shell, Git and <a href="https://docs.astral.sh/uv/">uv</a>. If you already have the repository, open its root and skip the clone commands.</p>
       <pre>git clone https://github.com/dmoliveira/transformer-forge-llms-from-scratch.git

@@ -142,6 +142,10 @@
     <section id="combined">
       <p class="label">13 sources / Local training</p>
       <h2>Build a training command</h2>
+      <aside class="reading-context" id="interpretation" aria-label="Interpretation and sources">
+        <p><strong>Inventory and exposure.</strong> A packed token is available to sample. The batch plan determines how often the trainer actually sees it. Derived proof steps repeat existing theories. Keep training and evaluation records separate before packing.</p>
+        <div><a href="https://arxiv.org/abs/2107.06499" title="Deduplicating Training Data Makes Language Models Better">Deduplication · 2021 ↗</a><a href="https://arxiv.org/abs/2305.16264" title="Scaling Data-Constrained Language Models">Data repetition · 2023 ↗</a><a href="techniques.html#t-B31">Trace window selection →</a></div>
+      </aside>
       <p><a href="mixtures.html">Compare both model families</a> or inspect how twelve of these sources affected <a href="benchmarks.html?experiment=paired-005#transfer">GPT-1 Mini</a> and <a href="benchmarks.html?experiment=paired-006#transfer">GPT-2 Mini</a> at a fixed budget. RuleTaker has a separate test below.</p>
       <p>Add the four original 3M-token samples to the nine new streams. Choose a subset and see how often each source should appear when the trainer picks a random 256-token window. The selected languages and models use the same files.</p>
       <div class="panel" id="recipe">

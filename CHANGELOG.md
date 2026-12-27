@@ -1,5 +1,12 @@
 # Release notes
 
+## Unreleased · Research and evidence review
+
+- Trace [rotary embeddings](https://dmoliveira.github.io/transformer-forge-llms-from-scratch/techniques.html#position-check) through two controlled comparisons. The GPT-1 continuation and GPT-2 run from scratch moved in opposite directions.
+- Follow line-level code links for 43 existing entries. Inspect the underlying JSON for 27 measured entries and the failure checks for 80 proposed experiments.
+- Filter [127 sources](https://dmoliveira.github.io/transformer-forge-llms-from-scratch/references.html#bibliography) by author, year, document type or use. Export BibTeX and CSV. Each study links its interpretation notes to papers, guides and implementation details.
+- Clarify the 100% to 0% reversal for the renamed ordering variant and distinguish scoring opposite questions jointly from answering each independently. All measurements use existing runs.
+
 ## Unreleased · Visual workshop and source library
 
 - Follow [one prediction](https://dmoliveira.github.io/transformer-forge-llms-from-scratch/workshop.html) through six scenes with English captions, a transcript and a downloadable MP4. Change the mask, token probabilities and cache boundary, then compare measured results.

@@ -300,6 +300,14 @@ python -m http.server --directory docs 8080
 
 Check both mobile and desktop layouts. Exercise every model, engine, study and seed selector. Verify the hosted measurements against the reviewed summaries, verify all Hugging Face weights against the registry, and confirm a streamed generation with caching on and off. Keep the private plans, prompt IDs, generated IDs and local checkpoints outside Git.
 
+## Interpreting evidence in the atlas
+
+[Technique entries](https://dmoliveira.github.io/transformer-forge-llms-from-scratch/techniques.html#catalog) use two kinds of source links. A paper describes a method or supplies context. A repository link identifies the reviewed code. For an empirical claim, use the associated run JSON and the study’s own recorded revision. A component can participate in a run without having an isolated measurement.
+
+For example, in [paired-003](docs/experiments/paired-003/report.json) and [paired-004](docs/experiments/paired-004/report.json), subtract the control test loss from the rotary test loss separately for each runtime. Both suites use identical test and tokenizer digests. The first starts from a checkpoint with an 8M-token training pool. The second trains from scratch with a 12M-token pool. Each run actually consumes 51,200 training targets. The plot uses the original next-token loss, with the signed change calculated before rounding. Agreement across the two implementations checks consistency on a shared experiment. Repeating with independently trained seeds would answer a different question.
+
+The [reading index](https://dmoliveira.github.io/transformer-forge-llms-from-scratch/references.html#bibliography) cites the first posting year for arXiv. Use the upstream card or pinned inventory for dataset counts. The companion paper can describe a different corpus, model or protocol. Run `python -m unittest test_atlas test_learning` to check links, citation roles and claims about the published data without retraining.
+
 ## Study source revisions
 
 Run `python -m gpt.audit_sources` from a full Git clone. It reads file contents from the local Git object store and compares SHA-256 digests with the reviewed reports. No historical checkout or data access is required.

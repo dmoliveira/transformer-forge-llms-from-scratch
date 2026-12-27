@@ -2,702 +2,2071 @@
   "gpt1": {
     "name": "Improving Language Understanding by Generative Pre-Training",
     "url": "https://cdn.openai.com/research-covers/language-unsupervised/language_understanding_paper.pdf",
-    "kind": "Report"
+    "kind": "Report",
+    "year": 2018,
+    "authors": [
+      "Radford, Alec",
+      "Narasimhan, Karthik",
+      "Salimans, Tim",
+      "Sutskever, Ilya"
+    ],
+    "publisher": "OpenAI"
   },
   "gpt2": {
     "name": "Language Models are Unsupervised Multitask Learners",
     "url": "https://cdn.openai.com/better-language-models/language_models_are_unsupervised_multitask_learners.pdf",
-    "kind": "Report"
+    "kind": "Report",
+    "year": 2019,
+    "authors": [
+      "Radford, Alec",
+      "Wu, Jeffrey",
+      "Child, Rewon",
+      "Luan, David",
+      "Amodei, Dario",
+      "Sutskever, Ilya"
+    ],
+    "publisher": "OpenAI"
   },
   "subq": {
     "name": "SubQ-1.1-Small technical report",
     "url": "https://subq.ai/docs/subq-1-1-small-model-card.pdf",
-    "kind": "Report"
+    "kind": "Report",
+    "title": "SubQ-1.1-Small Technical Report",
+    "year": 2026,
+    "authors": [
+      "Ramirez, Saul",
+      "Whedon, Alex",
+      "Vayani, Ashmal",
+      "Vo, Phong"
+    ],
+    "publisher": "Subquadratic AI"
   },
   "rules": {
     "name": "Transformers as Soft Reasoners over Language",
     "url": "https://www.ijcai.org/proceedings/2020/0537.pdf",
-    "kind": "Paper"
+    "kind": "Paper",
+    "year": 2020,
+    "authors": [
+      "Clark, Peter",
+      "Tafjord, Oyvind",
+      "Richardson, Kyle"
+    ],
+    "publisher": "IJCAI"
   },
   "mps": {
     "name": "PyTorch MPS backend",
     "url": "https://docs.pytorch.org/docs/2.15/notes/mps.html",
-    "kind": "Guide"
+    "kind": "Guide",
+    "publisher": "PyTorch"
   },
   "accuracy": {
     "name": "PyTorch numerical accuracy",
     "url": "https://docs.pytorch.org/docs/2.15/notes/numerical_accuracy.html",
-    "kind": "Guide"
+    "kind": "Guide",
+    "publisher": "PyTorch"
   },
   "cache": {
     "name": "Transformers cache explanation",
     "url": "https://huggingface.co/docs/transformers/en/cache_explanation",
-    "kind": "Guide"
+    "kind": "Guide",
+    "publisher": "Hugging Face Transformers"
   },
   "1508.07909": {
     "name": "Neural Machine Translation of Rare Words with Subword Units",
     "url": "https://arxiv.org/abs/1508.07909",
-    "kind": "Paper"
+    "kind": "Paper",
+    "year": 2015,
+    "authors": [
+      "Sennrich, Rico",
+      "Haddow, Barry",
+      "Birch, Alexandra"
+    ],
+    "publisher": "arXiv"
   },
   "1603.08983": {
     "name": "Adaptive Computation Time",
     "url": "https://arxiv.org/abs/1603.08983",
     "title": "Adaptive Computation Time for Recurrent Neural Networks",
-    "kind": "Paper"
+    "kind": "Paper",
+    "year": 2016,
+    "authors": [
+      "Graves, Alex"
+    ],
+    "publisher": "arXiv"
   },
   "1608.03983": {
     "name": "SGDR and cosine annealing",
     "url": "https://arxiv.org/abs/1608.03983",
     "title": "SGDR: Stochastic Gradient Descent with Warm Restarts",
-    "kind": "Paper"
+    "kind": "Paper",
+    "year": 2016,
+    "authors": [
+      "Loshchilov, Ilya",
+      "Hutter, Frank"
+    ],
+    "publisher": "arXiv"
   },
   "1701.06538": {
     "name": "Sparsely-Gated Mixture-of-Experts",
     "url": "https://arxiv.org/abs/1701.06538",
     "title": "Outrageously Large Neural Networks: The Sparsely-Gated Mixture-of-Experts Layer",
-    "kind": "Paper"
+    "kind": "Paper",
+    "year": 2017,
+    "authors": [
+      "Shazeer, Noam",
+      "Mirhoseini, Azalia",
+      "Maziarz, Krzysztof",
+      "Davis, Andy",
+      "Le, Quoc",
+      "Hinton, Geoffrey",
+      "Dean, Jeff"
+    ],
+    "publisher": "arXiv"
   },
   "1704.03003": {
     "name": "Automated Curriculum Learning",
     "url": "https://arxiv.org/abs/1704.03003",
     "title": "Automated Curriculum Learning for Neural Networks",
-    "kind": "Paper"
+    "kind": "Paper",
+    "year": 2017,
+    "authors": [
+      "Graves, Alex",
+      "Bellemare, Marc G.",
+      "Menick, Jacob",
+      "Munos, Remi",
+      "Kavukcuoglu, Koray"
+    ],
+    "publisher": "arXiv"
   },
   "1710.03740": {
     "name": "Mixed Precision Training",
     "url": "https://arxiv.org/abs/1710.03740",
-    "kind": "Paper"
+    "kind": "Paper",
+    "year": 2017,
+    "authors": [
+      "Micikevicius, Paulius",
+      "Narang, Sharan",
+      "Alben, Jonah",
+      "Diamos, Gregory",
+      "Elsen, Erich",
+      "Garcia, David",
+      "Ginsburg, Boris",
+      "Houston, Michael",
+      "Kuchaiev, Oleksii",
+      "Venkatesh, Ganesh",
+      "Wu, Hao"
+    ],
+    "publisher": "arXiv"
   },
   "1711.00350": {
     "name": "Generalization without Systematicity",
     "url": "https://arxiv.org/abs/1711.00350",
     "title": "Generalization without systematicity: On the compositional skills of sequence-to-sequence recurrent networks",
-    "kind": "Paper"
+    "kind": "Paper",
+    "year": 2017,
+    "authors": [
+      "Lake, Brenden M.",
+      "Baroni, Marco"
+    ],
+    "publisher": "arXiv"
   },
   "1711.05101": {
     "name": "Decoupled Weight Decay Regularization",
     "url": "https://arxiv.org/abs/1711.05101",
-    "kind": "Paper"
+    "kind": "Paper",
+    "year": 2017,
+    "authors": [
+      "Loshchilov, Ilya",
+      "Hutter, Frank"
+    ],
+    "publisher": "arXiv"
   },
   "1811.11682": {
     "name": "Experience Replay for Continual Learning",
     "url": "https://arxiv.org/abs/1811.11682",
-    "kind": "Paper"
+    "kind": "Paper",
+    "year": 2018,
+    "authors": [
+      "Rolnick, David",
+      "Ahuja, Arun",
+      "Schwarz, Jonathan",
+      "Lillicrap, Timothy P.",
+      "Wayne, Greg"
+    ],
+    "publisher": "arXiv"
   },
   "1904.10509": {
     "name": "Sparse Transformers",
     "url": "https://arxiv.org/abs/1904.10509",
     "title": "Generating Long Sequences with Sparse Transformers",
-    "kind": "Paper"
+    "kind": "Paper",
+    "year": 2019,
+    "authors": [
+      "Child, Rewon",
+      "Gray, Scott",
+      "Radford, Alec",
+      "Sutskever, Ilya"
+    ],
+    "publisher": "arXiv"
   },
   "1909.11942": {
     "name": "ALBERT",
     "url": "https://arxiv.org/abs/1909.11942",
     "title": "ALBERT: A Lite BERT for Self-supervised Learning of Language Representations",
-    "kind": "Paper"
+    "kind": "Paper",
+    "year": 2019,
+    "authors": [
+      "Lan, Zhenzhong",
+      "Chen, Mingda",
+      "Goodman, Sebastian",
+      "Gimpel, Kevin",
+      "Sharma, Piyush",
+      "Soricut, Radu"
+    ],
+    "publisher": "arXiv"
   },
   "1910.07467": {
     "name": "Root Mean Square Layer Normalization",
     "url": "https://arxiv.org/abs/1910.07467",
-    "kind": "Paper"
+    "kind": "Paper",
+    "year": 2019,
+    "authors": [
+      "Zhang, Biao",
+      "Sennrich, Rico"
+    ],
+    "publisher": "arXiv"
   },
   "1911.00172": {
     "name": "Nearest Neighbor Language Models",
     "url": "https://arxiv.org/abs/1911.00172",
     "title": "Generalization through Memorization: Nearest Neighbor Language Models",
-    "kind": "Paper"
+    "kind": "Paper",
+    "year": 2019,
+    "authors": [
+      "Khandelwal, Urvashi",
+      "Levy, Omer",
+      "Jurafsky, Dan",
+      "Zettlemoyer, Luke",
+      "Lewis, Mike"
+    ],
+    "publisher": "arXiv"
   },
   "1911.02150": {
     "name": "Fast Transformer Decoding",
     "url": "https://arxiv.org/abs/1911.02150",
     "title": "Fast Transformer Decoding: One Write-Head is All You Need",
-    "kind": "Paper"
+    "kind": "Paper",
+    "year": 2019,
+    "authors": [
+      "Shazeer, Noam"
+    ],
+    "publisher": "arXiv"
   },
   "2002.05202": {
     "name": "GLU Variants Improve Transformer",
     "url": "https://arxiv.org/abs/2002.05202",
-    "kind": "Paper"
+    "kind": "Paper",
+    "year": 2020,
+    "authors": [
+      "Shazeer, Noam"
+    ],
+    "publisher": "arXiv"
   },
   "2005.14165": {
     "name": "Language Models are Few-Shot Learners",
     "url": "https://arxiv.org/abs/2005.14165",
-    "kind": "Paper"
+    "kind": "Paper",
+    "year": 2020,
+    "authors": [
+      "Brown, Tom B.",
+      "Mann, Benjamin",
+      "Ryder, Nick",
+      "Subbiah, Melanie",
+      "Kaplan, Jared",
+      "Dhariwal, Prafulla",
+      "Neelakantan, Arvind",
+      "Shyam, Pranav",
+      "Sastry, Girish",
+      "Askell, Amanda",
+      "Agarwal, Sandhini",
+      "Herbert-Voss, Ariel",
+      "Krueger, Gretchen",
+      "Henighan, Tom",
+      "Child, Rewon",
+      "Ramesh, Aditya",
+      "Ziegler, Daniel M.",
+      "Wu, Jeffrey",
+      "Winter, Clemens",
+      "Hesse, Christopher",
+      "Chen, Mark",
+      "Sigler, Eric",
+      "Litwin, Mateusz",
+      "Gray, Scott",
+      "Chess, Benjamin",
+      "Clark, Jack",
+      "Berner, Christopher",
+      "McCandlish, Sam",
+      "Radford, Alec",
+      "Sutskever, Ilya",
+      "Amodei, Dario"
+    ],
+    "publisher": "arXiv"
   },
   "2010.04245": {
     "name": "Query-Key Normalization for Transformers",
     "url": "https://arxiv.org/abs/2010.04245",
-    "kind": "Paper"
+    "kind": "Paper",
+    "year": 2020,
+    "authors": [
+      "Henry, Alex",
+      "Dachapally, Prudhvi Raj",
+      "Pawar, Shubham",
+      "Chen, Yuxuan"
+    ],
+    "publisher": "arXiv"
   },
   "2012.13048": {
     "name": "ProofWriter",
     "url": "https://arxiv.org/abs/2012.13048",
     "title": "ProofWriter: Generating Implications, Proofs, and Abductive Statements over Natural Language",
-    "kind": "Paper"
+    "kind": "Paper",
+    "year": 2020,
+    "authors": [
+      "Tafjord, Oyvind",
+      "Mishra, Bhavana Dalvi",
+      "Clark, Peter"
+    ],
+    "publisher": "arXiv"
   },
   "2012.15832": {
     "name": "Shortformer",
     "url": "https://arxiv.org/abs/2012.15832",
     "title": "Shortformer: Better Language Modeling using Shorter Inputs",
-    "kind": "Paper"
+    "kind": "Paper",
+    "year": 2020,
+    "authors": [
+      "Press, Ofir",
+      "Smith, Noah A.",
+      "Lewis, Mike"
+    ],
+    "publisher": "arXiv"
   },
   "2104.08821": {
     "name": "SimCSE",
     "url": "https://arxiv.org/abs/2104.08821",
     "title": "SimCSE: Simple Contrastive Learning of Sentence Embeddings",
-    "kind": "Paper"
+    "kind": "Paper",
+    "year": 2021,
+    "authors": [
+      "Gao, Tianyu",
+      "Yao, Xingcheng",
+      "Chen, Danqi"
+    ],
+    "publisher": "arXiv"
   },
   "2107.02027": {
     "name": "Efficient Sequence Packing",
     "url": "https://arxiv.org/abs/2107.02027",
     "title": "Efficient Sequence Packing without Cross-contamination: Accelerating Large Language Models without Impacting Performance",
-    "kind": "Paper"
+    "kind": "Paper",
+    "year": 2021,
+    "authors": [
+      "Krell, Mario Michael",
+      "Kosec, Matej",
+      "Perez, Sergio P.",
+      "Fitzgibbon, Andrew"
+    ],
+    "publisher": "arXiv"
   },
   "2107.06499": {
     "name": "Deduplicating Training Data Makes Language Models Better",
     "url": "https://arxiv.org/abs/2107.06499",
-    "kind": "Paper"
+    "kind": "Paper",
+    "year": 2021,
+    "authors": [
+      "Lee, Katherine",
+      "Ippolito, Daphne",
+      "Nystrom, Andrew",
+      "Zhang, Chiyuan",
+      "Eck, Douglas",
+      "Callison-Burch, Chris",
+      "Carlini, Nicholas"
+    ],
+    "publisher": "arXiv"
   },
   "2110.14168": {
     "name": "Training Verifiers to Solve Math Word Problems",
     "url": "https://arxiv.org/abs/2110.14168",
-    "kind": "Paper"
+    "kind": "Paper",
+    "year": 2021,
+    "authors": [
+      "Cobbe, Karl",
+      "Kosaraju, Vineet",
+      "Bavarian, Mohammad",
+      "Chen, Mark",
+      "Jun, Heewoo",
+      "Kaiser, Lukasz",
+      "Plappert, Matthias",
+      "Tworek, Jerry",
+      "Hilton, Jacob",
+      "Nakano, Reiichiro",
+      "Hesse, Christopher",
+      "Schulman, John"
+    ],
+    "publisher": "arXiv"
   },
   "2203.11171": {
     "name": "Self-Consistency Improves Chain of Thought Reasoning",
     "url": "https://arxiv.org/abs/2203.11171",
     "title": "Self-Consistency Improves Chain of Thought Reasoning in Language Models",
-    "kind": "Paper"
+    "kind": "Paper",
+    "year": 2022,
+    "authors": [
+      "Wang, Xuezhi",
+      "Wei, Jason",
+      "Schuurmans, Dale",
+      "Le, Quoc",
+      "Chi, Ed",
+      "Narang, Sharan",
+      "Chowdhery, Aakanksha",
+      "Zhou, Denny"
+    ],
+    "publisher": "arXiv"
   },
   "2208.07339": {
     "name": "LLM.int8()",
     "url": "https://arxiv.org/abs/2208.07339",
     "title": "LLM.int8(): 8-bit Matrix Multiplication for Transformers at Scale",
-    "kind": "Paper"
+    "kind": "Paper",
+    "year": 2022,
+    "authors": [
+      "Dettmers, Tim",
+      "Lewis, Mike",
+      "Belkada, Younes",
+      "Zettlemoyer, Luke"
+    ],
+    "publisher": "arXiv"
   },
   "2210.17323": {
     "name": "GPTQ",
     "url": "https://arxiv.org/abs/2210.17323",
     "title": "GPTQ: Accurate Post-Training Quantization for Generative Pre-trained Transformers",
-    "kind": "Paper"
+    "kind": "Paper",
+    "year": 2022,
+    "authors": [
+      "Frantar, Elias",
+      "Ashkboos, Saleh",
+      "Hoefler, Torsten",
+      "Alistarh, Dan"
+    ],
+    "publisher": "arXiv"
   },
   "2211.17192": {
     "name": "Speculative Decoding",
     "url": "https://arxiv.org/abs/2211.17192",
     "title": "Fast Inference from Transformers via Speculative Decoding",
-    "kind": "Paper"
+    "kind": "Paper",
+    "year": 2022,
+    "authors": [
+      "Leviathan, Yaniv",
+      "Kalman, Matan",
+      "Matias, Yossi"
+    ],
+    "publisher": "arXiv"
   },
   "2212.14034": {
     "name": "Cramming",
     "url": "https://arxiv.org/abs/2212.14034",
     "title": "Cramming: Training a Language Model on a Single GPU in One Day",
-    "kind": "Paper"
+    "kind": "Paper",
+    "year": 2022,
+    "authors": [
+      "Geiping, Jonas",
+      "Goldstein, Tom"
+    ],
+    "publisher": "arXiv"
   },
   "2304.08467": {
     "name": "Gist Tokens",
     "url": "https://arxiv.org/abs/2304.08467",
     "title": "Learning to Compress Prompts with Gist Tokens",
-    "kind": "Paper"
+    "kind": "Paper",
+    "year": 2023,
+    "authors": [
+      "Mu, Jesse",
+      "Li, Xiang Lisa",
+      "Goodman, Noah"
+    ],
+    "publisher": "arXiv"
   },
   "2305.02301": {
     "name": "Distilling Step-by-Step",
     "url": "https://arxiv.org/abs/2305.02301",
     "title": "Distilling Step-by-Step! Outperforming Larger Language Models with Less Training Data and Smaller Model Sizes",
-    "kind": "Paper"
+    "kind": "Paper",
+    "year": 2023,
+    "authors": [
+      "Hsieh, Cheng-Yu",
+      "Li, Chun-Liang",
+      "Yeh, Chih-Kuan",
+      "Nakhost, Hootan",
+      "Fujii, Yasuhisa",
+      "Ratner, Alexander",
+      "Krishna, Ranjay",
+      "Lee, Chen-Yu",
+      "Pfister, Tomas"
+    ],
+    "publisher": "arXiv"
   },
   "2305.10429": {
     "name": "DoReMi",
     "url": "https://arxiv.org/abs/2305.10429",
     "title": "DoReMi: Optimizing Data Mixtures Speeds Up Language Model Pretraining",
-    "kind": "Paper"
+    "kind": "Paper",
+    "year": 2023,
+    "authors": [
+      "Xie, Sang Michael",
+      "Pham, Hieu",
+      "Dong, Xuanyi",
+      "Du, Nan",
+      "Liu, Hanxiao",
+      "Lu, Yifeng",
+      "Liang, Percy",
+      "Le, Quoc V.",
+      "Ma, Tengyu",
+      "Yu, Adams Wei"
+    ],
+    "publisher": "arXiv"
   },
   "2305.13245": {
     "name": "Grouped-Query Attention",
     "url": "https://arxiv.org/abs/2305.13245",
     "title": "GQA: Training Generalized Multi-Query Transformer Models from Multi-Head Checkpoints",
-    "kind": "Paper"
+    "kind": "Paper",
+    "year": 2023,
+    "authors": [
+      "Ainslie, Joshua",
+      "Lee-Thorp, James",
+      "de Jong, Michiel",
+      "Zemlyanskiy, Yury",
+      "Lebrón, Federico",
+      "Sanghai, Sumit"
+    ],
+    "publisher": "arXiv"
   },
   "2305.16264": {
     "name": "Scaling Data-Constrained Language Models",
     "url": "https://arxiv.org/abs/2305.16264",
-    "kind": "Paper"
+    "kind": "Paper",
+    "year": 2023,
+    "authors": [
+      "Muennighoff, Niklas",
+      "Rush, Alexander M.",
+      "Barak, Boaz",
+      "Scao, Teven Le",
+      "Piktus, Aleksandra",
+      "Tazi, Nouamane",
+      "Pyysalo, Sampo",
+      "Wolf, Thomas",
+      "Raffel, Colin"
+    ],
+    "publisher": "arXiv"
   },
   "2305.16300": {
     "name": "Landmark Attention",
     "url": "https://arxiv.org/abs/2305.16300",
     "title": "Landmark Attention: Random-Access Infinite Context Length for Transformers",
-    "kind": "Paper"
+    "kind": "Paper",
+    "year": 2023,
+    "authors": [
+      "Mohtashami, Amirkeivan",
+      "Jaggi, Martin"
+    ],
+    "publisher": "arXiv"
   },
   "2305.16843": {
     "name": "Randomized Positional Encodings",
     "url": "https://arxiv.org/abs/2305.16843",
     "title": "Randomized Positional Encodings Boost Length Generalization of Transformers",
-    "kind": "Paper"
+    "kind": "Paper",
+    "year": 2023,
+    "authors": [
+      "Ruoss, Anian",
+      "Delétang, Grégoire",
+      "Genewein, Tim",
+      "Grau-Moya, Jordi",
+      "Csordás, Róbert",
+      "Bennani, Mehdi",
+      "Legg, Shane",
+      "Veness, Joel"
+    ],
+    "publisher": "arXiv"
   },
   "2305.20050": {
     "name": "Let’s Verify Step by Step",
     "url": "https://arxiv.org/abs/2305.20050",
     "title": "Let's Verify Step by Step",
-    "kind": "Paper"
+    "kind": "Paper",
+    "year": 2023,
+    "authors": [
+      "Lightman, Hunter",
+      "Kosaraju, Vineet",
+      "Burda, Yura",
+      "Edwards, Harri",
+      "Baker, Bowen",
+      "Lee, Teddy",
+      "Leike, Jan",
+      "Schulman, John",
+      "Sutskever, Ilya",
+      "Cobbe, Karl"
+    ],
+    "publisher": "arXiv"
   },
   "2306.08543": {
     "name": "MiniLLM",
     "url": "https://arxiv.org/abs/2306.08543",
     "title": "MiniLLM: On-Policy Distillation of Large Language Models",
-    "kind": "Paper"
+    "kind": "Paper",
+    "year": 2023,
+    "authors": [
+      "Gu, Yuxian",
+      "Dong, Li",
+      "Wei, Furu",
+      "Huang, Minlie"
+    ],
+    "publisher": "arXiv"
   },
   "2307.08691": {
     "name": "FlashAttention-2",
     "url": "https://arxiv.org/abs/2307.08691",
     "title": "FlashAttention-2: Faster Attention with Better Parallelism and Work Partitioning",
-    "kind": "Paper"
+    "kind": "Paper",
+    "year": 2023,
+    "authors": [
+      "Dao, Tri"
+    ],
+    "publisher": "arXiv"
   },
   "2309.00071": {
     "name": "YaRN",
     "url": "https://arxiv.org/abs/2309.00071",
     "title": "YaRN: Efficient Context Window Extension of Large Language Models",
-    "kind": "Paper"
+    "kind": "Paper",
+    "year": 2023,
+    "authors": [
+      "Peng, Bowen",
+      "Quesnelle, Jeffrey",
+      "Fan, Honglu",
+      "Shippole, Enrico"
+    ],
+    "publisher": "arXiv"
   },
   "2310.02226": {
     "name": "Think before you speak",
     "url": "https://arxiv.org/abs/2310.02226",
     "title": "Think before you speak: Training Language Models With Pause Tokens",
-    "kind": "Paper"
+    "kind": "Paper",
+    "year": 2023,
+    "authors": [
+      "Goyal, Sachin",
+      "Ji, Ziwei",
+      "Rawat, Ankit Singh",
+      "Menon, Aditya Krishna",
+      "Kumar, Sanjiv",
+      "Nagarajan, Vaishnavh"
+    ],
+    "publisher": "arXiv"
   },
   "2310.06825": {
     "name": "Mistral 7B",
     "url": "https://arxiv.org/abs/2310.06825",
-    "kind": "Paper"
+    "kind": "Paper",
+    "year": 2023,
+    "authors": [
+      "Jiang, Albert Q.",
+      "Sablayrolles, Alexandre",
+      "Mensch, Arthur",
+      "Bamford, Chris",
+      "Chaplot, Devendra Singh",
+      "Casas, Diego de las",
+      "Bressand, Florian",
+      "Lengyel, Gianna",
+      "Lample, Guillaume",
+      "Saulnier, Lucile",
+      "Lavaud, Lélio Renard",
+      "Lachaux, Marie-Anne",
+      "Stock, Pierre",
+      "Scao, Teven Le",
+      "Lavril, Thibaut",
+      "Wang, Thomas",
+      "Lacroix, Timothée",
+      "Sayed, William El"
+    ],
+    "publisher": "arXiv"
   },
   "2402.03300": {
     "name": "DeepSeekMath",
     "url": "https://arxiv.org/abs/2402.03300",
     "title": "DeepSeekMath: Pushing the Limits of Mathematical Reasoning in Open Language Models",
-    "kind": "Paper"
+    "kind": "Paper",
+    "year": 2024,
+    "authors": [
+      "Shao, Zhihong",
+      "Wang, Peiyi",
+      "Zhu, Qihao",
+      "Xu, Runxin",
+      "Song, Junxiao",
+      "Bi, Xiao",
+      "Zhang, Haowei",
+      "Zhang, Mingchuan",
+      "Li, Y. K.",
+      "Wu, Y.",
+      "Guo, Daya"
+    ],
+    "publisher": "arXiv"
   },
   "2403.09629": {
     "name": "Quiet-STaR",
     "url": "https://arxiv.org/abs/2403.09629",
     "title": "Quiet-STaR: Language Models Can Teach Themselves to Think Before Speaking",
-    "kind": "Paper"
+    "kind": "Paper",
+    "year": 2024,
+    "authors": [
+      "Zelikman, Eric",
+      "Harik, Georges",
+      "Shao, Yijia",
+      "Jayasiri, Varuna",
+      "Haber, Nick",
+      "Goodman, Noah D."
+    ],
+    "publisher": "arXiv"
   },
   "2404.02258": {
     "name": "Mixture-of-Depths",
     "url": "https://arxiv.org/abs/2404.02258",
     "title": "Mixture-of-Depths: Dynamically allocating compute in transformer-based language models",
-    "kind": "Paper"
+    "kind": "Paper",
+    "year": 2024,
+    "authors": [
+      "Raposo, David",
+      "Ritter, Sam",
+      "Richards, Blake",
+      "Lillicrap, Timothy",
+      "Humphreys, Peter Conway",
+      "Santoro, Adam"
+    ],
+    "publisher": "arXiv"
   },
   "2404.07143": {
     "name": "Infini-attention",
     "url": "https://arxiv.org/abs/2404.07143",
     "title": "Leave No Context Behind: Efficient Infinite Context Transformers with Infini-attention",
-    "kind": "Paper"
+    "kind": "Paper",
+    "year": 2024,
+    "authors": [
+      "Munkhdalai, Tsendsuren",
+      "Faruqui, Manaal",
+      "Gopal, Siddharth"
+    ],
+    "publisher": "arXiv"
   },
   "2404.19737": {
     "name": "Multi-token prediction",
     "url": "https://arxiv.org/abs/2404.19737",
     "title": "Better & Faster Large Language Models via Multi-token Prediction",
-    "kind": "Paper"
+    "kind": "Paper",
+    "year": 2024,
+    "authors": [
+      "Gloeckle, Fabian",
+      "Idrissi, Badr Youbi",
+      "Rozière, Baptiste",
+      "Lopez-Paz, David",
+      "Synnaeve, Gabriel"
+    ],
+    "publisher": "arXiv"
   },
   "2405.17399": {
     "name": "Transformers Can Do Arithmetic with the Right Embeddings",
     "url": "https://arxiv.org/abs/2405.17399",
-    "kind": "Paper"
+    "kind": "Paper",
+    "year": 2024,
+    "authors": [
+      "McLeish, Sean",
+      "Bansal, Arpit",
+      "Stein, Alex",
+      "Jain, Neel",
+      "Kirchenbauer, John",
+      "Bartoldson, Brian R.",
+      "Kailkhura, Bhavya",
+      "Bhatele, Abhinav",
+      "Geiping, Jonas",
+      "Schwarzschild, Avi",
+      "Goldstein, Tom"
+    ],
+    "publisher": "arXiv"
   },
   "2405.20671": {
     "name": "Position Coupling",
     "url": "https://arxiv.org/abs/2405.20671",
     "title": "Position Coupling: Improving Length Generalization of Arithmetic Transformers Using Task Structure",
-    "kind": "Paper"
+    "kind": "Paper",
+    "year": 2024,
+    "authors": [
+      "Cho, Hanseul",
+      "Cha, Jaeyoung",
+      "Awasthi, Pranjal",
+      "Bhojanapalli, Srinadh",
+      "Gupta, Anupam",
+      "Yun, Chulhee"
+    ],
+    "publisher": "arXiv"
   },
   "2406.11794": {
     "name": "DataComp-LM",
     "url": "https://arxiv.org/abs/2406.11794",
     "title": "DataComp-LM: In search of the next generation of training sets for language models",
-    "kind": "Paper"
+    "kind": "Paper",
+    "year": 2024,
+    "authors": [
+      "Li, Jeffrey",
+      "Fang, Alex",
+      "Smyrnis, Georgios",
+      "Ivgi, Maor",
+      "Jordan, Matt",
+      "Gadre, Samir",
+      "Bansal, Hritik",
+      "Guha, Etash",
+      "Keh, Sedrick",
+      "Arora, Kushal",
+      "Garg, Saurabh",
+      "Xin, Rui",
+      "Muennighoff, Niklas",
+      "Heckel, Reinhard",
+      "Mercat, Jean",
+      "Chen, Mayee",
+      "Gururangan, Suchin",
+      "Wortsman, Mitchell",
+      "Albalak, Alon",
+      "Bitton, Yonatan",
+      "Nezhurina, Marianna",
+      "Abbas, Amro",
+      "Hsieh, Cheng-Yu",
+      "Ghosh, Dhruba",
+      "Gardner, Josh",
+      "Kilian, Maciej",
+      "Zhang, Hanlin",
+      "Shao, Rulin",
+      "Pratt, Sarah",
+      "Sanyal, Sunny",
+      "Ilharco, Gabriel",
+      "Daras, Giannis",
+      "Marathe, Kalyani",
+      "Gokaslan, Aaron",
+      "Zhang, Jieyu",
+      "Chandu, Khyathi",
+      "Nguyen, Thao",
+      "Vasiljevic, Igor",
+      "Kakade, Sham",
+      "Song, Shuran",
+      "Sanghavi, Sujay",
+      "Faghri, Fartash",
+      "Oh, Sewoong",
+      "Zettlemoyer, Luke",
+      "Lo, Kyle",
+      "El-Nouby, Alaaeldin",
+      "Pouransari, Hadi",
+      "Toshev, Alexander",
+      "Wang, Stephanie",
+      "Groeneveld, Dirk",
+      "Soldaini, Luca",
+      "Koh, Pang Wei",
+      "Jitsev, Jenia",
+      "Kollar, Thomas",
+      "Dimakis, Alexandros G.",
+      "Carmon, Yair",
+      "Dave, Achal",
+      "Schmidt, Ludwig",
+      "Shankar, Vaishaal"
+    ],
+    "publisher": "arXiv"
   },
   "2406.17557": {
     "name": "The FineWeb Datasets",
     "url": "https://arxiv.org/abs/2406.17557",
     "title": "The FineWeb Datasets: Decanting the Web for the Finest Text Data at Scale",
-    "kind": "Paper"
+    "kind": "Paper",
+    "year": 2024,
+    "authors": [
+      "Penedo, Guilherme",
+      "Kydlíček, Hynek",
+      "allal, Loubna Ben",
+      "Lozhkov, Anton",
+      "Mitchell, Margaret",
+      "Raffel, Colin",
+      "Von Werra, Leandro",
+      "Wolf, Thomas"
+    ],
+    "publisher": "arXiv"
   },
   "2407.04620": {
     "name": "Learning to Learn at Test Time",
     "url": "https://arxiv.org/abs/2407.04620",
     "title": "Learning to (Learn at Test Time): RNNs with Expressive Hidden States",
-    "kind": "Paper"
+    "kind": "Paper",
+    "year": 2024,
+    "authors": [
+      "Sun, Yu",
+      "Li, Xinhao",
+      "Dalal, Karan",
+      "Xu, Jiarui",
+      "Vikram, Arjun",
+      "Zhang, Genghan",
+      "Dubois, Yann",
+      "Chen, Xinlei",
+      "Wang, Xiaolong",
+      "Koyejo, Sanmi",
+      "Hashimoto, Tatsunori",
+      "Guestrin, Carlos"
+    ],
+    "publisher": "arXiv"
   },
   "2410.05229": {
     "name": "GSM-Symbolic",
     "url": "https://arxiv.org/abs/2410.05229",
     "title": "GSM-Symbolic: Understanding the Limitations of Mathematical Reasoning in Large Language Models",
-    "kind": "Paper"
+    "kind": "Paper",
+    "year": 2024,
+    "authors": [
+      "Mirzadeh, Iman",
+      "Alizadeh, Keivan",
+      "Shahrokhi, Hooman",
+      "Tuzel, Oncel",
+      "Bengio, Samy",
+      "Farajtabar, Mehrdad"
+    ],
+    "publisher": "arXiv"
   },
   "2410.05258": {
     "name": "Differential Transformer",
     "url": "https://arxiv.org/abs/2410.05258",
-    "kind": "Paper"
+    "kind": "Paper",
+    "year": 2024,
+    "authors": [
+      "Ye, Tianzhu",
+      "Dong, Li",
+      "Xia, Yuqing",
+      "Sun, Yutao",
+      "Zhu, Yi",
+      "Huang, Gao",
+      "Wei, Furu"
+    ],
+    "publisher": "arXiv"
   },
   "2410.15787": {
     "name": "Arithmetic Transformers and Length Generalization",
     "url": "https://arxiv.org/abs/2410.15787",
     "title": "Arithmetic Transformers Can Length-Generalize in Both Operand Length and Count",
-    "kind": "Paper"
+    "kind": "Paper",
+    "year": 2024,
+    "authors": [
+      "Cho, Hanseul",
+      "Cha, Jaeyoung",
+      "Bhojanapalli, Srinadh",
+      "Yun, Chulhee"
+    ],
+    "publisher": "arXiv"
   },
   "2410.17897": {
     "name": "Value Residual Learning",
     "url": "https://arxiv.org/abs/2410.17897",
-    "kind": "Paper"
+    "kind": "Paper",
+    "year": 2024,
+    "authors": [
+      "Zhou, Zhanchao",
+      "Wu, Tianyi",
+      "Jiang, Zhiyun",
+      "Obeid, Fares",
+      "Lan, Zhenzhong"
+    ],
+    "publisher": "arXiv"
   },
   "2411.09009": {
     "name": "Cut Your Losses in Large-Vocabulary Language Models",
     "url": "https://arxiv.org/abs/2411.09009",
-    "kind": "Paper"
+    "kind": "Paper",
+    "year": 2024,
+    "authors": [
+      "Wijmans, Erik",
+      "Huval, Brody",
+      "Hertzberg, Alexander",
+      "Koltun, Vladlen",
+      "Krähenbühl, Philipp"
+    ],
+    "publisher": "arXiv"
   },
   "2412.06464": {
     "name": "Gated Delta Networks",
     "url": "https://arxiv.org/abs/2412.06464",
     "title": "Gated Delta Networks: Improving Mamba2 with Delta Rule",
-    "kind": "Paper"
+    "kind": "Paper",
+    "year": 2024,
+    "authors": [
+      "Yang, Songlin",
+      "Kautz, Jan",
+      "Hatamizadeh, Ali"
+    ],
+    "publisher": "arXiv"
   },
   "2412.06769": {
     "name": "Continuous latent reasoning · Coconut",
     "url": "https://arxiv.org/abs/2412.06769",
     "title": "Training Large Language Models to Reason in a Continuous Latent Space",
-    "kind": "Paper"
+    "kind": "Paper",
+    "year": 2024,
+    "authors": [
+      "Hao, Shibo",
+      "Sukhbaatar, Sainbayar",
+      "Su, DiJia",
+      "Li, Xian",
+      "Hu, Zhiting",
+      "Weston, Jason",
+      "Tian, Yuandong"
+    ],
+    "publisher": "arXiv"
   },
   "2412.19437": {
     "name": "DeepSeek-V3 technical report",
     "url": "https://arxiv.org/abs/2412.19437",
     "title": "DeepSeek-V3 Technical Report",
-    "kind": "Report"
+    "kind": "Report",
+    "year": 2024,
+    "authors": [
+      "DeepSeek-AI"
+    ],
+    "publisher": "arXiv"
   },
   "2501.12948": {
     "name": "DeepSeek-R1",
     "url": "https://arxiv.org/abs/2501.12948",
     "title": "DeepSeek-R1: Incentivizing Reasoning Capability in LLMs via Reinforcement Learning",
-    "kind": "Paper"
+    "kind": "Paper",
+    "year": 2025,
+    "authors": [
+      "DeepSeek-AI"
+    ],
+    "publisher": "arXiv"
   },
   "2502.05171": {
     "name": "Scaling Test-Time Compute with Latent Reasoning",
     "url": "https://arxiv.org/abs/2502.05171",
     "title": "Scaling up Test-Time Compute with Latent Reasoning: A Recurrent Depth Approach",
-    "kind": "Paper"
+    "kind": "Paper",
+    "year": 2025,
+    "authors": [
+      "Geiping, Jonas",
+      "McLeish, Sean",
+      "Jain, Neel",
+      "Kirchenbauer, John",
+      "Singh, Siddharth",
+      "Bartoldson, Brian R.",
+      "Kailkhura, Bhavya",
+      "Bhatele, Abhinav",
+      "Goldstein, Tom"
+    ],
+    "publisher": "arXiv"
   },
   "2502.11089": {
     "name": "Native Sparse Attention",
     "url": "https://arxiv.org/abs/2502.11089",
     "title": "Native Sparse Attention: Hardware-Aligned and Natively Trainable Sparse Attention",
-    "kind": "Paper"
+    "kind": "Paper",
+    "year": 2025,
+    "authors": [
+      "Yuan, Jingyang",
+      "Gao, Huazuo",
+      "Dai, Damai",
+      "Luo, Junyu",
+      "Zhao, Liang",
+      "Zhang, Zhengyan",
+      "Xie, Zhenda",
+      "Wei, Y. X.",
+      "Wang, Lean",
+      "Xiao, Zhiping",
+      "Wang, Yuqing",
+      "Ruan, Chong",
+      "Zhang, Ming",
+      "Liang, Wenfeng",
+      "Zeng, Wangding"
+    ],
+    "publisher": "arXiv"
   },
   "2502.13189": {
     "name": "Mixture of Block Attention",
     "url": "https://arxiv.org/abs/2502.13189",
     "title": "MoBA: Mixture of Block Attention for Long-Context LLMs",
-    "kind": "Paper"
+    "kind": "Paper",
+    "year": 2025,
+    "authors": [
+      "Lu, Enzhe",
+      "Jiang, Zhejun",
+      "Liu, Jingyuan",
+      "Du, Yulun",
+      "Jiang, Tao",
+      "Hong, Chao",
+      "Liu, Shaowei",
+      "He, Weiran",
+      "Yuan, Enming",
+      "Wang, Yuzhi",
+      "Huang, Zhiqi",
+      "Yuan, Huan",
+      "Xu, Suting",
+      "Xu, Xinran",
+      "Lai, Guokun",
+      "Chen, Yanru",
+      "Zheng, Huabin",
+      "Yan, Junjie",
+      "Su, Jianlin",
+      "Wu, Yuxin",
+      "Zhang, Neo Y.",
+      "Yang, Zhilin",
+      "Zhou, Xinyu",
+      "Zhang, Mingxing",
+      "Qiu, Jiezhong"
+    ],
+    "publisher": "arXiv"
   },
   "2502.16982": {
     "name": "Muon is Scalable for LLM Training",
     "url": "https://arxiv.org/abs/2502.16982",
-    "kind": "Paper"
+    "kind": "Paper",
+    "year": 2025,
+    "authors": [
+      "Liu, Jingyuan",
+      "Su, Jianlin",
+      "Yao, Xingcheng",
+      "Jiang, Zhejun",
+      "Lai, Guokun",
+      "Du, Yulun",
+      "Qin, Yidao",
+      "Xu, Weixin",
+      "Lu, Enzhe",
+      "Yan, Junjie",
+      "Chen, Yanru",
+      "Zheng, Huabin",
+      "Liu, Yibo",
+      "Liu, Shaowei",
+      "Yin, Bohong",
+      "He, Weiran",
+      "Zhu, Han",
+      "Wang, Yuzhi",
+      "Wang, Jianzhou",
+      "Dong, Mengnan",
+      "Zhang, Zheng",
+      "Kang, Yongsheng",
+      "Zhang, Hao",
+      "Xu, Xinran",
+      "Zhang, Yutao",
+      "Wu, Yuxin",
+      "Zhou, Xinyu",
+      "Yang, Zhilin"
+    ],
+    "publisher": "arXiv"
   },
   "2503.13423": {
     "name": "SuperBPE",
     "url": "https://arxiv.org/abs/2503.13423",
     "title": "SuperBPE: Space Travel for Language Models",
-    "kind": "Paper"
+    "kind": "Paper",
+    "year": 2025,
+    "authors": [
+      "Liu, Alisa",
+      "Hayase, Jonathan",
+      "Hofmann, Valentin",
+      "Oh, Sewoong",
+      "Smith, Noah A.",
+      "Choi, Yejin"
+    ],
+    "publisher": "arXiv"
   },
   "2503.19786": {
     "name": "Gemma 3 technical report",
     "url": "https://arxiv.org/abs/2503.19786",
     "title": "Gemma 3 Technical Report",
-    "kind": "Report"
+    "kind": "Report",
+    "year": 2025,
+    "authors": [
+      "Gemma Team"
+    ],
+    "publisher": "arXiv"
   },
   "2505.06708": {
     "name": "Gated Attention for Large Language Models",
     "url": "https://arxiv.org/abs/2505.06708",
     "title": "Gated Attention for Large Language Models: Non-linearity, Sparsity, and Attention-Sink-Free",
-    "kind": "Paper"
+    "kind": "Paper",
+    "year": 2025,
+    "authors": [
+      "Qiu, Zihan",
+      "Wang, Zekun",
+      "Zheng, Bo",
+      "Huang, Zeyu",
+      "Wen, Kaiyue",
+      "Yang, Songlin",
+      "Men, Rui",
+      "Yu, Le",
+      "Huang, Fei",
+      "Huang, Suozhi",
+      "Liu, Dayiheng",
+      "Zhou, Jingren",
+      "Lin, Junyang"
+    ],
+    "publisher": "arXiv"
   },
   "2508.01483": {
     "name": "Warmup-Stable-Decay training dynamics",
     "url": "https://arxiv.org/abs/2508.01483",
     "title": "Training Dynamics of the Cooldown Stage in Warmup-Stable-Decay Learning Rate Scheduler",
-    "kind": "Paper"
+    "kind": "Paper",
+    "year": 2025,
+    "authors": [
+      "Dremov, Aleksandr",
+      "Hägele, Alexander",
+      "Kosson, Atli",
+      "Jaggi, Martin"
+    ],
+    "publisher": "arXiv"
   },
   "2509.14252": {
     "name": "LLM-JEPA",
     "url": "https://arxiv.org/abs/2509.14252",
     "title": "LLM-JEPA: Large Language Models Meet Joint Embedding Predictive Architectures",
-    "kind": "Paper"
+    "kind": "Paper",
+    "year": 2025,
+    "authors": [
+      "Huang, Hai",
+      "LeCun, Yann",
+      "Balestriero, Randall"
+    ],
+    "publisher": "arXiv"
   },
   "2511.08544": {
     "name": "LeJEPA",
     "url": "https://arxiv.org/abs/2511.08544",
     "title": "LeJEPA: Provable and Scalable Self-Supervised Learning Without the Heuristics",
-    "kind": "Paper"
+    "kind": "Paper",
+    "year": 2025,
+    "authors": [
+      "Balestriero, Randall",
+      "LeCun, Yann"
+    ],
+    "publisher": "arXiv"
   },
   "2601.07372": {
     "name": "Conditional Memory via Scalable Lookup",
     "url": "https://arxiv.org/abs/2601.07372",
     "title": "Conditional Memory via Scalable Lookup: A New Axis of Sparsity for Large Language Models",
-    "kind": "Paper"
+    "kind": "Paper",
+    "year": 2026,
+    "authors": [
+      "Cheng, Xin",
+      "Tian, Rui",
+      "Zeng, Wangding",
+      "Dai, Damai",
+      "Chen, Qinyu",
+      "Wang, Bingxuan",
+      "Xie, Zhenda",
+      "Huang, Kezhao",
+      "Yu, Xingkai",
+      "Deng, Chengqi",
+      "Zhou, Shangyan",
+      "Zhao, Chenggang",
+      "Hao, Zhewen",
+      "Li, Yukun",
+      "Zhang, Han",
+      "Zhang, Zhengyan",
+      "Wei, Yixu",
+      "Xu, M. Y",
+      "Zhang, Huishuai",
+      "Zhao, Dongyan",
+      "Liang, Wenfeng"
+    ],
+    "publisher": "arXiv"
   },
   "2603.28458": {
     "name": "HISA",
     "url": "https://arxiv.org/abs/2603.28458",
     "title": "HISA: Efficient Hierarchical Indexing for Fine-Grained Sparse Attention",
-    "kind": "Paper"
+    "kind": "Paper",
+    "year": 2026,
+    "authors": [
+      "Xu, Yufei",
+      "Meng, Fanxu",
+      "Jiang, Fan",
+      "Wang, Yuxuan",
+      "Zhou, Ruijie",
+      "Wang, Zhaohui",
+      "Wu, Jiexi",
+      "Pan, Zhixin",
+      "Tang, Xiaojuan",
+      "Pei, Wenjie",
+      "Liu, Tongxuan",
+      "Yin, Di",
+      "Sun, Xing",
+      "Zhang, Muhan"
+    ],
+    "publisher": "arXiv"
   },
   "2604.17112": {
     "name": "Cross-model disagreement and self-consistency",
     "url": "https://arxiv.org/abs/2604.17112",
     "title": "Complementing Self-Consistency with Cross-Model Disagreement for Uncertainty Quantification",
-    "kind": "Paper"
+    "kind": "Paper",
+    "year": 2026,
+    "authors": [
+      "Hamidieh, Kimia",
+      "Thost, Veronika",
+      "Gerych, Walter",
+      "Yurochkin, Mikhail",
+      "Ghassemi, Marzyeh"
+    ],
+    "publisher": "arXiv"
   },
   "2605.15394": {
     "name": "Representation Without Reward · JEPA audit",
     "url": "https://arxiv.org/abs/2605.15394",
     "title": "Representation Without Reward: A JEPA Audit for LLM Fine-Tuning",
-    "kind": "Paper"
+    "kind": "Paper",
+    "year": 2026,
+    "authors": [
+      "Sengupta, Biswa"
+    ],
+    "publisher": "arXiv"
   },
   "2610.42112": {
     "name": "Subquadratic Attention with a Hierarchical Indexer",
     "url": "https://arxiv.org/abs/2610.42112",
     "title": "Subquadratic Attention with a Hierarchical Tree-Structured Indexer",
-    "kind": "Paper"
+    "kind": "Paper",
+    "year": 2026,
+    "authors": [
+      "Lufkin, Leon",
+      "Dawes, Cutter",
+      "Speicher, Alexander",
+      "Krishnamurthy, Kamesh",
+      "Figliolia, Tomás",
+      "Millidge, Beren"
+    ],
+    "publisher": "arXiv"
   },
   "2612.35332": {
     "name": "Language-Reasoning JEPA",
     "url": "https://arxiv.org/abs/2612.35332",
     "title": "Language-Reasoning JEPA: A Latent World Model for Planning over Language",
-    "kind": "Paper"
+    "kind": "Paper",
+    "year": 2026,
+    "authors": [
+      "Laitenberger, Filipe",
+      "Haller, Patrick",
+      "Akbik, Alan"
+    ],
+    "publisher": "arXiv"
   },
   "1608.05859": {
     "name": "Using the Output Embedding to Improve Language Models",
     "url": "https://arxiv.org/abs/1608.05859",
-    "kind": "Paper"
+    "kind": "Paper",
+    "year": 2016,
+    "authors": [
+      "Press, Ofir",
+      "Wolf, Lior"
+    ],
+    "publisher": "arXiv"
   },
   "1606.08415": {
     "name": "Gaussian Error Linear Units",
     "url": "https://arxiv.org/abs/1606.08415",
     "title": "Gaussian Error Linear Units (GELUs)",
-    "kind": "Paper"
+    "kind": "Paper",
+    "year": 2016,
+    "authors": [
+      "Hendrycks, Dan",
+      "Gimpel, Kevin"
+    ],
+    "publisher": "arXiv"
   },
   "1412.6980": {
     "name": "Adam",
     "url": "https://arxiv.org/abs/1412.6980",
     "title": "Adam: A Method for Stochastic Optimization",
-    "kind": "Paper"
+    "kind": "Paper",
+    "year": 2014,
+    "authors": [
+      "Kingma, Diederik P.",
+      "Ba, Jimmy"
+    ],
+    "publisher": "arXiv"
   },
   "1706.03762": {
     "name": "Attention Is All You Need",
     "url": "https://arxiv.org/abs/1706.03762",
-    "kind": "Paper"
+    "kind": "Paper",
+    "year": 2017,
+    "authors": [
+      "Vaswani, Ashish",
+      "Shazeer, Noam",
+      "Parmar, Niki",
+      "Uszkoreit, Jakob",
+      "Jones, Llion",
+      "Gomez, Aidan N.",
+      "Kaiser, Lukasz",
+      "Polosukhin, Illia"
+    ],
+    "publisher": "arXiv"
   },
   "2002.04745": {
     "name": "On Layer Normalization in the Transformer Architecture",
     "url": "https://arxiv.org/abs/2002.04745",
-    "kind": "Paper"
+    "kind": "Paper",
+    "year": 2020,
+    "authors": [
+      "Xiong, Ruibin",
+      "Yang, Yunchang",
+      "He, Di",
+      "Zheng, Kai",
+      "Zheng, Shuxin",
+      "Xing, Chen",
+      "Zhang, Huishuai",
+      "Lan, Yanyan",
+      "Wang, Liwei",
+      "Liu, Tie-Yan"
+    ],
+    "publisher": "arXiv"
   },
   "2104.09864": {
     "name": "RoFormer",
     "url": "https://arxiv.org/abs/2104.09864",
     "title": "RoFormer: Enhanced Transformer with Rotary Position Embedding",
-    "kind": "Paper"
+    "kind": "Paper",
+    "year": 2021,
+    "authors": [
+      "Su, Jianlin",
+      "Lu, Yu",
+      "Pan, Shengfeng",
+      "Murtadha, Ahmed",
+      "Wen, Bo",
+      "Liu, Yunfeng"
+    ],
+    "publisher": "arXiv"
   },
   "1904.09751": {
     "name": "The Curious Case of Neural Text Degeneration",
     "url": "https://arxiv.org/abs/1904.09751",
-    "kind": "Paper"
+    "kind": "Paper",
+    "year": 2019,
+    "authors": [
+      "Holtzman, Ari",
+      "Buys, Jan",
+      "Du, Li",
+      "Forbes, Maxwell",
+      "Choi, Yejin"
+    ],
+    "publisher": "arXiv"
   },
   "2310.02989": {
     "name": "xVal",
     "url": "https://arxiv.org/abs/2310.02989",
     "title": "xVal: A Continuous Numerical Tokenization for Scientific Language Models",
-    "kind": "Paper"
+    "kind": "Paper",
+    "year": 2023,
+    "authors": [
+      "Golkar, Siavash",
+      "Pettee, Mariel",
+      "Eickenberg, Michael",
+      "Bietti, Alberto",
+      "Cranmer, Miles",
+      "Krawezik, Geraud",
+      "Lanusse, Francois",
+      "McCabe, Michael",
+      "Ohana, Ruben",
+      "Parker, Liam",
+      "Blancard, Bruno Régaldo-Saint",
+      "Tesileanu, Tiberiu",
+      "Cho, Kyunghyun",
+      "Ho, Shirley"
+    ],
+    "publisher": "arXiv"
   },
   "2502.02737": {
     "name": "SmolLM2",
     "url": "https://arxiv.org/abs/2502.02737",
     "title": "SmolLM2: When Smol Goes Big -- Data-Centric Training of a Small Language Model",
-    "kind": "Paper"
+    "kind": "Paper",
+    "year": 2025,
+    "authors": [
+      "Allal, Loubna Ben",
+      "Lozhkov, Anton",
+      "Bakouch, Elie",
+      "Blázquez, Gabriel Martín",
+      "Penedo, Guilherme",
+      "Tunstall, Lewis",
+      "Marafioti, Andrés",
+      "Kydlíček, Hynek",
+      "Lajarín, Agustín Piqueres",
+      "Srivastav, Vaibhav",
+      "Lochner, Joshua",
+      "Fahlgren, Caleb",
+      "Nguyen, Xuan-Son",
+      "Fourrier, Clémentine",
+      "Burtenshaw, Ben",
+      "Larcher, Hugo",
+      "Zhao, Haojun",
+      "Zakka, Cyril",
+      "Morlon, Mathieu",
+      "Raffel, Colin",
+      "von Werra, Leandro",
+      "Wolf, Thomas"
+    ],
+    "publisher": "arXiv"
   },
   "2310.06786": {
     "name": "OpenWebMath",
     "url": "https://arxiv.org/abs/2310.06786",
     "title": "OpenWebMath: An Open Dataset of High-Quality Mathematical Web Text",
-    "kind": "Paper"
+    "kind": "Paper",
+    "year": 2023,
+    "authors": [
+      "Paster, Keiran",
+      "Santos, Marco Dos",
+      "Azerbayev, Zhangir",
+      "Ba, Jimmy"
+    ],
+    "publisher": "arXiv"
   },
   "2308.14508": {
     "name": "LongBench",
     "url": "https://arxiv.org/abs/2308.14508",
     "title": "LongBench: A Bilingual, Multitask Benchmark for Long Context Understanding",
-    "kind": "Paper"
+    "kind": "Paper",
+    "year": 2023,
+    "authors": [
+      "Bai, Yushi",
+      "Lv, Xin",
+      "Zhang, Jiajie",
+      "Lyu, Hongchang",
+      "Tang, Jiankai",
+      "Huang, Zhidian",
+      "Du, Zhengxiao",
+      "Liu, Xiao",
+      "Zeng, Aohan",
+      "Hou, Lei",
+      "Dong, Yuxiao",
+      "Tang, Jie",
+      "Li, Juanzi"
+    ],
+    "publisher": "arXiv"
   },
   "2406.10149": {
     "name": "BABILong",
     "url": "https://arxiv.org/abs/2406.10149",
     "title": "BABILong: Testing the Limits of LLMs with Long Context Reasoning-in-a-Haystack",
-    "kind": "Paper"
+    "kind": "Paper",
+    "year": 2024,
+    "authors": [
+      "Kuratov, Yuri",
+      "Bulatov, Aydar",
+      "Anokhin, Petr",
+      "Rodkin, Ivan",
+      "Sorokin, Dmitry",
+      "Sorokin, Artyom",
+      "Burtsev, Mikhail"
+    ],
+    "publisher": "arXiv"
   },
   "2404.06654": {
     "name": "RULER",
     "url": "https://arxiv.org/abs/2404.06654",
     "title": "RULER: What's the Real Context Size of Your Long-Context Language Models?",
-    "kind": "Paper"
+    "kind": "Paper",
+    "year": 2024,
+    "authors": [
+      "Hsieh, Cheng-Ping",
+      "Sun, Simeng",
+      "Kriman, Samuel",
+      "Acharya, Shantanu",
+      "Rekesh, Dima",
+      "Jia, Fei",
+      "Zhang, Yang",
+      "Ginsburg, Boris"
+    ],
+    "publisher": "arXiv"
   },
   "2305.07759": {
     "name": "TinyStories",
     "url": "https://arxiv.org/abs/2305.07759",
     "title": "TinyStories: How Small Can Language Models Be and Still Speak Coherent English?",
-    "kind": "Paper"
+    "kind": "Paper",
+    "year": 2023,
+    "authors": [
+      "Eldan, Ronen",
+      "Li, Yuanzhi"
+    ],
+    "publisher": "arXiv"
   },
   "2306.11644": {
     "name": "Textbooks Are All You Need",
     "url": "https://arxiv.org/abs/2306.11644",
-    "kind": "Paper"
+    "kind": "Paper",
+    "year": 2023,
+    "authors": [
+      "Gunasekar, Suriya",
+      "Zhang, Yi",
+      "Aneja, Jyoti",
+      "Mendes, Caio César Teodoro",
+      "Del Giorno, Allie",
+      "Gopi, Sivakanth",
+      "Javaheripi, Mojan",
+      "Kauffmann, Piero",
+      "de Rosa, Gustavo",
+      "Saarikivi, Olli",
+      "Salim, Adil",
+      "Shah, Shital",
+      "Behl, Harkirat Singh",
+      "Wang, Xin",
+      "Bubeck, Sébastien",
+      "Eldan, Ronen",
+      "Kalai, Adam Tauman",
+      "Lee, Yin Tat",
+      "Li, Yuanzhi"
+    ],
+    "publisher": "arXiv"
   },
   "2105.13626": {
     "name": "ByT5 and byte-level representations",
     "url": "https://arxiv.org/abs/2105.13626",
     "title": "ByT5: Towards a token-free future with pre-trained byte-to-byte models",
-    "kind": "Paper"
+    "kind": "Paper",
+    "year": 2021,
+    "authors": [
+      "Xue, Linting",
+      "Barua, Aditya",
+      "Constant, Noah",
+      "Al-Rfou, Rami",
+      "Narang, Sharan",
+      "Kale, Mihir",
+      "Roberts, Adam",
+      "Raffel, Colin"
+    ],
+    "publisher": "arXiv"
   },
   "dropout": {
     "name": "Dropout",
     "url": "https://www.jmlr.org/papers/v15/srivastava14a.html",
     "kind": "Paper",
-    "title": "Dropout: A Simple Way to Prevent Neural Networks from Overfitting"
+    "title": "Dropout: A Simple Way to Prevent Neural Networks from Overfitting",
+    "year": 2014,
+    "authors": [
+      "Srivastava, Nitish",
+      "Hinton, Geoffrey",
+      "Krizhevsky, Alex",
+      "Sutskever, Ilya",
+      "Salakhutdinov, Ruslan"
+    ],
+    "publisher": "Journal of Machine Learning Research"
   },
   "bootstrap": {
     "name": "Statistical Significance Tests for Machine Translation Evaluation",
     "url": "https://aclanthology.org/W04-3250/",
-    "kind": "Paper"
+    "kind": "Paper",
+    "year": 2004,
+    "authors": [
+      "Koehn, Philipp"
+    ],
+    "publisher": "EMNLP"
   },
   "2505.19641": {
     "name": "SynLogic",
     "url": "https://arxiv.org/abs/2505.19641",
     "title": "SynLogic: Synthesizing Verifiable Reasoning Data at Scale for Learning Logical Reasoning and Beyond",
-    "kind": "Paper"
+    "kind": "Paper",
+    "year": 2025,
+    "authors": [
+      "Liu, Junteng",
+      "Fan, Yuanxiang",
+      "Jiang, Zhuo",
+      "Ding, Han",
+      "Hu, Yongyi",
+      "Zhang, Chi",
+      "Shi, Yiqi",
+      "Weng, Shitong",
+      "Chen, Aili",
+      "Chen, Shiqi",
+      "Huang, Yunan",
+      "Zhang, Mozhi",
+      "Zhao, Pengyu",
+      "Yan, Junjie",
+      "He, Junxian"
+    ],
+    "publisher": "arXiv"
   },
   "1803.05457": {
     "name": "ARC · AI2 Reasoning Challenge",
     "url": "https://arxiv.org/abs/1803.05457",
     "title": "Think you have Solved Question Answering? Try ARC, the AI2 Reasoning Challenge",
-    "kind": "Paper"
+    "kind": "Paper",
+    "year": 2018,
+    "authors": [
+      "Clark, Peter",
+      "Cowhey, Isaac",
+      "Etzioni, Oren",
+      "Khot, Tushar",
+      "Sabharwal, Ashish",
+      "Schoenick, Carissa",
+      "Tafjord, Oyvind"
+    ],
+    "publisher": "arXiv"
   },
   "2410.01560": {
     "name": "OpenMathInstruct-2",
     "url": "https://arxiv.org/abs/2410.01560",
     "title": "OpenMathInstruct-2: Accelerating AI for Math with Massive Open-Source Instruction Data",
-    "kind": "Paper"
+    "kind": "Paper",
+    "year": 2024,
+    "authors": [
+      "Toshniwal, Shubham",
+      "Du, Wei",
+      "Moshkov, Ivan",
+      "Kisacanin, Branislav",
+      "Ayrapetyan, Alexan",
+      "Gitman, Igor"
+    ],
+    "publisher": "arXiv"
   },
   "1911.05507": {
     "name": "Compressive Transformers and PG-19",
     "url": "https://arxiv.org/abs/1911.05507",
     "title": "Compressive Transformers for Long-Range Sequence Modelling",
-    "kind": "Paper"
+    "kind": "Paper",
+    "year": 2019,
+    "authors": [
+      "Rae, Jack W.",
+      "Potapenko, Anna",
+      "Jayakumar, Siddhant M.",
+      "Lillicrap, Timothy P."
+    ],
+    "publisher": "arXiv"
   },
   "1608.03542": {
     "name": "WikiReading",
     "url": "https://arxiv.org/abs/1608.03542",
     "title": "WikiReading: A Novel Large-scale Language Understanding Task over Wikipedia",
-    "kind": "Paper"
+    "kind": "Paper",
+    "year": 2016,
+    "authors": [
+      "Hewlett, Daniel",
+      "Lacoste, Alexandre",
+      "Jones, Llion",
+      "Polosukhin, Illia",
+      "Fandrianto, Andrew",
+      "Han, Jay",
+      "Kelcey, Matthew",
+      "Berthelot, David"
+    ],
+    "publisher": "arXiv"
   },
   "2205.14135": {
     "name": "FlashAttention",
     "url": "https://arxiv.org/abs/2205.14135",
     "title": "FlashAttention: Fast and Memory-Efficient Exact Attention with IO-Awareness",
-    "kind": "Paper"
+    "kind": "Paper",
+    "year": 2022,
+    "authors": [
+      "Dao, Tri",
+      "Fu, Daniel Y.",
+      "Ermon, Stefano",
+      "Rudra, Atri",
+      "Ré, Christopher"
+    ],
+    "publisher": "arXiv"
   },
   "2301.08243": {
     "name": "I-JEPA · vision",
     "url": "https://arxiv.org/abs/2301.08243",
     "title": "Self-Supervised Learning from Images with a Joint-Embedding Predictive Architecture",
-    "kind": "Paper"
+    "kind": "Paper",
+    "year": 2023,
+    "authors": [
+      "Assran, Mahmoud",
+      "Duval, Quentin",
+      "Misra, Ishan",
+      "Bojanowski, Piotr",
+      "Vincent, Pascal",
+      "Rabbat, Michael",
+      "LeCun, Yann",
+      "Ballas, Nicolas"
+    ],
+    "publisher": "arXiv"
   },
   "2611.40377": {
     "name": "StepJEPA",
     "url": "https://arxiv.org/abs/2611.40377",
     "title": "StepJEPA: Step-Level Joint-Embedding Prediction as a Paradigm for Adaptive Latent Reasoning in Language Models",
-    "kind": "Paper"
+    "kind": "Paper",
+    "year": 2026,
+    "authors": [
+      "Elshabrawy, Ahmed",
+      "Utiyama, Masao",
+      "Aji, Alham Fikri"
+    ],
+    "publisher": "arXiv"
   },
   "2312.10523": {
     "name": "Paloma",
     "url": "https://arxiv.org/abs/2312.10523",
     "title": "Paloma: A Benchmark for Evaluating Language Model Fit",
-    "kind": "Paper"
+    "kind": "Paper",
+    "year": 2023,
+    "authors": [
+      "Magnusson, Ian",
+      "Bhagia, Akshita",
+      "Hofmann, Valentin",
+      "Soldaini, Luca",
+      "Jha, Ananya Harsh",
+      "Tafjord, Oyvind",
+      "Schwenk, Dustin",
+      "Walsh, Evan Pete",
+      "Elazar, Yanai",
+      "Lo, Kyle",
+      "Groeneveld, Dirk",
+      "Beltagy, Iz",
+      "Hajishirzi, Hannaneh",
+      "Smith, Noah A.",
+      "Richardson, Kyle",
+      "Dodge, Jesse"
+    ],
+    "publisher": "arXiv"
   },
   "2005.04118": {
     "name": "CheckList",
     "url": "https://arxiv.org/abs/2005.04118",
     "title": "Beyond Accuracy: Behavioral Testing of NLP models with CheckList",
-    "kind": "Paper"
+    "kind": "Paper",
+    "year": 2020,
+    "authors": [
+      "Ribeiro, Marco Tulio",
+      "Wu, Tongshuang",
+      "Guestrin, Carlos",
+      "Singh, Sameer"
+    ],
+    "publisher": "arXiv"
   },
   "2307.03172": {
     "name": "Lost in the Middle",
     "url": "https://arxiv.org/abs/2307.03172",
     "title": "Lost in the Middle: How Language Models Use Long Contexts",
-    "kind": "Paper"
+    "kind": "Paper",
+    "year": 2023,
+    "authors": [
+      "Liu, Nelson F.",
+      "Lin, Kevin",
+      "Hewitt, John",
+      "Paranjape, Ashwin",
+      "Bevilacqua, Michele",
+      "Petroni, Fabio",
+      "Liang, Percy"
+    ],
+    "publisher": "arXiv"
   },
   "2203.15556": {
     "name": "Compute-optimal training",
     "url": "https://arxiv.org/abs/2203.15556",
     "title": "Training Compute-Optimal Large Language Models",
-    "kind": "Paper"
+    "kind": "Paper",
+    "year": 2022,
+    "authors": [
+      "Hoffmann, Jordan",
+      "Borgeaud, Sebastian",
+      "Mensch, Arthur",
+      "Buchatskaya, Elena",
+      "Cai, Trevor",
+      "Rutherford, Eliza",
+      "Casas, Diego de Las",
+      "Hendricks, Lisa Anne",
+      "Welbl, Johannes",
+      "Clark, Aidan",
+      "Hennigan, Tom",
+      "Noland, Eric",
+      "Millican, Katie",
+      "Driessche, George van den",
+      "Damoc, Bogdan",
+      "Guy, Aurelia",
+      "Osindero, Simon",
+      "Simonyan, Karen",
+      "Elsen, Erich",
+      "Rae, Jack W.",
+      "Vinyals, Oriol",
+      "Sifre, Laurent"
+    ],
+    "publisher": "arXiv"
   },
   "2408.04619": {
     "name": "Transformer Explainer",
     "url": "https://arxiv.org/abs/2408.04619",
     "title": "Transformer Explainer: Learning LLM Transformers with Interactive Visual Explanation and Experimentation",
-    "kind": "Paper"
+    "kind": "Paper",
+    "year": 2024,
+    "authors": [
+      "Cho, Aeree",
+      "Kim, Grace C.",
+      "Karpekov, Alexander",
+      "Lee, Seongmin",
+      "Helbling, Alec",
+      "Hoover, Benjamin",
+      "Wang, Zijie J.",
+      "Kahng, Minsuk",
+      "Chau, Duen Horng"
+    ],
+    "publisher": "arXiv"
   },
   "1607.06450": {
     "name": "Layer Normalization",
     "url": "https://arxiv.org/abs/1607.06450",
-    "kind": "Paper"
+    "kind": "Paper",
+    "year": 2016,
+    "authors": [
+      "Ba, Jimmy Lei",
+      "Kiros, Jamie Ryan",
+      "Hinton, Geoffrey E."
+    ],
+    "publisher": "arXiv"
   },
   "2408.03314": {
     "name": "Test-time compute allocation",
     "url": "https://arxiv.org/abs/2408.03314",
     "title": "Scaling LLM Test-Time Compute Optimally can be More Effective than Scaling Model Parameters",
-    "kind": "Paper"
+    "kind": "Paper",
+    "year": 2024,
+    "authors": [
+      "Snell, Charlie",
+      "Lee, Jaehoon",
+      "Xu, Kelvin",
+      "Kumar, Aviral"
+    ],
+    "publisher": "arXiv"
   },
   "1506.06724": {
     "name": "BookCorpus",
     "url": "https://arxiv.org/abs/1506.06724",
     "title": "Aligning Books and Movies: Towards Story-like Visual Explanations by Watching Movies and Reading Books",
-    "kind": "Paper"
+    "kind": "Paper",
+    "year": 2015,
+    "authors": [
+      "Zhu, Yukun",
+      "Kiros, Ryan",
+      "Zemel, Richard",
+      "Salakhutdinov, Ruslan",
+      "Urtasun, Raquel",
+      "Torralba, Antonio",
+      "Fidler, Sanja"
+    ],
+    "publisher": "arXiv"
   },
   "crossent": {
     "name": "Cross-entropy in PyTorch",
     "url": "https://docs.pytorch.org/docs/2.15/generated/torch.nn.CrossEntropyLoss.html",
     "title": "PyTorch cross-entropy loss",
-    "kind": "Guide"
+    "kind": "Guide",
+    "publisher": "PyTorch"
   },
   "compare": {
     "name": "Testing numerical agreement",
     "url": "https://docs.pytorch.org/docs/2.15/testing.html#torch.testing.assert_close",
     "title": "PyTorch tensor comparison tolerances",
-    "kind": "Guide"
+    "kind": "Guide",
+    "publisher": "PyTorch"
   },
   "sdpa": {
     "name": "PyTorch SDPA",
     "url": "https://docs.pytorch.org/docs/stable/generated/torch.nn.functional.scaled_dot_product_attention.html",
     "title": "PyTorch scaled dot product attention",
-    "kind": "Guide"
+    "kind": "Guide",
+    "publisher": "PyTorch"
   },
   "mmap": {
     "name": "NumPy memmap",
     "url": "https://numpy.org/doc/stable/reference/generated/numpy.memmap.html",
     "title": "NumPy memory-mapped arrays",
-    "kind": "Guide"
+    "kind": "Guide",
+    "publisher": "NumPy"
   },
   "tch": {
     "name": "tch-rs",
     "url": "https://github.com/LaurentMazare/tch-rs",
     "title": "Rust bindings for LibTorch",
-    "kind": "Guide"
+    "kind": "Guide",
+    "publisher": "tch-rs"
+  },
+  "1211.5063": {
+    "name": "Gradient norm clipping",
+    "url": "https://arxiv.org/abs/1211.5063",
+    "kind": "Paper",
+    "title": "On the difficulty of training Recurrent Neural Networks",
+    "year": 2012,
+    "authors": [
+      "Pascanu, Razvan",
+      "Mikolov, Tomas",
+      "Bengio, Yoshua"
+    ],
+    "publisher": "arXiv"
+  },
+  "1805.04833": {
+    "name": "Top-k story generation",
+    "url": "https://arxiv.org/abs/1805.04833",
+    "kind": "Paper",
+    "title": "Hierarchical Neural Story Generation",
+    "year": 2018,
+    "authors": [
+      "Fan, Angela",
+      "Lewis, Mike",
+      "Dauphin, Yann"
+    ],
+    "publisher": "arXiv"
+  },
+  "1807.03819": {
+    "name": "Universal Transformers",
+    "url": "https://arxiv.org/abs/1807.03819",
+    "kind": "Paper",
+    "year": 2018,
+    "authors": [
+      "Dehghani, Mostafa",
+      "Gouws, Stephan",
+      "Vinyals, Oriol",
+      "Uszkoreit, Jakob",
+      "Kaiser, Łukasz"
+    ],
+    "publisher": "arXiv"
+  },
+  "2405.04434": {
+    "name": "DeepSeek-V2",
+    "url": "https://arxiv.org/abs/2405.04434",
+    "kind": "Paper",
+    "title": "DeepSeek-V2: A Strong, Economical, and Efficient Mixture-of-Experts Language Model",
+    "year": 2024,
+    "authors": [
+      "DeepSeek-AI"
+    ],
+    "publisher": "arXiv"
+  },
+  "1503.02531": {
+    "name": "Knowledge distillation",
+    "url": "https://arxiv.org/abs/1503.02531",
+    "kind": "Paper",
+    "title": "Distilling the Knowledge in a Neural Network",
+    "year": 2015,
+    "authors": [
+      "Hinton, Geoffrey",
+      "Vinyals, Oriol",
+      "Dean, Jeff"
+    ],
+    "publisher": "arXiv"
   }
 }

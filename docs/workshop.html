@@ -136,6 +136,10 @@
       <p class="label">04 / Measured results</p>
       <h2>Can the average hide a regression?</h2>
       <p>In each family, two continuations share a starting checkpoint and training budget. Compare the original four-source recipe with the twelve-source recipe on the same test windows. The language models predict tokens. A lower loss on worked math solutions alone cannot establish that the model solves new problems.</p>
+      <aside class="reading-context" id="interpretation" aria-label="Interpretation and sources">
+        <p><strong>Examples and measurements.</strong> The attention and loss controls use invented values. The cache exercise counts positions. Only the comparison below reads measured losses from trained checkpoints.</p>
+        <div><a href="https://arxiv.org/abs/1706.03762" title="Attention Is All You Need">Scaled attention §3.2.1 · 2017 ↗</a><a href="https://cdn.openai.com/research-covers/language-unsupervised/language_understanding_paper.pdf" title="Improving Language Understanding by Generative Pre-Training">Prediction objective §3.1 · 2018 ↗</a><a href="techniques.html#t-B37">Trace the labels →</a></div>
+      </aside>
       <div class="instrument">
         <div class="line">
           <label for="family">Experiment <select id="family"><option value="paired-005">GPT-1 Mini · 005</option><option value="paired-006">GPT-2 Mini · 006</option></select></label>
@@ -143,7 +147,7 @@
           <div class="links"><a id="to-report" href="benchmarks.html?experiment=paired-005#transfer">Run report →</a><a id="to-raw" href="experiments/paired-005/report.json">Run JSON ↓</a></div>
         </div>
         <p id="data-note" class="fine" role="status">Loading the two runs for each backend…</p>
-        <div id="actual" class="scroll" tabindex="0" role="region" aria-label="Before and after loss. Scroll horizontally to see all columns."></div>
+        <div id="actual" class="scroll" tabindex="0" role="region" aria-label="Loss before and after changing the training mixture."></div>
         <p id="conclusion"></p>
       </div>
       <details class="explain"><summary>Why did 115 windows leave the test set?</summary>

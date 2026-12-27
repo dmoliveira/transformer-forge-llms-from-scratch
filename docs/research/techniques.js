@@ -1,9 +1,9 @@
 "use strict";
 
 const statuses = {
-  measured:["Measured","An experiment records this behavior. The result can be negative."],
+  measured:["Measured","A report records this behavior. The result can be negative or inconclusive."],
   implemented:["In code","A working component with no isolated performance claim."],
-  pilot:["Partial","A narrower version exists. The full experiment is open."],
+  pilot:["Partial","A related component exists. The proposed comparison is still open."],
   proposed:["Proposed","A research question with a test plan. A related baseline may exist."]
 };
 const tierNotes = {
@@ -96,34 +96,65 @@ function refresh() {
     const scope = get("scope").value;
     if (scope && (scope==="existing")!==key.startsWith("B")) return;
     if (state && v.status!==state || area && v.area!==area || priority && group?.priority!==priority) return false;
-    const refs = v.papers.map(id=>atlas.references[id].name+" "+(atlas.references[id].title||"")+" "+id).join(" ");
-    return [key,v.name,v.area,v.explanation,v.check,v.scope,refs,group?.title,group?.issue?"#"+group.issue:""].join(" ").toLowerCase().includes(needle);
+    const refs = v.papers.map(id=>[atlas.references[id].name,atlas.references[id].title,id,authorYear(atlas.references[id]),...(atlas.references[id].authors||[])].join(" ")).join(" ");
+    return [key,v.name,v.area,v.explanation,v.check,v.scope,v.implementation,...(v.code||[]),refs,group?.title,group?.issue?"#"+group.issue:""].join(" ").toLowerCase().includes(needle);
   });
   selectSwitch("areas",area);
   activePage=0;
   showRows();
 }
+function pinnedCode(v, s) {
+  return github+"/blob/"+v.revision+"/"+s.path+"#L"+s.first+"-L"+s.last;
+}
+function recordName(path) {
+  return path.endsWith("/report.json") ? path.split("/")[1] : path.split("/").at(-1).slice(0,-5);
+}
+function note(label,text,cls="") {
+  return tag("div","method-note "+cls,tag("h3","",label),tag("p","",text));
+}
 function method([key,v]) {
-  const g = groupOf(v);
+  const g=groupOf(v);
   const row=tag("details");
   row.id="t-"+key;
-  const state = tag("span","badge "+v.status,tag("span","dot"),statuses[v.status][0]);
-  const topline = tag("summary","",tag("span","mono",key),tag("strong","",v.name),
+  const state=tag("span","badge "+v.status,tag("span","dot"),statuses[v.status][0]);
+  const topline=tag("summary","",tag("span","mono",key),tag("strong","",v.name),
     tag("span","subtle",titleCase(v.area)),state,tag("span",g?.priority||"mono",g?.priority||"—"));
-  const detail = tag("div","detail",tag("p","",v.explanation),
-    tag("p","",tag("strong","",g?"What to test. ":"How to read it. "),v.check));
-  if (v.scope) detail.append(tag("p","fine",tag("strong","","Evidence limits · "),v.scope));
-  const sources = tag("div","links",...v.papers.map(paper));
-  sources.append(link("references.html#watch-"+v.lesson,"Related video & exercise →","watch-lesson"));
-  const actions = tag("div","links");
-  if (v.code) {
-    actions.append(link(v.evidence,"Open evidence →"));
-    for (const path of v.code) actions.append(link(github+"/blob/main/"+path,path));
+  const detail=tag("div","detail method-body",tag("p","mechanism",v.explanation));
+  const notes=tag("div","method-grid");
+  if (g) {
+    const plan=note("How to test it",v.check);
+    const links=tag("div","links",issue(v.work),link("#work-"+v.work,"Plan & prerequisites"));
+    if (v.basis) links.append(link("#t-"+v.basis,"Starting point · "+atlas.techniques[v.basis].name));
+    plan.append(links);
+    notes.append(plan,note("Watch for",v.scope,"caution"));
+  } else {
+    const impl=note("Implementation",v.implementation);
+    const code=tag("div","links code-lines");
+    for (const s of v.trace) code.append(link(pinnedCode(v,s),s.path+" L"+s.first+"–"+s.last));
+    for (const path of v.code.filter(p=>!v.trace.some(s=>s.path===p))) {
+      code.append(link(github+"/blob/"+v.revision+"/"+path,path));
+    }
+    impl.append(code);
+    const evidence=note(v.status==="measured"?"Evidence":"How to verify",v.check);
+    const links=tag("div","links",link(v.evidence,v.status==="measured"?"See results →":"Open example →"));
+    if (key==="B06") links.append(link("#position-check","Compare both studies →"));
+    for (const path of v.records||[]) links.append(link(path,recordName(path)+" · JSON"));
+    evidence.append(links);
+    notes.append(impl,evidence,note("Limits",v.scope,"caution"));
   }
-  if (g) actions.append(issue(v.work),link("#work-"+v.work,"Plan & prerequisites"));
-  if (v.basis) actions.append(link("#t-"+v.basis,"Related · "+atlas.techniques[v.basis].name));
-  actions.append(link("references.html#ref-"+v.papers[0],"Find related work"),link("#t-"+key,"Permalink"));
-  detail.append(sources,actions);
+  const papers=tag("ul","readings");
+  for (const id of v.papers) {
+    const ref=atlas.references[id], role=sourceRole(v,id);
+    const direct=paper(id);
+    direct.textContent=(ref.title||ref.name)+" ↗";
+    const citation=link("references.html#ref-"+id,authorYear(ref),"citation");
+    citation.setAttribute("aria-label","Find "+ref.name+" in the reading library");
+    papers.append(tag("li","",tag("span","role "+(role==="Method"?"origin":""),role),direct,citation));
+  }
+  const actions=tag("div","links method-actions",link("references.html#watch-"+v.lesson,"Related video & exercise →","watch-lesson"),
+    link("#t-"+key,"Permalink"));
+  if (v.trace) actions.append(link(github+"/tree/"+v.revision,"Source snapshot · "+v.revision.slice(0,7)));
+  detail.append(notes,papers,actions);
   row.append(topline,detail);
   return row;
 }
@@ -135,7 +166,11 @@ function showRows() {
     priority:groupOf(item)?.priority || "",issue:item.work ? github+"/issues/"+groupOf(item).issue : "",
     explanation:item.explanation,check:item.check,reading:item.papers.map(p=>atlas.references[p].url).join(" "),
     video_guide:new URL("references.html#watch-"+item.lesson,location.href).href,limits:item.scope || "",
-    evidence:item.evidence ? new URL(item.evidence,location.href).href : ""
+    evidence:item.evidence ? new URL(item.evidence,location.href).href : "",
+    implementation:item.implementation||"", revision:item.revision||"",
+    lines:(item.trace||[]).map(s=>pinnedCode(item,s)).join(" "),
+    records:(item.records||[]).map(path=>new URL(path,location.href).href).join(" "),
+    source_roles:item.papers.map(id=>sourceRole(item,id)).join(" | ")
   })));
   const subset=matches.slice(start,start+perPage);
   get("entries").replaceChildren(...subset.map(method));
@@ -252,8 +287,8 @@ function plotResult() {
   const loss = ["py","rs"].map(k=>change(last[k]-first[k]));
   const note={
     "paired-001":"Halving the learning rate increased test loss at this short budget.",
-    "paired-002":"Both continuations start from the same TinyStories checkpoint.",
-    "paired-003":"Compare the rotary step with the original GPT-1 control. The two-pass loop performs extra work.",
+    "paired-002":"Both learning rates start from the same TinyStories checkpoint. Compare them within this budget.",
+    "paired-003":"Switching the GPT-1 checkpoint to rotary positions raised loss in this run. The loop also costs an extra pass.",
     "paired-004":"The pre-norm and rotary steps both lower test loss here. Repeating the stack raises it slightly.",
     "paired-005":"Average loss fell on the 12-source mixture. All four original sources regressed and frozen decisions stayed at 50%.",
     "paired-006":"All four stages start from the GPT-2 rotary parent. This suite has a different training history from GPT-1."
@@ -326,6 +361,67 @@ function sketch(kind) {
     g.append("text").attr("text-anchor","middle").attr("dy",".34em").style("fill",color).style("font-size","13px").text(t);
   }
 }
+// Isolate the position change inside each study. Show both signs on the same scale.
+async function positionCheck() {
+  const studies=await Promise.all(["paired-003","paired-004"].map(id=>scoreView(id,"original")));
+  const baseline=studies[0].metadata;
+  const rows=studies.map((study,i)=>{
+    const meta=study.metadata;
+    const sameTests=Object.entries(baseline.datasets).every(([key,d])=>
+      d.test_sha256 && d.test_sha256===meta.datasets[key]?.test_sha256);
+    if(!sameTests || Object.keys(meta.datasets).length!==4 || !meta.tokenizer_sha256 ||
+       meta.tokenizer_sha256!==baseline.tokenizer_sha256 || !meta.init_sha256 ||
+       Boolean(meta.settings.initial)!==(i===0) ||
+       (i && meta.starts.control.init_sha256!==meta.starts.rotary.init_sha256)) {
+      throw Error("The paired inputs or starting weights have changed.");
+    }
+    const pool=d3.sum(Object.values(meta.datasets),d=>d.train_tokens);
+    const values=["python","rust"].map(engine=>{
+      const control=study.runs["control-"+engine], rotary=study.runs["rotary-"+engine];
+      const fields=new Set([...Object.keys(control.config),...Object.keys(rotary.config)]);
+      const sameSettings=[...fields].every(k=>k==="rotary" || control.config[k]===rotary.config[k]);
+      if(!sameSettings || control.config.rotary!==false || rotary.config.rotary!==true ||
+         ![control,rotary].every(v=>v.train_tokens===51200 && v.test.tokens===16384) ||
+         study.metadata.settings.steps!==400 || study.metadata.settings.seed!==73) {
+        throw Error("The position comparison needs a review of the run settings.");
+      }
+      return {base:control.test.loss,rope:rotary.test.loss,delta:rotary.test.loss-control.test.loss};
+    });
+    return {study,values,pool,family:i?"GPT-2 Mini":"GPT-1 Mini", start:i?"From scratch":"From a checkpoint"};
+  });
+  const extent=d3.max(rows.flatMap(row=>row.values.map(r=>Math.abs(r.delta))))||1;
+  const grid=get("position-grid");
+  for(const row of rows){
+    const {study,values,family,start}=row;
+    const label=tag("div","line",tag("h4","",family),tag("span","fine",start));
+    const card=tag("div","rope-result",label);
+    for(const [i,result] of values.entries()) {
+      const sign=result.delta<0?"lower":"higher";
+      const engine=i?"Rust":"Python";
+      const config=(key,value)=>{
+        const path="experiments/"+study.id+"/"+key+"-"+engine.toLowerCase()+"/config.json";
+        const a=link(path,decimal(value));
+        a.title=family+" · "+engine+" · "+key+" configuration";
+        a.setAttribute("aria-label",a.title+", loss "+decimal(value));
+        return a;
+      };
+      const caption=tag("div","line",tag("span","",engine),
+        tag("span","mono",config("control",result.base)," → ",config("rotary",result.rope)),
+        tag("strong",sign,change(result.delta)));
+      const axis=tag("div","delta-axis");
+      axis.setAttribute("aria-hidden","true");
+      const bar=tag("i",sign);
+      bar.style.width=Math.abs(result.delta)*49/extent+"%";
+      axis.append(bar);
+      card.append(caption,axis);
+    }
+    card.append(tag("p","fine","Available training pool · "+int(row.pool)+" tokens"),
+      tag("div","links",link(study.report,study.id+" report →"),link(study.raw,"Source JSON")));
+    grid.append(card);
+  }
+  get("position-state").textContent="Each row shows control → RoPE. Select a loss to inspect that run’s configuration. Left of zero means lower loss. Both cards use the same scale and round only after subtraction.";
+}
+
 async function init() {
   wireSwitch("modes",pattern,"dense");
   await loadAtlas();
@@ -345,7 +441,10 @@ async function init() {
   calculate();
   options("suite",atlas.suites.map(k=>[k,names[k]||k]),"paired-004");
   get("suite").onchange=get("sample").onchange=()=>loadReport().catch(showError);
-  await loadReport();
+  await Promise.all([loadReport(),positionCheck().catch(error=>{
+    console.error(error);
+    get("position-state").textContent="The two matched reports could not be verified. Use the original experiment links above.";
+  })]);
   onWidth("trajectory",plotResult);
   get("notice").hidden=true;
   window.addEventListener("hashchange",followAnchor);

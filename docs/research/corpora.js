@@ -39,7 +39,7 @@ function describe() {
     tag("div","links",link(upstream,"Dataset card ↗"),
       link(upstream+"/tree/"+item.source.revision,"Revision "+item.source.revision.slice(0,9)+" ↗"),
       link("data.html#combined","Training command →"),link("#source-"+item.id,"Permalink")),
-    tag("p","",link(atlas.references[item.paper].url,"Read alongside · "+atlas.references[item.paper].name+" ↗")),
+    tag("p","",link(atlas.references[item.paper].url,item.readingRole+" · "+atlas.references[item.paper].name+" ↗")),
     tag("p","label","Related experiments"),sourceLinks(item.steps));
 }
 function listSources() {
@@ -57,7 +57,7 @@ function listSources() {
     stream:s.id,name:s.name,domain:s.group,train_tokens:s.tokens.train,train_records:s.documents.train,
     tokens_per_record:s.tokens.train/s.documents.train,validation_tokens:s.tokens.validation,
     validation_records:s.documents.validation,repository:s.source.repo,revision:s.source.revision,
-    terms:s.source.license
+    terms:s.source.license,reading_role:s.readingRole,reading:atlas.references[s.paper].url
   })));
   const previous=get("inspect").value;
   options("inspect",rows.map(s=>[s.id,s.name]),rows.some(s=>s.id===previous)?previous:rows[0].id);
@@ -183,7 +183,7 @@ function candidates(role) {
     const badge=tag("span","stamp"+(s.role==="Evaluation only"?" test":""),s.role);
     const source=s.source===s.url?[]:[link(s.source,"Count source ↗")];
     const card=tag("article","card",badge,tag("h3","",link(s.url,s.name+" ↗")),tag("strong","",s.scope),
-      tag("p","",s.note),tag("div","links",...source,link(atlas.references[s.paper].url,"Related reading · "+atlas.references[s.paper].name+" ↗")),
+      tag("p","",s.note),tag("div","links",...source,link(atlas.references[s.paper].url,s.readingRole+" · "+atlas.references[s.paper].name+" ↗")),
       sourceLinks(s.steps),tag("div","links",...Array.from(new Set(s.steps.map(id=>atlas.techniques[id].work)),issue),
         link("#"+candidateId(s),"Permalink")));
     card.id=candidateId(s);
