@@ -62,3 +62,6 @@ footer { font-size: .86rem; color: var(--muted); }
   section, article { margin: 2rem 0; }
   .matrix { font-size: .78rem; }
 }
+nav a:first-child { display:flex; align-items:center; gap:.65rem; }
+nav a:first-child::before { content:""; width:40px; height:40px; background:url("assets/mini.png") center/contain no-repeat; }
+img[width][height] { height:auto; }

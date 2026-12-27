@@ -1,0 +1,93 @@
+---
+language: [en]
+pipeline_tag: text-generation
+datasets:
+- roneneldan/TinyStories
+- wikimedia/wikipedia
+tags:
+- gpt-1
+- educational
+- rust
+- pytorch
+- safetensors
+- from-scratch
+---
+<p align="center"><img src="docs/assets/mini.png" alt="Transformer Forge" width="156"></p>
+
+# Transformer Forge · GPT-1 Mini
+
+**2,692,608 parameters · 10.77 MB per checkpoint · English text completion**
+
+Watch a tiny causal decoder learn to tell a story. Start with **stories-10k**, then compare four shorter training runs to see what changes when you halve the learning rate or switch implementations. All five checkpoints started from scratch. They share the GPT-1 vocabulary and use a smaller version of its architecture.
+
+[Try in your browser](https://dmoliveira.github.io/transformer-forge-llms-from-scratch/playground.html) · [Interactive report](https://dmoliveira.github.io/transformer-forge-llms-from-scratch/benchmarks.html) · [Python and Rust source](https://github.com/dmoliveira/transformer-forge-llms-from-scratch)
+
+## 📦 Choose a checkpoint
+
+| File | Trained with | Updates | Peak LR | Validation loss | Test loss | Top-1 |
+|---|---|---:|---:|---:|---:|---:|
+| [stories-10k](https://huggingface.co/dmztheone/transformer-forge-gpt1-2.7m/resolve/main/stories-10k.safetensors) | Python | 10,000 | 0.002 | 3.557 | — | — |
+| [baseline-python](https://huggingface.co/dmztheone/transformer-forge-gpt1-2.7m/resolve/main/baseline-python.safetensors) | Python | 300 | 0.002 | 6.560 | 6.943 | 7.11% |
+| [baseline-rust](https://huggingface.co/dmztheone/transformer-forge-gpt1-2.7m/resolve/main/baseline-rust.safetensors) | Rust | 300 | 0.002 | 6.560 | 6.943 | 7.11% |
+| [lower-lr-python](https://huggingface.co/dmztheone/transformer-forge-gpt1-2.7m/resolve/main/lower-lr-python.safetensors) | Python | 300 | 0.001 | 6.686 | 7.087 | 6.45% |
+| [lower-lr-rust](https://huggingface.co/dmztheone/transformer-forge-gpt1-2.7m/resolve/main/lower-lr-rust.safetensors) | Rust | 300 | 0.001 | 6.686 | 7.087 | 6.45% |
+
+**Read the rows in two groups.** The longer run sampled 1.28 million training targets from the first [TinyStories](https://huggingface.co/datasets/roneneldan/TinyStories) training shard. It used its own validation windows and has no held-out test measurement. Its validation loss cannot be compared directly with the four shorter runs.
+
+Each paired run sampled 38,400 training targets from four TinyStories shards and the first [English Wikipedia](https://huggingface.co/datasets/wikimedia/wikipedia) shard (20231101.en). Sampling was proportional to available windows. Evaluation used 32 fixed validation windows and 512 separate test documents per source, with 32 next-token targets per test document. Loss is mean cross-entropy in nats. Lower is better. Top-1 counts exact next-token predictions.
+
+The lower learning rate raised aggregate test loss by 0.145 nats and perplexity from 1,035.52 to 1,196.71. Python and Rust matched on 120 of 120 seeded continuations per setting after correcting the Rust sampling seed. These are single trials on a busy CPU. See the [run configurations and per-source results](https://dmoliveira.github.io/transformer-forge-llms-from-scratch/experiments/paired-001/report.json) and [measurement protocol](https://github.com/dmoliveira/transformer-forge-llms-from-scratch/blob/main/BENCHMARKS.md).
+
+## 📊 Paired benchmark · 001
+
+Across four runs and two learning rates, the workers recorded **23m 40s** in total for 1,200 optimizer updates, validation, testing and inference. Timings include process startup. The Rust baseline uses the corrected inference rerun.
+
+| Run | TinyStories loss | Wikipedia loss | Total | Generation p95 | Tokens/s | Peak training RSS |
+|---|---:|---:|---:|---:|---:|---:|
+| 🐍 Baseline | 5.586 | 8.299 | 6m 26s | 2,391 ms | 17.44 | 410.5 MiB |
+| 🦀 Baseline | 5.586 | 8.299 | 5m 05s | 1,072 ms | 27.73 | 194.8 MiB |
+| 🐍 Lower LR | 5.717 | 8.458 | 7m 52s | 1,777 ms | 24.11 | 431.6 MiB |
+| 🦀 Lower LR | 5.717 | 8.458 | 4m 17s | 979 ms | 29.25 | 195.6 MiB |
+
+Each latency sample covers a warmed 16-token continuation given eight input tokens. Throughput counts generated tokens only. Concurrent CPU activity varied across runs, so avoid ranking engines from these timings.
+
+[🐍 Python report](https://dmoliveira.github.io/transformer-forge-llms-from-scratch/benchmarks-python.html) · [🦀 Rust report](https://dmoliveira.github.io/transformer-forge-llms-from-scratch/benchmarks-rust.html) · [🗂️ Datasets](https://dmoliveira.github.io/transformer-forge-llms-from-scratch/data.html) · [⭐ GitHub](https://github.com/dmoliveira/transformer-forge-llms-from-scratch)
+
+## 🚀 Run locally
+
+Use Python 3.12 and the project's custom loader. The files are plain FP32 SafeTensors with tied embedding and output weights. Standard Transformers AutoModel loading is unsupported. The loader downloads and verifies the [GPT-1 tokenizer](https://huggingface.co/openai-community/openai-gpt) on first use. No dataset download is needed.
+
+```sh
+git clone https://github.com/dmoliveira/transformer-forge-llms-from-scratch.git
+cd transformer-forge-llms-from-scratch
+python3.12 -m venv .venv-gpt
+source .venv-gpt/bin/activate
+python -m pip install -r requirements-gpt.txt
+python -m gpt.download stories-10k
+python -m gpt.generate runs/hub/stories-10k "Once upon a time"
+python -m gpt.playground
+```
+
+For Rust inference, stop the local server, then run the following with stable Cargo installed. Either implementation can read any of the five checkpoints.
+
+```sh
+source rust/env.sh
+cargo build --locked --manifest-path rust/Cargo.toml
+python -m gpt.download baseline-rust
+python -m gpt.playground
+```
+
+Open http://127.0.0.1:8787 and choose a checkpoint and runtime. Try “One day a little fox found” with temperature 0.8, top-k 40 and seed 42. Change one setting at a time. The streaming interface counts BPE tokens, including subword pieces.
+
+## 🧠 Architecture and training
+
+- Two post-normalized causal decoder blocks, four attention heads, width 64, MLP width 256, tanh-approximate GELU, learned positions, tied readout and a 40,478-entry BPE vocabulary.
+- A sliding window keeps the last 32 tokens. Each training update uses four windows of 32 targets. Adam, five warmup steps, cosine decay, gradient clipping at 1.0, dropout 0.1 and seed 42.
+- Each weights file is 10,772,648 bytes. Use config.json for stories-10k and both baselines, and lower-lr.json for both lower-rate runs. SHA256SUMS covers the weights and configurations. Optimizer state and corpora are excluded.
+- Inspired by [Radford et al., 2018](https://cdn.openai.com/research-covers/language-unsupervised/language_understanding_paper.pdf). These are independently trained educational models, distinct from the original 116M-parameter GPT.
+
+## 🔎 Limitations and provenance
+
+Use these models for teaching, sampling experiments and implementation checks. They have no instruction tuning, retrieval, factuality evaluation or safety filtering. They can repeat phrases, invent facts, reflect biases or reproduce training fragments. The short runs often produce incoherent text. Avoid sensitive prompts and consequential decisions.
+
+[Dataset revisions and source terms](https://github.com/dmoliveira/transformer-forge-llms-from-scratch/blob/main/datasets/catalog.json) include CDLA-Sharing-1.0 for TinyStories and CC BY-SA 3.0 / GFDL for Wikipedia. No separate weights license has been specified. Energy use and emissions were not measured.

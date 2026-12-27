@@ -3,7 +3,7 @@ const number = d3.format(",.0f");
 const fixed = d3.format(",.2f");
 const loss = d3.format(".3f");
 const signed = d3.format("+.2f");
-const colors = ["#7addec", "#ffab60", "#a6db92", "#d4a1fb"];
+const colors = ["#50e6ca", "#ffad61", "#70b7ff", "#ff85b4"];
 const label = key => key.replace(/-python$/, " · Python").replace(/-rust$/, " · Rust");
 const title = name => ({tinystories: "TinyStories", wiki: "Wikipedia", all: "All sources"}[name] || name);
 const embedded = document.getElementById("embedded-data");
@@ -70,12 +70,18 @@ function mix() {
   const arc = d3.arc().innerRadius(72).outerRadius(112).padAngle(.02);
   const slices = d3.pie().sort(null).value(([, data]) => data.train_tokens)(entries);
   center.selectAll("path").data(slices).join("path").attr("d", arc)
-    .attr("fill", (_, i) => ["#7addec", "#ffab60", "#a6db92", "#d4a1fb"][i % 4])
+    .attr("fill", (_, i) => ["#af9aff", "#6de6ed"][i % 2])
     .attr("class", "data-point").attr("tabindex", 0)
     .append("title").text(d => title(d.data[0]) + " · " + fixed(100*d.value/total) + "%");
   center.append("text").attr("text-anchor", "middle").attr("class", "emphasis")
     .text(fixed(total / 1e6) + "M");
   center.append("text").attr("text-anchor", "middle").attr("y", 22).text("training tokens");
+  const legend = d3.select("#mix").append("div").attr("class","legend");
+  entries.forEach(([key,data],i) => {
+    const item = legend.append("span");
+    item.append("i").style("background",["#af9aff", "#6de6ed"][i%2]);
+    item.append("span").text(title(key)+" "+fixed(100*data.train_tokens/total)+"%");
+  });
   table("datasets", ["Source", "Train tokens", "Share", "Validation", "Test pool"], entries.map(
     ([name, data]) => [title(name), number(data.train_tokens), fixed(100*data.train_tokens/total) + "%",
       number(data.validation_tokens), number(data.test_tokens)]));
@@ -120,6 +126,12 @@ function bars() {
   const block = runs.length * 34 + 52;
   const {width, svg} = plot("bars", block * rows.length, "Test " + metric + " by source and run");
   const x = d3.scaleLinear().domain([0, d3.max(rows.flat())]).range([0, width - 88]);
+  const legend = d3.select("#bars").insert("div", "svg").attr("class", "legend");
+  runs.forEach(([key]) => {
+    const item = legend.append("span");
+    item.append("i").style("background",color(key));
+    item.append("span").text(label(key));
+  });
   rows.forEach((row, j) => {
     const group = svg.append("g").attr("transform", "translate(0," + (j * block) + ")");
     group.append("text").attr("y", 16).attr("font-weight", 700).text(title(sources[j]));
@@ -142,6 +154,51 @@ function bars() {
   });
 }
 
+function duration(seconds) {
+  const t = Math.round(seconds);
+  return Math.floor(t / 60) + "m " + String(t % 60).padStart(2, "0") + "s";
+}
+
+function runtimeChart() {
+  const runs = selectedRuns();
+  const settings = report.metadata.settings;
+  const phases = ["Train + validation", ...settings.sources.map(s => "Test · " + title(s)), "Generation"];
+  const palette = ["#49dbc4", "#a28bff", "#ff8fba", "#ffbe65"];
+  const rows = runs.map(([key,r]) => {
+    const values = ["train", ...settings.sources, "inference"].map(k => r.phases[k]?.wall_s);
+    return {key, values, total: values.every(Number.isFinite) ? d3.sum(values) : null};
+  });
+  const total = rows.every(r => r.total !== null) ? duration(d3.sum(rows, r => r.total)) : "Unavailable";
+  const stats = [[total, "Total measured time"], [settings.iterations.length, "Iterations"],
+    [rows.length, "Runs"], [number(settings.steps), "Updates / run"],
+    [number(settings.steps * rows.length), "Total updates"]];
+  $("budget").replaceChildren();
+  for (const [value, name] of stats) {
+    const item = d3.select("#budget").append("div");
+    item.append("strong").text(value);
+    item.append("span").text(name);
+  }
+  $("durations").replaceChildren();
+  const legend = d3.select("#durations").append("div").attr("class","legend");
+  phases.forEach((name,i) => {
+    const item = legend.append("span");
+    item.append("i").style("background",palette[i % palette.length]);
+    item.append("span").text(name);
+  });
+  const max = d3.max(rows, r => r.total);
+  for (const row of rows) {
+    const line = d3.select("#durations").append("div").attr("class","runtime");
+    line.append("span").text(label(row.key));
+    const track = line.append("div");
+    if (row.total !== null) row.values.forEach((v,i) => track.append("span")
+      .style("width", 100*v/max+"%").style("background",palette[i % palette.length])
+      .attr("title", phases[i]+" · "+fixed(v)+" s"));
+    line.append("strong").text(row.total === null ? "—" : duration(row.total));
+  }
+  table("times", ["Run", ...phases, "Total"], rows.map(row =>
+    [label(row.key), ...[...row.values, row.total].map(v => Number.isFinite(v) ? fixed(v)+" s" : "—")]));
+}
+
 function metrics() {
   const runs = selectedRuns();
   const labels = runs.map(([key]) => label(key));
@@ -154,10 +211,10 @@ function metrics() {
     [name, ...runs.map(([, run]) => fixed(select(run).p95))]));
   heat.selectAll("tr").each(function(_, row) {
     const values = runs.map(([, run]) => phases[row][1](run).p95);
-    const scale = d3.scaleLinear().domain([0, d3.max(values)]).range(["#e0eff5", "#07516b"]);
+    const scale = d3.scaleLinear().domain([0, d3.max(values)]).range(["#101f39", "#53f1ca"]);
     d3.select(this).selectAll("td").each(function(_, i) {
       if (i) d3.select(this).style("background", scale(values[i-1]))
-        .style("color", values[i-1] > d3.max(values)*.65 ? "#fff" : "#0a2435");
+        .style("color", values[i-1] > d3.max(values)*.53 ? "#06132a" : "#fff");
     });
   });
   table("training", ["Run", "Train mean", "Last 25", "Initial val", "Final val", "Tokens/s"],
@@ -264,7 +321,7 @@ function render() {
   $("config").textContent = JSON.stringify({metadata:m, models:Object.fromEntries(keys.map(k => [k,report.runs[k].config]))}, null, 2);
   $("status").hidden = true;
   $("results").hidden = false;
-  mix(); curves(); bars(); metrics();
+  runtimeChart(); mix(); curves(); bars(); metrics();
   setLinks();
 }
 

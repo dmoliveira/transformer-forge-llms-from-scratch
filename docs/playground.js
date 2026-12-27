@@ -1,0 +1,98 @@
+const el = id => document.getElementById(id);
+const local = document.body.hasAttribute("data-local");
+const hub = "https://huggingface.co/dmztheone/transformer-forge-gpt1-2.7m/resolve/eb1c0deaa3b1e9ea6e73b8a7fedf20bbcd82ba76/";
+let models, worker, controller;
+const labels = {
+  "stories-10k":"TinyStories · Python · 10k",
+  "baseline-python":"Baseline · Python",
+  "baseline-rust":"Baseline · Rust",
+  "lower-lr-python":"Lower LR · Python",
+  "lower-lr-rust":"Lower LR · Rust"
+};
+function selectModel() {
+  const {name,context,size} = models[el("model").selectedIndex];
+  el("description").textContent = name==="stories-10k" ? "10,000 updates on TinyStories" :
+    labels[name] ? "300 updates on TinyStories + Wikipedia" : "Local checkpoint";
+  el("size").textContent = (size/1e6).toFixed(2)+" MB · "+context+" token context";
+  el("download").href = local ? "/download/"+encodeURIComponent(name)+"/weights.safetensors" : hub+name+".safetensors?download=true";
+  el("config").href = local ? "/download/"+encodeURIComponent(name)+"/config.json" : hub+(name.startsWith("lower")?"lower-lr":"config")+".json?download=true";
+  el("window").textContent = "Only the last "+context+" tokens fit in the model’s sliding window. "+(local ?
+    "The selected engine runs locally on CPU." : "The browser uses JavaScript, English BPE normalization and its own random sampler. Results can differ from Python and Rust.");
+}
+async function init() {
+  if(local) {
+    const list=await (await fetch("/models")).json();
+    models=list.models;
+    el("backend").add(new Option("Python · PyTorch","python"));
+    if(list.rust) el("backend").add(new Option("Rust · LibTorch","rust"));
+    for(const a of document.querySelectorAll('a[href$=".html"]:not([aria-current])'))
+      a.href=new URL(a.getAttribute("href"),"https://dmoliveira.github.io/transformer-forge-llms-from-scratch/");
+  } else {
+    models=Object.keys(labels).map(name=>({name,context:32,size:10772648}));
+    el("backend").add(new Option("Browser · JavaScript","browser"));
+  }
+  for(const model of models) el("model").add(new Option(labels[model.name]||model.name,model.name));
+  selectModel();
+  el("controls").disabled=false;
+  el("status").textContent=local ? "Local CPU ready" : "First run downloads weights and tokenizer. Your prompt stays in this browser.";
+}
+function finish(message) {
+  worker?.terminate();
+  controller?.abort();
+  el("controls").disabled=false;
+  el("stop").hidden=true;
+  el("status").textContent=message;
+}
+function update(d) {
+  if(d.error) return finish(d.error);
+  if(d.done) return finish("Complete · "+el("model").value+" / "+el("backend").value);
+  if(d.inputs) { el("inputs").textContent=d.inputs; return; }
+  el("status").textContent="Generating…";
+  el("output").textContent=d.text;
+  el("count").textContent=d.count;
+  el("speed").textContent=(d.count/d.seconds).toFixed(1);
+  if(d.count===1) el("first").textContent=d.total.toFixed(3)+"s";
+  for(const k of ["seconds","total"]) el(k).textContent=d[k].toFixed(3)+"s";
+}
+document.querySelector("form").onsubmit=async event=>{
+  event.preventDefault();
+  const data={name:el("model").value,backend:el("backend").value,prompt:el("prompt").value.trim(),
+    length:+el("length").value,temp:+el("temp").value,seed:+el("seed").value};
+  if(!data.prompt) return finish("Please enter a prompt.");
+  el("controls").disabled=true;
+  el("stop").hidden=false;
+  el("status").textContent="Loading "+data.name+"…";
+  el("output").textContent="";
+  document.querySelectorAll("dd").forEach(n=>n.textContent="—");
+  if(!local) {
+    worker=new Worker("sampler.js");
+    worker.onmessage=e=>update(e.data);
+    worker.onerror=()=>finish("Browser inference unavailable. Try local mode.");
+    worker.postMessage(data);
+    return;
+  }
+  controller=new AbortController();
+  try {
+    const response=await fetch("/generate",{method:"POST",headers:{"Content-Type":"application/json"},
+      body:JSON.stringify(data),signal:controller.signal});
+    if(!response.ok) throw Error(response.status===409?"Sampler busy. Retry in a moment.":"Check prompt or model settings.");
+    const reader=response.body.pipeThrough(new TextDecoderStream()).getReader();
+    let buffer="";
+    while(true) {
+      const {value,done}=await reader.read();
+      if(done) throw Error("Incomplete response");
+      const lines=(buffer+value).split("\n");
+      buffer=lines.pop();
+      for(const line of lines) {
+        const d=JSON.parse(line);
+        update(d);
+        if(d.done||d.error) return;
+      }
+    }
+  } catch(e) { if(e.name!=="AbortError") finish(e.message); }
+};
+el("stop").onclick=()=>finish("Stopped");
+el("temp").oninput=e=>el("temperature").textContent=e.target.value;
+el("model").onchange=selectModel;
+document.querySelectorAll(".controls button").forEach(b=>b.onclick=()=>el("prompt").value=b.textContent);
+init().catch(()=>finish("Unable to load models. Check the local server."));

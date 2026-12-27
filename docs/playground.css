@@ -1,0 +1,27 @@
+header,.state,.pair { display:flex; justify-content:space-between; gap:1rem; align-items:center; }
+header { margin:1.5rem 0; }
+header img { width:clamp(70px,13vw,145px); border:none; }
+h1 { margin:.3rem 0; }
+header p { margin:0; }
+form,#live { border-radius:18px; border:1px solid #283e50; background:#101b27; overflow:hidden; }
+fieldset { display:grid; grid-template-columns:minmax(250px,1fr) minmax(0,2fr); padding:0; border:none; margin:0; min-width:0; }
+aside,.workspace { padding:clamp(1rem,3vw,2rem); min-width:0; }
+aside { background:linear-gradient(150deg,#192c3e,#111e2a); font-size:.87rem; }
+label { display:block; font-size:.9rem; font-weight:600; }
+input,select,textarea { width:100%; border-radius:9px; padding:.7rem; color:var(--ink); font:inherit; background:#09141f; border:1px solid #35495c; margin:.35rem 0 1rem; accent-color:#50e6ca; }
+aside p { margin:-.4rem 0 .9rem; }
+b { float:right; color:#50e6ca; }
+textarea { resize:vertical; font-size:1.07rem; font-weight:400; margin-bottom:.35rem; }
+.controls button { font-size:.8rem; border:1px solid #334356; }
+.controls button:hover { color:white; }
+#run { margin:1rem 0 1.3rem; }
+#output { min-height:5rem; white-space:pre-wrap; overflow-wrap:anywhere; font-size:1.15rem; margin-top:.5rem; }
+#controls:disabled #output::after { content:"▍"; color:#50e6ca; }
+.state { padding:1rem 1.6rem; border-top:1px solid var(--line); color:#75e6cd; font-size:.9rem; }
+#live { display:grid; grid-template-columns:repeat(6,1fr); padding:1rem; gap:.75rem; text-align:center; font-variant-numeric:tabular-nums; }
+dt { font-size:.8rem; color:var(--muted); }
+dd { margin:0; font-size:1.35rem; font-weight:650; }
+#speed,#total { color:var(--accent); }
+summary { cursor:pointer; color:var(--blue); }
+@media(max-width:800px) { #live { grid-template-columns:repeat(3,1fr); } fieldset { grid-template-columns:1fr; } header img { align-self:flex-start; } }
+@media(prefers-reduced-motion:no-preference) { #controls:disabled #output::after { animation:pulse .7s infinite alternate; } @keyframes pulse { to {opacity:.1} } }

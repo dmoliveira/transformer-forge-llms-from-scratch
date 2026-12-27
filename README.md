@@ -4,6 +4,10 @@
 
 # Transformer Forge
 
+<p align="center"><img src="docs/assets/mini.png" alt="GPT-1 Mini" width="128"></p>
+
+**[▶ Try GPT-1 Mini in the browser](https://dmoliveira.github.io/transformer-forge-llms-from-scratch/playground.html)** · [🤗 Download five checkpoints](https://huggingface.co/dmztheone/transformer-forge-gpt1-2.7m) · [Model card](MODEL_CARD.md)
+
 <p align="center">
   <a href="https://dmoliveira.github.io/transformer-forge-llms-from-scratch/"><img alt="GitHub Pages" src="https://img.shields.io/badge/Pages-Explore-117f91?style=flat-square&amp;logo=githubpages&amp;logoColor=white"></a>
   <a href="https://dmoliveira.github.io/transformer-forge-llms-from-scratch/benchmarks.html"><img alt="Interactive benchmarks" src="https://img.shields.io/badge/Benchmarks-View_report-c65b13?style=flat-square&amp;logo=d3dotjs&amp;logoColor=white"></a>
@@ -31,6 +35,24 @@ python -m unittest -v
 python -m gpt.train --steps 500 --output runs/python
 python -m gpt.generate runs/python "Once upon a time"
 ```
+
+## 🎛️ Stream GPT-1 Mini locally
+
+Start with the 10,000-update TinyStories model. Each FP32 checkpoint has 2,692,608 parameters and occupies 10.77 MB. The four paired checkpoints cover two iterations and 1,200 total updates in 23m 40s of summed worker time. Both baselines reached 6.943 test loss. See the reports for the timing caveats.
+
+After installing Python dependencies, skip dataset preparation and run the following. The Rust setup lines are optional.
+
+```sh
+python -m gpt.download stories-10k
+python -m gpt.download baseline-rust
+source rust/env.sh
+cargo build --locked --manifest-path rust/Cargo.toml
+python -m gpt.playground
+```
+
+Open [the local playground](http://127.0.0.1:8787/). Select the training checkpoint and inference engine separately. To load your own runs, pass their directories to `python -m gpt.playground runs/python runs/rust`. Use distinct folder names. The server listens only on loopback and runs one generation at a time.
+
+GitHub Pages uses a JavaScript worker with verified weights, an English BPE tokenizer and a separate random sampler. Prompts stay in the browser. Native Python and Rust use the original tokenizer and LibTorch. All modes stream next-token completions and show setup-inclusive time, sampling speed and token counts. These small models can produce nonsense or unreliable answers.
 
 ## 🦀 Train in Rust
 

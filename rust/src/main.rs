@@ -43,6 +43,9 @@ enum Command {
     Bench(bench::Options),
     /// Produce token IDs from a comma-separated prompt.
     Sample {
+        /// Emit each generated ID on its own line as soon as it is sampled.
+        #[arg(long)]
+        stream: bool,
         #[arg(long, value_delimiter = ',', required = true)]
         ids: Vec<i64>,
         #[arg(long, default_value_t = 48)]
@@ -245,6 +248,7 @@ fn main() -> Result<()> {
             tch::no_grad(|| bench::run(options, &model, &config))
         }
         Command::Sample {
+            stream,
             ids,
             length,
             temperature,
@@ -255,6 +259,19 @@ fn main() -> Result<()> {
                 "Invalid sampling options"
             );
             let input = prompt(&ids)?;
+            tch::manual_seed(args.seed);
+            if stream {
+                let mut output = std::io::stdout().lock();
+                writeln!(output, "ready")?;
+                output.flush()?;
+                let mut state = input;
+                for _ in 0..length {
+                    state = tch::no_grad(|| model.sample(state, 1, temperature, top_k));
+                    writeln!(output, "{}", state.int64_value(&[0, state.size()[1] - 1]))?;
+                    output.flush()?;
+                }
+                return Ok(());
+            }
             let tokens = tch::no_grad(|| model.sample(input, length, temperature, top_k));
             println!(
                 "{}",

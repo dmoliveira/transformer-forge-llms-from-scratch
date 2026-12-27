@@ -25,7 +25,6 @@ def main():
     parser.add_argument("--rust", type=Path, help="use this Rust executable for sampling")
     args = parser.parse_args()
     torch.set_num_threads(4)
-    torch.manual_seed(args.seed)
     config = Config.load(args.run / "config.json")
     tokenizer = load_tokenizer(args.root)
     ids = tokenizer.encode(args.prompt).ids
@@ -43,6 +42,7 @@ def main():
     else:
         model = build_model(config)
         model.load_state_dict(load_file(weights))
+        torch.manual_seed(args.seed)
         tokens = model.sample(torch.tensor([ids]), args.length, args.temperature, args.top_k)[0].tolist()
     print(tokenizer.decode(tokens))
 

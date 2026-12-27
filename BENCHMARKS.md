@@ -69,3 +69,9 @@ The public data includes generated token IDs, scalar measurements and hashes of 
 `runs/<id>/` contains input snapshots, initial weights, output checkpoints, runtime settings, stdout and JSONL logs. Never publish this directory. `python -m gpt.report` exports only reviewed per-run configurations, phase summaries, metric observations, generated IDs and aggregate JSON to `docs/experiments/<id>/`. The report index lists completed suites. No retraining is needed to regenerate a report from a complete local run.
 
 Before publishing, check `git diff --check`, the model tests, the Rust build, the public artifact list, and a secret scan. Verify that the report loads and that Python/Rust and previous/current comparisons use the same evaluation inputs. Check public URLs after Pages builds.
+
+## Wall time and interactive generation
+
+Sum the selected run's recorded worker wall times once per phase. Include validation inside training and use the corrected inference phase for seeded reruns. A sum of worker durations excludes gaps and setup outside workers. Iterations count settings, runs count setting/backend combinations, and updates count optimizer steps.
+
+The playground reports interactive sampling speed from model readiness to the current token. Total time starts at request handling and includes loading. Browser mode includes weight fetch and verification. Do not mix these measurements with warmed benchmark requests. Check matching Python and Rust streams with fixed seeds after changing either sampler. Browser sampling uses a separate RNG.

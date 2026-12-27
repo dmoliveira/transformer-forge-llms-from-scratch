@@ -2,6 +2,9 @@
 
 ## Unreleased
 
+- Published five 2.69M-parameter checkpoints with checksums, model card and a browser playground. Added streaming local Python and Rust inference with live token and time measurements.
+- Added measured wall time per phase and run, iteration counts, a new logo and clearer training and dataset colors. The four paired runs totaled 23m 40s of worker time.
+
 - Added individual Python and Rust benchmark pages with a shared comparison view, animated charts and reduced-motion support.
 - Added a Rust command for standalone HTML reports with embedded experiment data and charts.
 

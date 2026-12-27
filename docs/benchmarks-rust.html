@@ -9,6 +9,7 @@
   <link rel="stylesheet" href="benchmarks.css">
   <script src="assets/d3.v7.min.js" defer></script>
   <script src="benchmarks.js" defer></script>
+  <link rel="icon" href="assets/mini.png">
 </head>
 <body data-view="rust">
   <nav aria-label="Main">
@@ -17,6 +18,7 @@
     <a href="data.html">Datasets</a>
     <a href="references.html">References</a>
     <a href="benchmarks.html" aria-current="page">Benchmarks</a>
+    <a href="playground.html">Playground</a>
   </nav>
   <main>
     <div class="toolbar">
@@ -35,8 +37,15 @@
         <p id="finding"></p>
         <div class="stats" id="summary"></div>
       </header>
+      <div id="budget"></div>
       <ul id="highlights"></ul>
-      <div class="jump"><a href="#learning">Learning curves</a><a href="#data">Datasets</a><a href="#test">Test quality</a><a href="#performance">Latency &amp; memory</a><a href="#changes">Comparisons</a><a href="#logs">Logs &amp; settings</a></div>
+      <div class="jump"><a href="#runtime">Run time</a><a href="#learning">Learning curves</a><a href="#data">Datasets</a><a href="#test">Test quality</a><a href="#performance">Latency &amp; memory</a><a href="#changes">Comparisons</a><a href="#logs">Logs &amp; settings</a></div>
+      <section id="runtime">
+        <div class="heading"><h2>Where the time went</h2><a href="playground.html">Try the checkpoints →</a></div>
+        <p>Each bar adds up the measured worker times, including startup and loading. Training includes validation. Totals exclude preparation, gaps and superseded runs.</p>
+        <div id="durations"></div>
+        <div class="scroll" id="times"></div>
+      </section>
       <section id="data">
         <h2>Training data</h2>
         <div class="split">
@@ -67,7 +76,7 @@
       </section>
       <section id="performance">
         <h2>Latency and memory</h2>
-        <p>Times are milliseconds per update, validation pass, test batch or warmed generation request. Each heatmap row uses its own color scale. Darker cells show higher latency.</p>
+        <p>Times are milliseconds per update, validation pass, test batch or warmed generation request. Each heatmap row uses its own color scale. Brighter cells show higher latency.</p>
         <div class="scroll" id="heat"></div>
         <h3>Response times by phase</h3>
         <div class="scroll" id="timing"></div>

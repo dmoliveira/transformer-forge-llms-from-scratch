@@ -1,0 +1,67 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>GPT-1 Mini playground · Transformer Forge</title>
+<link rel="icon" href="assets/mini.png">
+<link rel="stylesheet" href="style.css">
+<link rel="stylesheet" href="playground.css">
+<script src="playground.js" defer></script>
+</head>
+<body>
+<nav aria-label="Main">
+  <a href="index.html">Transformer Forge</a>
+  <a href="guide.html">Training guide</a>
+  <a href="data.html">Datasets</a>
+  <a href="references.html">References</a>
+  <a href="benchmarks.html">Benchmarks</a>
+  <a href="playground.html" aria-current="page">Playground</a>
+</nav>
+<main>
+<header><div><div class="label">Text completion &nbsp; / &nbsp; Playground</div>
+<h1>GPT-1 Mini</h1>
+<p>Ask a question or start a story. This model predicts what comes next. It can invent facts and rarely follows instructions.</p></div>
+<img src="assets/mini.png" alt="" width="130" height="130"></header>
+<form>
+<fieldset id="controls" disabled>
+<aside>
+<label>Training checkpoint<select id="model"></select></label>
+<p id="description"></p>
+<label>Inference engine<select id="backend"></select></label>
+<div class="pair"><label>New tokens<input type="number" id="length" min="1" max="256" value="48" required></label>
+<label>Seed<input type="number" id="seed" min="0" max="2147483647" value="42" required></label></div>
+<label>Temperature <b id="temperature">0.8</b><input type="range" min=".1" max="2" step=".1" value=".8" id="temp"></label>
+<div id="size"></div>
+<a id="download" download>Download weights ↓</a> · <a id="config" download>Config</a>
+</aside>
+<div class="workspace">
+<label>Prompt<textarea required maxlength="1500" id="prompt" rows="3">Once upon a time</textarea></label>
+<div class="controls"><button type="button">One day a little fox found</button><button type="button">Why is the sky blue?</button></div>
+<button type="submit" id="run">Generate →</button>
+<div class="label">Continuation</div>
+<div id="output">Your generated text will appear here.</div>
+</div>
+</fieldset>
+<div class="state"><span id="status" role="status">Loading model list…</span><button type="button" id="stop" hidden>Stop</button></div>
+</form>
+<dl id="live">
+<div><dt>Input tokens</dt><dd id="inputs">—</dd></div>
+<div><dt>Output tokens</dt><dd id="count">—</dd></div>
+<div><dt>Tokens / sec</dt><dd id="speed">—</dd></div>
+<div><dt>First token</dt><dd id="first">—</dd></div>
+<div><dt>Generation</dt><dd id="seconds">—</dd></div>
+<div><dt>Total time</dt><dd id="total">—</dd></div>
+</dl>
+<p id="window"></p>
+<p>Generation time starts after loading. Speed divides output tokens by generation time. First token and total time include setup through the indicated token. All runs sample the top 40 candidates.</p>
+<details><summary>Run Python or Rust locally</summary>
+<p>From the <a href="https://github.com/dmoliveira/transformer-forge-llms-from-scratch">project root</a> with the Python environment active, run these commands. Skip the two Rust lines for Python only.</p>
+<pre>python -m gpt.download stories-10k
+source rust/env.sh
+cargo build --locked --manifest-path rust/Cargo.toml
+python -m gpt.playground</pre>
+<a href="http://127.0.0.1:8787/">Open local playground →</a></details>
+</main>
+<footer><a href="https://huggingface.co/dmztheone/transformer-forge-gpt1-2.7m">🤗 Model card &amp; files</a><a href="benchmarks.html">Compare training runs</a></footer>
+</body></html>
