@@ -1,5 +1,6 @@
 mod bench;
 mod data;
+mod decide;
 mod model;
 
 use anyhow::{ensure, Result};
@@ -41,6 +42,8 @@ struct Args {
 enum Command {
     Train(Train),
     Bench(bench::Options),
+    /// Train or score binary decisions with a frozen embedding table.
+    Decide(decide::Options),
     /// Produce token IDs from a comma-separated prompt.
     Sample {
         /// Emit each generated ID on its own line as soon as it is sampled.
@@ -243,6 +246,14 @@ fn main() -> Result<()> {
                 tch::manual_seed(args.seed);
             }
             train(options, &model, &store, &config, &json)
+        }
+        Command::Decide(options) => {
+            ensure!(
+                device == Device::Cpu && args.weights.is_some(),
+                "Decide needs CPU and weights"
+            );
+            tch::manual_seed(args.seed);
+            decide::run(options, &model, &store, &config)
         }
         Command::Bench(options) => {
             ensure!(

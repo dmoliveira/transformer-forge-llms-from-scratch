@@ -9,3 +9,6 @@ datasets/packed/
 datasets/tokenizer.json
 runs/
 *.safetensors
+
+# Local, potentially removable corpus store
+/datasets/extended

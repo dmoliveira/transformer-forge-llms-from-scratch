@@ -54,6 +54,9 @@ def build_inputs(root, out, settings, context):
             shard = dict(file=manifest["file"], revision=manifest["source"]["revision"],
                          sha256=manifest["sha256"], train_tokens=manifest["tokens"]["train"],
                          train_documents=manifest["documents"]["train"])
+            if "window_fallbacks" in manifest:
+                shard["window_fallbacks"] = manifest["window_fallbacks"]
+                shard["raw_files"] = manifest["source"]["shards"]
             shard["packed_sha256"] = digest(train)
             shard["held_out_sha256"] = digest(valid)
             split = 0
@@ -153,12 +156,16 @@ def run(args):
                     optimizer="Adam", betas=[0.9,0.999], epsilon=1e-8, grad_clip=1.0,
                     temperature=0.8, top_k=40, warmup_requests=3, rss_interval_ms=10,
                     git_base=subprocess.check_output(["git","rev-parse","HEAD"],text=True).strip())
+    if settings.get("blend"):
+        from .blend import build_pools
+        metadata["pools"] = build_pools(out, settings, model.context)
     if settings.get("ordering"):
         from .reasoning import prepare, mix_training
         synthetic = prepare(out, settings["seed"])
-        mix_training(out, settings["sources"], synthetic)
+        if any(item.get("curriculum") for item in settings["iterations"]):
+            mix_training(out, settings["sources"], synthetic)
+            metadata["curriculum_sha256"] = hashlib.sha256(synthetic.tobytes()).hexdigest()
         metadata["ordering_sha256"] = digest(out / "ordering.safetensors")
-        metadata["curriculum_sha256"] = hashlib.sha256(synthetic.tobytes()).hexdigest()
     # Matched fresh starts for the normalization and residual scaling ablations.
     def start_key(item):
         return (item.get("architecture", model.architecture),
@@ -192,6 +199,10 @@ def run(args):
         weights, _ = initial[start_key(iteration)]
         write(config, {**vars(model), **overrides})
         root = out / ("curriculum" if iteration.get("curriculum") else "data")
+        training_sources = settings["sources"]
+        if settings.get("blend"):
+            root = out / "pools" / name
+            training_sources = ["blend"]
         for backend in (["python", "rust"] if index % 2 == 0 else ["rust", "python"]):
             print(f"Running {name} / {backend}", flush=True)
             path = out / f"{name}-{backend}"
@@ -203,7 +214,7 @@ def run(args):
             train = [*prefix, "--metrics", "--root", root, "--output", path,
                      "--steps", str(settings["steps"]), "--eval-every", str(settings["eval_every"]),
                      "--eval-windows", str(settings["eval_windows"]), "--micro-batch", str(settings["micro_batch"]),
-                     "--sources", *settings["sources"]]
+                     "--sources", *training_sources]
             if settings.get("ordering"):
                 train.extend(["--step-seed", str(settings["seed"])])
             phases = {"train": launch(train, out / f"{path.name}.log")}

@@ -1,0 +1,48 @@
+{
+  "model": "configs/gpt1-smoke.json",
+  "initial": "hf:mixed-python",
+  "sources": [
+    "tinystories",
+    "wiki",
+    "books",
+    "edu",
+    "gsm8k",
+    "arc_easy",
+    "arc_hard",
+    "synlogic",
+    "finemath",
+    "pg19",
+    "openmath",
+    "openbooks"
+  ],
+  "blend": true,
+  "iterations": [
+    {
+      "name": "base",
+      "peak_lr": 0.001
+    },
+    {
+      "name": "literature",
+      "peak_lr": 0.001
+    },
+    {
+      "name": "math",
+      "peak_lr": 0.001
+    },
+    {
+      "name": "logic",
+      "peak_lr": 0.001
+    }
+  ],
+  "ordering": true,
+  "steps": 1600,
+  "eval_every": 200,
+  "eval_windows": 96,
+  "test_windows_per_source": 128,
+  "seed": 73,
+  "threads": 1,
+  "micro_batch": 4,
+  "requests": 100,
+  "prompt_tokens": 8,
+  "generated_tokens": 16
+}

@@ -1,0 +1,117 @@
+"""Train or time a closed-set classifier using a Forge decoder's tied output rows."""
+import argparse
+import json
+from pathlib import Path
+import time
+
+import torch
+from safetensors.torch import load_file, save_file
+from torch.nn import functional as F
+
+from .model import build_model, Config
+from .tasks import TASKS
+from .train import rate
+
+
+def choices(model, inputs, answers, shortlist):
+    logits = model(inputs, last_only=True, candidates=answers if shortlist else None)[:, 0]
+    return logits if shortlist else logits.index_select(1, answers)
+
+
+def load(root, split, alias, config):
+    result = {}
+    for name in (*TASKS, *(("reversed",) if split == "test" else ())):
+        key = {"ordering": "aliased", "reversed": "aliased_reversed"}.get(name, name) if alias else name
+        rows = load_file(root / f"{key}-{split}.safetensors")["ids"]
+        if (rows.dtype != torch.int64 or rows.ndim != 2 or rows.size(0) < 2
+                or not 3 < rows.size(1) <= config.context + 3
+                or rows.min().item() < 0 or rows.max().item() >= config.vocab_size
+                or (rows[:, -1] > 1).any() or (rows[:, -3:-1] != rows[0, -3:-1]).any()
+                or rows[0, -3] == rows[0, -2]):
+            raise ValueError("Invalid choice data")
+        result[name] = (rows[:, :-3], rows[0, -3:-1], 1 - rows[:, -1])
+    return result
+
+
+def log(**entry):
+    print(json.dumps(entry, allow_nan=False))
+
+
+def train(model, args):
+    data = load(args.data, "train", args.alias, model.config)
+    validation = load(args.data, "validation", args.alias, model.config)
+    # No token-table gradient or Adam state. The same rows are frozen in both modes.
+    model.tokens.weight.requires_grad_(False)
+    optimizer = torch.optim.Adam(model.parameters(), lr=model.config.peak_lr)
+    for step in range(args.steps + 1):
+        if step:
+            name = TASKS[(step-1) % len(TASKS)]
+            x, answers, y = data[name]
+            model.train()
+            start = time.perf_counter()
+            lr = rate(model.config, step, args.steps)
+            optimizer.param_groups[0]["lr"] = lr
+            optimizer.zero_grad(set_to_none=True)
+            indices = torch.randint(len(x), (args.batch,))
+            scores = choices(model, x.index_select(0, indices), answers, args.shortlist)
+            loss = F.cross_entropy(scores, y.index_select(0, indices))
+            loss.backward()
+            torch.nn.utils.clip_grad_norm_(model.parameters(), 1., error_if_nonfinite=True)
+            optimizer.step()
+            ms = (time.perf_counter() - start) * 1000
+            log(step=step, task=name, train_ms=ms, train_loss=loss.item(), lr=lr)
+        if step % args.eval_every == 0 or step == args.steps:
+            model.eval()
+            with torch.inference_mode():
+                for name, (x, answers, y) in validation.items():
+                    start = time.perf_counter()
+                    scores = torch.cat([choices(model, b, answers, args.shortlist) for b in x.split(args.batch)])
+                    loss = F.cross_entropy(scores, y).item()
+                    ms = (time.perf_counter() - start) * 1000
+                    log(step=step, task=name, validation_ms=ms, val_loss=loss,
+                        correct=(scores.argmax(1) == y).sum().item(), n=len(y))
+    save_file(model.state_dict(), args.output)
+
+
+@torch.inference_mode()
+def evaluate(model, args):
+    model.eval()
+    for name, (x, answers, y) in load(args.data, "test", args.alias, model.config).items():
+        for _ in range(3):
+            choices(model, x[:args.batch], answers, args.shortlist)
+        for i in range(0, len(x), args.batch):
+            inputs = x[i:i+args.batch]
+            start = time.perf_counter()
+            scores = choices(model, inputs, answers, args.shortlist)
+            ms = (time.perf_counter() - start) * 1000
+            margins = (scores[:, 0] - scores[:, 1]).tolist()
+            log(task=name, index=i, ms=ms, margins=margins,
+                loss=F.cross_entropy(scores, y[i:i+args.batch]).item())
+
+
+def main():
+    parser = argparse.ArgumentParser(description=__doc__)
+    parser.add_argument("--config", type=Path, required=True)
+    parser.add_argument("--weights", type=Path, required=True)
+    parser.add_argument("--data", type=Path, required=True)
+    parser.add_argument("--output", type=Path)
+    parser.add_argument("--batch", type=int, default=32)
+    parser.add_argument("--eval-every", type=int, default=150)
+    parser.add_argument("--steps", type=int, default=0)
+    parser.add_argument("--threads", type=int, default=1)
+    parser.add_argument("--seed", type=int, default=73)
+    parser.add_argument("--alias", action="store_true")
+    parser.add_argument("--shortlist", action="store_true")
+    args = parser.parse_args()
+    if (min(args.eval_every, args.batch, args.threads) < 1 or args.steps < 0
+            or bool(args.steps) != bool(args.output) or (args.output and args.output.exists())):
+        parser.error("Use positive batch size, threads and interval, and a fresh training output.")
+    torch.set_num_threads(args.threads)
+    model = build_model(Config.load(args.config))
+    model.load_state_dict(load_file(args.weights))
+    torch.manual_seed(args.seed)
+    (train if args.steps else evaluate)(model, args)
+
+
+if __name__ == "__main__":
+    main()

@@ -196,6 +196,16 @@ impl Decoder {
     }
 
     pub fn forward(&self, ids: &Tensor, train: bool, last_only: bool) -> Tensor {
+        self.project(ids, train, last_only, None)
+    }
+
+    pub fn project(
+        &self,
+        ids: &Tensor,
+        train: bool,
+        last_only: bool,
+        candidates: Option<&Tensor>,
+    ) -> Tensor {
         let time = ids.size()[1];
         let positions = Tensor::arange(time, (Kind::Int64, ids.device()));
         let mut x = ids.apply(&self.tokens);
@@ -214,7 +224,10 @@ impl Decoder {
         if let Some(norm) = &self.final_norm {
             x = x.apply(norm);
         }
-        x.linear(&self.tokens.ws, None::<&Tensor>)
+        match candidates {
+            Some(ids) => x.linear(&self.tokens.ws.index_select(0, ids), None::<&Tensor>),
+            None => x.linear(&self.tokens.ws, None::<&Tensor>),
+        }
     }
 
     pub fn loss(&self, window: &Tensor, train: bool) -> Tensor {

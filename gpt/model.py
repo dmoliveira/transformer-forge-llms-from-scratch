@@ -108,7 +108,7 @@ class Decoder(nn.Module):
                     for layer in (block.projection, block.contract):
                         layer.weight.div_((2 * config.layers) ** 0.5)
 
-    def forward(self, ids, last_only=False):
+    def forward(self, ids, last_only=False, candidates=None):
         if not 0 < ids.size(1) <= self.config.context:
             raise ValueError("Input must fit the context window")
         positions = torch.arange(ids.size(1), device=ids.device)
@@ -121,7 +121,11 @@ class Decoder(nn.Module):
             for block in self.blocks:
                 x = block(x)
         # Only the last position needs a vocabulary projection during sampling.
-        return F.linear(self.final_norm(x[:, -1:] if last_only else x), self.tokens.weight)
+        weight = self.tokens.weight
+        if candidates is not None:
+            # Rank a shared, closed set. These are raw logits, not full-vocabulary probabilities.
+            weight = weight.index_select(0, candidates)
+        return F.linear(self.final_norm(x[:, -1:] if last_only else x), weight)
 
     def loss(self, window):
         logits = self(window[:, :-1])

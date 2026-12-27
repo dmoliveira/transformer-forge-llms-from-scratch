@@ -1,0 +1,138 @@
+{
+  "gsm8k": {
+    "repo": "openai/gsm8k",
+    "revision": "740312add88f781978c0658806c59bc2815b9866",
+    "license": "MIT",
+    "shards": [
+      {
+        "file": "main/train-00000-of-00001.parquet",
+        "sha256": "ea82612ea9582142387730c793eb67d3b12849002bc0b7fa6f8efafa7351419d",
+        "size": 2306545
+      }
+    ]
+  },
+  "arc_easy": {
+    "repo": "allenai/ai2_arc",
+    "revision": "210d026faf9955653af8916fad021475a3f00453",
+    "license": "CC BY-SA 4.0",
+    "shards": [
+      {
+        "file": "ARC-Easy/train-00000-of-00001.parquet",
+        "sha256": "b315db8a4be597dc7daa50a4e70d48dd7c990c32085629e6ccd8c926beaa80b5",
+        "size": 330598
+      }
+    ]
+  },
+  "arc_hard": {
+    "repo": "allenai/ai2_arc",
+    "revision": "210d026faf9955653af8916fad021475a3f00453",
+    "license": "CC BY-SA 4.0",
+    "shards": [
+      {
+        "file": "ARC-Challenge/train-00000-of-00001.parquet",
+        "sha256": "e488c1587ffdcfc8443f916c53488a95cd471c5790e0746c6bfe4cecf20962cb",
+        "size": 189909
+      }
+    ]
+  },
+  "synlogic": {
+    "repo": "MiniMaxAI/SynLogic",
+    "revision": "bb4297b82b9c28ef39249f48386cefd5e856618a",
+    "license": "MIT",
+    "shards": [
+      {
+        "file": "synlogic_easy/train.parquet",
+        "sha256": "ef48af6cd8bff048283b71bc2c5a52dd60df4cb0c8f4d97e2c9c48533509cc1d",
+        "size": 18310679
+      }
+    ]
+  },
+  "finemath": {
+    "repo": "HuggingFaceTB/finemath",
+    "revision": "e92b25a616738fe95dc186b64dfb19f9c8525594",
+    "license": "ODC-By 1.0",
+    "shards": [
+      {
+        "file": "finemath-4plus/train-00000-of-00064.parquet",
+        "sha256": "5d0b26114b4cf309c82a4ba8f6f45857480b27812e23a46b61b45e8bbed61fe5",
+        "size": 286267316
+      },
+      {
+        "file": "finemath-4plus/train-00001-of-00064.parquet",
+        "sha256": "4f38efdb251638c1a71be4ed380119bdd9966b1d6f200f6ff637e4768cc3930c",
+        "size": 288474354
+      },
+      {
+        "file": "finemath-4plus/train-00002-of-00064.parquet",
+        "sha256": "aed5a2aed72e2683c6c967f669b12214c3a2370738a75b83fb92f6194217ab04",
+        "size": 287634720
+      },
+      {
+        "file": "finemath-4plus/train-00003-of-00064.parquet",
+        "sha256": "b20b6da635493e3c7e151880db612bdf1bab2e6bc2fe87ed5cd21910f590aada",
+        "size": 284689405
+      }
+    ]
+  },
+  "pg19": {
+    "repo": "fla-hub/pg19",
+    "revision": "217f9837c7bc0f95e57984ffbfead40939abc451",
+    "license": "Project Gutenberg terms, check local jurisdiction",
+    "shards": [
+      {
+        "file": "data/train-00000-of-00023.parquet",
+        "sha256": "5a1c6de7ffa99c9176bfa31c723327184f2e1a244cf9cc590b490e64757e1670",
+        "size": 298361947
+      },
+      {
+        "file": "data/train-00001-of-00023.parquet",
+        "sha256": "7bd8867cb2f20f3815603cc6091dd8a4ec91226f908b9157567e1f9ade71cb2e",
+        "size": 304751049
+      }
+    ]
+  },
+  "openmath": {
+    "repo": "nvidia/OpenMathInstruct-2",
+    "revision": "469216e3f46f4dacf476b382e192485ea51a143e",
+    "license": "CC BY 4.0",
+    "shards": [
+      {
+        "file": "data/train-00000-of-00032.parquet",
+        "sha256": "55bae5fa27c8956ab996a94d82fdcda683a650d0a16fe9ee6d26c831adc31087",
+        "size": 236568045
+      },
+      {
+        "file": "data/train-00001-of-00032.parquet",
+        "sha256": "4c1a2103a97964bcdac50d07bee45c10c870bee08ef59f644048b9b7a551f889",
+        "size": 236899650
+      }
+    ]
+  },
+  "openbooks": {
+    "repo": "PleIAs/English-PD",
+    "revision": "0d451478c7d517a72298431f47bf57aa9c4e0e1e",
+    "license": "Public domain per provider",
+    "shards": [
+      {
+        "file": "english_pd_1.parquet",
+        "sha256": "6325a4cab34081db83afbf71a062b47d9577a83fc4ddeb4315ed8bd27d31de4e",
+        "size": 447025223
+      },
+      {
+        "file": "english_pd_10.parquet",
+        "sha256": "82a1b748713982bc10f47732927fd3583e9fbeeb303fd7b82544160b4b34c551",
+        "size": 434239325
+      },
+      {
+        "file": "english_pd_100.parquet",
+        "sha256": "eba8224cb64fb2008eae014fa611de254d4e998315a1e7b5111be961ee5af0c5",
+        "size": 479041232
+      },
+      {
+        "file": "english_pd_101.parquet",
+        "sha256": "3d00547427c04fea89498718faa35e96a2b4cb69565c78c1e91466c4f07bdea6",
+        "size": 469382808
+      }
+    ]
+  }
+}
