@@ -2,6 +2,11 @@
 
 ## Unreleased
 
+- Released mixed-python and mixed-rust on Hugging Face. Four-source test loss fell from 7.889 to 5.841. TinyStories loss rose to 2.527.
+
+- Added independent controls for rotary query/key positions, shared decoder passes and a synthetic two-hop ordering curriculum. The reports show both individual decisions and correct answer pairs.
+- Added matched parent evaluation, variant training recipes, and an export command that checks weights against the benchmark digest.
+
 - Added illustrated banners, the Mini architecture diagram, per-checkpoint playground links and verified Hugging Face loading via `hf:stories-10k`.
 - Added a bounded four-source training recipe and paired learning-rate experiment.
 
@@ -35,8 +40,3 @@ The smaller configuration completed 10,000 training updates on TinyStories. Vali
 ## v0.1.0 — First byte-level lesson
 
 The initial commit introduced a small decoder, a synthetic training corpus, a worked example of masking and a checkpoint-based text generator.
-
-### Experimental decoder options
-
-- Added independent controls for rotary query/key positions, shared decoder passes and a synthetic two-hop ordering curriculum. The reports show both individual decisions and correct answer pairs.
-- Added matched parent evaluation, variant training recipes, and an export command that checks weights against the benchmark digest.

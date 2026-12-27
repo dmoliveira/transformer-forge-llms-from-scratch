@@ -6,7 +6,7 @@ from pathlib import Path
 
 import requests
 
-HUB = "https://huggingface.co/dmztheone/transformer-forge-gpt1-2.7m/resolve/eb1c0deaa3b1e9ea6e73b8a7fedf20bbcd82ba76/"
+HUB = "https://huggingface.co/dmztheone/transformer-forge-gpt1-2.7m/resolve/d02ef209b596ce8353c4ba636a6a824686f8856c/"
 HASHES = {name: digest for digest, name in
           (line.split() for line in Path(__file__).with_name("SHA256SUMS").read_text().splitlines())}
 
@@ -20,6 +20,8 @@ def download(name, cache=Path("runs/hub")):
         raise ValueError(f"Unknown checkpoint {name!r}. Choose from {', '.join(CHECKPOINTS)}")
     root = cache / name
     config = "lower-lr.json" if name.startswith("lower-lr") else "config.json"
+    if name.startswith("mixed-"):
+        config = name + ".json"
     for remote, local in [(config, "config.json"), (name + ".safetensors", "weights.safetensors")]:
         path = root / local
         if path.exists():

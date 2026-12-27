@@ -1,6 +1,6 @@
 // CPU inference for the published two-block Mini checkpoints only.
 // Run outside the UI thread. No prompts are sent to the model host.
-const hub = "https://huggingface.co/dmztheone/transformer-forge-gpt1-2.7m/resolve/eb1c0deaa3b1e9ea6e73b8a7fedf20bbcd82ba76/";
+const hub = "https://huggingface.co/dmztheone/transformer-forge-gpt1-2.7m/resolve/d02ef209b596ce8353c4ba636a6a824686f8856c/";
 const tokenizer = "https://huggingface.co/openai-community/openai-gpt/resolve/1e0d4f3028acbffb47fe933cea64619c5ec1a002/tokenizer.json";
 const bpeChecksum = "ad8b2a00566d1cce8f64b3bb73243c716ddb130ef09ae073cecf217c84cc42d3";
 const hashes = {
@@ -8,6 +8,8 @@ const hashes = {
   "baseline-rust.safetensors": "af3e8c51d0a757c7288b14790bffdec7c12ba8f6c94b639f513034a04b8e561e",
   "lower-lr-python.safetensors": "b2416740da64393c0d1be57c11dff719092f1e71a71f02c6c5be87f0ece09ea4",
   "lower-lr-rust.safetensors": "059865e1e8c819f1a1af42629547871825b504d84dbf90817d04b571dbd0c6e3",
+  "mixed-python.safetensors": "bf9620522dac9092d5179da4ae68acbcc31c4d5802021a1e24aa5cbd685385e4",
+  "mixed-rust.safetensors": "2b4e91423cf9bdc5fdd9c3727f36eb8ae615e4cd22ed75ffa58fac54484de9b4",
   "stories-10k.safetensors": "ac28378de5b7f717d22b57a716b68e1a7522d43fd8f3af6b3b11fbda79bbace9"
 };
 async function verified(url, expected) {

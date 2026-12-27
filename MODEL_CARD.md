@@ -4,6 +4,8 @@ pipeline_tag: text-generation
 datasets:
 - roneneldan/TinyStories
 - wikimedia/wikipedia
+- PleIAs/English-PD
+- HuggingFaceFW/fineweb-edu
 tags:
 - gpt-1
 - educational
@@ -18,7 +20,7 @@ tags:
 
 **2,692,608 parameters · 10.77 MB per checkpoint · English text completion**
 
-Watch a tiny causal decoder learn to tell a story. Start with **stories-10k**, then compare four shorter training runs to see what changes when you halve the learning rate or switch implementations. All five checkpoints started from scratch. They share the GPT-1 vocabulary and use a smaller version of its architecture.
+Watch a tiny causal decoder learn to tell a story. Start with **stories-10k**, then compare four shorter training runs to see what changes when you halve the learning rate or switch implementations. The mixed runs continue from stories-10k. The original five started from scratch. They share the GPT-1 vocabulary and use a smaller version of its architecture.
 
 [Try in your browser](https://dmoliveira.github.io/transformer-forge-llms-from-scratch/playground.html) · [Interactive report](https://dmoliveira.github.io/transformer-forge-llms-from-scratch/benchmarks.html) · [Python and Rust source](https://github.com/dmoliveira/transformer-forge-llms-from-scratch)
 
@@ -28,17 +30,43 @@ Watch a tiny causal decoder learn to tell a story. Start with **stories-10k**, t
 
 | Download | Try | Trained with | Updates | Peak LR | Validation loss | Test loss | Top-1 |
 |---|---|---|---:|---:|---:|---:|---:|
-| [stories-10k](https://huggingface.co/dmztheone/transformer-forge-gpt1-2.7m/resolve/main/stories-10k.safetensors?download=true) | [Run](https://dmoliveira.github.io/transformer-forge-llms-from-scratch/playground.html?model=stories-10k) | Python | 10,000 | 0.002 | 3.557 | — | — |
+| [stories-10k](https://huggingface.co/dmztheone/transformer-forge-gpt1-2.7m/resolve/main/stories-10k.safetensors?download=true) | [Run](https://dmoliveira.github.io/transformer-forge-llms-from-scratch/playground.html?model=stories-10k) | Python | 10,000 | 0.002 | 3.557 | 7.889 (002) | 19.08% |
+| [mixed-python](https://huggingface.co/dmztheone/transformer-forge-gpt1-2.7m/resolve/main/mixed-python.safetensors?download=true) | [Run](https://dmoliveira.github.io/transformer-forge-llms-from-scratch/playground.html?model=mixed-python) | Python | +2,000 | 0.0015 | 6.104 | 5.841 | 21.66% |
+| [mixed-rust](https://huggingface.co/dmztheone/transformer-forge-gpt1-2.7m/resolve/main/mixed-rust.safetensors?download=true) | [Run](https://dmoliveira.github.io/transformer-forge-llms-from-scratch/playground.html?model=mixed-rust) | Rust | +2,000 | 0.0015 | 6.104 | 5.841 | 21.66% |
 | [baseline-python](https://huggingface.co/dmztheone/transformer-forge-gpt1-2.7m/resolve/main/baseline-python.safetensors?download=true) | [Run](https://dmoliveira.github.io/transformer-forge-llms-from-scratch/playground.html?model=baseline-python) | Python | 300 | 0.002 | 6.560 | 6.943 | 7.11% |
 | [baseline-rust](https://huggingface.co/dmztheone/transformer-forge-gpt1-2.7m/resolve/main/baseline-rust.safetensors?download=true) | [Run](https://dmoliveira.github.io/transformer-forge-llms-from-scratch/playground.html?model=baseline-rust) | Rust | 300 | 0.002 | 6.560 | 6.943 | 7.11% |
 | [lower-lr-python](https://huggingface.co/dmztheone/transformer-forge-gpt1-2.7m/resolve/main/lower-lr-python.safetensors?download=true) | [Run](https://dmoliveira.github.io/transformer-forge-llms-from-scratch/playground.html?model=lower-lr-python) | Python | 300 | 0.001 | 6.686 | 7.087 | 6.45% |
 | [lower-lr-rust](https://huggingface.co/dmztheone/transformer-forge-gpt1-2.7m/resolve/main/lower-lr-rust.safetensors?download=true) | [Run](https://dmoliveira.github.io/transformer-forge-llms-from-scratch/playground.html?model=lower-lr-rust) | Rust | 300 | 0.001 | 6.686 | 7.087 | 6.45% |
 
-**Read the rows in two groups.** The longer run sampled 1.28 million training targets from the first [TinyStories](https://huggingface.co/datasets/roneneldan/TinyStories) training shard. It used its own validation windows and has no held-out test measurement. Its validation loss cannot be compared directly with the four shorter runs.
+**Compare within a suite.** The longer run sampled 1.28 million training targets from the first [TinyStories](https://huggingface.co/datasets/roneneldan/TinyStories) training shard. It used its own validation windows. Its original run had no test measurement. Suite 002 evaluates the frozen checkpoint separately. Its validation loss cannot be compared directly with the four shorter runs or the mixed suite.
 
-Each paired run sampled 38,400 training targets from four TinyStories shards and the first [English Wikipedia](https://huggingface.co/datasets/wikimedia/wikipedia) shard (20231101.en). Sampling was proportional to available windows. Evaluation used 32 fixed validation windows and 512 separate test documents per source, with 32 next-token targets per test document. Loss is mean cross-entropy in nats. Lower is better. Top-1 counts exact next-token predictions.
+Each paired-001 run sampled 38,400 training targets from four TinyStories shards and the first [English Wikipedia](https://huggingface.co/datasets/wikimedia/wikipedia) shard (20231101.en). Sampling was proportional to available windows. Evaluation used 32 fixed validation windows and 512 separate test documents per source, with 32 next-token targets per test document. Loss is mean cross-entropy in nats. Lower is better. Top-1 counts exact next-token predictions.
 
 The lower learning rate raised aggregate test loss by 0.145 nats and perplexity from 1,035.52 to 1,196.71. Python and Rust matched on 120 of 120 seeded continuations per setting after correcting the Rust sampling seed. These are single trials on a busy CPU. See the [run configurations and per-source results](https://dmoliveira.github.io/transformer-forge-llms-from-scratch/experiments/paired-001/report.json) and [measurement protocol](https://github.com/dmoliveira/transformer-forge-llms-from-scratch/blob/main/BENCHMARKS.md).
+
+## 🌐 Four sources · 002
+
+**7.889 → 5.841 test loss** on the same 16,384 targets. The 10k TinyStories model continued training for 2,000 updates with a fresh Adam optimizer. Both learning rates saw the same 256,000 training targets. We chose the mixed checkpoint by final validation loss. Single-seed results are preliminary.
+
+The pool contains two million IDs each from TinyStories, English Wikipedia, English-PD books and FineWeb-Edu. We sampled the first shards and limited the size of book and web excerpts. Test rows cover the first 32 predictions of 128 separate documents per source. [Sampling details](https://github.com/dmoliveira/transformer-forge-llms-from-scratch/blob/main/datasets/README.md)
+
+[Full report and logs](https://dmoliveira.github.io/transformer-forge-llms-from-scratch/benchmarks.html?experiment=paired-002)
+
+| Run | Val | Test | Top-1 | P95 generation | Train RSS |
+|---|---:|---:|---:|---:|---:|
+| conservative-python | 6.216 | 5.919 | 21.21% | 6.8 ms | 442.2 MiB |
+| conservative-rust | 6.216 | 5.919 | 21.21% | 587.3 ms | 208.7 MiB |
+| mixed-python | 6.104 | 5.841 | 21.66% | 193.3 ms | 442.9 MiB |
+| mixed-rust | 6.104 | 5.841 | 21.66% | 506.6 ms | 206.2 MiB |
+
+| Dataset | Parent loss | Mixed Python | Mixed Rust |
+|---|---:|---:|---:|
+| TinyStories | 2.214 | 2.527 | 2.527 |
+| Wikipedia | 10.224 | 7.285 | 7.285 |
+| English-PD | 9.782 | 6.530 | 6.530 |
+| FineWeb-Edu | 9.334 | 7.024 | 7.024 |
+
+The mixed checkpoint improves books, Wikipedia and web loss. For TinyStories, keep the original checkpoint. Its test loss was lower. Timing varies under concurrent CPU load. Each mixed checkpoint has a matching JSON configuration with the same filename stem. The vocabulary and dimensions are unchanged.
 
 ## 📊 Paired benchmark · 001
 
@@ -70,7 +98,7 @@ python -m gpt.generate hf:stories-10k "Once upon a time"
 
 The `hf:` prefix downloads and verifies the configuration and weights, then reuses the verified cache under `runs/hub/`. Run `python -m gpt.download stories-10k` for download only.
 
-For Rust inference, run the following with stable Cargo installed. Either implementation can read any of the five checkpoints.
+For Rust inference, run the following with stable Cargo installed. Either implementation can read any listed Mini checkpoint.
 
 ```sh
 source rust/env.sh
@@ -96,4 +124,4 @@ Each of the two blocks has its own weights. A 32-token window passes through fou
 
 Use these models for teaching, sampling experiments and implementation checks. They have no instruction tuning, retrieval, factuality evaluation or safety filtering. They can repeat phrases, invent facts, reflect biases or reproduce training fragments. The short runs often produce incoherent text. Avoid sensitive prompts and consequential decisions.
 
-[Dataset revisions and source terms](https://github.com/dmoliveira/transformer-forge-llms-from-scratch/blob/main/datasets/catalog.json) include CDLA-Sharing-1.0 for TinyStories and CC BY-SA 3.0 / GFDL for Wikipedia. No separate weights license has been specified. Energy use and emissions were not measured.
+[Dataset revisions and source terms](https://github.com/dmoliveira/transformer-forge-llms-from-scratch/blob/main/datasets/catalog.json) include CDLA-Sharing-1.0 for TinyStories and CC BY-SA 3.0 / GFDL for Wikipedia, public-domain material per English-PD, and ODC-By 1.0 for FineWeb-Edu. No separate weights license has been specified. Energy use and emissions were not measured.

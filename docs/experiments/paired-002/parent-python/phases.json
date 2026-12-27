@@ -1,0 +1,22 @@
+{
+  "tinystories": {
+    "wall_s": 8.817240709002363,
+    "peak_rss_mib": 263.171875,
+    "rss_samples": 550
+  },
+  "wiki": {
+    "wall_s": 7.81998129200656,
+    "peak_rss_mib": 263.140625,
+    "rss_samples": 495
+  },
+  "books": {
+    "wall_s": 7.567203708022134,
+    "peak_rss_mib": 262.84375,
+    "rss_samples": 489
+  },
+  "edu": {
+    "wall_s": 6.651218999992125,
+    "peak_rss_mib": 262.40625,
+    "rss_samples": 440
+  }
+}

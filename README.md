@@ -4,7 +4,7 @@
 
 # Transformer Forge
 
-**[▶ Try GPT-1 Mini in the browser](https://dmoliveira.github.io/transformer-forge-llms-from-scratch/playground.html)** · [🤗 Download five checkpoints](https://huggingface.co/dmztheone/transformer-forge-gpt1-2.7m) · [Model card](MODEL_CARD.md)
+**[▶ Try GPT-1 Mini in the browser](https://dmoliveira.github.io/transformer-forge-llms-from-scratch/playground.html)** · [🤗 Download seven checkpoints](https://huggingface.co/dmztheone/transformer-forge-gpt1-2.7m) · [Model card](MODEL_CARD.md)
 
 <p align="center">
   <a href="https://dmoliveira.github.io/transformer-forge-llms-from-scratch/"><img alt="GitHub Pages" src="https://img.shields.io/badge/Pages-Explore-117f91?style=flat-square&amp;logo=githubpages&amp;logoColor=white"></a>
@@ -21,6 +21,14 @@ Build a Transformer language model from scratch in **Python and Rust**. Start wi
 [📊 Benchmarks](https://dmoliveira.github.io/transformer-forge-llms-from-scratch/benchmarks.html) · [📖 Training guide](https://dmoliveira.github.io/transformer-forge-llms-from-scratch/guide.html) · [🧠 Attention lab](https://dmoliveira.github.io/transformer-forge-llms-from-scratch/) · [📚 References](https://dmoliveira.github.io/transformer-forge-llms-from-scratch/references.html) · [🗃️ Datasets](datasets/README.md) · [📝 Release notes](CHANGELOG.md)
 
 [🧪 Experiment sequence](EXPERIMENTS.md) · [📏 Measurement protocol](BENCHMARKS.md)
+
+## 🌐 Four-source GPT-1 Mini
+
+[Compare the training runs](https://dmoliveira.github.io/transformer-forge-llms-from-scratch/benchmarks.html?experiment=paired-002) · [Try the mixed checkpoint](https://dmoliveira.github.io/transformer-forge-llms-from-scratch/playground.html?model=mixed-python) · [Reproduce the experiments](EXPERIMENTS.md)
+
+- Continuing the story model for 2,000 updates lowered loss from **7.889 to 5.841** on 16,384 held-out targets. Both backends reached **21.66%** top-1 accuracy.
+- Books, Wikipedia and educational web text improved. For stories, the original checkpoint scored better (2.214 vs 2.527).
+- These small models predict continuations. They can repeat phrases and invent facts.
 
 ## ⚡ Run a published model
 
@@ -66,8 +74,8 @@ After installing Python dependencies, skip dataset preparation and run the follo
 ```sh
 source rust/env.sh
 cargo build --locked --manifest-path rust/Cargo.toml
-python -m gpt.generate hf:stories-10k "Once upon a time" --rust rust/target/debug/transformer-forge
-python -m gpt.playground hf:stories-10k hf:baseline-rust
+python -m gpt.generate hf:mixed-rust "Once upon a time" --rust rust/target/debug/transformer-forge
+python -m gpt.playground hf:mixed-python hf:mixed-rust
 ```
 
 Open [the local playground](http://127.0.0.1:8787/). Select the training checkpoint and inference engine separately. To load your own runs, pass their directories to `python -m gpt.playground runs/python runs/rust`. Use distinct folder names. The server listens only on loopback and runs one generation at a time.

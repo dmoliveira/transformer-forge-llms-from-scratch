@@ -1,9 +1,11 @@
 const el = id => document.getElementById(id);
 const local = document.body.hasAttribute("data-local");
-const hub = "https://huggingface.co/dmztheone/transformer-forge-gpt1-2.7m/resolve/eb1c0deaa3b1e9ea6e73b8a7fedf20bbcd82ba76/";
+const hub = "https://huggingface.co/dmztheone/transformer-forge-gpt1-2.7m/resolve/d02ef209b596ce8353c4ba636a6a824686f8856c/";
 let models, worker, controller;
 const labels = {
   "stories-10k":"TinyStories · Python · 10k",
+  "mixed-python":"Four sources · Python",
+  "mixed-rust":"Four sources · Rust",
   "baseline-python":"Baseline · Python",
   "baseline-rust":"Baseline · Rust",
   "lower-lr-python":"Lower LR · Python",
@@ -22,10 +24,11 @@ cargo build --locked --manifest-path rust/Cargo.toml
 python -m gpt.playground hf:${name}`;
   }
   el("description").textContent = name==="stories-10k" ? "10,000 updates on TinyStories" :
+    name.startsWith("mixed-") ? "10k story updates + 2k on stories, Wikipedia, books and educational web text" :
     labels[name] ? "300 updates on TinyStories + Wikipedia" : "Local checkpoint";
   el("size").textContent = (size/1e6).toFixed(2)+" MB · "+context+" token context";
   el("download").href = local ? "/download/"+encodeURIComponent(name)+"/weights.safetensors" : hub+name+".safetensors?download=true";
-  el("config").href = local ? "/download/"+encodeURIComponent(name)+"/config.json" : hub+(name.startsWith("lower")?"lower-lr":"config")+".json?download=true";
+  el("config").href = local ? "/download/"+encodeURIComponent(name)+"/config.json" : hub+(name.startsWith("mixed-")?name:name.startsWith("lower")?"lower-lr":"config")+".json?download=true";
   el("window").textContent = "Only the last "+context+" tokens fit in the model’s sliding window. "+(local ?
     "The selected engine runs locally on CPU." : "The browser uses JavaScript, English BPE normalization and its own random sampler. Results can differ from Python and Rust.");
 }
