@@ -40,6 +40,9 @@ pub struct Options {
     /// Apply the same FP32 Adam operations in the same order in both runtimes.
     #[arg(long)]
     aligned_adam: bool,
+    /// Record process CPU time as well as wall time for each optimizer update.
+    #[arg(long)]
+    cpu_clock: bool,
     /// Update a remapped tied token table during shortlist training.
     #[arg(long)]
     pub active_rows: Option<i64>,
@@ -190,6 +193,7 @@ pub fn run(args: Options, model: &Decoder, store: &nn::VarStore, config: &Config
                 answers,
             } = &tasks[(step - 1) % tasks.len()];
             let start = Instant::now();
+            let cpu_start = args.cpu_clock.then(crate::bench::cpu_ms).transpose()?;
             let lr = rate(config, step, args.steps);
             if let Some(ref mut adam) = aligned {
                 adam.zero_grad();
@@ -207,13 +211,17 @@ pub fn run(args: Options, model: &Decoder, store: &nn::VarStore, config: &Config
                 optimizer.clip_grad_norm(1.);
                 optimizer.step();
             }
+            let cpu = cpu_start
+                .map(|begin| crate::bench::cpu_ms().map(|end| end - begin))
+                .transpose()?;
             let ms = start.elapsed().as_secs_f64() * 1000.;
             let value = loss.double_value(&[]);
             ensure!(value.is_finite(), "Invalid loss");
-            println!(
-                "{}",
-                json!({"step":step,"task":name,"train_ms":ms,"train_loss":value,"lr":lr})
-            );
+            let mut row = json!({"step":step,"task":name,"train_ms":ms,"train_loss":value,"lr":lr});
+            if let Some(ms) = cpu {
+                row["cpu_ms"] = json!(ms);
+            }
+            println!("{}", row);
         }
         if step % args.eval_every == 0 || step == args.steps {
             tch::no_grad(|| {

@@ -77,7 +77,11 @@ def prepare(data, folder, parent, varied=False):
 
 def run(args):
     cfg, data, root, binary = read(args.config), args.data, args.output, args.binary
-    if tuple(cfg["methods"]) != METHODS or cfg["trials"] != 0:
+    cpu_clock = cfg.get("cpu_clock", False)
+    selected = ("full", "compact") if cpu_clock else METHODS
+    if cpu_clock and not 0 < cfg["exclude_first"] < cfg["steps"]:
+        raise ValueError("Select an initial warmup period shorter than training")
+    if tuple(cfg["methods"]) != selected or cfg["trials"] != 0:
         raise ValueError("Use the active vocabulary comparison recipe")
     base = resolve_run(cfg["initial"])
     weights = base / "weights.safetensors"
@@ -91,10 +95,10 @@ def run(args):
                 raise ValueError("Input drift")
     root.mkdir(parents=True)
     maps, versions = {}, {}
-    for variation in ("compact", "varied"):
+    for variation in (("compact",) if cpu_clock else ("compact", "varied")):
         maps[variation], versions[variation] = prepare(data, root / variation, weights, variation == "varied")
     methods = {}
-    for name in METHODS:
+    for name in selected:
         version = {"compact":"compact", "regular":"compact", "varied":"varied"}.get(name)
         model = {**config, "dropout":0.0 if name in ("regular", "varied") else config["dropout"]}
         write(root / (name+".json"), model)
@@ -111,11 +115,17 @@ def run(args):
                     sources={str(p):digest(p) for p in map(Path,["gpt/tasks.py","gpt/decide.py",
                         "gpt/model.py","gpt/train.py","gpt/adapt.py","gpt/choice_study.py",
                         "rust/src/model.rs","rust/src/decide.rs","rust/src/main.rs"])})
+    if cpu_clock:
+        for source in ("rust/src/bench.rs", "rust/Cargo.lock"):
+            metadata["sources"][source] = digest(Path(source))
+        metadata["clock"] = "process CPU and elapsed wall time per update"
     write(root/"metadata.json", metadata)
     parent_table = load_file(weights)[KEY]
 
     for i, seed in enumerate(cfg["seeds"]):
-        for j, name in enumerate(METHODS):
+        # Rotate which method starts first when timing a matched pair.
+        order_methods = selected[::-1] if cpu_clock and i % 2 else selected
+        for j, name in enumerate(order_methods):
             spec = methods[name]
             version = spec["vocabulary"]
             training_data = root / version if version else data
@@ -135,6 +145,8 @@ def run(args):
                     info = launch(command,root/f"{phase}-{key}.jsonl")
                     write(root / f"{phase}-{key}.json",info)
                 flags = ["--steps",str(cfg["steps"]),"--output",local,"--eval-every",str(cfg["eval_every"])]
+                if cpu_clock:
+                    flags += ["--cpu-clock"]
                 if spec["train_table"]:
                     flags += ["--active-rows",str(spec["rows"])]
                 worker("train",training_data,initial,flags)

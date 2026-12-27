@@ -62,7 +62,15 @@ def training(records, settings, inputs):
     if any(r["n"] != inputs["validation"][r["task"]]["rows"] for r in valid):
         raise ValueError("Validation sizes differ")
     tick = timing([r["train_ms"] for r in trace])
-    return dict(train_loss=mean(r["train_loss"] for r in trace),
+    extra = {}
+    if settings.get("cpu_clock"):
+        timed = trace[settings["exclude_first"]:]
+        cpu = timing([r["cpu_ms"] for r in timed])
+        wall = timing([r["train_ms"] for r in timed])
+        count = len(timed) * settings["batch"]
+        extra = dict(cpu=cpu, timed=wall, cpu_us_per_question=1000*cpu["total_ms"]/count,
+                     timed_per_s=1000*count/wall["total_ms"], timed_inputs=count)
+    return dict(**extra, train_loss=mean(r["train_loss"] for r in trace),
                 final_loss=mean(r["train_loss"] for r in trace[-60:]), latency=tick,
                 examples_per_s=len(trace)*settings["batch"]*1000/tick["total_ms"],
                 validation=valid, validation_latency=timing([r["validation_ms"] for r in valid]))
@@ -143,6 +151,10 @@ def report(root, data, site):
                     accuracy_pp={task:q["test"]["tasks"][task]["accuracy"] -
                                       p["test"]["tasks"][task]["accuracy"] for task in PROBES})
                 if before == "full" and after == "compact":
+                    if settings.get("cpu_clock"):
+                        changes[candidate].update(
+                            cpu_factor=p["train"]["cpu_us_per_question"] / q["train"]["cpu_us_per_question"],
+                            wall_factor=q["train"]["timed_per_s"] / p["train"]["timed_per_s"])
                     changes[candidate]["weights"] = weight_difference(
                         root / f"{base}.safetensors", root / f"{candidate}.safetensors"
                     )
@@ -162,6 +174,8 @@ def report(root, data, site):
     for key in phases:
         if key.startswith("train-"):
             allowed = {"step","task","train_ms","train_loss","lr","validation_ms","val_loss","correct","n"}
+            if settings.get("cpu_clock"):
+                allowed.add("cpu_ms")
         else:
             allowed = {"task","index","ms","margins","loss"}
         if any(set(row)-allowed for row in rows(root / (key+".jsonl"))):

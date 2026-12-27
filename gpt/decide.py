@@ -53,6 +53,7 @@ def train(model, args):
             x, answers, y = data[name]
             model.train()
             start = time.perf_counter()
+            cpu_start = time.process_time_ns() if args.cpu_clock else None
             lr = rate(model.config, step, args.steps)
             if not args.aligned_adam:
                 optimizer.param_groups[0]["lr"] = lr
@@ -66,8 +67,9 @@ def train(model, args):
             else:
                 torch.nn.utils.clip_grad_norm_(model.parameters(), 1., error_if_nonfinite=True)
                 optimizer.step()
+            cpu = {} if cpu_start is None else {"cpu_ms": (time.process_time_ns() - cpu_start) / 1e6}
             ms = (time.perf_counter() - start) * 1000
-            log(step=step, task=name, train_ms=ms, train_loss=loss.item(), lr=lr)
+            log(step=step, task=name, train_ms=ms, train_loss=loss.item(), lr=lr, **cpu)
         if step % args.eval_every == 0 or step == args.steps:
             model.eval()
             with torch.inference_mode():
@@ -110,6 +112,7 @@ def main():
     parser.add_argument("--seed", type=int, default=73)
     parser.add_argument("--alias", action="store_true")
     parser.add_argument("--task", choices=(*TASKS, "ruletaker"), help="Use one task in isolation")
+    parser.add_argument("--cpu-clock", action="store_true", help="Measure process CPU time per update")
     parser.add_argument("--aligned-adam", action="store_true", help="Use matching FP32 Adam operations")
     parser.add_argument("--shortlist", action="store_true")
     parser.add_argument("--active-rows", type=int,

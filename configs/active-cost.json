@@ -1,0 +1,14 @@
+{
+  "initial": "hf:gpt2-rotary-python",
+  "seeds": [73,137,211],
+  "steps": 240,
+  "batch": 32,
+  "peak_lr": 0.0005,
+  "warmup": 60,
+  "eval_every": 80,
+  "threads": 1,
+  "trials": 0,
+  "methods": ["full","compact"],
+  "cpu_clock": true,
+  "exclude_first": 12
+}
