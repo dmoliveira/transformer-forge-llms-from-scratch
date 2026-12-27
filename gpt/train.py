@@ -52,6 +52,8 @@ def train(args):
     for step in range(total + 1):
         if step:
             tick = time.perf_counter()
+            if args.step_seed is not None:
+                torch.manual_seed(args.step_seed + step)
             model.train()
             optimizer.param_groups[0]["lr"] = rate(config, step, total)
             optimizer.zero_grad(set_to_none=True)
@@ -97,6 +99,7 @@ def main():
     parser.add_argument("--output", type=Path, required=True)
     parser.add_argument("--weights", type=Path, help="initialize from a previous checkpoint")
     parser.add_argument("--device", choices=["cpu", "mps", "cuda"], default="cpu")
+    parser.add_argument("--step-seed", type=int)
     parser.add_argument("--steps", type=int)
     parser.add_argument("--metrics", action="store_true", help="record CPU step timings and losses")
     parser.add_argument("--micro-batch", type=int)

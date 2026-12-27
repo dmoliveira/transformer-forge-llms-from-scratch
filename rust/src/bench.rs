@@ -8,6 +8,8 @@ use tch::{Kind, Tensor};
 #[derive(Parser)]
 pub struct Options {
     #[arg(long)]
+    ordering: bool,
+    #[arg(long)]
     input: PathBuf,
     #[arg(long)]
     generate: Option<usize>,
@@ -28,7 +30,25 @@ pub fn run(args: Options, model: &Gpt1, config: &Config) -> Result<()> {
         ids.min().int64_value(&[]) >= 0 && ids.max().int64_value(&[]) < config.vocab_size,
         "Invalid ID"
     );
-    if let Some(count) = args.generate {
+    if args.ordering {
+        ensure!(
+            width > 3 && width - 3 <= config.context,
+            "Invalid ordering prompt"
+        );
+        for batch in ids.split(args.batch, 0) {
+            let scores = model
+                .forward(&batch.narrow(1, 0, width - 3), false, true)
+                .squeeze_dim(1);
+            let choices = scores.gather(1, &batch.narrow(1, width - 3, 2), false);
+            let margins = choices.select(1, 0) - choices.select(1, 1);
+            for row in 0..batch.size()[0] {
+                println!(
+                    "{}",
+                    json!({"margin":margins.double_value(&[row]),"answer":batch.int64_value(&[row,width-1])})
+                );
+            }
+        }
+    } else if let Some(count) = args.generate {
         ensure!(
             count > 0 && width <= config.context,
             "Invalid generation settings"

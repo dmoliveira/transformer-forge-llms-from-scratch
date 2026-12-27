@@ -3,7 +3,7 @@ const number = d3.format(",.0f");
 const fixed = d3.format(",.2f");
 const loss = d3.format(".3f");
 const signed = d3.format("+.2f");
-const colors = ["#50e6ca", "#ffad61", "#70b7ff", "#ff85b4"];
+const colors = ["#50e6ca", "#ffad61", "#70b7ff", "#ff85b4", "#c4a4ff", "#f6db71", "#91e87e", "#ffa09e"];
 const label = key => key.replace(/-python$/, " · Python").replace(/-rust$/, " · Rust");
 const title = name => ({tinystories: "TinyStories", wiki: "Wikipedia", books: "English-PD", edu: "FineWeb-Edu", all: "All sources"}[name] || name);
 const embedded = document.getElementById("embedded-data");
@@ -163,9 +163,10 @@ function runtimeChart() {
   const runs = selectedRuns();
   const settings = report.metadata.settings;
   const phases = ["Train + validation", ...settings.sources.map(s => "Test · " + title(s)), "Generation"];
-  const palette = ["#49dbc4", "#a28bff", "#ff8fba", "#ffbe65", "#75baff", "#d3ec78"];
+  if (settings.ordering) phases.push("Ordering");
+  const palette = ["#49dbc4", "#a28bff", "#ff8fba", "#ffbe65", "#75baff", "#d3ec78", "#eb95e4"];
   const rows = runs.map(([key,r]) => {
-    const values = ["train", ...settings.sources, "inference"].map(k => r.phases[k]?.wall_s);
+    const values = ["train", ...settings.sources, "inference", ...(settings.ordering ? ["ordering"] : [])].map(k => r.phases[k]?.wall_s);
     return {key, values, total: values.every(Number.isFinite) ? d3.sum(values) : null};
   });
   const total = rows.every(r => r.total !== null) ? duration(d3.sum(rows, r => r.total)) : "Unavailable";
@@ -203,6 +204,20 @@ function metrics() {
   const runs = selectedRuns();
   const labels = runs.map(([key]) => label(key));
   const setup = report.metadata.settings;
+  const parent = report.metadata.parent;
+  $("parent").hidden = !parent;
+  if (parent) {
+    table("parent-results", ["Run","Dataset","Parent loss","Final loss","Change","Parent top-1","Final top-1"],
+      runs.flatMap(([key,r]) => {
+        const previous = parent.runs[key.split("-").at(-1)];
+        return [...setup.sources, "all"].map(name => {
+          const a = name === "all" ? previous.test : previous.datasets[name];
+          const b = name === "all" ? r.test : r.datasets[name];
+          return [label(key),title(name),loss(a.loss),loss(b.loss),d3.format("+.3f")(b.loss-a.loss),
+            fixed(a.top1)+"%",fixed(b.top1)+"%"];
+        });
+      }));
+  }
   const phases = [
     ["Train update", r => r.training], ["Validation pass", r => r.validation],
     ["Test batch", r => r.test.latency], ["Generation", r => r.inference]
@@ -261,16 +276,37 @@ function render() {
   const s = m.settings;
   const keys = selectedRuns().map(([key]) => key);
   const first = report.runs[keys[0]];
-  const best = d3.least(keys, key => report.runs[key].test.loss);
+  const best = d3.least(keys, key => report.runs[key].final_val);
   const differences = report.comparisons.filter(c => c.base.endsWith("-python") && c.candidate.endsWith("-rust"));
   const maxGap = d3.max(differences, c => Math.abs(c.loss_delta));
   const bestRun = report.runs[best];
   const selected = isComparison ? "Python and Rust" : view === "rust" ? "Rust" : "Python";
-  document.title = selected + " · GPT-1 benchmarks · Transformer Forge";
+  const family = first.config.architecture === "gpt2" ? "GPT-2" : "GPT-1";
+  $("headline").textContent = family + " benchmarks";
+  document.title = selected + " · " + family + " benchmarks · Transformer Forge";
+  $("pool-note").textContent = s.ordering ? "The chart shows the control pool. The ordering variant replaces 25% of each source with synthetic examples. " : "";
+  $("ordering").hidden = !s.ordering;
+  if (s.ordering) {
+    const rows = selectedRuns();
+    table("reason-results", ["Run","Accuracy","Both correct","Peak RSS","Log"],rows.map(([key,r])=>{
+      const a = document.createElement("a");
+      a.href = "experiments/"+report.id+"/"+key+"/ordering.jsonl";
+      a.textContent = "256 decisions";
+      return [label(key),fixed(r.ordering.accuracy)+"%",fixed(r.ordering.both)+"%",
+        fixed(r.phases.ordering.peak_rss_mib)+" MiB",a];
+    }));
+    $("reason-bars").replaceChildren();
+    for(const [key,r] of rows) {
+      const row = d3.select("#reason-bars").append("div").attr("class","runtime");
+      row.append("span").text(label(key));
+      row.append("div").append("span").style("background",color(key)).style("width",r.ordering.accuracy+"%");
+      row.append("strong").text(fixed(r.ordering.accuracy)+"%");
+    }
+  }
   $("context").textContent = selected + " · " + report.id;
   const iteration = label(best).split(" · ")[0];
-  $("finding").textContent = iteration.charAt(0).toUpperCase() + iteration.slice(1) + " achieved the lowest test loss at a peak learning rate of " +
-    bestRun.config.peak_lr + " across " + number(bestRun.test.tokens) + " held-out tokens.";
+  $("finding").textContent = iteration.charAt(0).toUpperCase() + iteration.slice(1) + " had the lowest validation loss at peak LR " +
+    bestRun.config.peak_lr + ". Test metrics cover " + number(bestRun.test.tokens) + " held-out tokens.";
   const cards = [
     ["Test loss", loss(bestRun.test.loss)],
     ["Top-1 accuracy", fixed(bestRun.test.top1) + "%"],
@@ -303,6 +339,13 @@ function render() {
     highlights.splice(-3, 2, "Generations matching " + (view === "rust" ? "Python" : "Rust") + " · " +
       differences.map(c => label(c.base).split(" · ")[0] + " " + c.identical_generations + "/" + s.requests).join(" · ") + ".");
   }
+  if(m.parent) {
+    const previous = m.parent.runs[best.split("-").at(-1)];
+    highlights.unshift("Same test set · "+m.parent.name+" scored "+loss(previous.test.loss)+
+      " before training. "+iteration+" scored "+loss(bestRun.test.loss)+" after training.");
+  }
+  if(s.initial) highlights.unshift("Starting checkpoint · "+s.initial.split("/").at(-1)+" · Adam reset for each run.");
+  if(s.ordering) highlights.unshift("The two-hop test compares yes and no on 256 questions. See the ordering results below.");
   $("highlights").replaceChildren();
   d3.select("#highlights").selectAll("li").data(highlights).join("li").text(d => d);
   $("legend").replaceChildren();

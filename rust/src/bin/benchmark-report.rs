@@ -34,7 +34,10 @@ fn page(template: &str, view: View) -> String {
         View::Compare => return template.to_owned(),
     };
     template
-        .replace("<body data-view=\"compare\">", &format!("<body data-view=\"{key}\">"))
+        .replace(
+            "<body data-view=\"compare\">",
+            &format!("<body data-view=\"{key}\">"),
+        )
         .replace("<title>GPT-1", &format!("<title>{title} · GPT-1"))
         .replace(
             "Compare Python and Rust training",

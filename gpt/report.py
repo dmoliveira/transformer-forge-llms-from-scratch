@@ -98,6 +98,13 @@ def report(folder, dest):
     metadata["tokenizer_sha256"] = "sha256:" + metadata["tokenizer_sha256"]
     settings = metadata["settings"]
     dest.mkdir(parents=True, exist_ok=True)
+    if (folder / "parent.json").exists():
+        metadata["parent"] = read(folder / "parent.json")
+        for backend in ("python", "rust"):
+            parent = "parent-" + backend
+            (dest / parent).mkdir(exist_ok=True)
+            for filename in ["phases.json", *[f"{s}.jsonl" for s in settings["sources"]]]:
+                shutil.copyfile(folder / parent / filename, dest / parent / filename)
     results = {}
     comparisons = []
     previous = None
@@ -117,6 +124,14 @@ def report(folder, dest):
             for file in ["config.json", "metrics.jsonl", "phases.json", "inference.jsonl",
                          *[f"{s}.jsonl" for s in settings["sources"]]]:
                 shutil.copyfile(path / file, public / file)
+            if settings.get("ordering"):
+                observations = rows(path / "ordering.jsonl")
+                if len(observations) != 256:
+                    raise ValueError("Expected 256 ordering decisions")
+                decisions = [(x["margin"] > 0) == bool(x["answer"]) for x in observations]
+                paired[backend]["ordering"] = dict(n=len(decisions), accuracy=100*mean(decisions),
+                    both=100*mean(a and b for a,b in zip(decisions[::2],decisions[1::2])))
+                shutil.copyfile(path / "ordering.jsonl", public / "ordering.jsonl")
             if (path / "inference-seeded.json").exists():
                 for file in ("inference-seeded.json", "inference-seeded.jsonl"):
                     shutil.copyfile(path / file, public / file)

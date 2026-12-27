@@ -35,7 +35,7 @@
     <div id="results" hidden>
       <header class="hero">
         <p class="label" id="context"></p>
-        <h1>GPT-1 benchmarks</h1>
+        <h1 id="headline">GPT-1 benchmarks</h1>
         <p id="finding"></p>
         <div class="stats" id="summary"></div>
       </header>
@@ -52,7 +52,7 @@
         <h2>Training data</h2>
         <div class="split">
           <div id="mix"></div>
-          <div><p>Sampling follows the number of available training windows. Each source contributes the same number of test windows.</p>
+          <div><p><span id="pool-note"></span>Sampling follows the number of available training windows. Each source contributes the same number of test windows.</p>
             <div class="scroll" id="datasets"></div>
           </div>
         </div>
@@ -73,8 +73,20 @@
           <label>Metric <select id="metric"><option value="loss">Loss</option><option value="perplexity">Perplexity</option><option value="top1">Top-1 accuracy</option><option value="top5">Top-5 accuracy</option></select></label>
         </div>
         <p>One window per selected document. Loss is in nats per token. Top-k accuracy measures whether the true token appeared among the k highest scores.</p>
+        <div id="parent" hidden>
+          <h3>Before and after continued training</h3>
+          <p>Both models see the same test rows. Changes are in nats per token. Negative values mean improved prediction. Worker times above exclude the separate parent evaluation.</p>
+          <div class="scroll" id="parent-results"></div>
+        </div>
         <div id="bars"></div>
         <div class="scroll" id="quality"></div>
+      </section>
+      <section id="ordering" hidden>
+        <h2>Two-hop ordering</h2>
+        <p>Given “A is taller than B” and “B is taller than C”, the model must choose yes or no for both directions of the comparison. The 128 pairs use letters withheld from the synthetic training examples. A constant answer scores 50% and gets zero pairs fully correct.</p>
+        <div id="reason-bars"></div>
+        <div class="scroll" id="reason-results"></div>
+        <p>Rotary replaces learned positions. Loop runs the same blocks twice. Ordering replaces 25% of each training pool with synthetic examples. Each row starts from the same weights. This narrow probe cannot establish general reasoning ability.</p>
       </section>
       <section id="performance">
         <h2>Latency and memory</h2>

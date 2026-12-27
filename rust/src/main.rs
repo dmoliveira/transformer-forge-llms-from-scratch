@@ -67,6 +67,8 @@ enum Command {
 #[derive(Parser)]
 struct Train {
     #[arg(long)]
+    step_seed: Option<i64>,
+    #[arg(long)]
     metrics: bool,
     #[arg(long, default_value = "datasets")]
     root: PathBuf,
@@ -141,6 +143,9 @@ fn train(
     for step in 0..=total {
         if step > 0 {
             let tick = Instant::now();
+            if let Some(seed) = args.step_seed {
+                tch::manual_seed(seed + step as i64);
+            }
             let lr = rate(config, step, total);
             optimizer.set_lr(lr);
             optimizer.zero_grad();

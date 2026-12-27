@@ -153,6 +153,12 @@ def run(args):
                     optimizer="Adam", betas=[0.9,0.999], epsilon=1e-8, grad_clip=1.0,
                     temperature=0.8, top_k=40, warmup_requests=3, rss_interval_ms=10,
                     git_base=subprocess.check_output(["git","rev-parse","HEAD"],text=True).strip())
+    if settings.get("ordering"):
+        from .reasoning import prepare, mix_training
+        synthetic = prepare(out, settings["seed"])
+        mix_training(out, settings["sources"], synthetic)
+        metadata["ordering_sha256"] = digest(out / "ordering.safetensors")
+        metadata["curriculum_sha256"] = hashlib.sha256(synthetic.tobytes()).hexdigest()
     write(out / "metadata.json", metadata)
     common = ["--threads", str(settings["threads"]), "--seed", str(settings["seed"])]
     for index, iteration in enumerate(settings["iterations"]):
@@ -160,7 +166,9 @@ def run(args):
         if not name.isidentifier() and not name.replace("-", "_").isidentifier():
             raise ValueError("Invalid iteration name")
         config = out / f"{name}.json"
-        write(config, {**vars(model), "peak_lr": iteration["peak_lr"]})
+        overrides = {k: iteration[k] for k in ("peak_lr", "rotary", "passes") if k in iteration}
+        write(config, {**vars(model), **overrides})
+        root = out / ("curriculum" if iteration.get("curriculum") else "data")
         for backend in (["python", "rust"] if index % 2 == 0 else ["rust", "python"]):
             print(f"Running {name} / {backend}", flush=True)
             path = out / f"{name}-{backend}"
@@ -169,10 +177,12 @@ def run(args):
             prefix.extend([*common, "--config", config, "--weights", weights])
             if not python:
                 prefix.append("train")
-            train = [*prefix, "--metrics", "--root", out / "data", "--output", path,
+            train = [*prefix, "--metrics", "--root", root, "--output", path,
                      "--steps", str(settings["steps"]), "--eval-every", str(settings["eval_every"]),
                      "--eval-windows", str(settings["eval_windows"]), "--micro-batch", str(settings["micro_batch"]),
                      "--sources", *settings["sources"]]
+            if settings.get("ordering"):
+                train.extend(["--step-seed", str(settings["seed"])])
             phases = {"train": launch(train, out / f"{path.name}.log")}
             prefix = [sys.executable, "-m", "gpt.measure"] if python else [args.binary]
             prefix.extend([*common, "--config", config, "--weights", path / "weights.safetensors"])
@@ -183,6 +193,9 @@ def run(args):
                                          "--batch", str(settings["micro_batch"])], path / f"{source}.jsonl")
             phases["inference"] = launch([*prefix, "--input", out / "prompts.safetensors",
                                           "--generate", str(settings["generated_tokens"])], path / "inference.jsonl")
+            if settings.get("ordering"):
+                phases["ordering"] = launch([*prefix, "--input", out / "ordering.safetensors",
+                                              "--ordering"], path / "ordering.jsonl")
             write(path / "phases.json", phases)
             print(f"Saved {path}", flush=True)
 

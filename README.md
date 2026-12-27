@@ -20,6 +20,8 @@ Build a Transformer language model from scratch in **Python and Rust**. Start wi
 
 [📊 Benchmarks](https://dmoliveira.github.io/transformer-forge-llms-from-scratch/benchmarks.html) · [📖 Training guide](https://dmoliveira.github.io/transformer-forge-llms-from-scratch/guide.html) · [🧠 Attention lab](https://dmoliveira.github.io/transformer-forge-llms-from-scratch/) · [📚 References](https://dmoliveira.github.io/transformer-forge-llms-from-scratch/references.html) · [🗃️ Datasets](datasets/README.md) · [📝 Release notes](CHANGELOG.md)
 
+[🧪 Experiment sequence](EXPERIMENTS.md) · [📏 Measurement protocol](BENCHMARKS.md)
+
 ## ⚡ Run a published model
 
 From the repository root with Python 3.12, try the pretrained model without preparing a dataset.

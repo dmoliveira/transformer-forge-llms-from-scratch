@@ -15,6 +15,14 @@ pub struct Config {
     pub warmup: usize,
     pub batch_size: usize,
     pub epochs: usize,
+    #[serde(default)]
+    pub rotary: bool,
+    #[serde(default = "one")]
+    pub passes: usize,
+}
+
+fn one() -> usize {
+    1
 }
 
 impl Config {
@@ -38,6 +46,11 @@ impl Config {
                 && self.epochs > 0,
             "Invalid training settings"
         );
+        ensure!((1..=8).contains(&self.passes), "Invalid pass count");
+        ensure!(
+            !self.rotary || self.width / self.heads % 2 == 0,
+            "RoPE requires an even head dimension"
+        );
         Ok(())
     }
 }
@@ -47,7 +60,20 @@ const INIT: nn::Init = nn::Init::Randn {
     stdev: 0.02,
 };
 
+fn rotate(x: &Tensor) -> Tensor {
+    let (_, _, time, width) = x.size4().unwrap();
+    let options = (Kind::Float, x.device());
+    let frequency =
+        (Tensor::arange(width / 2, options) * (-2. * 10000_f64.ln() / width as f64)).exp();
+    let angle = Tensor::arange(time, options).unsqueeze(1) * frequency;
+    let (cos, sin) = (angle.cos(), angle.sin());
+    let a = x.slice(-1, 0, width, 2);
+    let b = x.slice(-1, 1, width, 2);
+    Tensor::stack(&[&a * &cos - &b * &sin, a * sin + b * cos], -1).flatten(-2, -1)
+}
+
 struct Block {
+    rotary: bool,
     qkv: nn::Linear,
     projection: nn::Linear,
     norm1: nn::LayerNorm,
@@ -67,6 +93,7 @@ impl Block {
             bias: true,
         };
         Self {
+            rotary: config.rotary,
             qkv: nn::linear(&path / "qkv", width, 3 * width, linear),
             projection: nn::linear(&path / "projection", width, width, linear),
             norm1: nn::layer_norm(&path / "norm1", vec![width], Default::default()),
@@ -80,11 +107,15 @@ impl Block {
 
     fn forward(&self, x: &Tensor, train: bool) -> Tensor {
         let (batch, time, width) = x.size3().unwrap();
-        let qkv = x
+        let mut qkv = x
             .apply(&self.qkv)
             .view([batch, time, 3, self.heads, width / self.heads])
             .permute([2, 0, 3, 1, 4])
             .unbind(0);
+        if self.rotary {
+            qkv[0] = rotate(&qkv[0]);
+            qkv[1] = rotate(&qkv[1]);
+        }
         let p = if train { self.dropout } else { 0. };
         let attention = Tensor::scaled_dot_product_attention(
             &qkv[0],
@@ -104,6 +135,8 @@ impl Block {
 }
 
 pub struct Gpt1 {
+    rotary: bool,
+    passes: usize,
     tokens: nn::Embedding,
     positions: nn::Embedding,
     blocks: Vec<Block>,
@@ -118,6 +151,8 @@ impl Gpt1 {
             ..Default::default()
         };
         Self {
+            rotary: config.rotary,
+            passes: config.passes,
             tokens: nn::embedding(&path / "tokens", config.vocab_size, config.width, embedding),
             positions: nn::embedding(&path / "positions", config.context, config.width, embedding),
             blocks: (0..config.layers)
@@ -131,10 +166,15 @@ impl Gpt1 {
     pub fn forward(&self, ids: &Tensor, train: bool, last_only: bool) -> Tensor {
         let time = ids.size()[1];
         let positions = Tensor::arange(time, (Kind::Int64, ids.device()));
-        let mut x = (ids.apply(&self.tokens) + positions.apply(&self.positions))
-            .dropout(self.dropout, train);
-        for block in &self.blocks {
-            x = block.forward(&x, train);
+        let mut x = ids.apply(&self.tokens);
+        if !self.rotary {
+            x = x + positions.apply(&self.positions);
+        }
+        x = x.dropout(self.dropout, train);
+        for _ in 0..self.passes {
+            for block in &self.blocks {
+                x = block.forward(&x, train);
+            }
         }
         if last_only {
             x = x.narrow(1, time - 1, 1);

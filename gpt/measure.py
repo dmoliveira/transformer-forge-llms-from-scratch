@@ -17,6 +17,7 @@ def main():
     parser.add_argument("--config", required=True)
     parser.add_argument("--weights", required=True)
     parser.add_argument("--input", required=True)
+    parser.add_argument("--ordering", action="store_true")
     parser.add_argument("--generate", type=int)
     parser.add_argument("--batch", type=int, default=4)
     parser.add_argument("--threads", type=int, default=4)
@@ -28,7 +29,13 @@ def main():
     model.eval()
     ids = load_file(args.input)["ids"]
     torch.manual_seed(args.seed)
-    if args.generate:
+    if args.ordering:
+        for batch in ids.split(args.batch):
+            scores = model(batch[:, :-3], last_only=True)[:, 0]
+            choices = scores.gather(1, batch[:, -3:-1])
+            for margin, answer in zip((choices[:, 0]-choices[:, 1]).tolist(), batch[:, -1].tolist()):
+                print(json.dumps(dict(margin=margin, answer=answer)))
+    elif args.generate:
         for i in range(-3, len(ids)):
             prompt = ids[max(0, i)].unsqueeze(0)
             start = time.perf_counter()

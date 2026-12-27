@@ -22,6 +22,8 @@ class Config:
     warmup: int
     batch_size: int
     epochs: int
+    rotary: bool = False
+    passes: int = 1
 
     @classmethod
     def load(cls, path):
@@ -33,13 +35,29 @@ class Config:
             raise ValueError("Invalid dimensions or head count")
         if not 0 <= config.dropout < 1 or config.peak_lr <= 0 or config.warmup < 0:
             raise ValueError("Invalid training schedule")
+        if type(config.passes) is not int or not 1 <= config.passes <= 8:
+            raise ValueError("Use between one and eight passes")
+        if type(config.rotary) is not bool or (config.rotary and config.width // config.heads % 2):
+            raise ValueError("RoPE requires an even head dimension")
         return config
+
+
+def rotate(x):
+    """Rotate adjacent query/key channel pairs by a position-dependent angle."""
+    time, width = x.shape[-2:]
+    index = torch.arange(width // 2, dtype=torch.float32, device=x.device)
+    frequency = (index * (-2 * 9.210340371976184 / width)).exp()
+    angle = torch.arange(time, device=x.device)[:, None] * frequency
+    a, b = x[..., ::2], x[..., 1::2]
+    cos, sin = angle.cos(), angle.sin()
+    return torch.stack((a*cos - b*sin, a*sin + b*cos), dim=-1).flatten(-2)
 
 
 class Block(nn.Module):
     def __init__(self, config):
         super().__init__()
         width = config.width
+        self.rotary = config.rotary
         self.heads = config.heads
         self.dropout = config.dropout
         self.qkv = nn.Linear(width, 3 * width)
@@ -53,6 +71,8 @@ class Block(nn.Module):
         batch, time, width = x.shape
         qkv = self.qkv(x).view(batch, time, 3, self.heads, width // self.heads)
         q, k, v = qkv.permute(2, 0, 3, 1, 4).unbind(0)
+        if self.rotary:
+            q, k = rotate(q), rotate(k)
         p = self.dropout if self.training else 0.0
         attention = F.scaled_dot_product_attention(q, k, v, is_causal=True, dropout_p=p)
         mixed = attention.transpose(1, 2).reshape(batch, time, width)
@@ -78,10 +98,14 @@ class GPT1(nn.Module):
         if not 0 < ids.size(1) <= self.config.context:
             raise ValueError("Input must fit the context window")
         positions = torch.arange(ids.size(1), device=ids.device)
-        x = self.tokens(ids) + self.positions(positions)
+        x = self.tokens(ids)
+        # Keep the original position table for checkpoint compatibility.
+        if not self.config.rotary:
+            x = x + self.positions(positions)
         x = F.dropout(x, self.config.dropout, self.training)
-        for block in self.blocks:
-            x = block(x)
+        for _ in range(self.config.passes):
+            for block in self.blocks:
+                x = block(x)
         # Only the last position needs a vocabulary projection during sampling.
         return F.linear(x[:, -1:] if last_only else x, self.tokens.weight)
 

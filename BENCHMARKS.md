@@ -85,3 +85,5 @@ python -m gpt.report runs/paired-002
 ```
 
 Use a new output ID for repeats. The four-source runs start at the published 10k TinyStories checkpoint and reset Adam. They share the same training pool of eight million IDs, distinct validation and test documents, and seed. Compare learning rates within this suite. The previous two-source test set is different.
+
+See [the experiment sequence](EXPERIMENTS.md) for the four-source parent comparison and positional, recurrent and ordering experiments. Use `python -m gpt.publish docs/experiments/<id>/report.json` to produce a model-card table. Add `--run runs/<id>/<run> --name <public-name>` to stage verified weights and configuration under the ignored export directory. Review the files and checksums separately before uploading. Never upload the whole working directory.
