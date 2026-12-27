@@ -30,11 +30,14 @@
 <aside>
 <label>Training checkpoint<select id="model"></select></label>
 <p id="description"></p>
+<a id="study" hidden>View this training run →</a>
 <label>Inference engine<select id="backend"></select></label>
 <div class="pair"><label>New tokens<input type="number" id="length" min="1" max="256" value="48" required></label>
 <label>Seed<input type="number" id="seed" min="0" max="2147483647" value="42" required></label></div>
 <label>Temperature <b id="temperature">0.8</b><input type="range" min=".1" max="2" step=".1" value=".8" id="temp"></label>
+<label class="reuse"><input type="checkbox" id="kv"> Reuse attention (KV cache)</label>
 <div id="size"></div>
+<div id="parameters"></div>
 <a id="download" download>Download weights ↓</a> · <a id="config" download>Config</a>
 </aside>
 <div class="workspace">
@@ -55,8 +58,10 @@
 <div><dt>Generation</dt><dd id="seconds">—</dd></div>
 <div><dt>Total time</dt><dd id="total">—</dd></div>
 </dl>
+<p id="work" hidden></p>
 <p id="window"></p>
-<p>Generation time starts after loading. Speed divides output tokens by generation time. First token and total time include setup through the indicated token. All runs sample the top 40 candidates.</p>
+<p>Turn on the KV cache to reuse earlier keys and values. When the window slides, the model recomputes the whole window. Try the <a href="speed.html">generation calculator and measured comparisons</a>.</p>
+<p>The browser keeps one verified model in memory until you change checkpoints, stop a run or close the page. Each request starts with an empty attention cache. Generation time starts after loading. Speed divides output tokens by generation time. First token and total time include setup through the indicated token. All runs sample the top 40 candidates.</p>
 <details><summary>Run Python or Rust locally</summary>
 <p>From the <a href="https://github.com/dmoliveira/transformer-forge-llms-from-scratch">project root</a> with the Python environment active, run these commands. Skip the two Rust lines for Python only.</p>
 <pre id="commands">python -m gpt.download stories-10k

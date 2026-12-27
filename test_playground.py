@@ -18,13 +18,15 @@ class StreamingTests(unittest.TestCase):
             model = build_model(Config.load(config))
             save_file(model.state_dict(), root / "weights.safetensors")
 
-            def run(backend):
-                stream = tokens(root, backend, [1, 2, 3], 5, 0.8, 42)
+            def run(backend, cache=False):
+                stream = tokens(root, backend, [1, 2, 3], 5, 0.8, 42, cache)
                 self.assertIsNone(next(stream))
                 return list(stream)
 
             result = run("python")
             self.assertEqual(len(result), 5)
             self.assertEqual(result, run("python"))
+            self.assertEqual(result, run("python", True))
             if RUST.is_file():
                 self.assertEqual(result, run("rust"))
+                self.assertEqual(result, run("rust", True))

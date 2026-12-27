@@ -1,22 +1,7 @@
 // CPU inference for the published two-block Mini checkpoints only.
 // Run outside the UI thread. No prompts are sent to the model host.
-const hub2 = "https://huggingface.co/dmztheone/transformer-forge-gpt2-mini/resolve/cbec586698b83a25ed464866f7adec7eee84b78d/";
-const hub = "https://huggingface.co/dmztheone/transformer-forge-gpt1-2.7m/resolve/d02ef209b596ce8353c4ba636a6a824686f8856c/";
-const tokenizer = "https://huggingface.co/openai-community/openai-gpt/resolve/1e0d4f3028acbffb47fe933cea64619c5ec1a002/tokenizer.json";
-const bpeChecksum = "ad8b2a00566d1cce8f64b3bb73243c716ddb130ef09ae073cecf217c84cc42d3";
-const hashes = {
-  "baseline-python.safetensors": "950a25bd9137f08c1971d4c1dcef3c577ab8942bfd63973a59bea455c6a79fca",
-  "baseline-rust.safetensors": "af3e8c51d0a757c7288b14790bffdec7c12ba8f6c94b639f513034a04b8e561e",
-  "lower-lr-python.safetensors": "b2416740da64393c0d1be57c11dff719092f1e71a71f02c6c5be87f0ece09ea4",
-  "lower-lr-rust.safetensors": "059865e1e8c819f1a1af42629547871825b504d84dbf90817d04b571dbd0c6e3",
-  "mixed-python.safetensors": "bf9620522dac9092d5179da4ae68acbcc31c4d5802021a1e24aa5cbd685385e4",
-  "mixed-rust.safetensors": "2b4e91423cf9bdc5fdd9c3727f36eb8ae615e4cd22ed75ffa58fac54484de9b4",
-  "stories-10k.safetensors": "ac28378de5b7f717d22b57a716b68e1a7522d43fd8f3af6b3b11fbda79bbace9",
-  "gpt2-python.safetensors": "87cfe6ab80b9ad8afef59bcd25573dd427ae7b97de2640a7aa7c8b377f6b266c",
-  "gpt2-rotary-python.safetensors": "a8568f36be02f720d98df09cfc615c4e43ae3501d40cb3469ed389653d5106db",
-  "gpt2-rust.safetensors": "aeda59bf7a491562d29a7cb01f86dee3724a1157d10950a5e6cfb89b98eb88b4",
-  "gpt2-rotary-rust.safetensors": "0e71fb7852d3024f2e0b10aff7c5d3a6bae7bf1f5bbb01782a30d6ce83bff317"
-};
+// Cache only immutable model assets. Each request creates its own token and KV histories.
+let loaded;
 async function verified(url, expected) {
   const response = await fetch(url);
   if (!response.ok) throw Error("Download failed");
@@ -80,13 +65,13 @@ function softmax(scores) {
   const total=exp.reduce((a,v)=>a+v,0);
   return exp.map(v=>v/total);
 }
-function attention(rows,i) {
+function attention(query,rows,i) {
   const mixed=new Float32Array(64);
   for(let h=0;h<64;h+=16) {
-    const q=rows[i].subarray(h,h+16);
-    const probabilities=softmax(rows.slice(0,i+1).map(row=>dot(q,row,64+h)/4));
+    const q=query.subarray(h,h+16);
+    const probabilities=softmax(rows.slice(0,i+1).map(row=>dot(q,row,h)/4));
     probabilities.forEach((p,t)=>{
-      for(let j=h;j<h+16;j++) mixed[j]+=p*rows[t][128+j];
+      for(let j=h;j<h+16;j++) mixed[j]+=p*rows[t][64+j];
     });
   }
   return mixed;
@@ -101,20 +86,27 @@ function rotate(row, position) {
     row[i+1]=a*sin+b*cos;
   }
 }
-function forward(ids,weights,rotary=false) {
+function forward(ids,weights,rotary=false,cache=null) {
+  // Once the window slides, recompute all retained states from their new prefix.
+  if(cache && ids.length>32){ cache.length=0; cache=null; }
+  const offset=cache?.[0]?.length || 0;
+  if(offset && ids.length!==offset+1) throw Error("Cache requires consecutive tokens");
   const pre=!!weights["final_norm.weight"];
   const embedding=weights["tokens.weight"];
-  let states=ids.slice(-32).map((id,t)=>embedding.subarray(id*64,id*64+64)
-    .map((v,j)=>rotary ? v : v+weights["positions.weight"][t*64+j]));
+  let states=ids.slice(offset?-1:-32).map((id,t)=>embedding.subarray(id*64,id*64+64)
+    .map((v,j)=>rotary ? v : v+weights["positions.weight"][(offset+t)*64+j]));
   for(let layer=0;layer<2;layer++) {
     const get=name=>weights["blocks."+layer+"."+name];
     const apply=(x,name)=>linear(x,get(name+".weight"),get(name+".bias"));
     const normalize=(x,name)=>norm(x,get(name+".weight"),get(name+".bias"));
     const add=(x,y)=>x.map((v,j)=>v+y[j]);
     const rows=states.map(x=>apply(pre ? normalize(x,"norm1") : x,"qkv"));
-    if (rotary) rows.forEach(rotate);
+    if(rotary) rows.forEach((row,i)=>rotate(row,offset+i));
+    // Only keys and values from earlier positions are needed by subsequent queries.
+    const memory=cache ? (cache[layer]??=[]) : [];
+    for(const row of rows) memory.push(cache ? row.slice(64) : row.subarray(64));
     states=states.map((x,i)=>{
-      const residual=add(x,apply(attention(rows,i),"projection"));
+      const residual=add(x,apply(attention(rows[i],memory,offset+i),"projection"));
       const hidden=pre ? residual : normalize(residual,"norm1");
       const input=pre ? normalize(hidden,"norm2") : hidden;
       const ff=apply(input,"expand").map(v=>0.5*v*(1+Math.tanh(Math.sqrt(2/Math.PI)*(v+0.044715*v**3))));
@@ -143,26 +135,36 @@ function sample(scores,temp,random) {
 self.onmessage=async ({data})=>{
   try {
     const start=performance.now();
-    const file=data.name+".safetensors";
-    const [raw,tokenBytes]=await Promise.all([verified((file.startsWith("gpt2-") ? hub2 : hub)+file,hashes[file]),
-      verified(tokenizer,bpeChecksum)]);
-    const weights=tensors(raw);
-    const {model}=JSON.parse(new TextDecoder().decode(tokenBytes));
-    const vocab=[];
-    for(const [word,id] of Object.entries(model.vocab)) vocab[id]=word;
+    const {checkpoint,tokenizer}=data;
+    if (checkpoint.name!==data.name) throw Error("Mismatched checkpoint");
+    const warm=loaded?.hash===checkpoint.sha256 && loaded?.tokenizer===tokenizer.sha256;
+    if(!warm){
+      const [raw,tokenBytes]=await Promise.all([
+        verified(checkpoint.hub+checkpoint.name+".safetensors",checkpoint.sha256),
+        verified(tokenizer.url,tokenizer.sha256)
+      ]);
+      if(raw.byteLength!==checkpoint.size)throw Error("Checkpoint size mismatch");
+      const weights=tensors(raw);
+      const {model}=JSON.parse(new TextDecoder().decode(tokenBytes));
+      const vocab=[];
+      for(const [word,id] of Object.entries(model.vocab)) vocab[id]=word;
+      loaded={weights,model,vocab,hash:checkpoint.sha256,tokenizer:tokenizer.sha256};
+    }
+    const {weights,model,vocab}=loaded;
     const ids=encode(data.prompt,model);
     if(!ids.length) throw Error("Enter a prompt");
     postMessage({inputs:ids.length});
     const ready=performance.now();
+    const cache=data.kv_cache?[]:null;
     let text="", seed=data.seed;
     for(let count=1;count<=data.length;count++) {
       seed=(Math.imul(1664525,seed)+1013904223)>>>0;
-      const id=sample(forward(ids,weights,data.name.startsWith("gpt2-rotary-")),data.temp,seed/4294967296);
+      const id=sample(forward(ids,weights,checkpoint.rotary,cache),data.temp,seed/4294967296);
       ids.push(id);
       text+=vocab[id].replace("</w>"," ");
       const now=performance.now();
       postMessage({text,count,seconds:(now-ready)/1000,total:(now-start)/1000});
     }
-    postMessage({done:true});
+    postMessage({done:true,warm});
   } catch(e) { postMessage({error:e.message+". Check access to Hugging Face or use local mode."}); }
 };

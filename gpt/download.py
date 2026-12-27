@@ -6,8 +6,8 @@ from pathlib import Path
 
 import requests
 
-HUB = "https://huggingface.co/dmztheone/transformer-forge-gpt1-2.7m/resolve/d02ef209b596ce8353c4ba636a6a824686f8856c/"
-GPT2_HUB = "https://huggingface.co/dmztheone/transformer-forge-gpt2-mini/resolve/cbec586698b83a25ed464866f7adec7eee84b78d/"
+HUB = "https://huggingface.co/dmztheone/transformer-forge-gpt1-2.7m/resolve/54bf341badb80c470078872c483cd9229c392080/"
+GPT2_HUB = "https://huggingface.co/dmztheone/transformer-forge-gpt2-mini/resolve/5f0d9f66e2d64eddc2a9bea660f9893fc3466f6e/"
 HASHES = {name: digest for digest, name in
           (line.split() for line in Path(__file__).with_name("SHA256SUMS").read_text().splitlines())}
 
@@ -15,14 +15,18 @@ HASHES = {name: digest for digest, name in
 CHECKPOINTS = tuple(Path(n).stem for n in HASHES if n.endswith(".safetensors"))
 
 
+def config_name(name):
+    if name + ".json" in HASHES:
+        return name + ".json"
+    return "lower-lr.json" if name.startswith("lower-lr") else "config.json"
+
+
 def download(name, cache=Path("runs/hub")):
     """Return the verified local run directory. Never overwrite modified files."""
     if name not in CHECKPOINTS:
         raise ValueError(f"Unknown checkpoint {name!r}. Choose from {', '.join(CHECKPOINTS)}")
     root = cache / name
-    config = "lower-lr.json" if name.startswith("lower-lr") else "config.json"
-    if name.startswith(("mixed-", "gpt2-")):
-        config = name + ".json"
+    config = config_name(name)
     base = GPT2_HUB if name.startswith("gpt2-") else HUB
     for remote, local in [(config, "config.json"), (name + ".safetensors", "weights.safetensors")]:
         path = root / local

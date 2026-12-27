@@ -22,7 +22,7 @@ DOCS = Path("docs")
 LOCK = Lock()
 
 
-def tokens(run, backend, ids, length, temperature, seed):
+def tokens(run, backend, ids, length, temperature, seed, kv_cache=False):
     weights = run / "weights.safetensors"
     config = run / "config.json"
     if backend == "python":
@@ -30,14 +30,17 @@ def tokens(run, backend, ids, length, temperature, seed):
         model.load_state_dict(load_file(weights))
         torch.manual_seed(seed)
         state = torch.tensor([ids])
+        cache = [] if kv_cache else None
         yield None  # The next call starts sampling after model load.
         for _ in range(length):
-            state = model.sample(state, 1, temperature, 40)
+            state = model.sample(state, 1, temperature, 40, cache=cache)
             yield state[0, -1].item()
         return
     command = [RUST, "--config", config, "--weights", weights, "--seed", str(seed),
                "sample", "--stream", "--ids", ",".join(map(str, ids)),
                "--length", str(length), "--temperature", str(temperature)]
+    if kv_cache:
+        command.append("--kv-cache")
     with subprocess.Popen(command, stdout=subprocess.PIPE, text=True) as process:
         try:
             if process.stdout.readline().strip() != "ready":
@@ -80,7 +83,7 @@ class Handler(BaseHTTPRequestHandler):
             if parts[3] in ("weights.safetensors", "config.json"):
                 return self.reply((self.server.runs[parts[2]] / parts[3]).read_bytes(), "application/octet-stream")
         name = self.path[1:] or "playground.html"
-        if name not in {"playground.html", "style.css", "playground.css", "playground.js", "assets/mini.png"}:
+        if name not in {"playground.html", "style.css", "playground.css", "playground.js", "checkpoints.json", "assets/mini.png"}:
             return self.send_error(404)
         data = (DOCS / name).read_bytes()
         if name == "playground.html":
@@ -106,7 +109,8 @@ class Handler(BaseHTTPRequestHandler):
                 raise ValueError
             if not 1 <= length <= 256 or not 0 <= seed <= 2147483647 or not 0.1 <= temp <= 2:
                 raise ValueError
-            if not isinstance(data["prompt"], str):
+            kv_cache = data.get("kv_cache", False)
+            if not isinstance(data["prompt"], str) or type(kv_cache) is not bool:
                 raise ValueError
             ids = self.server.tokenizer.encode(data["prompt"]).ids
             if not ids or len(ids) > 2048:
@@ -120,7 +124,7 @@ class Handler(BaseHTTPRequestHandler):
             self.send_header("Content-Type", "application/x-ndjson")
             self.end_headers()
             self.event(inputs=len(ids))
-            with closing(tokens(run, backend, ids, length, temp, seed)) as stream:
+            with closing(tokens(run, backend, ids, length, temp, seed, kv_cache)) as stream:
                 next(stream)
                 ready = perf_counter()
                 output = []
