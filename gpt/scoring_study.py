@@ -64,6 +64,10 @@ def select(folder, spec, dest):
         if values.shape != (128, 33) or values.dtype != np.int64:
             raise ValueError("Expected 128 short test windows")
         selected = generator.sample(keep[k], spec["rows_per_source"])
+        if spec.get("all_windows"):
+            # Start each source with the same eight rows as in the short test.
+            prefix = set(selected)
+            selected += [v for v in keep[k] if v not in prefix]
         positions[k] = selected
         windows.extend(values[selected])
     if len(windows) != len({row.tobytes() for row in windows}):
@@ -82,6 +86,8 @@ def study(args):
         raise ValueError("Keep raw predictions and held-out windows in runs/")
     if args.cpu_only:
         spec["policies"].pop("metal")
+    if args.all_windows:
+        spec["all_windows"] = True
     out = args.output
     out.mkdir(mode=0o700, parents=True)
     sample = out / "selected.safetensors"
@@ -112,8 +118,9 @@ def study(args):
         order=list(schedule(spec["trials"], list(spec["checkpoints"]), list(spec["policies"]))),
     )
     write(out / "metadata.json", meta)
+    n = sum(map(len, meta["selected"].values()))
     print(
-        f"Selected {len(meta['selected']) * spec['rows_per_source']} windows, {len(meta['order'])} workers",
+        f"Selected {n} windows, {len(meta['order'])} workers",
         flush=True,
     )
     for i, key in enumerate(meta["order"], 1):
@@ -146,9 +153,11 @@ def study(args):
         path = out / (key + ".jsonl")
         started = time.monotonic()
         r = launch(cmd, path)
-        batch_rows = (spec["warmup_rows"] + len(meta["selected"]) * spec["rows_per_source"]) // batch
+        counts = [batch] * (spec["warmup_rows"] // batch + n // batch)
+        if n % batch:
+            counts.append(n % batch)
         with path.open() as f:
-            if sum(1 for line in f if json.loads(line)["rows"] == batch) != batch_rows:
+            if [json.loads(line)["rows"] for line in f] != counts:
                 raise ValueError("Incomplete measurements")
         write(out / (key + ".json"), dict(**r, sha256=digest(path)))
         print(i, key, round(time.monotonic() - started, 2), "worker seconds", flush=True)
@@ -164,4 +173,7 @@ if __name__ == "__main__":
     parser.add_argument("--output", type=Path, required=True)
     parser.add_argument("--cache", type=Path, default=Path("runs/hub"))
     parser.add_argument("--cpu-only", action="store_true")
+    parser.add_argument(
+        "--all-windows", action="store_true", help="Include all screened rows, retaining the same warmup"
+    )
     study(parser.parse_args())
