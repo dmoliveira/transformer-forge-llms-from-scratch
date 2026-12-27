@@ -175,22 +175,26 @@ Choose `--device mps` on an MPS-capable Mac. These 256-token examples process on
 
 ### Replay small batches from a slow drive
 
+[Load this lesson in the command builder](https://dmoliveira.github.io/transformer-forge-llms-from-scratch/data.html?lesson=balanced-56#combined). Pick the implementation and model. Each family gets its own starting checkpoint. The same seed alone can produce different weights in different frameworks, so both trainers load the same SafeTensors file.
+
 The **Balance streams and replay** setting in the [command builder](https://dmoliveira.github.io/transformer-forge-llms-from-scratch/data.html#combined) prevents a small collection from disappearing in a short run. The following plan fits in 144,080 bytes. Each of the 14 streams contributes four training windows and one validation window. Its 56 updates cover 14,336 prediction targets. Use this to check the training pipeline. The small budget will not teach a useful language model from scratch.
 
 ```sh
 python -m gpt.pack_windows --config configs/gpt2-256.json --root datasets/with-proofs \
   --sources tinystories wiki books edu gsm8k arc_easy arc_hard synlogic finemath pg19 openmath openbooks ruletaker proofs \
   --step-seed 73 --balanced --steps 56 --eval-windows 14 --output runs/lesson-balanced
-python -m gpt.train --config configs/gpt2-256.json --threads 1 --seed 73 \
+python -m gpt.initial_weights --config configs/gpt2-256.json --seed 73 --output runs/initial-gpt2-256-73.safetensors
+python -m gpt.train --config configs/gpt2-256.json --threads 1 --seed 73 --weights runs/initial-gpt2-256-73.safetensors \
   --batch-plan runs/lesson-balanced/windows.safetensors --step-seed 73 --steps 56 \
   --eval-every 14 --eval-windows 14 --micro-batch 1 --metrics --output runs/replay-python
 source rust/env.sh
-rust/target/debug/transformer-forge --config configs/gpt2-256.json --threads 1 --seed 73 train \
+rust/target/debug/transformer-forge --config configs/gpt2-256.json --threads 1 --seed 73 --weights runs/initial-gpt2-256-73.safetensors train \
   --batch-plan runs/lesson-balanced/windows.safetensors --step-seed 73 --steps 56 \
   --eval-every 14 --eval-windows 14 --micro-batch 1 --metrics --output runs/replay-rust
 ```
 
 - The first command scans each required packed file in order and verifies its digest while extracting the requested windows. The drive can be disconnected after this command finishes. The two training commands read the local plan. All token IDs and the counts and hashes in the local manifest stay under `runs/`.
+- The second command creates a seeded CPU initialization. It checks any existing file against the expected bytes. Both trainers load it before applying the same per-update seeds. For the offline guide, add `--weights runs/initial-gpt2-256-73.safetensors` just after the config path in both commands. Use the corresponding GPT-1 configuration and filename when switching families.
 - With `--balanced`, assign whole rounds across the streams. A partial final round favors the first streams listed. Shuffle the training slots with the recorded seed. Smaller datasets can repeat more often. Start with an exact multiple of the stream count when comparing subjects.
 - Omit `--balanced` for sampling proportional to the number of available window starts. This reproduces the sampled windows for the same step seed and a single microbatch per update. Replaying windows can affect dropout randomness because the trainer no longer draws window indices. Match initial weights and use a common plan for both engines.
 - The plan is reusable across models with the same context, vocabulary and batch size. The command verifies a matching existing plan and refuses to overwrite one with different settings. Treat these files as private training data. Do not add them to Git or upload them as model weights.

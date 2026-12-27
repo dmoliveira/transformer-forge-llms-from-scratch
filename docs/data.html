@@ -137,6 +137,11 @@
       <div class="panel" id="recipe">
         <p id="recipe-status" role="status">Reading the combined inventory…</p>
         <div hidden id="builder">
+          <div class="jump-links">
+            <button type="button" id="load-lesson">Load the 56-step lesson</button>
+            <a href="data.html?lesson=balanced-56#combined">Link to lesson</a>
+          </div>
+          <p id="lesson-info" hidden><strong>One start, two trainers.</strong> Each of the 14 streams supplies four training windows and one validation window. The setup verifies the saved plan and the initial weights. Choose a model, then run the command once in Python and once in Rust. For a ready-made copy, open <code>datasets/extended/lessons/balanced-56/index.html</code> on your mounted library or <a href="https://github.com/dmoliveira/transformer-forge-llms-from-scratch/blob/main/datasets/README.md#offline-lesson">build the offline guide</a>.</p>
           <div id="presets-data" class="controls" aria-label="Select sources by topic"></div>
           <div id="source-list"></div>
           <div id="selection-totals" class="figures"></div>

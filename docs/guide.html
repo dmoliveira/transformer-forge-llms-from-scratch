@@ -42,13 +42,14 @@ python -m gpt.generate hf:blend12-python "A small robot" --length 16 --kv-cache
 python -m gpt.generate hf:blend12-python "A small robot" --length 16 --kv-cache --rust rust/target/debug/transformer-forge
 python -m gpt.generate hf:gpt2-rotary-blend12-rust "A small robot" --length 16 --kv-cache</pre>
       <p>The <a href="speed.html">KV cache</a> saves the keys and values of earlier tokens. At the 32-token boundary the model recomputes the retained context. A short prompt leaves more room for reuse. These models learn to continue text and can give wrong answers to simple questions.</p>
-      <p>For a small training exercise, open the <a href="data.html#combined">dataset builder</a>, select all 14 streams including the proof steps and choose balanced replay. Train both implementations on the same 56 updates. The <a href="devices.html">Apple GPU study</a> uses a separate plan with a larger effective batch.</p>
+      <p>For a small training exercise, open the <a href="data.html?lesson=balanced-56#combined">56-step lesson</a>. The builder selects all 14 streams and generates a shared set of starting weights for the two trainers. Train both implementations on the same 56 updates. The <a href="devices.html">Apple GPU study</a> uses a separate plan with a larger effective batch.</p>
       <h2>Train from scratch</h2>
       <p>Run these commands from the project root. You need Python 3.12, uv and a Rust toolchain for the second implementation. The first data command downloads one training shard and the official validation set, about 259 MB total.</p>
       <pre>uv venv --python 3.12 .venv-gpt
 source .venv-gpt/bin/activate
 uv pip install -r requirements-gpt.txt
 python -m gpt.prepare tinystories
+source rust/env.sh
 python -m unittest -v</pre>
       <h2>Python</h2>
       <p>Start with a two-layer model and a short run. The trainer logs validation loss and perplexity on 32 fixed windows. A uniform guess across the vocabulary starts near 10.61 nats per token.</p>

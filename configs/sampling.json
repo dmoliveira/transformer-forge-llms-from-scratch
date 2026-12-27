@@ -1,0 +1,27 @@
+{
+  "models": {
+    "gpt1": "configs/gpt1-256.json",
+    "gpt2": "configs/gpt2-256.json"
+  },
+  "seeds": [
+    73,
+    137,
+    211
+  ],
+  "steps": 56,
+  "eval_every": 14,
+  "eval_windows": 14,
+  "exclude_first": 8,
+  "micro_batch": 1,
+  "threads": 1,
+  "test_batch": 1,
+  "test_windows": 128,
+  "test_context": 32,
+  "requests": 100,
+  "prompt_tokens": 8,
+  "generated_tokens": 16,
+  "sampling_seed": 73,
+  "reference": "paired-006",
+  "screen": "window-audit-001",
+  "screen_sha256": "8394c71591bdaafb74d2ca8ff0a8899db379cc3733b04ea01dc06a110cf9a7a6"
+}

@@ -68,18 +68,23 @@ Promise.all([d3.json("combined.json"),d3.json("proofs.json")]).then(([info,proof
     const model=byId("architecture").value==="gpt1"?"gpt1":"gpt2";
     const engine=byId("engine").value==="rust"?"rust":"python";
     const device=byId("train-device").value==="mps"?"mps":"cpu";
-    const settings=" --config configs/"+model+"-256.json --threads 1 --seed 73 --device "+device;
+    const lesson=balanced&&chosen.length===keys.length&&count.valueAsNumber===56;
+    byId("lesson-info").hidden=!lesson;
+    const config="configs/"+model+"-256.json";
+    const initial="runs/initial-"+model+"-256-73.safetensors";
+    const init="python -m gpt.initial_weights --config "+config+" --seed 73 --output "+initial;
+    const settings=" --config "+config+" --threads 1 --seed 73"+(lesson?" --weights "+initial:"")+" --device "+device;
     const executable=engine==="python"?"python -m gpt.train"+settings:
-      "source rust/env.sh\nrust/target/debug/transformer-forge"+settings+" train";
+      "source rust/env.sh &&\nrust/target/debug/transformer-forge"+settings+" train";
     const replay=byId("read-mode").value!=="live";
     const note=byId("replay-note");
     const raw=" --root "+directory+" --sources "+chosen.join(" ");
     const validation=balanced?chosen.length:4;
     const budget=" --step-seed 73 --steps "+count.valueAsNumber+" --eval-windows "+validation;
-    const path=(balanced?"runs/balanced-":"runs/windows-")+count.valueAsNumber+"-"+chosen.join("-");
+    const path=lesson?"runs/lesson-balanced":(balanced?"runs/balanced-":"runs/windows-")+count.valueAsNumber+"-"+chosen.join("-");
     const plan="python -m gpt.pack_windows --config configs/"+model+"-256.json"+raw+budget+(balanced?" --balanced":"")+" --output "+path;
     const input=replay?" --batch-plan "+path+"/windows.safetensors":raw;
-    const output="runs/"+(stepsIncluded?"with-proofs":"combined")+"-"+model+"-"+engine+
+    const output="runs/"+(lesson?"lesson-56":stepsIncluded?"with-proofs":"combined")+"-"+model+"-"+engine+
       (device==="cpu"?"":"-mps")+(balanced?"-balanced":replay?"-replay":"");
     copy.disabled=!chosen.length||!ready;
     note.hidden=!replay||copy.disabled;
@@ -90,7 +95,8 @@ Promise.all([d3.json("combined.json"),d3.json("proofs.json")]).then(([info,proof
         " bytes of token IDs plus a small header. Both trainers can reuse the same windows. Once prepared, only the training command needs to run. Keep these files private.";
     }
     command.textContent=!chosen.length?"Choose at least one source.":!count.checkValidity()?"Use 1 to 1,000,000 whole updates.":!enough?"Choose at least "+chosen.length+" updates for balanced replay.":
-      (replay?plan+"\n":"")+executable+input+budget+" --micro-batch 1 --metrics --output "+output;
+      (replay?plan+" &&\n":"")+(lesson?init+" &&\n":"")+executable+input+budget+
+      (lesson?" --eval-every 14":"")+" --micro-batch 1 --metrics --output "+output;
     byId("copy-status").textContent="";
   }
   for(const id of ["architecture","engine","steps","train-device","read-mode"])byId(id).addEventListener("input",draw);
@@ -106,7 +112,15 @@ Promise.all([d3.json("combined.json"),d3.json("proofs.json")]).then(([info,proof
       byId("copy-status").textContent="Command selected. Use the copy shortcut on your device.";
     }
   };
-  draw();
+  function loadLesson(){
+    inputs.property("checked",true);
+    byId("steps").value="56";
+    byId("read-mode").value="balanced";
+    draw();
+  }
+  byId("load-lesson").addEventListener("click",loadLesson);
+  if(new URLSearchParams(location.search).get("lesson")==="balanced-56")loadLesson();
+  else draw();
   byId("recipe-status").hidden=true;
   byId("builder").hidden=false;
 }).catch(e=>{

@@ -24,7 +24,7 @@ Build a Transformer language model from scratch in **Python and Rust**. Start wi
 
 ## 📚 Books, math and reasoning
 
-[Explore the library](https://dmoliveira.github.io/transformer-forge-llms-from-scratch/data.html) · [Build a training command](https://dmoliveira.github.io/transformer-forge-llms-from-scratch/data.html#combined) · [Set up the drive](datasets/README.md#train-on-all-13-sources) · [Reproduce the studies](EXPERIMENTS.md#4--books-math-and-logic)
+[Explore the library](https://dmoliveira.github.io/transformer-forge-llms-from-scratch/data.html) · [Try 56 matched steps](https://dmoliveira.github.io/transformer-forge-llms-from-scratch/data.html?lesson=balanced-56#combined) · [Build a training command](https://dmoliveira.github.io/transformer-forge-llms-from-scratch/data.html#combined) · [Set up the drive](datasets/README.md#train-on-all-13-sources) · [Reproduce the studies](EXPERIMENTS.md#4--books-math-and-logic)
 
 - **226,308,279 training tokens** across 13 streams. The original four contribute 12 million. More English-PD and PG-19 books, FineMath, OpenMathInstruct-2, GSM8K, SynLogic, ARC Easy and Challenge, and RuleTaker add 214,308,279.
 - **An optional 14th stream** expresses 32,601 RuleTaker training theories as 121,548 checked deductions. Its 5,618,580 tokens reuse the same facts. The [offline lesson](datasets/README.md#offline-lesson) gives every stream equal time in a 56-step run.
@@ -126,6 +126,7 @@ uv venv --python 3.12 .venv-gpt
 source .venv-gpt/bin/activate
 uv pip install -r requirements-gpt.txt
 python -m gpt.prepare tinystories
+source rust/env.sh
 python -m unittest -v
 python -m gpt.train --steps 500 --output runs/python
 python -m gpt.generate runs/python "Once upon a time"

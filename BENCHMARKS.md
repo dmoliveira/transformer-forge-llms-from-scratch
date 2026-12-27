@@ -261,6 +261,7 @@ The [device study](https://dmoliveira.github.io/transformer-forge-llms-from-scra
 ## Verifying the released site
 
 ```sh
+source rust/env.sh
 python -m gpt.checkpoints
 python -m unittest -v
 cargo fmt --manifest-path rust/Cargo.toml --check
