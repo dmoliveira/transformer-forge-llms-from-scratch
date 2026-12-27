@@ -35,7 +35,7 @@
         <p class="label">Learning library / GPT-1 to research</p>
         <h1>Watch, read and experiment</h1>
         <p>Choose a visual explanation, follow the source, then try a small change. Check the <a href="lessons.html">lessons and failures</a> against the evidence in each experiment.</p>
-        <div class="shortcuts"><a class="cta" href="#watch">16 video lessons ↓</a><a href="#bibliography">Search the sources</a><a href="#notes">Reading notes</a></div>
+        <div class="shortcuts"><a class="cta" href="#watch">16 video lessons ↓</a><a href="#bibliography">Search the sources</a><a href="#notes">Reading notes</a><a href="strategies.html">Experiment planner →</a></div>
       </div>
       <a class="feature-film" href="workshop.html">
         <img src="lessons/one-prediction.jpg" width="1280" height="720" alt="A shifted sequence shows how the token cat predicts sat.">
@@ -189,17 +189,18 @@
       <p class="label">03 / Source index</p>
       <h2>Find the paper and its experiment</h2>
       <p>Search by author, paper, year, arXiv ID or technique. <strong>Method</strong> marks a source that describes the approach. <strong>Background</strong> marks a related idea, control or critique. Follow the links to see what Forge implemented and what remains a proposal.</p>
+      <p class="fine" id="study-sources"><a href="#study-sources">Filter to the planner’s 25 papers</a> · 20 methods and five follow-up studies. Start with a <a href="strategies.html">goal</a> or download this selection for a reading group.</p>
       <div class="toolbox" id="source-tools" hidden>
         <label>Search sources<input type="search" id="ref-query" placeholder="Try Radford, RoPE, 1706.03762…" autocomplete="off"></label>
         <label>Source type<select id="ref-kind"><option value="">All sources</option><option>Paper</option><option>Report</option><option>Guide</option></select></label>
         <label>Year<select id="ref-year"></select></label>
-        <label>Connected to<select id="ref-stage"><option value="">All uses</option><option value="existing">Existing work</option><option value="roadmap">Roadmap</option><option value="datasets">Dataset notes</option></select></label>
+        <label>Connected to<select id="ref-stage"><option value="">All uses</option><option value="existing">Existing work</option><option value="roadmap">Roadmap</option><option value="datasets">Dataset notes</option><option value="planner">Planner papers</option></select></label>
         <button id="clear-sources" class="quiet">Reset</button>
       </div>
       <div class="line"><p id="source-count" class="fine" role="status"></p><div class="links"><a href="research/references.json" download>All sources · JSON ↓</a><a id="reading-csv" hidden>Selection · CSV ↓</a><a id="reading-bib" hidden>Selection · BibTeX ↓</a></div></div>
       <div id="refs"></div>
       <div class="pager line" id="ref-pager" hidden><button id="back">← Previous</button><span id="ref-page"></span><button id="forward">Next →</button></div>
-      <p class="fine">For arXiv, the year is the first posting date. Team reports use the collective byline. Software guides have no assigned publication year. Linked work may be a preprint. A citation alone establishes neither peer review nor independent replication.</p>
+      <p class="fine">Conference entries use the proceedings year. A linked author PDF may be a different version. For arXiv entries, the year is the first posting date. Team reports use the collective byline. Software guides have no assigned publication year. Linked work may be a preprint. A citation alone establishes neither peer review nor independent replication.</p>
     </section>
     <section id="notes">
       <p class="label">04 / Reading notes</p>

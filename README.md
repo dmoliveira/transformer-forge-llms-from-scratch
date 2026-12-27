@@ -28,7 +28,7 @@ Build a Transformer language model from scratch in **Python and Rust**. Start wi
 
 [Inside one prediction](https://dmoliveira.github.io/transformer-forge-llms-from-scratch/workshop.html) follows a single word through masking, attention, loss and cache reuse. Watch the [48-second animation](docs/lessons/one-prediction.mp4), try the four exercises, then [check the benchmark](https://dmoliveira.github.io/transformer-forge-llms-from-scratch/workshop.html#evidence) where better average loss hides a regression on stories.
 
-[16 video lessons](https://dmoliveira.github.io/transformer-forge-llms-from-scratch/references.html#watch) · [Search 127 sources and export BibTeX](https://dmoliveira.github.io/transformer-forge-llms-from-scratch/references.html#bibliography) · [Animation source](media/README.md)
+[16 video lessons](https://dmoliveira.github.io/transformer-forge-llms-from-scratch/references.html#watch) · [Search 152 sources and export BibTeX](https://dmoliveira.github.io/transformer-forge-llms-from-scratch/references.html#bibliography) · [Animation source](media/README.md)
 
 ## 📚 Books, math and reasoning
 
@@ -308,7 +308,21 @@ Read [Attention Is All You Need](https://arxiv.org/abs/1706.03762), [Improving L
 
 Follow [rotary position embeddings](https://dmoliveira.github.io/transformer-forge-llms-from-scratch/techniques.html#position-check) from [RoFormer §3.2](https://arxiv.org/abs/2104.09864) to the [Python and Rust code](https://dmoliveira.github.io/transformer-forge-llms-from-scratch/techniques.html#t-B06). With 400 updates in each run, the switch raised test loss by 0.0154 nats/token in the GPT-1 continuation and lowered it by 0.0407 in GPT-2 training from scratch. Both runtimes agreed to four decimals. The two suites use the same test inputs, but their starting points and training pools differ. The result cannot establish which family benefits more.
 
-The [atlas](https://dmoliveira.github.io/transformer-forge-llms-from-scratch/techniques.html#catalog) separates 27 measured entries, 16 components in code and 80 planned experiments. Open any row for the source, control and limitations. The linked source snapshot documents the implementation at review time. Use the [revision audit](BENCHMARKS.md#study-source-revisions) for historical reruns. The [bibliography](https://dmoliveira.github.io/transformer-forge-llms-from-scratch/references.html#bibliography) distinguishes method papers, background readings and API guides. Download the filtered list in BibTeX or CSV.
+The [atlas](https://dmoliveira.github.io/transformer-forge-llms-from-scratch/techniques.html#catalog) separates 28 measured entries, 15 other components in code and 100 planned experiments, including 10 with partial implementations. Open any row for the source, control and limitations. The linked source snapshot documents the implementation at review time. Use the [revision audit](BENCHMARKS.md#study-source-revisions) for historical reruns. The [bibliography](https://dmoliveira.github.io/transformer-forge-llms-from-scratch/references.html#bibliography) distinguishes method papers, background readings and API guides. Download the filtered list in BibTeX or CSV.
+
+### 🧭 Choose an experiment
+
+Use the [experiment planner](https://dmoliveira.github.io/transformer-forge-llms-from-scratch/strategies.html) to start with a question. Each of the [20 new proposals](https://dmoliveira.github.io/transformer-forge-llms-from-scratch/techniques.html#studies) connects a conference paper to a Forge baseline, a controlled comparison and a Python–Rust consistency check. Download a plan as JSON or collect the [25 papers](https://dmoliveira.github.io/transformer-forge-llms-from-scratch/references.html#study-sources) as BibTeX.
+
+| Question | First comparison | What to check |
+|---|---|---|
+| [Can we trust the confidence?](https://dmoliveira.github.io/transformer-forge-llms-from-scratch/strategies.html#plan-83) | Temperature scaling on frozen yes/no scores | Accuracy should stay fixed while calibration can change. |
+| [Can training use less memory?](https://dmoliveira.github.io/transformer-forge-llms-from-scratch/strategies.html#plan-85) | Factor one Adam statistic on the tied embedding | Measure peak memory as well as optimizer state. |
+| [Will a longer input help?](https://dmoliveira.github.io/transformer-forge-llms-from-scratch/strategies.html#plan-89) | ALiBi at several clue distances | Check visible length and retrieval alongside loss. |
+| [Can we shrink the cache?](https://dmoliveira.github.io/transformer-forge-llms-from-scratch/strategies.html#plan-94) | KIVI with a full-precision residual region | Count packed slots, metadata and output drift. |
+| [Do extra steps help?](https://dmoliveira.github.io/transformer-forge-llms-from-scratch/strategies.html#plan-98) | Least-to-most decomposition | Count every call and require all subproblems to pass. |
+
+One reason to check multiple outcomes comes from [balanced sampling](https://dmoliveira.github.io/transformer-forge-llms-from-scratch/sampling.html#quality). Across three seeds, the 56-update comparison lowered equal-source test loss in both language families while top-1 accuracy fell. The [DSIR proposal](https://dmoliveira.github.io/transformer-forge-llms-from-scratch/strategies.html#plan-82) holds the source allocation fixed to isolate document selection within each stream.
 
 ### 🎥 Video walkthroughs
 

@@ -94,10 +94,12 @@ function refresh() {
   matches = all.filter(([key,v])=>{
     const group=groupOf(v);
     const scope = get("scope").value;
-    if (scope && (scope==="existing")!==key.startsWith("B")) return;
+    if (scope==="existing" && !key.startsWith("B")) return false;
+    if (scope==="proposals" && key.startsWith("B")) return false;
+    if (scope==="studies" && !v.plan) return false;
     if (state && v.status!==state || area && v.area!==area || priority && group?.priority!==priority) return false;
-    const refs = v.papers.map(id=>[atlas.references[id].name,atlas.references[id].title,id,authorYear(atlas.references[id]),...(atlas.references[id].authors||[])].join(" ")).join(" ");
-    return [key,v.name,v.area,v.explanation,v.check,v.scope,v.implementation,...(v.code||[]),refs,group?.title,group?.issue?"#"+group.issue:""].join(" ").toLowerCase().includes(needle);
+    const refs = v.papers.map(id=>[atlas.references[id].name,atlas.references[id].title,atlas.references[id].publisher,id,authorYear(atlas.references[id]),...(atlas.references[id].authors||[])].join(" ")).join(" ");
+    return [key,v.name,v.area,v.explanation,v.check,v.scope,...Object.values(v.plan||{}),v.implementation,...(v.code||[]),refs,group?.title,group?.issue?"#"+group.issue:""].join(" ").toLowerCase().includes(needle);
   });
   selectSwitch("areas",area);
   activePage=0;
@@ -123,7 +125,16 @@ function method([key,v]) {
   const notes=tag("div","method-grid");
   if (g) {
     const plan=note("How to test it",v.check);
-    const links=tag("div","links",issue(v.work),link("#work-"+v.work,"Plan & prerequisites"));
+    const tracker=issue(v.work);
+    if(v.plan) {
+      const ref=atlas.references[v.methodSources[0]];
+      const evidence=note("Published evidence · "+ref.venue+" "+ref.year,v.plan.finding);
+      evidence.append(tag("div","links",link(ref.fullText,v.plan.read+" ↗")));
+      notes.append(evidence);
+      tracker.textContent="Related "+tracker.textContent.toLowerCase();
+    }
+    const links=tag("div","links",tracker,link("#work-"+v.work,"Plan & prerequisites"));
+    if (v.plan) links.prepend(link("strategies.html#plan-"+key,"Open the Python and Rust plan →","watch-lesson"));
     if (v.basis) links.append(link("#t-"+v.basis,"Starting point · "+atlas.techniques[v.basis].name));
     plan.append(links);
     notes.append(plan,note("Watch for",v.scope,"caution"));
@@ -170,7 +181,10 @@ function showRows() {
     implementation:item.implementation||"", revision:item.revision||"",
     lines:(item.trace||[]).map(s=>pinnedCode(item,s)).join(" "),
     records:(item.records||[]).map(path=>new URL(path,location.href).href).join(" "),
-    source_roles:item.papers.map(id=>sourceRole(item,id)).join(" | ")
+    source_roles:item.papers.map(id=>sourceRole(item,id)).join(" | "),
+    experiment_plan:item.plan ? new URL("strategies.html#plan-"+id,location.href).href : "",
+    published_finding:item.plan?.finding||"",source_location:item.plan?.read||"",
+    control:item.plan?.control||"",runtime_check:item.plan?.parity||"",metrics:item.plan?.metric||""
   })));
   const subset=matches.slice(start,start+perPage);
   get("entries").replaceChildren(...subset.map(method));
@@ -200,7 +214,7 @@ function roadmap(tier) {
 function followAnchor() {
   const hash=location.hash.slice(1);
   if(!hash) return;
-  if (hash==="existing" || hash==="proposals") {
+  if (["existing","proposals","studies"].includes(hash)) {
     resetFilters();
     get("scope").value=hash;
     refresh();
@@ -426,7 +440,7 @@ async function init() {
   wireSwitch("modes",pattern,"dense");
   await loadAtlas();
   all=Object.entries(atlas.techniques).sort(([a],[b]) =>
-    Number(!a.startsWith("B"))-Number(!b.startsWith("B")) || a.localeCompare(b));
+    Number(!a.startsWith("B"))-Number(!b.startsWith("B")) || a.localeCompare(b,"en",{numeric:true}));
   const packages=Object.values(atlas.work);
   const baseline=all.filter(([k])=>k.startsWith("B")).length;
   figures([["#existing",baseline,"Existing techniques"],["#proposals",all.length-baseline,"Roadmap experiments"],

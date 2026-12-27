@@ -7,7 +7,11 @@
       "steps": [
         "08",
         "48",
-        "79"
+        "79",
+        "81",
+        "85",
+        "88",
+        "95"
       ],
       "group": "Stories",
       "paper": "2305.07759",
@@ -19,7 +23,10 @@
       "steps": [
         "65",
         "66",
-        "79"
+        "79",
+        "81",
+        "86",
+        "96"
       ],
       "group": "Reference",
       "paper": "1608.03542",
@@ -31,7 +38,9 @@
       "steps": [
         "07",
         "21",
-        "67"
+        "67",
+        "91",
+        "96"
       ],
       "group": "Books",
       "paper": "2107.06499",
@@ -43,7 +52,8 @@
       "steps": [
         "45",
         "46",
-        "74"
+        "74",
+        "82"
       ],
       "group": "Reference",
       "paper": "2406.17557",
@@ -55,7 +65,9 @@
       "steps": [
         "29",
         "42",
-        "75"
+        "75",
+        "97",
+        "99"
       ],
       "group": "Math",
       "paper": "2110.14168",
@@ -91,7 +103,8 @@
       "steps": [
         "33",
         "73",
-        "77"
+        "77",
+        "98"
       ],
       "group": "Logic",
       "paper": "2505.19641",
@@ -115,7 +128,11 @@
       "steps": [
         "21",
         "25",
-        "28"
+        "28",
+        "89",
+        "92",
+        "93",
+        "94"
       ],
       "group": "Books",
       "paper": "1911.05507",
@@ -151,7 +168,11 @@
       "steps": [
         "30",
         "32",
-        "77"
+        "77",
+        "83",
+        "84",
+        "87",
+        "100"
       ],
       "group": "Logic",
       "paper": "rules",
@@ -315,7 +336,9 @@
       "note": "The main split has 100 templates with 50 instances each. Score consistency by template. Review the card’s noncommercial and no-derivatives terms before use.",
       "steps": [
         "75",
-        "77"
+        "77",
+        "97",
+        "99"
       ],
       "paper": "2410.05229",
       "url": "https://huggingface.co/datasets/apple/GSM-Symbolic",
@@ -362,7 +385,9 @@
       "steps": [
         "27",
         "67",
-        "68"
+        "68",
+        "91",
+        "92"
       ],
       "paper": "2406.10149",
       "url": "https://huggingface.co/datasets/RMT-team/babilong",
@@ -378,7 +403,10 @@
       "steps": [
         "25",
         "28",
-        "70"
+        "70",
+        "89",
+        "93",
+        "94"
       ],
       "paper": "2404.06654",
       "url": "https://github.com/NVIDIA/RULER",

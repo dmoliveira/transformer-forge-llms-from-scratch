@@ -4,7 +4,7 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>Transformer techniques and research roadmap · Transformer Forge</title>
-  <meta name="description" content="Explore how GPT-1 and GPT-2 work, which techniques were measured in Python and Rust, and 80 experiments with papers and implementation issues.">
+  <meta name="description" content="Explore how GPT-1 and GPT-2 work, which techniques were measured in Python and Rust, and 100 experiments with papers and implementation issues.">
   <meta property="og:image" content="https://dmoliveira.github.io/transformer-forge-llms-from-scratch/assets/forge.png">
   <link rel="icon" href="assets/mini.png">
   <link rel="stylesheet" href="style.css">
@@ -32,7 +32,7 @@
         <p>Trace a method from the paper to the code. See what happened in a matched run, or find the next experiment and the evidence it needs.</p>
         <div class="shortcuts">
           <a class="cta" href="#catalog">Explore techniques ↓</a>
-          <a href="#position-check">RoPE case study</a><a href="#queue">Priorities</a><a href="#results">Results</a>
+          <a href="strategies.html">Plan an experiment →</a><a href="#position-check">RoPE case study</a><a href="#queue">Priorities</a><a href="#results">Results</a>
           <a href="#diagrams">Diagrams</a><a href="#capacity">Calculator</a><a href="workshop.html">Visual workshop</a>
         </div>
       </div>
@@ -56,8 +56,8 @@
     <section id="catalog">
       <p class="label">01 / Field guide</p>
       <h2>What’s in the model?</h2>
-      <p>Open a row to follow a method from the paper to a test. Entries beginning with B document existing work. Numbers 01–80 describe experiments that remain open. A partial entry links to the narrower implementation.</p>
-      <div class="shortcuts paths"><strong>Quick paths</strong><a href="#t-B33">First byte model</a><a href="#t-B01">GPT-1</a><a href="#t-B02">GPT-2</a><a href="#t-37">GPT-3 Mini</a><a href="#t-28">SubQ</a><a href="#t-31">JEPA</a><a href="#t-57">Arithmetic</a></div>
+      <p>Open a row to follow a method from the paper to a test. Entries beginning with B document existing work. Numbers 01–100 describe experiments that remain open. A partial entry links to the narrower implementation.</p>
+      <div class="shortcuts paths"><strong>Quick paths</strong><a id="studies" href="#studies">20 paper plans</a><a href="#t-B33">First byte model</a><a href="#t-B01">GPT-1</a><a href="#t-B02">GPT-2</a><a href="#t-37">GPT-3 Mini</a><a href="#t-28">SubQ</a><a href="#t-31">JEPA</a><a href="#t-57">Arithmetic</a></div>
       <p class="fine">Code links open the reviewed source snapshot. Each historical run has its own version record and settings. See the <a href="https://github.com/dmoliveira/transformer-forge-llms-from-scratch/blob/main/BENCHMARKS.md#study-source-revisions">source audit</a> for the eight files that differed in paired-006. Select an author to see the citation and its other uses.</p>
       <div class="twocol">
         <div id="areas" aria-label="Filter by topic"></div>
@@ -65,7 +65,7 @@
       </div>
       <div class="toolbox">
         <label>Find a technique<input type="search" id="query" placeholder="Try RoPE, Radford, model.rs…" autocomplete="off"></label>
-        <label>Collection<select id="scope"><option value="">All entries</option><option value="existing">Existing work</option><option value="proposals">Roadmap</option></select></label>
+        <label>Collection<select id="scope"><option value="">All entries</option><option value="existing">Existing work</option><option value="proposals">Roadmap</option><option value="studies">Paper plans</option></select></label>
         <label>Status<select id="status"></select></label>
         <label>Priority<select id="priority"></select></label>
         <label>Topic<select id="topic"></select></label>
@@ -95,7 +95,7 @@
         <div id="position-grid"></div>
         <p class="fine" id="position-state" role="status">Reading the two experiment files…</p>
         <p><strong>What this leaves open.</strong> GPT-1 switched position mechanisms after pretraining. GPT-2 learned them from scratch. Both studies used the same tokenizer and four test sets, but the sizes of their training pools also differed. The opposite signs cannot be attributed to model family alone.</p>
-        <p><strong>Next check.</strong> Train each family both ways from scratch on the same windows and repeat across seeds. Keep context extension as a <a href="#t-23">separate experiment</a>.</p>
+        <p><strong>Next check.</strong> Train each family both ways from scratch on the same windows and repeat across seeds. Keep context extension as a <a href="#t-23">separate experiment</a>. Compare the plans for <a href="strategies.html#plan-89">linear biases</a> and <a href="strategies.html#plan-90">no explicit position signal</a>.</p>
       </article>
     </section>
     <section id="capacity">
@@ -123,7 +123,7 @@
     <section id="queue">
       <p class="label">05 / Implementation roadmap</p>
       <h2>Where to start</h2>
-      <p>Start with the controls that make later decisions trustworthy. Each work package links to its GitHub issue, individual experiments and prerequisites. Priority indicates the suggested order of work. Issue state and discussion live on GitHub.</p>
+      <p>Start with the controls that make later decisions trustworthy. Each work package links to its GitHub issue, individual experiments and prerequisites. Priority indicates the suggested order of work. Plans 81–100 extend the closest topic. They inherit its priority and link to the related issue. GitHub records the scope and status of each issue.</p>
       <div class="switch" id="tiers" role="group" aria-label="Priority groups"></div>
       <p id="tier-intro" aria-live="polite"></p>
       <p><a id="tier-link"></a></p>

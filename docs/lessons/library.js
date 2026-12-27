@@ -48,6 +48,8 @@ function bibEntry(ref) {
   } else if (ref.kind==="Paper") {
     type="inproceedings";
     fields.booktitle=ref.publisher;
+    if (ref.pages) fields.pages=ref.pages;
+    if (ref.doi) fields.doi=ref.doi;
   }
   const lines=Object.entries(fields).map(([key,value])=>"  "+key+" = {"+value+"}");
   return "@"+type+"{forge-"+ref.key+",\n"+lines.join(",\n")+"\n}";
@@ -67,7 +69,7 @@ const perShelf=10;
 function sourceIndex() {
   const index=new Map(Object.entries(atlas.references).map(([key,ref])=>[key,{...ref,key,uses:[]}]));
   for (const [id,v] of Object.entries(atlas.techniques)) {
-    const use={label:id+" · "+v.name,url:"techniques.html#t-"+id,type:id.startsWith("B")?"existing":"roadmap"};
+    const use={plan:v.plan?id:null,label:id+" · "+v.name,url:"techniques.html#t-"+id,type:id.startsWith("B")?"existing":"roadmap"};
     for(const ref of v.papers) index.get(ref).uses.push({...use,role:sourceRole(v,ref)});
   }
   for(const [id,s] of Object.entries(atlas.sources.streams)) {
@@ -94,6 +96,14 @@ function refCard(ref) {
   item.append(tag("div","line",tag("span","stamp",kind+" · "+identifier),anchor),
     tag("h3","",link(url,title+" ↗")));
   if (ref.authors) item.append(tag("div","byline",authorYear(ref)));
+  if (ref.fullText) {
+    const editions=tag("div","links",link(ref.fullText,"Full text · PDF ↗"));
+    if (ref.doi) editions.append(link("https://doi.org/"+ref.doi,"DOI ↗"));
+    for (const use of uses.filter(use=>use.plan && use.role==="Method")) {
+      editions.append(link("strategies.html#plan-"+use.plan,"Study plan "+use.plan+" →"));
+    }
+    item.append(editions);
+  }
   if(title!==name && !clean(title).includes(clean(name))) item.append(tag("small","",name));
   for(const [role,items] of d3.group(uses,u=>u.role)){
     const group=tag("div","links",tag("span","role-name",role),...items.map(u=>link(u.url,u.label,u.type)));
@@ -114,7 +124,7 @@ function shelf() {
 function filterSources(permalink) {
   const needle=clean(get("ref-query").value), kind=get("ref-kind").value, stage=get("ref-stage").value;
   const year=get("ref-year").value;
-  filtered=references.filter(ref=>(!year||String(ref.year)===year)&&(!kind||kind===ref.kind)&&(!stage||ref.uses.some(u=>u.type===stage))&&ref.search.includes(needle));
+  filtered=references.filter(ref=>(!year||String(ref.year)===year)&&(!kind||kind===ref.kind)&&(stage==="planner"?Boolean(ref.venue):!stage||ref.uses.some(u=>u.type===stage))&&ref.search.includes(needle));
   const index=filtered.findIndex(ref=>ref.key===permalink);
   pageNo=index<0?0:Math.floor(index/perShelf);
   get("reading-csv").hidden=!filtered.length;
@@ -122,6 +132,7 @@ function filterSources(permalink) {
   if (filtered.length) csv("reading-csv","forge-reading-list",filtered.map(ref=>({
     id:ref.key,title:ref.title,short_name:ref.name,type:ref.kind,source:ref.url,
     authors:(ref.authors||[]).join(" | "),year:ref.year||"",publisher:ref.publisher,
+    doi:ref.doi||"",pages:ref.pages||"",pdf:ref.fullText||"",
     roles:ref.uses.map(u=>u.role).join(" | "),
     related:ref.uses.map(u=>u.label).join(" | "),
     experiments:ref.uses.map(u=>new URL(u.url,location.href).href).join(" ")
@@ -135,6 +146,11 @@ function resetSources(key) {
 function goToSource() {
   const id=location.hash.slice(1);
   if(!id)return;
+  if(id==="study-sources"){
+    for (const field of ["ref-query","ref-kind","ref-year"]) get(field).value="";
+    get("ref-stage").value="planner";
+    filterSources();
+  }
   if(id.startsWith("watch-") && get(id)?.hidden)resetVideos();
   if(id.startsWith("ref-") && references.some(ref=>"ref-"+ref.key===id)){
     resetSources(id.slice(4));
@@ -163,6 +179,9 @@ async function initLibrary() {
   goToSource();
 }
 window.addEventListener("hashchange",goToSource);
+document.querySelector('#study-sources a[href="#study-sources"]').addEventListener("click",()=>{
+  if(location.hash==="#study-sources")goToSource();
+});
 initLibrary().catch(error=>{
   console.error(error);
   get("source-count").textContent="The interactive source index could not load. Use the JSON link or the reading notes below.";

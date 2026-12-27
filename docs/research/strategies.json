@@ -1,0 +1,57 @@
+{
+  "data": {
+    "name": "Data & confidence",
+    "question": "Can the scores be trusted?",
+    "start": "Check the frozen model first. Then vary how you segment or select its training text. Keep the calibration examples separate from the final test.",
+    "steps": ["83", "84", "81", "82"],
+    "example": "83",
+    "counterpoint": "numeric-cal",
+    "challenge": "Lovering and colleagues found that word choice and order shifted probabilities even when the stated odds stayed fixed. Repeat the test with answer labels swapped.",
+    "related": "sampling.html#quality",
+    "link": "See the sampling trade-offs"
+  },
+  "training": {
+    "name": "Training cost",
+    "question": "Where does the training budget go?",
+    "start": "Count optimizer state before changing algorithms. Try factored statistics or projected updates during training, and use adapters for an existing checkpoint. Test scheduling separately.",
+    "steps": ["85", "86", "87", "88"],
+    "example": "85",
+    "counterpoint": "lora-svd",
+    "challenge": "Shuttleworth and colleagues found different changes in the weights after low-rank and full fine-tuning. Check how much of the original language ability each adaptation retains.",
+    "related": "devices.html#rates",
+    "link": "See measured update rates"
+  },
+  "context": {
+    "name": "Long context",
+    "question": "Can the model use a distant clue?",
+    "start": "Test the position rule inside the original window first. Only then extend the mask or add memory. Place the same clue at the start, middle and end.",
+    "steps": ["89", "90", "91", "92"],
+    "example": "89",
+    "counterpoint": "nope-length",
+    "challenge": "Wang and colleagues found that even models without position encodings have a finite useful context. Plot retrieval accuracy alongside language loss as distance grows.",
+    "related": "records.html#lengths",
+    "link": "See what fits by context length"
+  },
+  "decoding": {
+    "name": "Decoding",
+    "question": "Can generation use less memory or time?",
+    "start": "Decide whether output changes are acceptable. Eviction and quantization can change predictions. Verified drafts must reproduce every token of the greedy baseline.",
+    "steps": ["93", "94", "95", "96"],
+    "example": "94",
+    "counterpoint": "real-kv",
+    "challenge": "Li and colleagues studied attention in both successful and failed retrieval. Include cases where a distractor survives eviction but the decisive fact disappears.",
+    "related": "speed.html",
+    "link": "See the decoding benchmarks"
+  },
+  "reasoning": {
+    "name": "Reasoning",
+    "question": "Does extra work buy correct answers?",
+    "start": "Begin with a direct answer. Compare a worked example, a sequence of smaller questions and an arithmetic tool. Only train on model-generated solutions after checking each step.",
+    "steps": ["97", "98", "99", "100"],
+    "example": "98",
+    "counterpoint": "cot-dynamics",
+    "challenge": "Lewis-Lim and colleagues found that written steps can influence a prediction while giving a misleading account of it. Add an irrelevant hint and count answer flips and invalid proofs.",
+    "related": "proofs.html",
+    "link": "See the existing proof checks"
+  }
+}

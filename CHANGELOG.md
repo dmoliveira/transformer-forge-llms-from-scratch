@@ -1,5 +1,11 @@
 # Release notes
 
+## Unreleased · Experiment planner
+
+- Choose among [20 controlled experiments](https://dmoliveira.github.io/transformer-forge-llms-from-scratch/strategies.html) across five goals. Try the interactive calculations and export one proposal or four related plans as JSON. The plans include implementation comparisons, metrics and failure checks.
+- Added [20 method papers and five further studies](https://dmoliveira.github.io/transformer-forge-llms-from-scratch/references.html#study-sources) with conference records and full-text links. The library now has 152 sources.
+- The [atlas](https://dmoliveira.github.io/transformer-forge-llms-from-scratch/techniques.html#catalog) now lists 100 planned experiments and 43 existing techniques. Balanced sampling moved into the measured group using the archived three-seed comparison. The 20 added proposals remain untested here.
+
 ## Unreleased · Lessons and failures
 
 - [Compare three ways to sample 14 streams](https://dmoliveira.github.io/transformer-forge-llms-from-scratch/sampling.html). The 36 runs totaled 2,016 updates and 1h 21m 12s of worker time. Moving 39 starts raised complete task coverage from 45/84 to 84/84. With the same source allocation, mean test loss fell by 0.0064 nats on GPT-1 and rose by 0.0084 on GPT-2. Both runtimes agreed on the direction at every seed.

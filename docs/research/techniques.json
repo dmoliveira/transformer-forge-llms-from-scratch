@@ -1180,13 +1180,13 @@
   "B31": {
     "name": "Balanced training windows",
     "explanation": "Sample training windows per source in advance and save a local replay plan. A balanced schedule changes the exposure of smaller collections.",
-    "check": "Select the 56-step lesson in the command builder. Check the per-stream allocations and compare the plan and validation digests before training.",
+    "check": "With four windows per stream instead of size-proportional draws, mean test loss fell by 0.0633 nats per token for GPT-1 and 0.0580 for GPT-2. Top-1 accuracy also fell by 0.122 and 0.033 percentage points respectively. Both runtimes agreed at this precision over three seeds.",
     "papers": [
       "2305.10429"
     ],
     "area": "data",
-    "status": "implemented",
-    "evidence": "data.html?lesson=balanced-56#combined",
+    "status": "measured",
+    "evidence": "sampling.html#quality",
     "code": [
       "gpt/pack_windows.py",
       "gpt/train.py",
@@ -1212,9 +1212,12 @@
       }
     ],
     "implementation": "Give every stream one slot per complete round. Shuffle training slots with a seeded permutation and use evenly spaced validation starts. The first streams receive any leftover slots.",
-    "scope": "This is a window allocation rule, distinct from DoReMi. A balanced draw can repeat a small corpus many times. Available token counts cannot establish exposure.",
+    "scope": "Each run used only 56 updates and 14,336 training targets. Training drew from 14 streams. Test scores give equal weight to 12 sources. This fixed allocation does not establish the effect of learned weights or selection within each source.",
     "revision": "48da27a180900ea91d72ef34a305435d73d4e9c8",
-    "methodSources": []
+    "methodSources": [],
+    "records": [
+      "studies/sampling-001/report.json"
+    ]
   },
   "B32": {
     "name": "Joint scoring for opposite claims",
@@ -3006,5 +3009,512 @@
     "implementation": "Materialize one initial state per architecture and seed, record the digest, then supply the same weights and plan to both training programs. Check the validation windows as well.",
     "revision": "48da27a180900ea91d72ef34a305435d73d4e9c8",
     "methodSources": []
+  },
+  "81": {
+    "name": "BPE-Dropout",
+    "explanation": "Skip a random subset of eligible byte-pair merges during training. The same word can then appear as different sequences of familiar pieces. Use the standard deterministic merges at evaluation.",
+    "check": "Test a single nonzero dropout rate on TinyStories and Wikipedia. Log pieces per word, unknowns and bytes processed. Evaluate both on the same deterministic encodings, including rare words.",
+    "papers": [
+      "bpe-dropout",
+      "1508.07909"
+    ],
+    "area": "architecture",
+    "status": "proposed",
+    "work": "vocab",
+    "basis": "B09",
+    "lesson": "tokenizer",
+    "scope": "Longer segmentations can reduce the amount of text that fits. Never compare token perplexities across different test encodings or treat lost input bytes as compression.",
+    "methodSources": [
+      "bpe-dropout"
+    ],
+    "plan": {
+      "read": "Algorithm 1 and Table 2",
+      "finding": "Provilkov and colleagues found better translation scores on several language pairs. The study evaluated translation quality, not English decoder loss.",
+      "control": "Use the original merge list with dropout off. Preserve the text split and its order. Run one comparison at equal raw bytes and a second at equal training targets.",
+      "parity": "Generate a seeded training stream once. Both loaders must read identical token IDs, line breaks and window offsets. Compare file digests before the first update.",
+      "metric": "Held-out bits per UTF-8 byte and training bytes per second"
+    }
+  },
+  "82": {
+    "name": "Importance resampling · DSIR",
+    "explanation": "Estimate how much more likely a document’s features are under a target corpus than in the source pool. Sample without replacement using these ratios to favor documents that resemble the target.",
+    "check": "Fit smoothed unigram and bigram counts on training text. Compute weights in log space. Sample within each source against an educational target. Record the resulting source weights and any shortfall.",
+    "papers": [
+      "dsir",
+      "2305.10429"
+    ],
+    "area": "data",
+    "status": "proposed",
+    "work": "mixtures",
+    "basis": "B31",
+    "lesson": "data",
+    "scope": "A narrow target can reward repeated phrases and erase useful diversity. Check effective sample size and measure losses on sources the selector rarely chose.",
+    "methodSources": [
+      "dsir"
+    ],
+    "plan": {
+      "read": "§§3–5 and Table 1",
+      "finding": "Xie and colleagues used hashed n-gram counts for efficient selection. Their domain experiments included continued pretraining of RoBERTa, an encoder.",
+      "control": "Select documents uniformly from the same deduplicated pool at a fixed source allocation. Keep validation and test examples out of the target and candidate sets. Freeze the token budget per source.",
+      "parity": "Select document IDs once, then replay the same packed windows in both trainers. Audit unique documents, duplicates and exposure by source before comparing loss.",
+      "metric": "Mean loss across sources, worst source and original four-source loss"
+    }
+  },
+  "83": {
+    "name": "Temperature scaling for confidence",
+    "explanation": "Divide the score for each answer by the same positive temperature before softmax. Fit that scalar on labeled calibration examples. This changes confidence while preserving score order.",
+    "check": "Fit one positive value by minimizing calibration log loss. Lock it and compare unseen question families. Publish counts and mean confidence per fixed bin alongside accuracy.",
+    "papers": [
+      "temp-scaling",
+      "numeric-cal"
+    ],
+    "area": "evaluation",
+    "status": "proposed",
+    "work": "generalization",
+    "basis": "B19",
+    "lesson": "evaluation",
+    "scope": "Calibration on familiar templates may fail after a label or domain shift. A changed top answer calls for a precision and tie check. Generation temperature serves a separate purpose.",
+    "methodSources": [
+      "temp-scaling"
+    ],
+    "plan": {
+      "read": "§4 and Table 1",
+      "finding": "Guo and colleagues reduced calibration error on image and text classifiers with a single fitted value. Their experiment targeted the reliability of class probabilities.",
+      "control": "Freeze the adapted yes/no model at temperature 1. Reserve a separate calibration split by theory or template, apart from checkpoint selection and the final test.",
+      "parity": "Replay the same signed yes-minus-no margins and scalar. Compare probabilities on extreme and tied scores. Preserve label order and the tie rule in Python and Rust.",
+      "metric": "Test negative log likelihood, Brier score and accuracy"
+    }
+  },
+  "84": {
+    "name": "Contextual calibration for few-shot labels",
+    "explanation": "Keep the demonstrations and replace the question with a neutral placeholder. Estimate the prompt’s preferred answer, then divide each label probability by that preference and normalize again.",
+    "check": "Predeclare neutral placeholders. Cache a baseline for each prompt template and order. Subtract its log probabilities from each answer score, then score both ordinary and label-swapped questions.",
+    "papers": [
+      "context-calibration",
+      "numeric-cal",
+      "2005.14165"
+    ],
+    "area": "evaluation",
+    "status": "proposed",
+    "work": "generalization",
+    "basis": "B16",
+    "lesson": "evaluation",
+    "scope": "A placeholder can itself favor an answer. A uniform prior may be wrong for an imbalanced task. Inspect both class frequencies and keep uncorrected results.",
+    "methodSources": [
+      "context-calibration"
+    ],
+    "plan": {
+      "read": "Figure 5 and Table 1",
+      "finding": "Zhao and colleagues reduced sensitivity to demonstration choice and order in GPT-2 and GPT-3 classification. This correction can change the predicted label.",
+      "control": "Use the same frozen checkpoint, label tokens, prompts and demonstration orders with no correction. Exclude any prompt that cannot fit in both conditions and report the count.",
+      "parity": "Use identical padded or unpadded prompts and compare the last real token position. Record which prompt keys share a calibration call and include its time.",
+      "metric": "Worst-order accuracy, spread across orders and extra calls"
+    }
+  },
+  "85": {
+    "name": "Factored optimizer state · Adafactor",
+    "explanation": "For each matrix, approximate the running average of squared gradients with row and column statistics. A matrix with m rows and n columns needs m + n values for that estimate instead of m × n.",
+    "check": "Apply the factorization first to the tied token table. Validate reconstruction on a small outer product, then measure one synchronized training run per seed with the same windows.",
+    "papers": [
+      "adafactor",
+      "1412.6980"
+    ],
+    "area": "training",
+    "status": "proposed",
+    "work": "optimizer",
+    "basis": "B29",
+    "lesson": "systems",
+    "scope": "This first ablation isolates one component. Its state count omits weights, gradients, activations and temporary allocations. Record any dense reconstruction that raises the peak.",
+    "methodSources": [
+      "adafactor"
+    ],
+    "plan": {
+      "read": "§3, Algorithms 4–5 and Table 2",
+      "finding": "Shazeer and Stern studied factored statistics in Transformer translation. Their full optimizer also changes momentum, clipping, scaling and the update schedule.",
+      "control": "Start with aligned Adam. Factor only its second moment for matrices. Keep the first moment, learning rate and all vector updates unchanged. Test full Adafactor separately.",
+      "parity": "Match axis order, normalization, epsilon placement and zero rows. Count the tied matrix once and compare its first update before longer runs.",
+      "metric": "Optimizer bytes, peak resident memory and validation loss at fixed targets"
+    }
+  },
+  "86": {
+    "name": "GaLore gradient projection",
+    "explanation": "Project a matrix gradient to a lower-dimensional basis, perform the adaptive update in that smaller space and project the update back. The full weight matrix remains trainable.",
+    "check": "Choose one rank and refresh interval before testing. Log persistent state and peak memory separately. Time refresh steps and ordinary steps, then compare quality after the same targets.",
+    "papers": [
+      "galore",
+      "1412.6980"
+    ],
+    "area": "training",
+    "status": "proposed",
+    "work": "optimizer",
+    "basis": "B29",
+    "lesson": "systems",
+    "scope": "The full gradient may still exist. Decomposition and two extra projections can cost more than the saved memory is worth for 64-wide matrices.",
+    "methodSources": [
+      "galore"
+    ],
+    "plan": {
+      "read": "Algorithm 2 and Table 2",
+      "finding": "Zhao and colleagues tested low-rank gradient updates in LLaMA-style pretraining on C4. The basis refresh and the reduced optimizer state have different costs.",
+      "control": "Use dense Adam on exactly the same trainable matrices. Hold precision fixed and exclude quantization and layer-by-layer backward hooks from this first test.",
+      "parity": "Replay a shared projection basis for the numerical check. Then time native decomposition in each runtime. Compare reconstructed updates because valid singular vectors can have opposite signs.",
+      "metric": "Peak memory, refresh latency and validation loss at fixed wall time"
+    }
+  },
+  "87": {
+    "name": "Low-rank adaptation · LoRA",
+    "explanation": "Freeze a pretrained matrix W and add a learned update B × A with a narrow inner dimension. Initializing one factor to zero preserves the original output on the first forward pass.",
+    "check": "Test rank four on the query and value slices of each combined projection. Freeze the token table. Measure adaptation accuracy, source-language loss and the size of the saved adapter.",
+    "papers": [
+      "lora",
+      "lora-svd",
+      "galore"
+    ],
+    "area": "training",
+    "status": "proposed",
+    "work": "optimizer",
+    "basis": "B17",
+    "lesson": "blocks",
+    "scope": "Low-rank tuning is a different intervention from projecting gradients during pretraining. Matching task accuracy can conceal different changes to the original model.",
+    "methodSources": [
+      "lora"
+    ],
+    "plan": {
+      "read": "§4.1 and Table 3",
+      "finding": "Hu and colleagues adapted GPT-2 with a small set of trainable weights for data-to-text generation. This tested task adaptation after pretraining.",
+      "control": "Compare against a full update of the same selected projections and a frozen-base control. Keep any task head identical. Reserve full-model tuning as its own reference.",
+      "parity": "Agree on the slice order, scaling and initial factors. Check untouched key weights, initial logits and merged versus unmerged outputs on the same prompt batch.",
+      "metric": "Grouped task accuracy, retained language loss and trainable bytes"
+    }
+  },
+  "88": {
+    "name": "Schedule-free AdamW",
+    "explanation": "Maintain a fast iterate and an average. Take gradients at an interpolation of the two and evaluate the average. This removes the need to choose a final decay step in advance.",
+    "check": "Run one uninterrupted trajectory per method. Evaluate at three predefined budgets using each method’s intended evaluation weights. Compare a planned interruption and restart against the uninterrupted run.",
+    "papers": [
+      "schedule-free",
+      "1711.05101"
+    ],
+    "area": "training",
+    "status": "proposed",
+    "work": "optimizer",
+    "basis": "B11",
+    "lesson": "scaling",
+    "scope": "Evaluating the gradient point instead of the averaged weights changes the experiment. A restart that loses the averaging history invalidates later comparisons.",
+    "methodSources": [
+      "schedule-free"
+    ],
+    "plan": {
+      "read": "Algorithm 1 and §4.3",
+      "finding": "Defazio and colleagues benchmarked optimizers without a predetermined stopping horizon. Their AdamW variant still has a learning rate and can use warmup.",
+      "control": "Compare with tuned AdamW and a declared decay schedule. Keep the search budget, weight-decay exclusions, warmup and checkpoint evaluation times aligned.",
+      "parity": "Serialize both iterates, moment state and step counters. Check evaluation mode, restoration of training mode and one update after resume in each runtime.",
+      "metric": "Validation loss at each budget and time to a fixed target"
+    }
+  },
+  "89": {
+    "name": "Linear attention biases · ALiBi",
+    "explanation": "Give each head a fixed positive slope. Subtract slope × distance from each allowed attention score before softmax. Near tokens receive a relative advantage without a learned position table.",
+    "check": "Use 32-token training windows. With a larger causal mask, test 32, 64 and 128 positions on the same suffix targets. Add retrieval probes at several distances and positions.",
+    "papers": [
+      "alibi",
+      "2104.09864",
+      "2307.03172"
+    ],
+    "area": "context",
+    "status": "proposed",
+    "work": "windows",
+    "basis": "B05",
+    "lesson": "attention",
+    "scope": "The current Mini generation path crops inputs at its configured limit. Log the tokens actually visible. A cropped 128-token request supplies no evidence about 128-token attention.",
+    "methodSources": [
+      "alibi"
+    ],
+    "plan": {
+      "read": "Figure 3 and §4.1",
+      "finding": "Press and colleagues trained on short sequences and evaluated language-model perplexity at greater lengths. That metric alone does not measure retrieval of distant facts.",
+      "control": "Train learned-position, rotary and ALiBi variants separately from the same non-position weights. Compare all at the trained length. Only extend variants whose position rule supports it.",
+      "parity": "Share the exact slope vector. Verify the diagonal has zero penalty, future keys remain masked and cached decoding uses absolute query offsets inside each test window.",
+      "metric": "Loss by length and retrieval accuracy by clue distance"
+    }
+  },
+  "90": {
+    "name": "No explicit position signal · NoPE",
+    "explanation": "Remove the learned position addition and leave rotary and relative biases off. A causal mask still gives each position a different set of visible predecessors.",
+    "check": "Sweep operand length, repeated tokens and premise order. Score exact answers inside and outside the training length with a verified extended causal mask.",
+    "papers": [
+      "nope",
+      "nope-length",
+      "2307.03172"
+    ],
+    "area": "context",
+    "status": "proposed",
+    "work": "windows",
+    "basis": "B05",
+    "lesson": "attention",
+    "scope": "Position-free inputs can still exploit boundaries or token frequencies. Strong results on a synthetic task do not imply unlimited usable context.",
+    "methodSources": [
+      "nope"
+    ],
+    "plan": {
+      "read": "§4 and Figures 2–3",
+      "finding": "Kazemnejad and colleagues found strong length generalization on their reasoning tasks without explicit position encodings. The results depended on the task and training setup.",
+      "control": "Train from scratch using the same initial non-position weights as the learned-position and rotary controls. Keep the disabled table in the file if needed and list inactive parameters.",
+      "parity": "Check that changing unused position rows leaves logits unchanged in both runtimes. Preserve the causal mask and verify future-token perturbations cannot affect earlier logits.",
+      "metric": "Exact match by operand length, ordered-pair success and held-out loss"
+    }
+  },
+  "91": {
+    "name": "Segment recurrence · Transformer-XL",
+    "explanation": "Retain earlier hidden states across adjacent segments of a document. The next segment can attend to that detached memory using relative positions, without backpropagating through all earlier segments.",
+    "check": "Replay contiguous book segments. Compare zero and one segment of memory. Score only new targets, especially those near boundaries. Shuffle document order to expose accidental state carryover.",
+    "papers": [
+      "transformer-xl",
+      "1911.05507"
+    ],
+    "area": "memory",
+    "status": "proposed",
+    "work": "memory",
+    "basis": "B22",
+    "lesson": "sparse",
+    "scope": "A stream that accidentally retains another document can leak information. Reusing hidden states for training is distinct from caching projected keys during ordinary decoding.",
+    "methodSources": [
+      "transformer-xl"
+    ],
+    "plan": {
+      "read": "§§3.2–3.3 and Table 6",
+      "finding": "Dai and colleagues ablated recurrence and relative positions on WikiText-103. This state crosses segment boundaries during training as well as evaluation.",
+      "control": "Implement the same relative-position attention in both arms first. Use zero retained states as the control. Compare an equally long dense window separately and report the extra work.",
+      "parity": "Carry detached states per layer and per batch stream. Agree on the layer offset and valid memory length. Reset at document boundaries and verify no gradient reaches the prior segment.",
+      "metric": "Loss near segment boundaries, cross-segment recall and peak bytes"
+    }
+  },
+  "92": {
+    "name": "Attention sinks · StreamingLLM",
+    "explanation": "Keep a few initial key and value pairs alongside a rolling recent window. Initial positions can attract attention even when they contain little useful information.",
+    "check": "Reserve one, two or four of 32 slots for the prefix. Stream past repeated evictions and vary whether the clue is in the prefix, middle or suffix. Replace the prefix with unrelated tokens as a check.",
+    "papers": [
+      "streamingllm",
+      "2307.03172"
+    ],
+    "area": "memory",
+    "status": "proposed",
+    "work": "memory",
+    "basis": "B22",
+    "lesson": "inference",
+    "scope": "The current path recomputes a cropped window after overflow. Enabling a ring buffer changes semantics. Report drift from dense attention and the recency control independently.",
+    "methodSources": [
+      "streamingllm"
+    ],
+    "plan": {
+      "read": "§3.2 and Figure 3",
+      "finding": "Xiao and colleagues recovered stable streaming perplexity in several pretrained models by retaining initial tokens. Information in discarded middle tokens remains inaccessible through direct attention.",
+      "control": "Compare a recent-only cache with a prefix-plus-recent cache at the same total slots. Add dense decoding as a reference wherever it fits. Use identical rotary weights and position rules.",
+      "parity": "Use the same logical positions for retained keys and new queries in both runtimes. Recompute rotations consistently after a slide. Verify parity before eviction and reset state per request.",
+      "metric": "Streaming loss, recall by clue position and time per generated token"
+    }
+  },
+  "93": {
+    "name": "Heavy-hitter cache eviction · H₂O",
+    "explanation": "Keep recent tokens and spend the remaining cache slots on earlier positions with high accumulated attention. Evict low-scoring positions when space runs out.",
+    "check": "Insert a clue early and distractors later. Record whether the clue survived at answer time. Compare retrieval on correct and failed examples, including facts that only become relevant late.",
+    "papers": [
+      "h2o",
+      "real-kv",
+      "streamingllm"
+    ],
+    "area": "memory",
+    "status": "proposed",
+    "work": "memory",
+    "basis": "B22",
+    "lesson": "inference",
+    "scope": "A high attention score can identify a distractor. Report both correct and incorrect cases. A kernel that hides attention weights may need an expensive fallback.",
+    "methodSources": [
+      "h2o"
+    ],
+    "plan": {
+      "read": "Algorithm 1 and §5",
+      "finding": "Zhang and colleagues observed concentrated attention in pretrained decoders. Their system evaluated the cost of keeping selected keys and values during generation.",
+      "control": "With identical weights and position handling, compare recency alone against a fixed split between recent and high-score slots. Keep dense attention as the quality reference on supported lengths.",
+      "parity": "Match per-head score accumulation, tie-breaking and eviction order. Replay one short attention trace by hand. Include any cost of materializing attention weights in both timing runs.",
+      "metric": "Clue survival, exact retrieval, peak bytes and p95 decode time"
+    }
+  },
+  "94": {
+    "name": "Asymmetric cache quantization · KIVI",
+    "explanation": "Group past keys by channel and values by token for low-bit storage. Keep a recent residual region at higher precision so new tokens can be appended before packing older groups.",
+    "check": "First reconstruct fixed tensors and check error per head. Then run prompts long enough to fill at least two packed groups. Record how many slots were actually compressed and whether a kernel unpacks them.",
+    "papers": [
+      "kivi",
+      "2208.07339"
+    ],
+    "area": "performance",
+    "status": "proposed",
+    "work": "quant",
+    "basis": "B22",
+    "lesson": "inference",
+    "scope": "A residual region as long as the context leaves nothing to compress. Simulated quantization on floating-point tensors demonstrates error only. It cannot establish memory savings.",
+    "methodSources": [
+      "kivi"
+    ],
+    "plan": {
+      "read": "§3 and Figure 3",
+      "finding": "Liu and colleagues found different outlier patterns in keys and values. Their kernel results depend on the group size, residual region, batch and hardware.",
+      "control": "Keep every weight and token unchanged. Compare a full-precision cache with packed keys only, packed values only and finally both. Count scales, zero points and residuals.",
+      "parity": "Share the quantization axis, group boundaries, clipping rule and byte layout. Check exact packed bytes on tiny fixtures and compare dequantized logits to the same floating-point reference.",
+      "metric": "Resident cache bytes, output drift and p95 latency"
+    }
+  },
+  "95": {
+    "name": "Self-speculative decoding · LayerSkip",
+    "explanation": "Train earlier layers to use the shared output head. At inference, an early exit proposes tokens and the remaining layers verify them before they are committed.",
+    "check": "In the two-layer Mini, use the first layer for a short draft and both layers for verification. Vary one draft length at a time. Test forced rejection, end-of-sequence and cache rollback.",
+    "papers": [
+      "layerskip",
+      "2211.17192"
+    ],
+    "area": "performance",
+    "status": "proposed",
+    "work": "draft",
+    "basis": "B35",
+    "lesson": "inference",
+    "scope": "An early-only exit changes answers. A verified speed claim requires identical greedy outputs. With only two layers, the large vocabulary projection can dominate any work saved.",
+    "methodSources": [
+      "layerskip"
+    ],
+    "plan": {
+      "read": "Figures 3–4 and §6",
+      "finding": "Elhoushi and colleagues paired layer dropout and early-exit losses with self-speculation. An ordinary checkpoint may have poor intermediate predictions.",
+      "control": "First isolate the training recipe. Then compare full-depth greedy decoding and verified early drafts on exactly the same adapted checkpoint.",
+      "parity": "Compare full-vocabulary greedy outputs token by token against the same checkpoint. Require equal committed prefixes after rejection. Time both the extra output projections and verification.",
+      "metric": "Exact-output agreement, accepted tokens per verification and end-to-end latency"
+    }
+  },
+  "96": {
+    "name": "Retrieval-based speculative decoding · REST",
+    "explanation": "Find continuations of a matching prefix in a training-only index. Organize candidates in a tree and let the target model verify the continuations in parallel.",
+    "check": "Build a suffix index over approved training text only. Cap the prefix search and number of candidates. Compare repetitive passages with unseen phrasing and measure misses as well as hits.",
+    "papers": [
+      "rest",
+      "2211.17192",
+      "1911.00172"
+    ],
+    "area": "performance",
+    "status": "proposed",
+    "work": "draft",
+    "basis": "B23",
+    "lesson": "inference",
+    "scope": "Repeated evaluation text can inflate hit rates. Screen for overlap and include lookup time. A serial verification prototype can test correctness without demonstrating acceleration.",
+    "methodSources": [
+      "rest"
+    ],
+    "plan": {
+      "read": "Figure 1, Algorithm 2 and Table 1",
+      "finding": "He and colleagues used a retrieval datastore to propose tokens without a separate draft network. The measured benefit varied with the datastore and task.",
+      "control": "Use ordinary greedy decoding on the same target checkpoint. Test single-path lookup first and introduce tree verification in a separate run.",
+      "parity": "Freeze index order and tie rules. Verify that siblings cannot attend to each other. Compare every committed token against full greedy decoding and restore the correct cache on a miss.",
+      "metric": "Exact-output agreement, index bytes, hit rate and p50/p95/p99 latency"
+    }
+  },
+  "97": {
+    "name": "Chain-of-thought prompting",
+    "explanation": "Show a worked example with intermediate steps in the prompt, then ask the model to solve a new problem. Compare with examples that show only the final answer.",
+    "check": "Start with short, verifiable arithmetic. Count prompts that exceed the context before scoring. Use a separately identified longer-context model if the Mini cannot fit the demonstration.",
+    "papers": [
+      "cot",
+      "cot-dynamics"
+    ],
+    "area": "reasoning",
+    "status": "proposed",
+    "work": "thinking",
+    "basis": "B20",
+    "lesson": "evaluation",
+    "scope": "A convincing explanation can follow an incorrect shortcut. Correct answers and valid steps are distinct measurements. Report both and include truncated or unparseable attempts.",
+    "methodSources": [
+      "cot"
+    ],
+    "plan": {
+      "read": "§3.2 and Figure 4",
+      "finding": "Wei and colleagues saw large gains on some arithmetic tasks at large scale. Smaller models in their study sometimes produced plausible-looking steps and worse answers.",
+      "control": "Compare direct answers with worked demonstrations using the same questions and a matched total token budget. Add a length-matched irrelevant example as a control.",
+      "parity": "Render identical prompts once and compare token counts, stopping rules and final answer extraction. Score generated steps separately with a fixed checker. Keep raw outputs local.",
+      "metric": "Exact answers, verified-step rate, coverage and total generated tokens"
+    }
+  },
+  "98": {
+    "name": "Least-to-most decomposition",
+    "explanation": "Ask for a sequence of smaller subproblems and solve them in order, making earlier answers available to later calls. This changes how inference is organized.",
+    "check": "Split by unseen compositions or proof depth. Generate the decomposition first. Replay with a correct decomposition as a separate diagnostic to distinguish planning errors from step errors.",
+    "papers": [
+      "least-to-most",
+      "cot"
+    ],
+    "area": "reasoning",
+    "status": "proposed",
+    "work": "thinking",
+    "basis": "B20",
+    "lesson": "evaluation",
+    "scope": "Supplying the correct plan gives extra information. Keep that score separate. Later steps can amplify early errors even when each individual step looks reliable.",
+    "methodSources": [
+      "least-to-most"
+    ],
+    "plan": {
+      "read": "§3.2 and Table 8",
+      "finding": "Zhou and colleagues evaluated compositional generalization on the SCAN length split. Their strong result used task-specific demonstrations and a much larger model.",
+      "control": "Use a direct prompt and a single worked prompt as controls. Hold the question set fixed. Report one comparison under a token cap and another under a wall-time cap.",
+      "parity": "Share a deterministic parser, a cap on calls and a rule for malformed plans. Charge repeated input tokens and intermediate outputs to each runtime, including failed chains.",
+      "metric": "All-subproblems-correct rate, final exact match and total calls"
+    }
+  },
+  "99": {
+    "name": "Program-aided arithmetic · PAL",
+    "explanation": "Let the model describe an arithmetic expression and delegate calculation to a deterministic evaluator. Score the choice of operations independently from the computed value.",
+    "check": "Accept only bounded integers and a small set of arithmetic operators in a typed expression tree. Reject invalid nodes, excess depth, division by zero and overflow. Never run generated source code.",
+    "papers": [
+      "pal",
+      "cot"
+    ],
+    "area": "reasoning",
+    "status": "proposed",
+    "work": "thinking",
+    "basis": "B28",
+    "lesson": "decoder",
+    "scope": "The tool supplies arithmetic ability. A correct assisted answer cannot establish that the decoder learned the calculation. Include invalid expressions in the denominator.",
+    "methodSources": [
+      "pal"
+    ],
+    "plan": {
+      "read": "Figure 1 and Table 1",
+      "finding": "Gao and colleagues used generated programs and an interpreter on math and symbolic tasks. Forge proposes a narrower arithmetic-only evaluator.",
+      "control": "Use identical word problems for direct generation and tool-assisted answering. Compare matched prompt budgets and publish separate results for each condition.",
+      "parity": "Share fixtures for negative numbers, division semantics and invalid expressions. Both evaluators must return the same result or error class. Count tool calls and failures in latency and accuracy.",
+      "metric": "Expression validity, exact answers, tool calls and end-to-end latency"
+    }
+  },
+  "100": {
+    "name": "Verified self-training · STaR",
+    "explanation": "Generate proposed solutions on training questions, retain successful attempts and fine-tune a fresh copy of the starting model. Repeat with the improved generator. The original method also retries failures with an answer hint.",
+    "check": "Use training-only deduction problems. Require the independent rule checker to accept every step. Run one filtering round before repeating. Measure rejected, duplicate and retained examples by proof depth.",
+    "papers": [
+      "star",
+      "2012.13048",
+      "2305.20050"
+    ],
+    "area": "reasoning",
+    "status": "proposed",
+    "work": "proofs",
+    "basis": "B38",
+    "lesson": "rewards",
+    "scope": "Filtering can leave only easy templates. Track coverage of hard examples. Report zero accepted solutions as a failed round. A supplied answer must never appear in the evaluation input.",
+    "methodSources": [
+      "star"
+    ],
+    "plan": {
+      "read": "Algorithm 1 and Table 2",
+      "finding": "Zelikman and colleagues used answer feedback to bootstrap reasoning examples on tasks including GSM8K. Answer agreement alone does not validate every intermediate step.",
+      "control": "Use answer-only training and a fixed set of verified solutions as controls. Match student updates and report generator costs separately. Keep answer hints confined to training.",
+      "parity": "Generate a shared accepted corpus for both students, with deterministic splits by theory. Validate the checker on deliberately wrong steps. Reset to the declared parent before each training round.",
+      "metric": "Valid complete proofs on unseen theories and total compute time, including generation"
+    }
   }
 }
