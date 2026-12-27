@@ -211,7 +211,15 @@ def test_ordering(data, answers):
 def sampling(root, output, meta):
     settings = meta["settings"]
     screen = read_screen(settings)
-    if [list(t) for t in schedule(settings)] != meta["order"]:
+    extended = "control" in meta
+    policies = POLICIES
+    order = list(schedule(settings))
+    if extended:
+        from .whole_study import extra_order
+
+        order = extra_order(settings)
+        policies = ("balanced", "whole")
+    if [list(t) for t in order] != meta["order"]:
         raise ValueError("Unexpected run order")
     for name, value in meta["inputs"].items():
         if digest(root / f"{name}.safetensors") != value:
@@ -219,7 +227,7 @@ def sampling(root, output, meta):
     answers = load_np(root / "ordering.safetensors")["ids"][:, -1].tolist()
     results, changes, parity, choices, outputs = {}, {}, {}, {}, {}
     reference_valid = None
-    for arch, seed, policy, engine in schedule(settings):
+    for arch, seed, policy, engine in order:
         key = f"{arch}-{seed}-{policy}-{engine}"
         directory = root / key
         details = read(directory / "measured.json")
@@ -293,6 +301,31 @@ def sampling(root, output, meta):
             export_log(directory / (name + ".jsonl"), dest / (name + ".jsonl"), hash_outputs=True)
         print(key, round(scores["macro"]["loss"], 5), probe["correct"], flush=True)
 
+    measured = list(results)
+    if extended:
+        # The recorded controls already ran on the same host and inputs. Reuse
+        # their scores and public output hashes without billing their time twice.
+        location = Path("docs/studies/sampling-001")
+        control_path = location / "report.json"
+        if meta["control"] != {"study": "sampling-001", "sha256": digest(control_path)}:
+            raise ValueError("Balanced reference report changed")
+        previous = read(control_path)
+        for key in ("models", "settings", "inputs", "hashes", "training_device", "rust_binary"):
+            if previous["metadata"][key] != meta[key]:
+                raise ValueError("Run differs from the control")
+        for arch, seed, _, engine in order:
+            key = f"{arch}-{seed}-balanced-{engine}"
+            new_key = f"{arch}-{seed}-whole-{engine}"
+            result = previous["runs"][key]
+            probe, choices[key] = test_ordering(rows(location / key / "ordering.jsonl"), answers)
+            if probe != result["ordering"]:
+                raise ValueError("Saved decisions disagree with the control")
+            results[key] = result
+            for run, folder in ((key, location), (new_key, output)):
+                outputs[run] = [x["output_sha256"] for x in rows(folder / run / "inference.jsonl")]
+                if len(outputs[run]) != settings["requests"]:
+                    raise ValueError("Missing generation hashes")
+
     def compare(a, b):
         x, y = results[a], results[b]
         return {
@@ -313,9 +346,9 @@ def sampling(root, output, meta):
     for arch in settings["models"]:
         for seed in settings["seeds"]:
             for engine in ENGINES:
-                a, b = [f"{arch}-{seed}-{p}-{engine}" for p in POLICIES]
+                a, b = [f"{arch}-{seed}-{p}-{engine}" for p in policies]
                 changes[f"{arch}-{seed}-{engine}"] = compare(a, b)
-            for policy in POLICIES:
+            for policy in ("whole",) if extended else policies:
                 a, b = [f"{arch}-{seed}-{policy}-{e}" for e in ENGINES]
                 weights = weight_difference(
                     root / a / "weights.safetensors", root / b / "weights.safetensors"
@@ -323,10 +356,10 @@ def sampling(root, output, meta):
                 parity[f"{arch}-{seed}-{policy}"] = {**compare(a, b), "weights": weights}
     return {
         "metadata": meta,
-        "runs": results,
+        "runs": {k: results[k] for k in measured},
         "changes": changes,
         "parity": parity,
-        "total_s": sum(r["worker_s"] for r in results.values()),
+        "total_s": sum(results[k]["worker_s"] for k in measured),
     }
 
 

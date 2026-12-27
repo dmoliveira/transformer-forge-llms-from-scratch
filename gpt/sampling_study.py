@@ -202,13 +202,19 @@ def prepare(args, cfg):
 
 def run(args):
     cfg = read(args.config)
-    out = args.output
     torch.set_num_threads(cfg["threads"])
     if args.device == "mps" and not torch.backends.mps.is_available():
         raise ValueError("MPS unavailable")
     meta = prepare(args, cfg)
     print("All training and validation draws checked against the twelve held-out tests", flush=True)
-    for model, seed, policy, engine in schedule(cfg):
+    run_workers(args, meta)
+
+
+def run_workers(args, meta):
+    """Run the already verified plan and record each independent worker."""
+    cfg = meta["settings"]
+    out = args.output
+    for model, seed, policy, engine in meta["order"]:
         key = f"{model}-{seed}-{policy}-{engine}"
         print(key, flush=True)
         path = out / key
