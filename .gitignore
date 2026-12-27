@@ -13,3 +13,5 @@ runs/
 # Local, potentially removable corpus store
 /datasets/extended
 /datasets/combined
+/datasets/with-proofs
+.forge-staging-*/

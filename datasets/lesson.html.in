@@ -1,0 +1,90 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="color-scheme" content="dark">
+<title>56 training steps · Transformer Forge</title>
+<style>
+*{box-sizing:border-box}body{margin:0;background:#09131c;color:#eff5f1;font:16px/1.6 system-ui,sans-serif}
+main{max-width:1050px;width:92%;margin:0 auto 4rem}
+nav,.controls,.links{display:flex;align-items:center;gap:.7rem 1.2rem;flex-wrap:wrap}
+nav{min-height:74px;border-bottom:1px solid #273640;padding:1rem 0}nav b{margin-right:auto}
+a{color:#80ecda;text-underline-offset:.23em}
+header{display:grid;grid-template-columns:1.23fr 1fr;gap:2rem;align-items:center;padding:3rem 0}
+h1,h2{line-height:1.03;letter-spacing:-.045em}h1{font-size:clamp(2.45rem,5.9vw,4.8rem);margin:1rem 0}
+h2{font-size:clamp(1.7rem,3vw,2.4rem)}p{color:#bccbd3;max-width:80ch}
+small{font:600 .77rem ui-monospace,monospace;color:#ffb778;text-transform:uppercase;letter-spacing:.09em}
+.board,section{border-radius:22px;padding:clamp(1rem,2.6vw,2rem);border:1px solid #304350;background:#101e2b}
+.board{background:radial-gradient(ellipse at 40% 10%,#183446,#0c1b29);font-variant-numeric:tabular-nums}
+.board strong{font-size:1.4rem;letter-spacing:-.04em}.board p{margin:.5rem 0 0;font-size:.88rem}
+#tiles{display:grid;grid-template-columns:repeat(14,1fr);gap:clamp(2px,.46vw,5px);margin:1.2rem auto}
+#tiles i{display:block;aspect-ratio:.9;border-radius:3px;background:#5adfc1}
+#tiles i:nth-child(n+57){background:#ffb575}
+.cta{border-radius:9px;color:#0a1920;background:#74e9cf;text-decoration:none;padding:.67rem 1rem;font-weight:700}
+section{margin-bottom:1.5rem}section h2{margin:.6rem 0 1rem}
+label{font-size:.85rem;color:#bdcad4;display:grid;gap:.35rem}
+select{border:1px solid #45657a;border-radius:8px;background:#132738;color:white;font:inherit;padding:.6rem}
+pre,code{font: .86rem/1.65 ui-monospace,monospace;overflow-wrap:anywhere}
+pre{background:#061019;border-radius:12px;padding:1rem;white-space:pre-wrap;color:#acdecf}
+.streams{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,330px),1fr));gap:.75rem}
+.stream{background:#0b1620;display:flex;flex-wrap:wrap;gap:.25rem;justify-content:space-between;text-decoration:none;
+border-radius:10px;padding:1rem;position:relative;overflow:hidden;border:1px solid transparent;font-size:.92rem}
+.stream:hover,.stream:focus-visible{border-color:#74e9cf}.stream i{height:4px;position:absolute;left:0;bottom:0;background:#73c6fc;min-width:2px}
+.stream span{color:#cedbe6;font-variant-numeric:tabular-nums}
+@media(max-width:770px){header{grid-template-columns:1fr;padding:1.6rem 0}nav{font-size:.88rem}.links{gap:1rem}nav b{width:100%}}
+</style>
+</head>
+<body>
+<main>
+<nav><b>🔥 Transformer Forge</b><a href="../../index.html">Library</a><a href="../../deduction/index.html">RuleTaker</a><a href="../../proofs/index.html">Proof steps</a></nav>
+<header>
+<div>
+<small>Offline lesson / GPT-1 and GPT-2 Mini</small>
+<h1>Four windows from every stream.</h1>
+<p>Train on open books, math, science and logic in 56 updates. This small file keeps the selected examples together so repeated runs can skip random reads from the drive.</p>
+<div class="links"><a class="cta" href="windows.safetensors" download>Save training windows ↓</a><a href="#run">Run the lesson</a></div>
+</div>
+<div class="board">
+<small>14 streams × 5 windows</small>
+<div id="tiles" role="img" aria-label="Each column is a stream. Four training windows and one validation window per stream."></div>
+<strong>14,336 training targets</strong>
+<p>Four green training rows and one orange validation row. The training order is shuffled. Each window holds 257 token IDs for 256 next-token predictions.</p>
+</div>
+</header>
+<section id="run">
+<small>01 / Replay</small>
+<h2>Choose a trainer</h2>
+<p>Use the <a href="https://github.com/dmoliveira/transformer-forge-llms-from-scratch">project checkout</a> with its environment active and the library linked at <code>datasets/extended</code>. These commands read the plan once, then train in memory. Choose a fresh output folder each time.</p>
+<div class="controls">
+<label>Language <select id="engine"><option value="python">Python</option><option value="rust">Rust</option></select></label>
+<label>Model <select id="model"><option value="gpt2">GPT-2 Mini</option><option value="gpt1">GPT-1 Mini</option></select></label>
+<label>Compute <select id="device"><option value="cpu">CPU</option><option value="mps">Apple GPU · MPS</option></select></label>
+</div>
+<pre id="command" aria-live="polite"></pre>
+<p>Use this to check the pipeline. A model starting from random weights needs much more training to produce useful text. To compare two implementations, pass the same compatible <code>--weights</code> file to both.</p>
+<p><b>[[SIZE]] bytes</b> of private training data. The file contains input windows. Trained models are available separately from <a href="https://dmoliveira.github.io/transformer-forge-llms-from-scratch/playground.html">the playground</a>.</p>
+<details><summary>Verify this copy</summary><pre>shasum -a 256 -c SHA256SUMS</pre><p>Run in this lesson folder. The SHA-256 digest for the training file is <code>[[SHA256]]</code>.</p></details>
+</section>
+<section>
+<small>02 / Local library</small>
+<h2>[[TOTAL]] training tokens available</h2>
+<p>The 13 source streams hold [[ORIGINAL]] tokens. Derived proofs add [[PROOFS]] tokens by using RuleTaker theories a second way. Bars show stream sizes relative to the largest. Every link below opens a local manifest.</p>
+<div class="streams">[[STREAMS]]</div>
+</section>
+<div class="links"><a href="inventory.json">Full inventory</a><a href="manifest.json">Plan manifest</a><a href="SHA256SUMS">Checksums</a><a href="https://dmoliveira.github.io/transformer-forge-llms-from-scratch/data.html#combined">Build another mix ↗</a></div>
+</main>
+<script>
+const el=id=>document.getElementById(id);
+for(let i=0;i<70;i++)el("tiles").append(document.createElement("i"));
+function show(){
+ const m=el("model").value,b=el("engine").value,d=el("device").value;
+ const common=" --config configs/"+m+"-256.json --device "+d+" --threads 1 --seed 73";
+ const exe=b==="rust"?"source rust/env.sh\ncargo build --locked --manifest-path rust/Cargo.toml\nrust/target/debug/transformer-forge"+common+" train":"python -m gpt.train"+common;
+ el("command").textContent=exe+" --batch-plan datasets/extended/lessons/balanced-56/windows.safetensors --steps 56 --step-seed 73 --eval-windows 14 --eval-every 14 --micro-batch 1 --metrics --output runs/lesson-"+m+"-"+b+"-"+d;
+}
+for(const id of ["engine","model","device"])el(id).addEventListener("change",show);
+show();
+</script>
+</body>
+</html>

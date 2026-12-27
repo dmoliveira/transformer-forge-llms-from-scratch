@@ -80,12 +80,14 @@ def add_base(src, library):
 def layout(library, name):
     if name in CORE:
         return library / "core", CATALOG[name]
+    if name == "proofs":
+        return library / "proofs", SOURCE
     if name == "ruletaker":
         return library / "deduction", SOURCE
     return library, SOURCES[name]
 
 
-def build(library, output):
+def build(library, output, include_proofs=False):
     if output.exists() or output.is_symlink():
         raise FileExistsError("Choose a fresh local output. Existing data will not be replaced.")
     if output.resolve().is_relative_to(library.resolve()):
@@ -93,11 +95,12 @@ def build(library, output):
     if not library.is_dir() or checksum(library / "tokenizer.json") != SHA256:
         raise ValueError("Missing or incompatible library")
     output.parent.mkdir(parents=True, exist_ok=True)
-    with TemporaryDirectory(dir=output.parent) as tmp:
+    with TemporaryDirectory(dir=output.parent, prefix=".forge-staging-") as tmp:
         stage = Path(tmp) / "combined"
         stage.mkdir()
         total, rows, summary = 0, [], {}
-        for name in NAMES:
+        names = (*NAMES, "proofs") if include_proofs else NAMES
+        for name in names:
             parent, source = layout(library, name)
             path = parent / "packed" / name / "v1"
             if not path.is_dir() or not path.resolve().is_relative_to(library.resolve()):
@@ -142,6 +145,10 @@ def build(library, output):
                     train=info["checksums"]["train"], validation=checksum(target / "validation.bin")
                 ),
             )
+            if name == "proofs":
+                if info.get("derived_from") != "ruletaker":
+                    raise ValueError("Unrecognized proof provenance")
+                record["derived_from"] = "ruletaker"
             (target / "manifest.json").write_text(json.dumps(record, indent=2) + "\n")
             rows.append(
                 f'<tr><td><a href="packed/{name}/v1/manifest.json">{name}</a></td><td>{count:,}</td>'
@@ -149,8 +156,16 @@ def build(library, output):
             )
             summary[name] = record
         info = dict(training_tokens=total, sources=summary)
+        note, example = "", "pg19 finemath ruletaker"
+        if include_proofs:
+            info["derived_training_tokens"] = summary["proofs"]["tokens"]["train"]
+            note = (f'<p>The total includes {info["derived_training_tokens"]:,} tokens of proof steps '
+                    'derived from RuleTaker. These steps reuse training theories.</p>')
+            example += " proofs"
         (stage / "inventory.json").write_text(json.dumps(info, indent=2) + "\n")
         example_dir = "datasets/combined" if output == Path("datasets/combined") else "YOUR_DATA_ROOT"
+        if output == Path("datasets/with-proofs"):
+            example_dir = "datasets/with-proofs"
         (stage / "index.html").write_text(
             f"""<!doctype html><html lang="en"><meta charset="utf-8">
         <meta name="viewport" content="width=device-width, initial-scale=1">
@@ -162,15 +177,15 @@ def build(library, output):
         :is(th,td):first-child{{text-align:left}}th,p{{color:#c4d4df}}pre{{padding:1em;background:#142433;border-radius:12px}}</style>
         <small>TRANSFORMER FORGE / LOCAL TRAINING</small><h1>{total:,} tokens</h1>
         <p>Training files stay on the mounted library drive. Validation excludes the test records.
-        Each source name opens its manifest. The total counts available training tokens.</p>
+        Each source name opens its manifest. The total counts available training tokens.</p>{note}
         <div><table><thead><tr><th>Key</th><th>Training tokens</th><th>Validation records</th><th>Terms</th></tr></thead>
         <tbody>{"".join(rows)}</tbody></table></div>
         <p>From the repository root, choose the sources you want. Sampling weights follow the number of available windows.</p>
-        <pre>python -m gpt.train --root {example_dir} --config configs/gpt2-256.json --sources pg19 finemath ruletaker --steps 50 --output runs/first-combined</pre>
+        <pre>python -m gpt.train --root {example_dir} --config configs/gpt2-256.json --sources {example} --steps 50 --output runs/first-combined</pre>
         <p><a href="inventory.json">Save inventory</a> · <a href="https://dmoliveira.github.io/transformer-forge-llms-from-scratch/data.html">Training library</a></p></html>"""
         )
         stage.rename(output)
-    print(f"Linked {len(NAMES)} sources and {total:,} training IDs to {output}")
+    print(f"Linked {len(names)} streams and {total:,} training IDs to {output}")
 
 
 if __name__ == "__main__":
@@ -179,8 +194,10 @@ if __name__ == "__main__":
     p.add_argument(
         "--add-base", type=Path, help="Copy the verified original four samples into the mounted library"
     )
-    p.add_argument("--output", type=Path, default=Path("datasets/combined"))
+    p.add_argument("--include-proofs", action="store_true", help="Also link the derived RuleTaker steps")
+    p.add_argument("--output", type=Path)
     a = p.parse_args()
     if a.add_base:
         add_base(a.add_base, a.library)
-    build(a.library, a.output)
+    dest = a.output or Path("datasets/with-proofs" if a.include_proofs else "datasets/combined")
+    build(a.library, dest, a.include_proofs)
