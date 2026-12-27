@@ -13,7 +13,7 @@
 
 The Python suite passed eight tests. The full GPT-1 configuration produced finite gradients in Python and completed one optimizer step in Rust. Python and Rust matched all 323,824 logits in an eight-position CPU comparison on the full checkpoint.
 
-The full-size run is an implementation check. The release includes training code and a dataset catalog. Weights and corpora stay local.
+The smaller configuration completed 10,000 training updates on TinyStories. Validation loss fell from 10.623 to 3.557 on 32 fixed windows. The full-size run is an implementation check. The release includes training code and a dataset catalog. Weights and corpora stay local.
 
 ## v0.1.0 — First byte-level lesson
 

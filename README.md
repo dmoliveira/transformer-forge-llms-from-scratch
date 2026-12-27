@@ -74,7 +74,18 @@ The [dataset catalog](datasets/catalog.json) also includes English public-domain
 
 The full GPT-1 configuration completed a 512-token gradient check in Python and one update in Rust. Both backends returned identical logits on the full Rust checkpoint across eight input positions. The maximum absolute difference across 323,824 scores was zero.
 
-The smaller model's 500-step Python run reduced validation loss from 10.623 to 5.536 on 32 fixed TinyStories windows. These checks establish that training and checkpoint exchange work. They are short runs on a synthetic story corpus.
+The 2.69M-parameter model trained on the first TinyStories shard with seed 42. The 10,000-step CPU run processed 1.28 million tokens. Validation used 32 fixed windows of 32 targets each.
+
+| Updates | 0 | 1,000 | 2,000 | 5,000 | 10,000 |
+| --- | ---: | ---: | ---: | ---: | ---: |
+| Loss (nats/token) | 10.623 | 4.415 | 4.153 | 3.746 | 3.557 |
+| Perplexity | 41,081 | 82.71 | 63.65 | 42.34 | 35.05 |
+
+With the prompt `Once upon a time`, the checkpoint generated this opening at temperature 0.8 and top-k 40.
+
+> once upon a time , there was a little girl named lily . she loved to explore the air and sing .
+
+The fast tokenizer lowercases text and separates punctuation. This short run measures learning on a synthetic story corpus. The full-size configuration was checked for correctness with one update.
 
 ## 🧭 Explore the code
 
