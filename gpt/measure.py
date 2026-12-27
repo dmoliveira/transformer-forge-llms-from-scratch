@@ -76,6 +76,9 @@ def main():
             if i >= 0:
                 print(json.dumps(dict(ms=ms, tokens=tokens[0, -args.generate :].tolist())))
     else:
+        if (ids.ndim != 2 or not len(ids) or args.batch < 1 or
+                not 1 <= ids.size(1) - 1 <= model.config.context):
+            parser.error("Expected one or more next-token targets within the model context")
         for window in ids.split(args.batch):
             target = window[:, 1:].reshape(-1)
             start = time.perf_counter()

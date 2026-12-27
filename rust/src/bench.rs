@@ -122,7 +122,10 @@ pub fn run(args: Options, model: &Decoder, config: &Config) -> Result<()> {
             }
         }
     } else {
-        ensure!(width == config.context + 1, "Expected one extra target");
+        ensure!(
+            width >= 2 && width - 1 <= config.context,
+            "Expected one or more next-token targets within the model context"
+        );
         for window in ids.split(args.batch, 0) {
             let x = window.narrow(1, 0, width - 1);
             let target = window.narrow(1, 1, width - 1).reshape([-1]);
