@@ -29,3 +29,9 @@ The default root is `datasets/`. For Rust, pass `--root "$FORGE_DATA"` after `tr
 - `packed/<source>/<shard>/` holds `train.bin`, `validation.bin` and a manifest with the source revision, checksums, token counts and document counts.
 
 Each token occupies two bytes in little-endian order. Training selects starts uniformly across the chosen shards, weighted by each shard's number of valid starts. The window includes one extra target token. The first input predicts the second token, and the final input predicts the extra token. Each shard is immutable after publication. Keep the data directory fixed for reproducible runs.
+
+### Bounded four-source experiment
+
+Run `python -m gpt.mix` after preparing TinyStories and Wikipedia. The first English-PD and FineWeb-Edu Parquet shards require about 2.65 GB of downloads. The packer verifies their pinned checksums, caps text per document at 32,000 characters and 6,144 IDs, skips short and duplicate excerpts and holds out every third eligible document until it has 256. The remaining text supplies up to two million training IDs per source. TinyStories and Wikipedia use the first two million training IDs and existing validation partitions. We exclude the documents intersecting the historical 32 TinyStories validation windows.
+
+The snapshot keeps the first 64 IDs of each of 256 eligible held-out documents per source, plus a separator. The benchmark splits these into 128 validation and 128 test documents. For each test document it evaluates the first 32 next-token targets. This is a bounded prefix sample. It can overrepresent titles and introductions. Cross-corpus near-duplicates are possible.

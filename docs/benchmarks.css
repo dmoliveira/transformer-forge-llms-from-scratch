@@ -20,7 +20,7 @@ body[data-view=rust] .views a[aria-current] { background: var(--accent); }
   position: absolute;
   z-index: -1;
   inset: 0 0 0 53%;
-  background: linear-gradient(90deg,#0e1a25,#0e1a251a 38%), url("assets/forge.png") right center / 200% auto no-repeat;
+  background: linear-gradient(90deg,#0e1a25,#0e1a251a 38%), url("assets/bench.png") right center / 200% auto no-repeat;
 }
 .hero .label { margin: 0 0 .65rem; }
 .hero h1 { font-size: clamp(2.2rem, 4.6vw, 3.8rem); }

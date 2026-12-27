@@ -5,7 +5,7 @@ const loss = d3.format(".3f");
 const signed = d3.format("+.2f");
 const colors = ["#50e6ca", "#ffad61", "#70b7ff", "#ff85b4"];
 const label = key => key.replace(/-python$/, " · Python").replace(/-rust$/, " · Rust");
-const title = name => ({tinystories: "TinyStories", wiki: "Wikipedia", all: "All sources"}[name] || name);
+const title = name => ({tinystories: "TinyStories", wiki: "Wikipedia", books: "English-PD", edu: "FineWeb-Edu", all: "All sources"}[name] || name);
 const embedded = document.getElementById("embedded-data");
 const snapshot = embedded && JSON.parse(embedded.textContent);
 const params = new URLSearchParams(location.search);
@@ -70,7 +70,7 @@ function mix() {
   const arc = d3.arc().innerRadius(72).outerRadius(112).padAngle(.02);
   const slices = d3.pie().sort(null).value(([, data]) => data.train_tokens)(entries);
   center.selectAll("path").data(slices).join("path").attr("d", arc)
-    .attr("fill", (_, i) => ["#af9aff", "#6de6ed"][i % 2])
+    .attr("fill", (_, i) => ["#af9aff", "#6de6ed", "#ffc06e", "#fa86ae"][i % 4])
     .attr("class", "data-point").attr("tabindex", 0)
     .append("title").text(d => title(d.data[0]) + " · " + fixed(100*d.value/total) + "%");
   center.append("text").attr("text-anchor", "middle").attr("class", "emphasis")
@@ -79,7 +79,7 @@ function mix() {
   const legend = d3.select("#mix").append("div").attr("class","legend");
   entries.forEach(([key,data],i) => {
     const item = legend.append("span");
-    item.append("i").style("background",["#af9aff", "#6de6ed"][i%2]);
+    item.append("i").style("background",["#af9aff", "#6de6ed", "#ffc06e", "#fa86ae"][i%4]);
     item.append("span").text(title(key)+" "+fixed(100*data.train_tokens/total)+"%");
   });
   table("datasets", ["Source", "Train tokens", "Share", "Validation", "Test pool"], entries.map(
@@ -163,7 +163,7 @@ function runtimeChart() {
   const runs = selectedRuns();
   const settings = report.metadata.settings;
   const phases = ["Train + validation", ...settings.sources.map(s => "Test · " + title(s)), "Generation"];
-  const palette = ["#49dbc4", "#a28bff", "#ff8fba", "#ffbe65"];
+  const palette = ["#49dbc4", "#a28bff", "#ff8fba", "#ffbe65", "#75baff", "#d3ec78"];
   const rows = runs.map(([key,r]) => {
     const values = ["train", ...settings.sources, "inference"].map(k => r.phases[k]?.wall_s);
     return {key, values, total: values.every(Number.isFinite) ? d3.sum(values) : null};

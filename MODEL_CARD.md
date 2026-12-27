@@ -12,7 +12,7 @@ tags:
 - safetensors
 - from-scratch
 ---
-<p align="center"><img src="docs/assets/mini.png" alt="Transformer Forge" width="156"></p>
+<p align="center"><img src="docs/assets/forge.png" alt="Transformer Forge · GPT-1 Mini in Python and Rust" width="100%"></p>
 
 # Transformer Forge · GPT-1 Mini
 
@@ -22,15 +22,17 @@ Watch a tiny causal decoder learn to tell a story. Start with **stories-10k**, t
 
 [Try in your browser](https://dmoliveira.github.io/transformer-forge-llms-from-scratch/playground.html) · [Interactive report](https://dmoliveira.github.io/transformer-forge-llms-from-scratch/benchmarks.html) · [Python and Rust source](https://github.com/dmoliveira/transformer-forge-llms-from-scratch)
 
+[⬇ Download](https://github.com/dmoliveira/transformer-forge-llms-from-scratch/blob/main/gpt/download.py) · [🐍 Python inference](https://github.com/dmoliveira/transformer-forge-llms-from-scratch/blob/main/gpt/generate.py) · [🦀 Rust inference](https://github.com/dmoliveira/transformer-forge-llms-from-scratch/blob/main/rust/src/main.rs) · [Streaming server](https://github.com/dmoliveira/transformer-forge-llms-from-scratch/blob/main/gpt/playground.py)
+
 ## 📦 Choose a checkpoint
 
-| File | Trained with | Updates | Peak LR | Validation loss | Test loss | Top-1 |
-|---|---|---:|---:|---:|---:|---:|
-| [stories-10k](https://huggingface.co/dmztheone/transformer-forge-gpt1-2.7m/resolve/main/stories-10k.safetensors) | Python | 10,000 | 0.002 | 3.557 | — | — |
-| [baseline-python](https://huggingface.co/dmztheone/transformer-forge-gpt1-2.7m/resolve/main/baseline-python.safetensors) | Python | 300 | 0.002 | 6.560 | 6.943 | 7.11% |
-| [baseline-rust](https://huggingface.co/dmztheone/transformer-forge-gpt1-2.7m/resolve/main/baseline-rust.safetensors) | Rust | 300 | 0.002 | 6.560 | 6.943 | 7.11% |
-| [lower-lr-python](https://huggingface.co/dmztheone/transformer-forge-gpt1-2.7m/resolve/main/lower-lr-python.safetensors) | Python | 300 | 0.001 | 6.686 | 7.087 | 6.45% |
-| [lower-lr-rust](https://huggingface.co/dmztheone/transformer-forge-gpt1-2.7m/resolve/main/lower-lr-rust.safetensors) | Rust | 300 | 0.001 | 6.686 | 7.087 | 6.45% |
+| Download | Try | Trained with | Updates | Peak LR | Validation loss | Test loss | Top-1 |
+|---|---|---|---:|---:|---:|---:|---:|
+| [stories-10k](https://huggingface.co/dmztheone/transformer-forge-gpt1-2.7m/resolve/main/stories-10k.safetensors?download=true) | [Run](https://dmoliveira.github.io/transformer-forge-llms-from-scratch/playground.html?model=stories-10k) | Python | 10,000 | 0.002 | 3.557 | — | — |
+| [baseline-python](https://huggingface.co/dmztheone/transformer-forge-gpt1-2.7m/resolve/main/baseline-python.safetensors?download=true) | [Run](https://dmoliveira.github.io/transformer-forge-llms-from-scratch/playground.html?model=baseline-python) | Python | 300 | 0.002 | 6.560 | 6.943 | 7.11% |
+| [baseline-rust](https://huggingface.co/dmztheone/transformer-forge-gpt1-2.7m/resolve/main/baseline-rust.safetensors?download=true) | [Run](https://dmoliveira.github.io/transformer-forge-llms-from-scratch/playground.html?model=baseline-rust) | Rust | 300 | 0.002 | 6.560 | 6.943 | 7.11% |
+| [lower-lr-python](https://huggingface.co/dmztheone/transformer-forge-gpt1-2.7m/resolve/main/lower-lr-python.safetensors?download=true) | [Run](https://dmoliveira.github.io/transformer-forge-llms-from-scratch/playground.html?model=lower-lr-python) | Python | 300 | 0.001 | 6.686 | 7.087 | 6.45% |
+| [lower-lr-rust](https://huggingface.co/dmztheone/transformer-forge-gpt1-2.7m/resolve/main/lower-lr-rust.safetensors?download=true) | [Run](https://dmoliveira.github.io/transformer-forge-llms-from-scratch/playground.html?model=lower-lr-rust) | Rust | 300 | 0.001 | 6.686 | 7.087 | 6.45% |
 
 **Read the rows in two groups.** The longer run sampled 1.28 million training targets from the first [TinyStories](https://huggingface.co/datasets/roneneldan/TinyStories) training shard. It used its own validation windows and has no held-out test measurement. Its validation loss cannot be compared directly with the four shorter runs.
 
@@ -63,23 +65,27 @@ cd transformer-forge-llms-from-scratch
 python3.12 -m venv .venv-gpt
 source .venv-gpt/bin/activate
 python -m pip install -r requirements-gpt.txt
-python -m gpt.download stories-10k
-python -m gpt.generate runs/hub/stories-10k "Once upon a time"
-python -m gpt.playground
+python -m gpt.generate hf:stories-10k "Once upon a time"
 ```
 
-For Rust inference, stop the local server, then run the following with stable Cargo installed. Either implementation can read any of the five checkpoints.
+The `hf:` prefix downloads and verifies the configuration and weights, then reuses the verified cache under `runs/hub/`. Run `python -m gpt.download stories-10k` for download only.
+
+For Rust inference, run the following with stable Cargo installed. Either implementation can read any of the five checkpoints.
 
 ```sh
 source rust/env.sh
 cargo build --locked --manifest-path rust/Cargo.toml
-python -m gpt.download baseline-rust
-python -m gpt.playground
+python -m gpt.generate hf:stories-10k "Once upon a time" --rust rust/target/debug/transformer-forge
+python -m gpt.playground hf:stories-10k hf:baseline-rust
 ```
 
 Open http://127.0.0.1:8787 and choose a checkpoint and runtime. Try “One day a little fox found” with temperature 0.8, top-k 40 and seed 42. Change one setting at a time. The streaming interface counts BPE tokens, including subword pieces.
 
 ## 🧠 Architecture and training
+
+[![GPT-1 Mini decoder from token IDs through causal attention to the next token](docs/assets/decoder.svg)](docs/assets/decoder.svg)
+
+Each of the two blocks has its own weights. A 32-token window passes through four causal attention heads per block. Both residual connections use **post-normalization**. The output projection reuses the token embedding matrix, which accounts for 2,590,592 of the 2,692,608 parameters.
 
 - Two post-normalized causal decoder blocks, four attention heads, width 64, MLP width 256, tanh-approximate GELU, learned positions, tied readout and a 40,478-entry BPE vocabulary.
 - A sliding window keeps the last 32 tokens. Each training update uses four windows of 32 targets. Adam, five warmup steps, cosine decay, gradient clipping at 1.0, dropout 0.1 and seed 42.

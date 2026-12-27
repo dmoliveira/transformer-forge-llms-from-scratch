@@ -8,6 +8,8 @@
   <link rel="stylesheet" href="style.css">
   <script src="mask.js" defer></script>
   <link rel="icon" href="assets/mini.png">
+  <meta property="og:image" content="https://dmoliveira.github.io/transformer-forge-llms-from-scratch/assets/forge.png">
+  <meta name="twitter:card" content="summary_large_image">
 </head>
 <body>
   <nav aria-label="Main">
@@ -19,7 +21,7 @@
     <a href="playground.html">Playground</a>
   </nav>
   <main>
-    <img src="assets/forge.png" width="2172" height="724" alt="Transformer Forge — language models from scratch. A stack of decoder blocks processes a sequence of tokens.">
+    <img src="assets/forge.png" width="2172" height="724" alt="Transformer Forge — language models from scratch. A robot forges a glowing token on a layered anvil.">
     <div class="intro">
       <div>
         <p class="label">Python and Rust</p>
@@ -34,6 +36,10 @@
         <div><dt>Attention heads per block</dt><dd>12</dd></div>
       </dl>
     </div>
+    <section><h2>From prompt to prediction</h2>
+      <p><a href="guide.html#inference">Run inference</a> · <a href="https://huggingface.co/dmztheone/transformer-forge-gpt1-2.7m">Hugging Face model card</a> · <a href="https://huggingface.co/dmztheone/transformer-forge-gpt1-2.7m/tree/main">Download weights</a></p>
+      <a href="assets/decoder.svg"><img src="assets/decoder.svg" alt="GPT-1 Mini decoder architecture, two blocks and a shared embedding readout"></a>
+    </section>
     <section class="lab">
       <div>
         <h2>Which tokens can a query see?</h2>

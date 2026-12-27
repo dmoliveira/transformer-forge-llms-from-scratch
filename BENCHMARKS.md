@@ -75,3 +75,13 @@ Before publishing, check `git diff --check`, the model tests, the Rust build, th
 Sum the selected run's recorded worker wall times once per phase. Include validation inside training and use the corrected inference phase for seeded reruns. A sum of worker durations excludes gaps and setup outside workers. Iterations count settings, runs count setting/backend combinations, and updates count optimizer steps.
 
 The playground reports interactive sampling speed from model readiness to the current token. Total time starts at request handling and includes loading. Browser mode includes weight fetch and verification. Do not mix these measurements with warmed benchmark requests. Check matching Python and Rust streams with fixed seeds after changing either sampler. Browser sampling uses a separate RNG.
+
+## Continued training
+
+```sh
+python -m gpt.mix
+python -m gpt.benchmark --root runs/mix-balanced --config configs/four-source.json --output runs/paired-002
+python -m gpt.report runs/paired-002
+```
+
+Use a new output ID for repeats. The four-source runs start at the published 10k TinyStories checkpoint and reset Adam. They share the same training pool of eight million IDs, distinct validation and test documents, and seed. Compare learning rates within this suite. The previous two-source test set is different.

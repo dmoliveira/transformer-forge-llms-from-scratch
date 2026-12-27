@@ -13,6 +13,7 @@ from time import perf_counter
 import torch
 from safetensors.torch import load_file
 
+from .download import resolve_run
 from .model import Config, build_model
 from .tokenizer import load_tokenizer
 
@@ -140,8 +141,12 @@ class Handler(BaseHTTPRequestHandler):
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--port", type=int, default=8787)
-    parser.add_argument("runs", type=Path, nargs="*")
+    parser.add_argument("runs", nargs="*", help="Local run folders or hf:NAME checkpoints")
     args = parser.parse_args()
+    try:
+        args.runs = [resolve_run(arg) for arg in args.runs]
+    except (ValueError, OSError) as error:
+        parser.error(str(error))
     runs = args.runs or [Path("runs/stories-10k"), *sorted(Path("runs/hub").glob("*")),
                          *sorted(Path("runs/paired-001").glob("*-*"))]
     selected = {run.name: run for run in runs if (run / "weights.safetensors").is_file()

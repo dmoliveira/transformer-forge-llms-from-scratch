@@ -9,13 +9,14 @@ from pathlib import Path
 import torch
 from safetensors.torch import load_file
 
+from .download import resolve_run
 from .model import Config, build_model
 from .tokenizer import load_tokenizer
 
 
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
-    parser.add_argument("run", type=Path)
+    parser.add_argument("run", help="Local run folder or hf:stories-10k")
     parser.add_argument("prompt")
     parser.add_argument("--root", type=Path, default=Path(os.getenv("FORGE_DATA", "datasets")))
     parser.add_argument("--length", type=int, default=48)
@@ -24,6 +25,10 @@ def main():
     parser.add_argument("--seed", type=int, default=42)
     parser.add_argument("--rust", type=Path, help="use this Rust executable for sampling")
     args = parser.parse_args()
+    try:
+        args.run = resolve_run(args.run)
+    except (ValueError, OSError) as error:
+        parser.error(str(error))
     torch.set_num_threads(4)
     config = Config.load(args.run / "config.json")
     tokenizer = load_tokenizer(args.root)

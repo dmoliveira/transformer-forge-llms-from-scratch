@@ -7,6 +7,8 @@
   <title>Training guide · Transformer Forge</title>
   <link rel="stylesheet" href="style.css">
   <link rel="icon" href="assets/mini.png">
+  <meta property="og:image" content="https://dmoliveira.github.io/transformer-forge-llms-from-scratch/assets/forge.png">
+  <meta name="twitter:card" content="summary_large_image">
 </head>
 <body>
   <nav aria-label="Main">
@@ -20,6 +22,19 @@
   <main>
     <article>
       <h1>Train your first decoder</h1>
+      <a href="assets/decoder.svg"><img src="assets/decoder.svg" alt="GPT-1 Mini with two post-normalized decoder blocks, four heads and tied token embeddings"></a>
+      <p>Each token becomes a 64-number vector. Each head sees 16 channels and only the current and earlier tokens. After two blocks the model scores every possible next token. Click the diagram for a larger view.</p>
+      <h2 id="inference">Start with trained weights</h2>
+      <p><a href="https://huggingface.co/dmztheone/transformer-forge-gpt1-2.7m">Model card and weights</a> · <a href="playground.html">Generate in your browser</a> · <a href="https://github.com/dmoliveira/transformer-forge-llms-from-scratch/blob/main/gpt/download.py">Download code</a></p>
+      <pre>uv venv --python 3.12 .venv-gpt
+source .venv-gpt/bin/activate
+uv pip install -r requirements-gpt.txt
+python -m gpt.generate hf:stories-10k "Once upon a time"
+# Optional Rust inference on the same weights
+source rust/env.sh
+cargo build --locked --manifest-path rust/Cargo.toml
+python -m gpt.generate hf:stories-10k "Once upon a time" --rust rust/target/debug/transformer-forge</pre>
+      <h2>Train from scratch</h2>
       <p>Run these commands from the project root. You need Python 3.12, uv and a Rust toolchain for the second implementation. The first data command downloads one training shard and the official validation set, about 259 MB total.</p>
       <pre>uv venv --python 3.12 .venv-gpt
 source .venv-gpt/bin/activate

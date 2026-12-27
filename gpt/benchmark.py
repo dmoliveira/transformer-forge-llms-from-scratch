@@ -15,6 +15,7 @@ import psutil
 from safetensors.torch import save_file
 import torch
 
+from .download import resolve_run
 from .model import Config, build_model
 from .tokenizer import SHA256
 
@@ -53,6 +54,8 @@ def build_inputs(root, out, settings, context):
             shard = dict(file=manifest["file"], revision=manifest["source"]["revision"],
                          sha256=manifest["sha256"], train_tokens=manifest["tokens"]["train"],
                          train_documents=manifest["documents"]["train"])
+            shard["packed_sha256"] = digest(train)
+            shard["held_out_sha256"] = digest(valid)
             split = 0
             if valid.stat().st_size:
                 ids = np.memmap(valid, dtype="<u2", mode="r")
@@ -130,7 +133,11 @@ def run(args):
     torch.manual_seed(settings["seed"])
     weights = out / "initial.safetensors"
     net = build_model(model)
-    save_file(net.state_dict(), weights)
+    if "initial" in settings:
+        import shutil
+        shutil.copyfile(resolve_run(settings["initial"]) / "weights.safetensors", weights)
+    else:
+        save_file(net.state_dict(), weights)
     data = build_inputs(args.root, out, settings, model.context)
     source_files = [*sorted(Path("gpt").glob("*.py")), *sorted(Path("rust/src").glob("*.rs")),
                     Path("rust/Cargo.lock"), Path("rust/Cargo.toml")]

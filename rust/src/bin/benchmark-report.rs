@@ -73,7 +73,7 @@ fn main() -> Result<()> {
     let data = snapshot.to_string().replace('<', "\\u003c");
     let mut html = page(&template, args.view);
     for name in ["style.css", "benchmarks.css"] {
-        let css = read(name)?.replace("url(\"assets/forge.png\")", "none");
+        let css = read(name)?.replace("url(\"assets/bench.png\")", "none");
         html = html.replace(
             &format!("<link rel=\"stylesheet\" href=\"{name}\">"),
             &format!("<style>{css}</style>"),

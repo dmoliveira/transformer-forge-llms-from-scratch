@@ -11,6 +11,16 @@ const labels = {
 };
 function selectModel() {
   const {name,context,size} = models[el("model").selectedIndex];
+  if (!local) {
+    const url = new URL(location.href);
+    url.searchParams.set("model", name);
+    history.replaceState(null, "", url);
+    el("commands").textContent = `python -m gpt.download ${name}
+python -m gpt.generate hf:${name} "Once upon a time"
+source rust/env.sh
+cargo build --locked --manifest-path rust/Cargo.toml
+python -m gpt.playground hf:${name}`;
+  }
   el("description").textContent = name==="stories-10k" ? "10,000 updates on TinyStories" :
     labels[name] ? "300 updates on TinyStories + Wikipedia" : "Local checkpoint";
   el("size").textContent = (size/1e6).toFixed(2)+" MB · "+context+" token context";
@@ -32,6 +42,8 @@ async function init() {
     el("backend").add(new Option("Browser · JavaScript","browser"));
   }
   for(const model of models) el("model").add(new Option(labels[model.name]||model.name,model.name));
+  const requested = new URLSearchParams(location.search).get("model");
+  if (models.some(m => m.name === requested)) el("model").value = requested;
   selectModel();
   el("controls").disabled=false;
   el("status").textContent=local ? "Local CPU ready" : "First run downloads weights and tokenizer. Your prompt stays in this browser.";

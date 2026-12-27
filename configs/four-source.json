@@ -1,0 +1,19 @@
+{
+  "model": "configs/gpt1-smoke.json",
+  "initial": "hf:stories-10k",
+  "sources": ["tinystories", "wiki", "books", "edu"],
+  "iterations": [
+    {"name": "conservative", "peak_lr": 0.0005},
+    {"name": "mixed", "peak_lr": 0.0015}
+  ],
+  "steps": 2000,
+  "eval_every": 200,
+  "eval_windows": 64,
+  "test_windows_per_source": 128,
+  "seed": 42,
+  "threads": 4,
+  "micro_batch": 4,
+  "requests": 100,
+  "prompt_tokens": 8,
+  "generated_tokens": 16
+}

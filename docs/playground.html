@@ -8,6 +8,8 @@
 <link rel="stylesheet" href="style.css">
 <link rel="stylesheet" href="playground.css">
 <script src="playground.js" defer></script>
+  <meta property="og:image" content="https://dmoliveira.github.io/transformer-forge-llms-from-scratch/assets/forge.png">
+  <meta name="twitter:card" content="summary_large_image">
 </head>
 <body>
 <nav aria-label="Main">
@@ -57,10 +59,11 @@
 <p>Generation time starts after loading. Speed divides output tokens by generation time. First token and total time include setup through the indicated token. All runs sample the top 40 candidates.</p>
 <details><summary>Run Python or Rust locally</summary>
 <p>From the <a href="https://github.com/dmoliveira/transformer-forge-llms-from-scratch">project root</a> with the Python environment active, run these commands. Skip the two Rust lines for Python only.</p>
-<pre>python -m gpt.download stories-10k
+<pre id="commands">python -m gpt.download stories-10k
 source rust/env.sh
 cargo build --locked --manifest-path rust/Cargo.toml
 python -m gpt.playground</pre>
+<p><a href="https://github.com/dmoliveira/transformer-forge-llms-from-scratch/blob/main/gpt/generate.py">Python inference</a> · <a href="https://github.com/dmoliveira/transformer-forge-llms-from-scratch/blob/main/rust/src/main.rs">Rust inference</a> · <a href="https://huggingface.co/dmztheone/transformer-forge-gpt1-2.7m/tree/main">Hugging Face files</a></p>
 <a href="http://127.0.0.1:8787/">Open local playground →</a></details>
 </main>
 <footer><a href="https://huggingface.co/dmztheone/transformer-forge-gpt1-2.7m">🤗 Model card &amp; files</a><a href="benchmarks.html">Compare training runs</a></footer>

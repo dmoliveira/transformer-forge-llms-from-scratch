@@ -4,8 +4,6 @@
 
 # Transformer Forge
 
-<p align="center"><img src="docs/assets/mini.png" alt="GPT-1 Mini" width="128"></p>
-
 **[▶ Try GPT-1 Mini in the browser](https://dmoliveira.github.io/transformer-forge-llms-from-scratch/playground.html)** · [🤗 Download five checkpoints](https://huggingface.co/dmztheone/transformer-forge-gpt1-2.7m) · [Model card](MODEL_CARD.md)
 
 <p align="center">
@@ -21,6 +19,27 @@
 Build a Transformer language model from scratch in **Python and Rust**. Start with a short byte-level lesson, then pretrain a GPT-1 decoder using the published BPE vocabulary and your own randomly initialized weights.
 
 [📊 Benchmarks](https://dmoliveira.github.io/transformer-forge-llms-from-scratch/benchmarks.html) · [📖 Training guide](https://dmoliveira.github.io/transformer-forge-llms-from-scratch/guide.html) · [🧠 Attention lab](https://dmoliveira.github.io/transformer-forge-llms-from-scratch/) · [📚 References](https://dmoliveira.github.io/transformer-forge-llms-from-scratch/references.html) · [🗃️ Datasets](datasets/README.md) · [📝 Release notes](CHANGELOG.md)
+
+## ⚡ Run a published model
+
+From the repository root with Python 3.12, try the pretrained model without preparing a dataset.
+
+```sh
+python3.12 -m venv .venv-gpt
+source .venv-gpt/bin/activate
+python -m pip install -r requirements-gpt.txt
+python -m gpt.generate hf:stories-10k "Once upon a time"
+```
+
+The `hf:` prefix selects a named [Hugging Face checkpoint](https://huggingface.co/dmztheone/transformer-forge-gpt1-2.7m/tree/main). The loader checks SHA-256 on first download and on every cached load. It stores each run under `runs/hub/<name>/`. Use `python -m gpt.download stories-10k` for download only.
+
+[⬇ Download](https://github.com/dmoliveira/transformer-forge-llms-from-scratch/blob/main/gpt/download.py) · [🐍 Python inference](https://github.com/dmoliveira/transformer-forge-llms-from-scratch/blob/main/gpt/generate.py) · [🦀 Rust inference](https://github.com/dmoliveira/transformer-forge-llms-from-scratch/blob/main/rust/src/main.rs) · [Streaming server](https://github.com/dmoliveira/transformer-forge-llms-from-scratch/blob/main/gpt/playground.py)
+
+## 🧠 Inside GPT-1 Mini
+
+[![GPT-1 Mini decoder from token IDs through causal attention to the next token](docs/assets/decoder.svg)](docs/assets/decoder.svg)
+
+Each of the two blocks has its own weights. A 32-token window passes through four causal attention heads per block. Both residual connections use **post-normalization**. The output projection reuses the token embedding matrix, which accounts for 2,590,592 of the 2,692,608 parameters.
 
 ## 🔥 Start with GPT-1
 
@@ -43,11 +62,10 @@ Start with the 10,000-update TinyStories model. Each FP32 checkpoint has 2,692,6
 After installing Python dependencies, skip dataset preparation and run the following. The Rust setup lines are optional.
 
 ```sh
-python -m gpt.download stories-10k
-python -m gpt.download baseline-rust
 source rust/env.sh
 cargo build --locked --manifest-path rust/Cargo.toml
-python -m gpt.playground
+python -m gpt.generate hf:stories-10k "Once upon a time" --rust rust/target/debug/transformer-forge
+python -m gpt.playground hf:stories-10k hf:baseline-rust
 ```
 
 Open [the local playground](http://127.0.0.1:8787/). Select the training checkpoint and inference engine separately. To load your own runs, pass their directories to `python -m gpt.playground runs/python runs/rust`. Use distinct folder names. The server listens only on loopback and runs one generation at a time.

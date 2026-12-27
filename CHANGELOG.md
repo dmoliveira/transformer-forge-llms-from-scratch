@@ -2,6 +2,9 @@
 
 ## Unreleased
 
+- Added illustrated banners, the Mini architecture diagram, per-checkpoint playground links and verified Hugging Face loading via `hf:stories-10k`.
+- Added a bounded four-source training recipe and paired learning-rate experiment.
+
 - Published five 2.69M-parameter checkpoints with checksums, model card and a browser playground. Added streaming local Python and Rust inference with live token and time measurements.
 - Added measured wall time per phase and run, iteration counts, a new logo and clearer training and dataset colors. The four paired runs totaled 23m 40s of worker time.
 
