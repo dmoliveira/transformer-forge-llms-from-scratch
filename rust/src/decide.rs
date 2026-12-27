@@ -1,5 +1,6 @@
 //! Tied two-row readout for fixed-choice tasks. This is not a next-token probability.
 use crate::{
+    aligned_adam::AlignedAdam,
     model::{Config, Decoder},
     rate,
 };
@@ -36,6 +37,9 @@ pub struct Options {
     task: Option<SingleTask>,
     #[arg(long)]
     shortlist: bool,
+    /// Apply the same FP32 Adam operations in the same order in both runtimes.
+    #[arg(long)]
+    aligned_adam: bool,
     /// Update a remapped tied token table during shortlist training.
     #[arg(long)]
     pub active_rows: Option<i64>,
@@ -173,6 +177,10 @@ pub fn run(args: Options, model: &Decoder, store: &nn::VarStore, config: &Config
     let validation = args.load("validation", config)?;
     let _ = store.variables()["tokens.weight"].set_requires_grad(args.active_rows.is_some());
     let mut optimizer = nn::Adam::default().build(store, config.peak_lr)?;
+    let mut aligned = args
+        .aligned_adam
+        .then(|| AlignedAdam::new(store))
+        .transpose()?;
     for step in 0..=args.steps {
         if step > 0 {
             let Task {
@@ -183,14 +191,22 @@ pub fn run(args: Options, model: &Decoder, store: &nn::VarStore, config: &Config
             } = &tasks[(step - 1) % tasks.len()];
             let start = Instant::now();
             let lr = rate(config, step, args.steps);
-            optimizer.set_lr(lr);
-            optimizer.zero_grad();
+            if let Some(ref mut adam) = aligned {
+                adam.zero_grad();
+            } else {
+                optimizer.set_lr(lr);
+                optimizer.zero_grad();
+            }
             let indices = Tensor::randint(x.size()[0], [args.batch], (Kind::Int64, Device::Cpu));
             let scores = args.scores(model, &x.index_select(0, &indices), answers, true);
             let loss = scores.cross_entropy_for_logits(&y.index_select(0, &indices));
             loss.backward();
-            optimizer.clip_grad_norm(1.);
-            optimizer.step();
+            if let Some(ref mut adam) = aligned {
+                adam.step(lr)?;
+            } else {
+                optimizer.clip_grad_norm(1.);
+                optimizer.step();
+            }
             let ms = start.elapsed().as_secs_f64() * 1000.;
             let value = loss.double_value(&[]);
             ensure!(value.is_finite(), "Invalid loss");

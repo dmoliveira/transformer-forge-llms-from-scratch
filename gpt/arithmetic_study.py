@@ -159,6 +159,8 @@ def initialize(args, cfg):
     save_file(state, root / "magnitude.safetensors")
     code = [
         "gpt/arithmetic_study.py",
+        "gpt/aligned_adam.py",
+        "rust/src/aligned_adam.rs",
         "gpt/decide.py",
         "gpt/model.py",
         "gpt/train.py",
@@ -178,7 +180,7 @@ def initialize(args, cfg):
         original=hashes,
         pairs=pairs,
         tokenizer_sha256=SHA256,
-        optimizer="Adam",
+        optimizer="Aligned Adam" if cfg.get("aligned_adam") else "Adam",
         betas=[0.9, 0.999],
         epsilon=1e-8,
         grad_clip=1.0,
@@ -252,6 +254,8 @@ def experiment(args):
                         ]
                     )
                     if phase == "train":
+                        if cfg.get("aligned_adam"):
+                            cmd.append("--aligned-adam")
                         cmd.extend(
                             [
                                 "--output",

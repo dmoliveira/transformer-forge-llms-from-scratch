@@ -9,6 +9,7 @@ import torch
 from safetensors.torch import load_file, save_file
 from torch.nn import functional as F
 
+from .aligned_adam import AlignedAdam
 from .model import build_model, Config
 from .tasks import TASKS
 from .train import rate
@@ -45,7 +46,7 @@ def train(model, args):
     cycle = tuple(data)
     # A fixed table is the default. Active training can use an explicitly remapped vocabulary.
     model.tokens.weight.requires_grad_(args.active_rows is not None)
-    optimizer = torch.optim.Adam(model.parameters(), lr=model.config.peak_lr)
+    optimizer = AlignedAdam(model) if args.aligned_adam else torch.optim.Adam(model.parameters(), lr=model.config.peak_lr)
     for step in range(args.steps + 1):
         if step:
             name = cycle[(step-1) % len(cycle)]
@@ -53,14 +54,18 @@ def train(model, args):
             model.train()
             start = time.perf_counter()
             lr = rate(model.config, step, args.steps)
-            optimizer.param_groups[0]["lr"] = lr
-            optimizer.zero_grad(set_to_none=True)
+            if not args.aligned_adam:
+                optimizer.param_groups[0]["lr"] = lr
+            optimizer.zero_grad()
             indices = torch.randint(len(x), (args.batch,))
             scores = choices(model, x.index_select(0, indices), answers, args.shortlist)
             loss = F.cross_entropy(scores, y.index_select(0, indices))
             loss.backward()
-            torch.nn.utils.clip_grad_norm_(model.parameters(), 1., error_if_nonfinite=True)
-            optimizer.step()
+            if args.aligned_adam:
+                optimizer.step(lr)
+            else:
+                torch.nn.utils.clip_grad_norm_(model.parameters(), 1., error_if_nonfinite=True)
+                optimizer.step()
             ms = (time.perf_counter() - start) * 1000
             log(step=step, task=name, train_ms=ms, train_loss=loss.item(), lr=lr)
         if step % args.eval_every == 0 or step == args.steps:
@@ -105,6 +110,7 @@ def main():
     parser.add_argument("--seed", type=int, default=73)
     parser.add_argument("--alias", action="store_true")
     parser.add_argument("--task", choices=(*TASKS, "ruletaker"), help="Use one task in isolation")
+    parser.add_argument("--aligned-adam", action="store_true", help="Use matching FP32 Adam operations")
     parser.add_argument("--shortlist", action="store_true")
     parser.add_argument("--active-rows", type=int,
                         help="Train the tied table of this size on already remapped IDs")

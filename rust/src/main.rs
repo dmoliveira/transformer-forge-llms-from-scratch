@@ -1,3 +1,4 @@
+mod aligned_adam;
 mod bench;
 mod data;
 mod decide;
