@@ -86,17 +86,28 @@ function attention(rows,i) {
   }
   return mixed;
 }
-function forward(ids,weights) {
+// Four 16-channel heads in each of Q and K, followed by unchanged V.
+function rotate(row, position) {
+  for (let i=0; i<128; i+=2) {
+    const angle=position * Math.pow(10000,-(i%16)/16);
+    const cos=Math.cos(angle), sin=Math.sin(angle);
+    const a=row[i], b=row[i+1];
+    row[i]=a*cos-b*sin;
+    row[i+1]=a*sin+b*cos;
+  }
+}
+function forward(ids,weights,rotary=false) {
   const pre=!!weights["final_norm.weight"];
   const embedding=weights["tokens.weight"];
   let states=ids.slice(-32).map((id,t)=>embedding.subarray(id*64,id*64+64)
-    .map((v,j)=>v+weights["positions.weight"][t*64+j]));
+    .map((v,j)=>rotary ? v : v+weights["positions.weight"][t*64+j]));
   for(let layer=0;layer<2;layer++) {
     const get=name=>weights["blocks."+layer+"."+name];
     const apply=(x,name)=>linear(x,get(name+".weight"),get(name+".bias"));
     const normalize=(x,name)=>norm(x,get(name+".weight"),get(name+".bias"));
     const add=(x,y)=>x.map((v,j)=>v+y[j]);
     const rows=states.map(x=>apply(pre ? normalize(x,"norm1") : x,"qkv"));
+    if (rotary) rows.forEach(rotate);
     states=states.map((x,i)=>{
       const residual=add(x,apply(attention(rows,i),"projection"));
       const hidden=pre ? residual : normalize(residual,"norm1");
@@ -141,7 +152,7 @@ self.onmessage=async ({data})=>{
     let text="", seed=data.seed;
     for(let count=1;count<=data.length;count++) {
       seed=(Math.imul(1664525,seed)+1013904223)>>>0;
-      const id=sample(forward(ids,weights),data.temp,seed/4294967296);
+      const id=sample(forward(ids,weights,data.name.startsWith("gpt2-rotary-")),data.temp,seed/4294967296);
       ids.push(id);
       text+=vocab[id].replace("</w>"," ");
       const now=performance.now();

@@ -318,7 +318,7 @@ function render() {
   const maxGap = d3.max(differences, c => Math.abs(c.loss_delta));
   const bestRun = report.runs[best];
   const selected = isComparison ? "Python and Rust" : view === "rust" ? "Rust" : "Python";
-  const family = m.starts ? "GPT-1 → GPT-2" : first.config.architecture === "gpt2" ? "GPT-2" : "GPT-1";
+  const family = m.starts ? "GPT-2 Mini" : first.config.architecture === "gpt2" ? "GPT-2" : "GPT-1";
   $("headline").textContent = family + " benchmarks";
   document.title = selected + " · " + family + " benchmarks · Transformer Forge";
   stages(s, m);
@@ -341,7 +341,7 @@ function render() {
       row.append("strong").text(fixed(r.ordering.accuracy)+"%");
     }
   }
-  $("context").textContent = selected + " · " + report.id;
+  $("context").textContent = selected + " · " + report.id + (m.starts ? " · GPT-1 → GPT-2" : "");
   const iteration = label(best).split(" · ")[0];
   $("finding").textContent = iteration.charAt(0).toUpperCase() + iteration.slice(1) + " had the lowest validation loss at peak LR " +
     bestRun.config.peak_lr + ". Test metrics cover " + number(bestRun.test.tokens) + " held-out tokens.";

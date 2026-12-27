@@ -3,8 +3,8 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <meta name="description" content="Learn how GPT-1 works. Build a decoder language model in Python and Rust, prepare training data and compare predictions.">
-  <title>GPT-1 from scratch · Transformer Forge</title>
+  <meta name="description" content="Learn how GPT-1 and GPT-2 work. Build a decoder language model in Python and Rust, prepare training data and compare predictions.">
+  <title>GPT-1 and GPT-2 from scratch · Transformer Forge</title>
   <link rel="stylesheet" href="style.css">
   <script src="mask.js" defer></script>
   <link rel="icon" href="assets/mini.png">
@@ -25,12 +25,12 @@
     <div class="intro">
       <div>
         <p class="label">Python and Rust</p>
-        <h1>Build GPT-1 from scratch</h1>
+        <h1>Build GPT-1 and GPT-2</h1>
         <p>Train a decoder to predict the next token. Start with a two-layer model, then explore the full 2018 architecture using the same data and checkpoint format.</p>
         <a class="cta" href="guide.html">Run the first experiment →</a> <a class="cta" href="playground.html">Try GPT-1 Mini →</a>
       </div>
       <dl class="stats">
-        <div><dt>Full model parameters</dt><dd>116.5M</dd></div>
+        <div><dt>Full GPT-1 parameters</dt><dd>116.5M</dd></div>
         <div><dt>Context length</dt><dd>512</dd></div>
         <div><dt>Decoder blocks</dt><dd>12</dd></div>
         <div><dt>Attention heads per block</dt><dd>12</dd></div>
@@ -39,6 +39,14 @@
     <section><h2>From prompt to prediction</h2>
       <p><a href="guide.html#inference">Run inference</a> · <a href="https://huggingface.co/dmztheone/transformer-forge-gpt1-2.7m">Hugging Face model card</a> · <a href="https://huggingface.co/dmztheone/transformer-forge-gpt1-2.7m/tree/main">Download weights</a></p>
       <a href="assets/decoder.svg"><img src="assets/decoder.svg" alt="GPT-1 Mini decoder architecture, two blocks and a shared embedding readout"></a>
+    </section>
+    <section id="gpt2">
+      <p class="label">Architecture comparison</p>
+      <h2>What moves in GPT-2 Mini?</h2>
+      <p>Trace the two diagrams from left to right. In GPT-1, each branch adds its residual before normalization. In GPT-2 Mini, the branch reads a normalized input. The residual stream passes through the addition unchanged until the next branch. A final LayerNorm prepares the output for scoring.</p>
+      <a href="assets/gpt2.svg"><img src="assets/gpt2.svg" alt="GPT-2 Mini with normalization before attention and feed-forward branches and before the tied output head"></a>
+      <p>In a 64-channel model the final LayerNorm adds 64 gains and 64 biases. We also halve the initial standard deviation of both residual projections. The benchmark tests those two changes separately. Both models keep the same 40,478-token vocabulary and 32-token window for this experiment.</p>
+      <a href="benchmarks.html?experiment=paired-004">Compare all six stages →</a> · <a href="playground.html?model=gpt2-rotary-python">Try GPT-2 Mini</a> · <a href="https://huggingface.co/dmztheone/transformer-forge-gpt2-mini">Get the weights</a>
     </section>
     <section class="lab">
       <div>

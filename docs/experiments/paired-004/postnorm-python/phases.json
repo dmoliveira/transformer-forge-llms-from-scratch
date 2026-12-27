@@ -1,0 +1,37 @@
+{
+  "train": {
+    "wall_s": 55.92008770801476,
+    "peak_rss_mib": 443.078125,
+    "rss_samples": 3619
+  },
+  "tinystories": {
+    "wall_s": 6.70471141699818,
+    "peak_rss_mib": 260.03125,
+    "rss_samples": 438
+  },
+  "wiki": {
+    "wall_s": 4.527614542021183,
+    "peak_rss_mib": 260.53125,
+    "rss_samples": 312
+  },
+  "books": {
+    "wall_s": 6.799713624990545,
+    "peak_rss_mib": 259.8125,
+    "rss_samples": 439
+  },
+  "edu": {
+    "wall_s": 6.29325095799868,
+    "peak_rss_mib": 260.0625,
+    "rss_samples": 402
+  },
+  "inference": {
+    "wall_s": 9.834412208001595,
+    "peak_rss_mib": 221.140625,
+    "rss_samples": 644
+  },
+  "ordering": {
+    "wall_s": 7.324896709003951,
+    "peak_rss_mib": 228.796875,
+    "rss_samples": 473
+  }
+}

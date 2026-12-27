@@ -34,3 +34,27 @@ The stored position matrix stays in rotary checkpoints for compatibility but is 
 The ordering probe tests whether the model rates “yes” above “no” for two facts such as A taller than B and B taller than C. We test both A versus C and C versus A. Half the pairs reverse fact order. Synthetic training uses 18 letters and the probe uses the remaining eight. The 256 questions share 128 premises, so treat paired accuracy as the stronger diagnostic. Template shortcuts are possible. The probe does not measure open-ended reasoning.
 
 Playground support for experimental native variants uses explicit local paths, for example `python -m gpt.playground runs/paired-003/loop-rust`. The browser-only sampler supports the original two-block learned-position architecture.
+
+## 3 · Fresh GPT-1 to GPT-2 Mini
+
+[Open the report](https://dmoliveira.github.io/transformer-forge-llms-from-scratch/benchmarks.html?experiment=paired-004) · [Architecture](docs/assets/gpt2.svg) · [GPT-2 paper](https://cdn.openai.com/better-language-models/language_models_are_unsupervised_multitask_learners.pdf)
+
+```sh
+python -m gpt.mix --output runs/mix-extended --budget 3000000
+python -m gpt.benchmark --root runs/mix-extended --config configs/gpt2-variants.json --output runs/paired-004
+python -m gpt.report runs/paired-004
+rust/target/debug/benchmark-report --experiment paired-004 --view compare --output runs/paired-004/compare.html
+```
+
+Each row starts from scratch at seed 73. The training pool grows to 12 million IDs, three million per source. Every backend sees 400 batches of four 32-token windows, or 51,200 targets. The test split stays fixed. Use the fresh post-norm row for comparisons. The 003 runs already had 12,000 updates before their first measurement.
+
+| Row | Change since the row above |
+| --- | --- |
+| postnorm | Fresh GPT-1 control, 2,692,608 parameters |
+| prenorm | Normalize before attention and MLP, then once before readout. The final 64 gains and 64 biases bring the total to 2,692,736. |
+| control | GPT-2 Mini. Scale each residual output projection by 1/√(2 × layers) at initialization, reducing the standard deviation from 0.02 to 0.01. |
+| rotary | Replace the learned position input with rotary queries and keys. |
+| loop | Repeat the complete stack with shared weights before the final norm. |
+| ordering | Add the same synthetic training intervention as in 003. |
+
+Python constructs one initial state per normalization and scaling choice and shares it with Rust. See `metadata.starts` for the individual hashes and parameter counts. The four stages starting with control share one initial state. GPT-2 Mini keeps GPT-1 BPE and the short context to preserve matched targets. It cannot load original GPT-2 weights. The native and browser demos use the standard learned-position control. The 400-step budget is an architecture exercise and is insufficient for useful free-form answers.

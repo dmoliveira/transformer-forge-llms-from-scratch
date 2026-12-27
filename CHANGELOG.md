@@ -2,6 +2,9 @@
 
 ## Unreleased
 
+- Added GPT-2 Mini and a fresh GPT-1 control in both languages. The 12-run study sampled a 12M-token pool. Rotary positions scored 7.185 test loss, the best result in this study.
+- Added browser and native inference for the four GPT-2 control and rotary checkpoints. The ordering curriculum solved three of 128 reversed pairs.
+
 - Published all eight GPT-1 variant runs. The control had the best validation loss. No stage solved both directions of any ordering pair.
 
 - Released mixed-python and mixed-rust on Hugging Face. Four-source test loss fell from 7.889 to 5.841. TinyStories loss rose to 2.527.

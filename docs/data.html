@@ -38,6 +38,10 @@
 python -m gpt.prepare wiki --shards 1
 python -m gpt.train --sources tinystories wiki --steps 1000 --output runs/mix</pre>
       <p>The default processes one training shard. The explicit <code>--all</code> flag selects the complete collection. Use <code>--root</code> to put the data on a larger disk. The full web collection requires terabytes of storage. The 10B sample overlaps with the full collection, so choose one.</p>
+      <h2>Why 12 million tokens?</h2>
+      <p>The GPT-2 experiment expands each training stream from two to three million token IDs. TinyStories, English Wikipedia, English-PD and FineWeb-Edu each supply a quarter. Every run samples 51,200 training targets from this pool in 400 updates. The ordering stage replaces a quarter of the pool with synthetic comparisons.</p>
+      <pre>python -m gpt.mix --output runs/mix-extended --budget 3000000</pre>
+      <p>The held-out data stays fixed. Each source contributes 128 validation documents and 128 separate test documents. The <a href="https://github.com/dmoliveira/transformer-forge-llms-from-scratch/blob/main/datasets/README.md">sampling recipe</a> explains the excerpt limits and splits.</p>
       <h2>From text to tokens</h2>
       <p>The packer verifies SHA-256, reads Parquet batches, tokenizes with the GPT-1 vocabulary and appends a newline token to each document. It preserves TinyStories' own validation split. For the other sources a deterministic document hash assigns about 1% to validation.</p>
       <p>Both trainers memory-map the packed 16-bit token files. They sample uniformly across valid window starts, so larger sources contribute proportionally more examples. Each window stays within one shard. Review the linked dataset cards for attribution and licensing.</p>

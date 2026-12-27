@@ -22,6 +22,16 @@ Build a Transformer language model from scratch in **Python and Rust**. Start wi
 
 [🧪 Experiment sequence](EXPERIMENTS.md) · [📏 Measurement protocol](BENCHMARKS.md)
 
+## 🧪 GPT-1 → GPT-2 Mini
+
+[Six-stage report](https://dmoliveira.github.io/transformer-forge-llms-from-scratch/benchmarks.html?experiment=paired-004) · [GPT-2 model card](GPT2_MODEL_CARD.md) · [Download Python and Rust checkpoints](https://huggingface.co/dmztheone/transformer-forge-gpt2-mini) · [Try rotary positions](https://dmoliveira.github.io/transformer-forge-llms-from-scratch/playground.html?model=gpt2-rotary-rust)
+
+- Fresh GPT-1 scored **7.321** test loss. Pre-norm reached **7.218** and scaling the residual initialization moved it to **7.226**. Rotary positions achieved the lowest validation loss and **7.185** test loss.
+- A second pass raised test loss to **7.200**, while top-1 accuracy rose from 6.52% to 6.88%. The curriculum reached 51.17% on ordering and solved only **3 of 128** reversed pairs. There is no clear reasoning gain.
+- Python and Rust matched **597 of 600** sampled continuations. Two pre-norm requests and one curriculum request differed. The largest test loss gap was 0.0000141 or less. The 12 runs took **16m 07s** of worker time under variable CPU load.
+
+Each of these runs started from scratch and saw 51,200 training targets. Compare within this study. The GPT-1 continuation runs below had much more prior training.
+
 ## 🔬 [GPT-1 experiments](https://dmoliveira.github.io/transformer-forge-llms-from-scratch/benchmarks.html?experiment=paired-003)
 
 **The control performed best on validation.** Test loss rose from 5.847 to 5.863 with rotary positions, then to 5.954 with a shared second pass and 6.040 after adding ordering examples. The curriculum scored 127/256. No variant got both directions right for any of the 128 pairs. This experiment found no reasoning gain.
@@ -193,7 +203,9 @@ The fast tokenizer lowercases text and separates punctuation. This short run mea
 | Training and inference | [gpt/train.py](gpt/train.py) · [gpt/generate.py](gpt/generate.py) | [rust/src/main.rs](rust/src/main.rs) |
 | Shared assets | [Configs](configs/) · [Tokenizer](gpt/tokenizer.py) | [Parity check](gpt/compare.py) |
 
-**Next architecture.** Add a new configuration and model implementation behind the architecture selector. For GPT-2, study pre-normalization, a final normalization layer, byte-level BPE and residual initialization. Keep the data interface and validation harness, and give each tokenizer its own packed corpus.
+**GPT-2 Mini.** [Study the pre-norm decoder](https://dmoliveira.github.io/transformer-forge-llms-from-scratch/#gpt2) and [reproduce the six-stage comparison](EXPERIMENTS.md). This compact experiment retains GPT-1 tokenization to isolate changes to the network. [Andrej Karpathy’s full-size walkthrough](https://www.youtube.com/watch?v=l8pRSuU81PU) covers GPT-2 at 124M parameters.
+
+![GPT-2 Mini architecture with normalization before each residual branch](docs/assets/gpt2.svg)
 
 ## 🌐 Preview the documentation
 
