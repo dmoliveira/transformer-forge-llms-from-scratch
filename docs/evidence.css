@@ -40,3 +40,28 @@
 .sliders label select { display:block; width:100%; max-width:100%; color:var(--ink); background:#142131; font:inherit; padding:.52rem .7rem; border:1px solid #42546a; border-radius:8px; margin:.4rem 0 }
 #align:disabled { background:#273c4c; color:#cddde8; cursor:default }
 #ready #fit-table td { font-size:.8rem; padding:.5rem .6rem }
+.choice-matrix { display:grid; grid-template-columns:1.3fr 1fr; align-items:center; gap:1.45rem; margin-bottom:2rem }
+.choice-matrix h4 { font-size:1.1rem; margin:.6rem 0 }
+.choice-matrix > div { min-width:0 }
+.choice-matrix .jump-links { margin-top:.8rem }
+#ready #choice-counts table { table-layout:fixed; border-collapse:separate; border-spacing:.25rem; width:100%; min-width:0; margin:0 }
+#ready #choice-counts :is(td,th) { background:none; color:#d8e6f2; text-align:center; padding:0; border:none; font-size:.8rem; min-width:0; white-space:normal; vertical-align:middle; position:static }
+#ready #choice-counts th:first-child { width:22% }
+#ready #choice-counts tbody tr:hover { background:none }
+#choice-counts td div { padding:.78rem .1rem; border-radius:.68rem }
+#choice-counts strong { display:block; font-size:1.55rem; line-height:1.25; font-variant-numeric:tabular-nums }
+#choice-counts .good { color:#94f3dc; background:rgb(71 225 199 / var(--alpha)) }
+#choice-counts .bad { color:#ffc695; background:rgb(254 162 95 / var(--alpha)) }
+#choice-counts .zero { color:#a5b9cd; background:#162433 }
+@media(max-width:800px) { .choice-matrix { grid-template-columns:minmax(0,1fr) } }
+
+#cost-breakdown { margin-bottom:1.8rem }
+.cost-row { padding:1.05rem 0; font-variant-numeric:tabular-nums }
+.cost-row + .cost-row { border-top:1px solid #27394a }
+.cost-head { display:flex; flex-wrap:wrap; align-items:baseline; justify-content:space-between; gap:.2rem .7rem; font-size:.96rem }
+.cost-band { display:flex; margin:.55rem 0; height:14px; border-radius:4px; overflow:hidden }
+.cost-band span + span { box-shadow:inset 2px 0 #0d1824 }
+.cost-values { display:grid; grid-template-columns:repeat(4,minmax(0,1fr)); gap:.2rem .65rem; font-size:.8rem; color:#d1dfea }
+.cost-values > span { display:flex; flex-wrap:wrap; gap:0 .45rem }
+@media(max-width:860px){ .cost-values { grid-template-columns:repeat(2,minmax(0,1fr)) } }
+@media(max-width:510px){ .cost-values > span { flex-direction:column } }

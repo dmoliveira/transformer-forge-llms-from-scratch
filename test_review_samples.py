@@ -1,6 +1,6 @@
 import unittest
 
-from gpt.review_samples import as_csv, compare, percentiles, probe
+from gpt.review_samples import answer_changes, as_csv, compare, percentiles, probe
 
 
 class PairedSummary(unittest.TestCase):
@@ -15,6 +15,15 @@ class PairedSummary(unittest.TestCase):
             probe(samples[::-1])
         with self.assertRaises(ValueError):
             probe(samples[1:])
+
+    def test_changed_decisions_can_have_equal_accuracy(self):
+        self.assertEqual(answer_changes([1] * 256, [0] * 256), (128, 128))
+        self.assertEqual(answer_changes([1, 0], [1, 1]), (1, 0))
+        self.assertEqual(answer_changes([1, 1], [1, 0]), (0, 1))
+        with self.assertRaises(ValueError):
+            answer_changes([1], [0])
+        with self.assertRaises(ValueError):
+            answer_changes([1, 0], [1])
 
     def test_measurement_checks(self):
         percentiles([1, 2], dict(n=2, total_ms=3, p50=1, p95=2, p99=2))

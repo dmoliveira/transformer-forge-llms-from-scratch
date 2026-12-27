@@ -3,6 +3,7 @@
 import argparse
 import math
 import shutil
+from functools import partial
 from pathlib import Path
 from statistics import mean
 
@@ -208,7 +209,7 @@ def test_ordering(data, answers):
     }, decisions
 
 
-def sampling(root, output, meta):
+def sampling(root, output, meta, *, site=Path("docs/studies")):
     settings = meta["settings"]
     screen = read_screen(settings)
     extended = "control" in meta
@@ -305,7 +306,7 @@ def sampling(root, output, meta):
     if extended:
         # The recorded controls already ran on the same host and inputs. Reuse
         # their scores and public output hashes without billing their time twice.
-        location = Path("docs/studies/sampling-001")
+        location = site / "sampling-001"
         control_path = location / "report.json"
         if meta["control"] != {"study": "sampling-001", "sha256": digest(control_path)}:
             raise ValueError("Balanced reference report changed")
@@ -369,7 +370,7 @@ def render(root, site):
     if "families" in meta:
         build = historical
     elif "plans" in meta:
-        build = sampling
+        build = partial(sampling, site=site)
     else:
         raise ValueError("Unsupported report type")
     dest = site / root.name

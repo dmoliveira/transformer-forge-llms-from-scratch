@@ -181,6 +181,18 @@ Open `datasets/with-proofs/index.html` locally. The directory contains 14 stream
 
 Choose `--device mps` on an MPS-capable Mac. These 256-token examples process one sequence per step and initialize from scratch. The [training speed comparison](https://dmoliveira.github.io/transformer-forge-llms-from-scratch/devices.html) uses different settings, including a shared initialization and an effective batch of 16 shorter windows. Do not transfer speed ratios between workloads.
 
+### Verify the mounted teaching snapshot
+
+The [read-only verifier](../gpt/verify_library.py) checks the exact 13-source and extended 14-stream archives used for these lessons. It only opens the four pinned checksum lists and the files named by them. All other directories on the volume stay out of scope. With both local training folders already linked, run the following from the project root with Python 3.11 or newer.
+
+```sh
+python -S -m gpt.verify_library --links datasets/combined datasets/with-proofs
+```
+
+On a second computer, use `python -S -m gpt.verify_library --root /path/to/library` before linking the datasets. The full check reads 4,614,316,845 bytes. It expects 88 data and index files plus the four checksum lists. The optional `--quick` mode checks the lists, existence and aggregate byte counts. It cannot rule out a same-size substitution. With `--links`, both modes also verify each local inventory, training link destination, linked file size, manifest and local validation digest. Independent lesson bundles have their own checksum lists.
+
+These checks apply to the recorded snapshot. An independently rebuilt library can have different metadata. Keep a new snapshot separate, review the changes and repeat the overlap scan before comparing results.
+
 ### Replay small batches from a slow drive
 
 [Load this lesson in the command builder](https://dmoliveira.github.io/transformer-forge-llms-from-scratch/data.html?lesson=balanced-56#combined). Pick the implementation and model. Each family gets its own starting checkpoint. The same seed alone can produce different weights in different frameworks, so both trainers load the same SafeTensors file.
@@ -227,12 +239,12 @@ In 84 balanced draws from the seven task streams, only 45 included a complete re
 ```sh
 python -m gpt.checked_plans --output runs/whole-plans
 python -S -m gpt.checked_plans
-python -m gpt.study_bundle --output runs/offline-sampling --plans runs/whole-plans --mirror datasets/extended
+python -m gpt.study_bundle --output runs/offline-sampling --plans runs/whole-plans --evaluation runs/paired-006 --mirror datasets/extended
 (cd datasets/extended/lessons/sampling-001 && shasum -a 256 -c SHA256SUMS)
 ```
 
 The first command uses the linked library once to produce three 144,080-byte plans. It verifies their digests against the [published profiles](../docs/studies/coverage-001/report.json). An existing plan folder is checked in place. The second command needs only the repository, Python and the plans.
 
-Open `datasets/extended/lessons/sampling-001/index.html` for the interactive reports, raw measurements, CSV and the model, runtime, seed and device selectors. To run one lesson on a second machine, copy its `whole-plans` folder under `runs/` in the checkout. Use the commands shown in the offline guide. Both implementations load the same initial tensors and seed-specific plan. Full training and evaluation across every method also need the original evaluation inputs listed in the [benchmark protocol](../BENCHMARKS.md#three-ways-to-spend-56-updates).
+Open `datasets/extended/lessons/sampling-001/index.html` for the searchable lessons and failures, interactive reports, raw measurements, CSV and the model, runtime, seed and device selectors. To run one lesson on a second machine, copy its `whole-plans` folder under `runs/` in the checkout. Use the commands shown in the offline guide. Both implementations load the same initial tensors and seed-specific plan. The optional `--evaluation` flag copies only 14 verified tensors into a separate `evaluation` folder. See the [benchmark protocol](../BENCHMARKS.md#three-ways-to-spend-56-updates) to repeat the full study with these inputs. Omit the flag if you only need to train.
 
-Keep the bundle with the plans private. To make a portable copy of just the reports, omit both `--plans` and `--mirror` and choose a fresh output path. The reports need no web server. External references, the online command builder and checkpoint downloads require internet access.
+Keep bundles containing plans or evaluation inputs private. To make a portable copy of just the reports, omit `--plans`, `--evaluation` and `--mirror` and choose a fresh output path. The reports need no web server. External references, the online command builder and checkpoint downloads require internet access.

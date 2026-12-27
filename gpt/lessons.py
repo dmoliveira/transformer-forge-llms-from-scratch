@@ -93,6 +93,11 @@ def badge(r):
 def card(r, refs):
     ids = escape(" ".join(r["studies"]))
     links = [f'<a href="{escape(refs[k]["page"])}">{escape(k)} ↗</a>' for k in r["studies"]]
+    if r["id"] == "answer-switch":
+        links[:0] = [
+            '<a href="sampling.html?family=gpt2&amp;seed=137&amp;backend=python#ordering">First reversal ↗</a>',
+            '<a href="sampling.html?comparison=whole&amp;family=gpt2&amp;seed=137&amp;backend=python#ordering">Second reversal ↗</a>',
+        ]
     if r["id"] == "short-tests":
         links.append(f'<a href="{REPO}/commit/a8438ff864a7e41254b0a4e2f84630f3b7df4e5e">Rust fix ↗</a>')
     return f'''<article class="finding" id="note-{r["id"]}" data-topic="{escape(r["topic"])}" data-status="{STATUSES[r["status"]]}" data-studies="{ids}">

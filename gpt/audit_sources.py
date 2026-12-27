@@ -1,12 +1,11 @@
 """Verify recorded study source hashes against immutable, local Git objects."""
 
-from collections import defaultdict
 import hashlib
 import json
-from pathlib import Path
 import re
 import subprocess
-
+from collections import defaultdict
+from pathlib import Path
 
 ROOT = Path(__file__).resolve().parents[1]
 # Single-revision tests record only the files participating in the experiment.
@@ -23,6 +22,8 @@ STUDIES = {
     "devices-001": "9bb5592",
     "rescore-001": "7fae1cd",
     "packing-001": "a31a511",
+    "sampling-001": "a8438ff",
+    "whole-001": "4081292",
 }
 # paired-006 recorded the entire source tree. These edits were present during
 # collection, outside the model/training/runtime modules.
@@ -73,11 +74,15 @@ def audit():
 
     if not (ROOT / ".git").exists():
         raise SystemExit("Run in a Git checkout with the full history.")
-    screen = ROOT / "docs/studies/window-audit-001/report.json"
-    script = json.loads(screen.read_text())["script_sha256"]
-    if check("7fae1cd", {"gpt/window_audit.py": script}):
-        raise ValueError("Window screen differs from the recorded revision")
-    print("window-audit-001 · 7fae1cd · screen matches")
+    for study, rev, file in (
+        ("window-audit-001", "7fae1cd", "gpt/window_audit.py"),
+        ("coverage-001", "7b110e4", "gpt/whole_windows.py"),
+    ):
+        report = ROOT / "docs/studies" / study / "report.json"
+        script = json.loads(report.read_text())["script_sha256"]
+        if check(rev, {file: script}):
+            raise ValueError(f"{study} script differs from the recorded revision")
+        print(f"{study} · {rev} · script matches")
     for study, rev in STUDIES.items():
         hashes = read("studies", study)["sources"]
         mismatch = check(rev, hashes)

@@ -41,10 +41,16 @@
 <div class="report-notes">
   <div class="notes-nav"><strong>Lessons and failures</strong><a href="lessons.html">Browse the log →</a></div>
   <details>
-    <summary><span class="finding-kind f-open">Open</span> The same 50% score hid 256 changed decisions</summary>
-    <p>With GPT-2 at seed 137, balancing the sources flipped every ordering decision. Both runtimes lost 128 previously correct answers and gained 128 others. Each policy still scored 128 of 256 and solved zero pairs in both directions.</p>
+    <summary><span class="finding-kind f-open">Open</span> The same 50% score hid two complete reversals</summary>
+    <p>At seed 137, GPT-2 answered yes to every ordering question with proportional sampling, no to every question with balanced sampling and yes to every question with whole records. Each switch lost 128 correct answers and gained 128 others in Python and Rust. All three solved zero complete pairs.</p>
     <p>Keep a one-call record for every question and compare both directions. A constant answer passes half the questions by construction.</p>
     <p><strong>Next check</strong> · Test new relation words and longer chains. Count previously correct items lost as well as gains. <a href="lessons.html#note-answer-switch">Evidence ↗</a></p>
+  </details>
+  <details>
+    <summary><span class="finding-kind f-trade">Tradeoff</span> Fitting a whole problem helped only one model on average</summary>
+    <p>Moving 39 starts raised complete task coverage from 45/84 to 84/84. With the same source allocation, mean test loss fell by 0.0064 nats on GPT-1 and rose by 0.0084 on GPT-2. Both runtimes agreed on the direction at every seed.</p>
+    <p>The shifted windows lowered loss on three of three seeds for GPT-1 and one of three for GPT-2. In all 36 runs, the models scored zero complete ordering pairs. Keep task success separate from language loss.</p>
+    <p><strong>Next check</strong> · Hold source counts and target tokens fixed at a longer budget. Include problems of different lengths and report complete-pair scores on held-out templates. <a href="lessons.html#note-complete-tasks">Evidence ↗</a></p>
   </details>
   <details>
     <summary><span class="finding-kind f-trade">Tradeoff</span> Short runs skipped entire subjects</summary>
@@ -63,6 +69,12 @@
     <p>Separate extraction performed 68 training-file reads. A combined sweep needed 14. Median process CPU time fell from 2.046 to 0.353 seconds and median elapsed time from 9.996 to 1.584 seconds on a local copy.</p>
     <p>Verify all 48 plan hashes across eight timed trials. Reuse each prepared plan in Python and Rust. The shared preparation step has one implementation.</p>
     <p><strong>Next check</strong> · Time the mounted volume separately. File bytes handled by the reader may already be in the filesystem cache. <a href="lessons.html#note-prepare-once">Evidence ↗</a></p>
+  </details>
+  <details>
+    <summary><span class="finding-kind f-open">Open</span> Testing took more time than training</summary>
+    <p>Across 36 runs, testing used 2,654.7 seconds of worker time (54.5%). Training with validation used 1,025.0 seconds. Every run scored 1,421 test windows one at a time on CPU.</p>
+    <p>Separate the four stages. These measurements include process startup, waiting and contention. Speeding up training alone would leave the largest stage unchanged.</p>
+    <p><strong>Next check</strong> · Repeat the test with larger evaluation batches. Recheck per-window loss and token hits, then compare process CPU time, wall time and peak memory. <a href="lessons.html#note-test-time">Evidence ↗</a></p>
   </details>
 </div>
 <!-- END REVIEWED LESSONS -->
@@ -130,15 +142,31 @@
             <p class="fine">The same 14 windows for all 36 runs. The first point measures the shared initialization.</p>
           </div>
         </div>
-        <h3>Can the model reverse an ordering?</h3>
+        <h3 id="ordering">Can the model reverse an ordering?</h3>
         <p>Two facts establish who is taller. We ask about the same pair in both directions, comparing the logits for yes and no. Always giving the same answer scores 128 out of 256 but gets zero complete pairs right.</p>
         <p id="answer-bias" class="signal"></p>
+        <div class="choice-matrix">
+          <div>
+            <h4 id="choice-title"></h4>
+            <p id="choice-note" aria-live="polite"></p>
+            <p class="fine">Rows show the earlier answers, columns show the later answers. Each question costs one 18-token input and a comparison of two logits.</p>
+            <div class="jump-links"><a id="choice-link" href="#ordering">Link to this comparison</a><a href="lessons.html#note-answer-switch">Why 50% can mislead →</a></div>
+          </div>
+          <div id="choice-counts"></div>
+        </div>
         <div class="scroll" id="decision-table" role="region" aria-label="Decisions by runtime and policy" tabindex="0"></div>
         <p id="parity" class="fine"></p>
       </section>
       <section id="clocks">
         <p class="label">03 / Timing and memory</p>
         <h2>What did each run cost?</h2>
+        <div class="panel" id="cost-breakdown">
+          <h3>Where the time went</h3>
+          <p id="wall-note"></p>
+          <div class="topic-legend" id="wall-key"></div>
+          <div id="wall-stages"></div>
+          <p class="fine">Each bar divides its own elapsed time into four stages. The first counts every worker once. The rest follow the selected model, seed and policies. Times include startup and waiting on a shared host. A long stage can reflect contention. It cannot establish which implementation is faster.</p>
+        </div>
         <p id="profile"></p>
         <div id="phase-table" class="scroll" role="region" aria-label="Worker timings, memory and throughput" tabindex="0"></div>
         <p class="fine">Wall time includes process startup. Training rate and percentiles use updates 9–56. The test times each 32-target forward pass and loss calculation. Inference times 100 requests after three warmups, with eight prompt tokens and 16 generated tokens each. Dashes mark unmeasured values. Peak RSS samples process memory every 10 ms and can miss brief peaks or GPU allocations.</p>
@@ -164,6 +192,10 @@
         <p><a href="data.html?lesson=balanced-56#combined">Prepare the 56-step lesson</a> · <a href="devices.html">Compare GPU and CPU training</a> · <a href="speed.html">Explore decoding speed</a> · <a href="speed.html#budget">Estimate time saved</a></p>
       </section>
     </div>
+    <aside class="reading-context" id="interpretation" aria-label="Interpretation and sources">
+      <p><strong>How to compare the policies.</strong> Equal windows give small streams a guaranteed share. DoReMi learns the weights with a proxy model. Our exercise uses fixed weights. Repeated passages can also change what a model sees, so check the overlap audit before interpreting these small loss shifts.</p>
+      <div><a href="https://arxiv.org/abs/2305.10429">DoReMi · 2023 ↗</a><a href="https://arxiv.org/abs/2107.06499">Training duplicates · 2021 ↗</a><a href="holdouts.html#inspect">Inspect excluded rows →</a></div>
+    </aside>
     <div class="report-links">
       <a href="studies/sampling.csv" download>All 36 runs · CSV</a>
       <a href="studies/sampling-001/report.json" download>24 proportional and balanced runs</a>

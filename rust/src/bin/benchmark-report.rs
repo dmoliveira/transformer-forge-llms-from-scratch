@@ -45,6 +45,16 @@ fn page(template: &str, view: View) -> String {
         )
 }
 
+// A compact flame and stacked tokens keep the downloaded report self-contained.
+const ICON: &str = concat!(
+    "data:image/svg+xml,%3Csvg%20xmlns='http://www.w3.org/2000/svg'%20viewBox='0%200%2040%2040'%3E",
+    "%3Cpath%20fill='%2309111b'%20d='M0%200h40v40H0z'/%3E",
+    "%3Cpath%20fill='%23ff9148'%20d='M20%203c3%208-9%209-9%2017a9%209%200%200%200%2018%200l-2-8-3%206C25%2011%2024%207%2020%203'/%3E",
+    "%3Cpath%20fill='%23ffdf72'%20d='M20%2015c2%205-5%205-4%2010a4%204%200%200%200%208-1'/%3E",
+    "%3Cpath%20fill='none'%20stroke='%2350e6ca'%20stroke-width='3'%20d='M5%2022l15%207%2015-7'/%3E",
+    "%3Cpath%20fill='none'%20stroke='%23649cff'%20stroke-width='3'%20d='M5%2029l15%207%2015-7'/%3E%3C/svg%3E"
+);
+
 fn main() -> Result<()> {
     let args = Args::parse();
     let read = |name: &str| fs::read_to_string(args.site.join(name));
@@ -74,9 +84,11 @@ fn main() -> Result<()> {
         json!({"index.json": [id], "history.json": history, (format!("{id}/report.json")): report});
     // Keep JSON data inert even if a label contains a closing script tag.
     let data = snapshot.to_string().replace('<', "\\u003c");
-    let mut html = page(&template, args.view);
+    let mut html = page(&template, args.view).replace("assets/mini.png", ICON);
     for name in ["style.css", "benchmarks.css"] {
-        let css = read(name)?.replace("url(\"assets/bench.png\")", "none");
+        let css = read(name)?
+            .replace("url(\"assets/bench.png\")", "none")
+            .replace("assets/mini.png", ICON);
         html = html.replace(
             &format!("<link rel=\"stylesheet\" href=\"{name}\">"),
             &format!("<style>{css}</style>"),
@@ -85,8 +97,12 @@ fn main() -> Result<()> {
     for name in ["assets/d3.v7.min.js", "benchmarks.js"] {
         html = html.replace(&format!("<script src=\"{name}\" defer></script>"), "");
     }
+    let license = read("assets/d3.LICENSE")?.replace("--", "–");
     let scripts = format!(
-        r#"<script id="embedded-data" type="application/json">{data}</script>
+        r#"<!-- D3
+{license}
+-->
+<script id="embedded-data" type="application/json">{data}</script>
 <script>{}</script>
 <script>{}</script>"#,
         read("assets/d3.v7.min.js")?,

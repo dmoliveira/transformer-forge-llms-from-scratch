@@ -56,6 +56,10 @@ The earlier validation set included one window that matched 28 original test row
 
 How much training material fits in a 256-token context? [Move a window](https://dmoliveira.github.io/transformer-forge-llms-from-scratch/records.html) and [compare three sampling policies](https://dmoliveira.github.io/transformer-forge-llms-from-scratch/sampling.html) across 36 short runs. These models start from scratch with 56 updates each. The weights available here come from the longer 32-token runs.
 
+- **GPT-2 Mini.** Python and Rust averaged 9.70794 nats with proportional sampling, 9.64997 with four windows per stream and 9.65837 with complete task records, over three seeds. Test loss weights the 12 screened sources equally. The 14-stream validation results are separate.
+- **What failed.** Every run in both families got 128 of 256 ordering decisions right and zero complete pairs. At seed 137, [GPT-2 changed every answer twice](https://dmoliveira.github.io/transformer-forge-llms-from-scratch/lessons.html#note-answer-switch) while accuracy stayed at 50%.
+- **Cost.** The 36 runs totaled 2,016 updates and 1h 21m 12s of worker time. [Break down the stages](https://dmoliveira.github.io/transformer-forge-llms-from-scratch/sampling.html?family=gpt2#clocks) and compare training, test and generation latency, throughput and peak process memory.
+
 [Download the 36-row CSV](https://huggingface.co/dmztheone/transformer-forge-gpt2-mini/resolve/main/sampling.csv?download=true) · [Source counts](https://huggingface.co/dmztheone/transformer-forge-gpt2-mini/resolve/main/coverage-001.json?download=true) · [Proportional and balanced](https://huggingface.co/dmztheone/transformer-forge-gpt2-mini/resolve/main/sampling-001.json?download=true) · [Whole records](https://huggingface.co/dmztheone/transformer-forge-gpt2-mini/resolve/main/whole-001.json?download=true) · [Preparation timings](https://huggingface.co/dmztheone/transformer-forge-gpt2-mini/resolve/main/packing-001.json?download=true)
 
 ## 📚 Twelve sources · paired-006

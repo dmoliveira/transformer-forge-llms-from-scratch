@@ -10,6 +10,7 @@ from tempfile import TemporaryDirectory
 
 from .checked_plans import verify
 from .library import checksum, mirror
+from .link_data import CORE, SOURCES
 
 SITE = "https://dmoliveira.github.io/transformer-forge-llms-from-scratch/"
 PAGES = {
@@ -21,6 +22,7 @@ PAGES = {
 STATIC = (
     "assets/mini.png",
     "assets/d3.v7.min.js",
+    "assets/d3.LICENSE",
     "style.css",
     "studies.css",
     "evidence.css",
@@ -72,6 +74,9 @@ def lesson(stage, folder, report):
     for src in files:
         shutil.copyfile(src, target / src.name)
     verify(target, report)
+    shutil.copyfile(report, target / "records.json")
+    if checksum(target / "records.json") != checksum(report):
+        raise ValueError("Plan inventory failed verification")
     links = " · ".join(f'<a href="whole-plans/{p.name}" download>{p.stem}</a>' for p in files)
     return f"""<section>
 <p class="label">Private / Three replay plans</p>
@@ -102,7 +107,37 @@ document.querySelectorAll("select").forEach(s=>s.addEventListener("change",show)
 </script></section>"""
 
 
-def package(site, dest, plans=None):
+def private_inputs(stage, folder, report):
+    """Copy only the historical inputs listed in the original report."""
+    if folder.is_symlink() or not folder.is_dir():
+        raise ValueError("Select the local reference folder itself")
+    meta = json.loads(report.read_text())["metadata"]
+    names = (*CORE, *SOURCES)
+    if tuple(meta["datasets"]) != names or len(names) != 12:
+        raise ValueError("Expected the original twelve-source evaluation")
+    expected = {k: meta["datasets"][k]["test_sha256"] for k in names}
+    expected.update({k: meta[k + "_sha256"] for k in ("prompts", "ordering")})
+    out = stage / "evaluation"
+    out.mkdir(mode=0o700)
+    for key, sha in expected.items():
+        if not re.fullmatch("[a-z][a-z0-9_]*", key):
+            raise ValueError("Unexpected evaluation key")
+        src = folder / (key + ".safetensors")
+        if src.is_symlink() or not src.is_file() or src.stat().st_size > 1024**2 or checksum(src) != sha:
+            raise ValueError(f"Evaluation input differs for {key}")
+        target = out / src.name
+        shutil.copyfile(src, target)
+        if checksum(target) != sha:
+            raise ValueError("Evaluation input failed copy verification")
+    return """<section>
+<p class="label">Private / Reproduce the evaluation</p>
+<h2>Score the same questions</h2>
+<p>The <code>evaluation</code> folder holds the 12 test sets, the ordering questions and the generation prompts. Keep it separate from training. The scoring script verifies each file against the original experiment and removes the 115 excluded rows before scoring.</p>
+<p>To repeat the full study on a second machine, copy <code>evaluation</code> to <code>runs/lesson-evaluation</code> in a clean checkout. Link the complete training library and add <code>--reference runs/lesson-evaluation</code> to the first training command in the <a href="https://github.com/dmoliveira/transformer-forge-llms-from-scratch/blob/main/BENCHMARKS.md#three-ways-to-spend-56-updates">benchmark protocol</a>. Use a fresh output folder for the study.</p>
+</section>"""
+
+
+def package(site, dest, plans=None, evaluation=None):
     if dest.exists() or dest.is_symlink():
         raise FileExistsError("Choose a fresh study folder")
     dest.parent.mkdir(parents=True, exist_ok=True)
@@ -149,12 +184,15 @@ def package(site, dest, plans=None):
             source = (site / (page + ".html")).read_text()
             (stage / (page + ".html")).write_text(include(source, tables))
         private = ""
-        if plans is not None:
+        if plans is not None or evaluation is not None:
             if dest.resolve().is_relative_to(site.resolve()) or not dest.resolve().is_relative_to(
                 Path("runs").resolve()
             ):
-                raise ValueError("Keep the private training plans under runs/")
+                raise ValueError("Keep plans and evaluation inputs under runs/")
+        if plans is not None:
             private = lesson(stage, plans, site / "studies/coverage-001/report.json")
+        if evaluation is not None:
+            private += private_inputs(stage, evaluation, site / "experiments/paired-006/report.json")
         links = "".join(
             f'<a href="{name}.html"><span>{title}</span><strong>{q}</strong><small>{text}</small></a>'
             for name, title, q, text in (
@@ -218,8 +256,9 @@ if __name__ == "__main__":
     p.add_argument("--output", type=Path, required=True)
     p.add_argument("--mirror", type=Path)
     p.add_argument("--plans", type=Path, help="Include verified private whole-record plans under runs/")
+    p.add_argument("--evaluation", type=Path, help="Include the 14 original private evaluation tensors")
     args = p.parse_args()
-    package(Path("docs"), args.output, args.plans)
+    package(Path("docs"), args.output, args.plans, args.evaluation)
     if args.mirror:
         publish(args.output, args.mirror)
     print(len(entries(args.output)), "files in the offline reports")

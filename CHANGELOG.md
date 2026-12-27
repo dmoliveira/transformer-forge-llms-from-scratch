@@ -1,5 +1,14 @@
 # Release notes
 
+## Unreleased · Lessons and failures
+
+- [Compare three ways to sample 14 streams](https://dmoliveira.github.io/transformer-forge-llms-from-scratch/sampling.html). The 36 runs totaled 2,016 updates and 1h 21m 12s of worker time. Moving 39 starts raised complete task coverage from 45/84 to 84/84. With the same source allocation, mean test loss fell by 0.0064 nats on GPT-1 and rose by 0.0084 on GPT-2. Both runtimes agreed on the direction at every seed.
+- Reproduce the [36-row download](docs/studies/sampling.csv) from 66,168 numeric observations. Verify both answer reversals from the ordering logs. Replay the private plans and evaluation inputs from the offline library.
+- [Search the experiment log](https://dmoliveira.github.io/transformer-forge-llms-from-scratch/lessons.html) by outcome, topic and study. Inspect the evidence, response and next check in the matching report. Export CSV and JSON with references to pinned report hashes.
+- Inspect GPT-2’s [two reversals of all 256 decisions](https://dmoliveira.github.io/transformer-forge-llms-from-scratch/sampling.html?family=gpt2&seed=137#ordering) despite identical accuracy. Preserve numerical failures, regressions on earlier subjects, the interrupted short-sequence pilot and confirmed fixes.
+- [Estimate time saved](https://dmoliveira.github.io/transformer-forge-llms-from-scratch/speed.html#budget) when only part of a training or generation job gets faster. The data preparation comparison matched all 48 plan hashes.
+- Add Stanford’s [data sources lecture](https://dmoliveira.github.io/transformer-forge-llms-from-scratch/references.html#watch-sources) to bring the collection to 16 videos. Check the linked teaching library with the Python standard library.
+
 ## Unreleased · Visual workshop and source library
 
 - Follow [one prediction](https://dmoliveira.github.io/transformer-forge-llms-from-scratch/workshop.html) through six scenes with English captions, a transcript and a downloadable MP4. Change the mask, token probabilities and cache boundary, then compare measured results.

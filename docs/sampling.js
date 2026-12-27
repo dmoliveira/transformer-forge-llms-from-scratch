@@ -34,10 +34,11 @@ function coverage(){
 function summary(){
   const rows=[],points=[],findings=[];
   for(const m of families){
-    const changes=seeds.map(s=>engines.map(e=>study.changes[[m,s,e].join("-")].loss));
-    const estimates=engines.map((e,i)=>nameOf(e)+" "+shift(d3.mean(changes,c=>c[i])));
-    findings.push(modelName(m)+" · "+recipes[1]+" minus "+recipes[0].toLowerCase()+" loss averaged "+estimates.join(" and ")+
-      ". Both runtimes favored "+recipes[1].toLowerCase()+" sampling on "+changes.filter(d=>d.every(x=>x<0)).length+" of "+seeds.length+" seeds.");
+    const observations=seeds.map(s=>engines.map(e=>study.changes[[m,s,e].join("-")]));
+    const estimates=engines.map((e,i)=>nameOf(e)+" "+shift(d3.mean(observations,c=>c[i].loss))+
+      " nats and "+shift(d3.mean(observations,c=>c[i].top1))+" percentage points in top-1");
+    const improved=observations.filter(d=>d.every(x=>x.loss<0)).length;
+    findings.push(modelName(m)+" · "+estimates.join(". ")+". "+recipes[1]+" sampling lowered loss in both runtimes on "+improved+" of "+seeds.length+" seeds.");
     for(const e of engines){
       const values=seeds.map(s=>pair(m,s,e));
       const scores=values.map(row=>row.map(r=>r.test.macro.loss));
@@ -56,7 +57,9 @@ function summary(){
   if(isWhole())findings.unshift("The same 84 task windows contained 91 complete records before the shift and 130 afterward. The remaining 84 windows use the same text in each policy.");
   else findings.unshift("All proportional plans skipped "+new Intl.ListFormat("en").format(never.map(k=>titles[k]))+". The balanced plans gave each of them 1,024 training targets.");
   const decisions=Object.entries(study.runs).filter(([k])=>plans.includes(k.split("-")[2])).map(([,r])=>r.ordering.both);
-  findings.push("Complete ordering pairs ranged from "+d3.min(decisions)+" to "+d3.max(decisions)+" out of 128. This small test gives no basis for a claim of general reasoning.");
+  findings.push(d3.max(decisions)===0?
+    "No run in this comparison solved even one of the 128 ordering pairs in both directions.":
+    "Complete ordering pairs ranged from "+d3.min(decisions)+" to "+d3.max(decisions)+" out of 128. This small test cannot establish general reasoning.");
   d3.select("#findings").selectAll("li").data(findings).join("li").text(s=>s);
   table("summary-table",["Model","Windows","Test loss","Δ vs "+recipes[0].toLowerCase(),"Top-1","Top-5","Validation","Order","Both right"],rows);
   const {svg,width}=plot("loss-seeds",points.length*50+40,"Equal-source test loss in nats for every matched pair");
@@ -133,6 +136,77 @@ function curve(id,runs){
     });
   });
 }
+const filters=["comparison","family","seed","backend","metric"];
+function selectionURL(){
+  const link=new URL(location.href);
+  link.search="";
+  for(const key of filters)link.searchParams.set(key,value(key));
+  link.hash="ordering";
+  return link;
+}
+function decisionChanges(m,s,e){
+  const [a,b]=plans.map(p=>exportRows.get([m,s,p,e].join("-")));
+  const before=+a.ordering_correct,after=+b.ordering_correct;
+  const lost=+b.ordering_lost_vs_previous,gained=+b.ordering_gained_vs_previous;
+  const retained=before-lost,missed=+a.ordering_questions-before-gained;
+  const changes=study.changes[[m,s,e].join("-")];
+  if(![retained,missed,lost,gained].every(x=>Number.isInteger(x)&&x>=0)||
+      retained+gained!==after||changes.changed_decisions!==lost+gained)throw Error("Mismatched ordering counts");
+  el("choice-title").textContent=runName(m,s,e)+" · "+recipes[0]+" → "+recipes[1];
+  el("choice-note").textContent=retained+" answers stayed correct. "+lost+" became wrong and "+gained+
+    " became correct. "+(lost===gained&&lost?"The two changes cancel in the total.":missed+" stayed wrong.");
+  el("choice-link").href=selectionURL().href;
+  const box=(n,text,kind)=>{
+    const cell=document.createElement("div"),num=document.createElement("strong");
+    cell.className=n?kind:"zero";
+    cell.style.setProperty("--alpha",0.07+Math.min(n/128,1)*0.19);
+    num.textContent=n;
+    cell.append(num,document.createTextNode(text));
+    return cell;
+  };
+  table("choice-counts",["Before ↓","Now right","Now wrong"],[
+    ["Right",box(retained,"Kept","good"),box(lost,"Lost","bad")],
+    ["Wrong",box(gained,"Gained","good"),box(missed,"Missed","bad")]
+  ]);
+}
+function phaseBreakdown(m,s){
+  const phases=[
+    ["train","Train","#bca1ff"],["test","Test","#65dfcb"],
+    ["ordering","Ordering","#ffb276"],["inference","Generate","#80bcff"]
+  ];
+  const group=el("wall-stages");
+  group.replaceChildren();
+  d3.select("#wall-key").selectAll("span").data(phases).join("span")
+    .style("color",p=>p[2]).text(p=>"■ "+p[1]);
+  function add(title,runs){
+    const total=d3.sum(runs,r=>r.worker_s);
+    const data=phases.map(([k,caption,color])=>{
+      const seconds=d3.sum(runs,r=>r.phases[k].wall_s);
+      return {caption,color,seconds,fraction:seconds/total};
+    });
+    const row=d3.select(group).append("div").attr("class","cost-row");
+    const head=row.append("div").attr("class","cost-head");
+    head.append("b").text(title);
+    head.append("strong").text(fmtTime(total));
+    row.append("div").attr("class","cost-band").attr("aria-hidden","true")
+      .selectAll("span").data(data).join("span").style("width",v=>100*v.fraction+"%")
+      .style("background",v=>v.color).attr("title",v=>v.caption+" · "+fmtTime(v.seconds)+" · "+pct(v.fraction*100));
+    const labels=row.append("div").attr("class","cost-values").selectAll("span").data(data).join("span");
+    labels.append("b").style("color",v=>v.color).text(v=>v.caption);
+    labels.append("span").text(v=>fmtTime(v.seconds));
+    return data;
+  }
+  const summary=add("All 36 runs",Object.values(study.runs));
+  const longest=d3.greatest(summary,r=>r.seconds);
+  const total=baseline.total_s+extension.total_s;
+  const factor=total/(total-longest.seconds/2);
+  el("wall-note").textContent=({Train:"Training",Test:"Testing",Ordering:"Ordering questions",Generate:"Generation"})[longest.caption]+" accounted for "+pct(100*longest.fraction)+
+    " of the summed worker time. Halving that stage alone would save "+fmtTime(longest.seconds/2)+
+    " and make the full workload "+f(factor)+"× faster if everything else stayed fixed. This is an estimate.";
+  for(const [i,p] of plans.entries()){
+    for(const lang of engines)add(recipes[i]+" · "+nameOf(lang),[readRun(m,s,lang,p)]);
+  }
+}
 function inspect(){
   const m=value("family"),s=value("seed"),e=value("backend");
   const runs=pair(m,s,e),[base,changed]=runs;
@@ -163,6 +237,8 @@ function inspect(){
   const yes=plans.map(plan=>Number(exportRows.get([m,s,plan,e].join("-")).predicted_yes));
   el("answer-bias").textContent=recipes.map((policy,i)=>policy+" · "+yes[i]+" yes and "+(256-yes[i])+" no").join(". ")+
     ". "+(yes.every(n=>n===0||n===256)?"Each run chose one answer for every question, even after the comparison reversed.":"Check both directions before interpreting individual accuracy.");
+  decisionChanges(m,s,e);
+  phaseBreakdown(m,s);
   table("decision-table",["Run","Chose yes","Correct","Accuracy","Both right","Mean train","Test loss","Perplexity","Pooled loss"],probes);
   table("phase-table",["Run","Phase","Wall","Peak MiB","Tokens/s","p50 ms","p95 ms","p99 ms"],clocks);
   table("log-table",["Run","Training","Language","Ordering","Generation"],logs);
@@ -245,7 +321,12 @@ async function init(){
   cards("totals",[[count(meta.settings.steps*256),"Training targets per run"],[count(meta.settings.steps*36),"Updates in 36 runs"],
     ["3 × 3 × 2 × 2","Seeds × policies × models × runtimes"],[time(baseline.total_s+extension.total_s),"Total worker wall time"]]);
   pinsLegend("packing-key",["Separate","One pass"]);
-  if(new URLSearchParams(location.search).get("comparison")==="whole")el("comparison").value="whole";
+  const params=new URLSearchParams(location.search);
+  for(const id of filters){
+    if([...el(id).options].some(o=>o.value===params.get(id))) el(id).value=params.get(id);
+  }
   connectReview(redraw);
+  const active=location.hash&&el(location.hash.slice(1));
+  if(active&&active.closest("#ready"))active.scrollIntoView({behavior:"instant"});
 }
 init().catch(studyError);

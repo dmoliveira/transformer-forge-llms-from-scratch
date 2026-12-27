@@ -31,6 +31,29 @@ rust/target/debug/benchmark-report --experiment paired-001 --view rust --output 
 
 Open the exported HTML directly in a browser. It embeds the experiment summary, historical data, D3 and styles. Use the view switcher to compare backends offline. Links to individual raw logs and model settings point to the published site. Select `--view python` or `--view compare` for a different starting view.
 
+## Publishing lessons and failures
+
+[Browse the experiment log](https://dmoliveira.github.io/transformer-forge-llms-from-scratch/lessons.html) · [Download CSV](docs/studies/lessons.csv) · [Reviewed entries and evidence hashes](docs/studies/lessons.json)
+
+A result can be useful even when the intervention fails. Keep the original attempt and state what failed, how the next attempt differed, which inputs and measurements matched, and which question remains open. Leave an interrupted trial out of timing totals and explain the exclusion. Include any new failure mode in the relevant report.
+
+1. Finish and verify the study. Choose a stable ID and save the reviewed summary at `docs/studies/<id>/report.json` or `docs/experiments/<id>/report.json`. The report ID forms the evidence link. For a failed attempt without a report, link the later reproduction and a regression test or code fix. Never export local paths, training examples or credentials.
+2. Add a row under `entries` in `docs/studies/lessons.json`. Use a unique lowercase ID, a short topic, an outcome, a title, and the required `observed`, `response`, `next` and `studies` fields. **Open** describes an unresolved issue. **Tradeoff** means the result depends on the metric or condition. **Corrected** requires a demonstrated fix. **Measured gain** describes an improvement on the stated workload.
+3. Check the previous iteration and the paired implementation. Use the same split, seed, hardware and budget for a causal comparison. Record adverse effects and mismatches. If a metric hides a regression, preserve the item-level comparison, including correct answers lost, correct answers gained and any extra model calls.
+4. For a new study page, register its URL in `gpt/lessons.py` and place the same two HTML comment markers as `docs/records.html` at the summary location. The generator writes searchable cards, contextual excerpts and a spreadsheet-friendly CSV. The benchmark template selects its excerpt by experiment ID. Rust embeds those excerpts in standalone reports.
+5. Generate both runtime views, run the checks and inspect mobile and desktop layouts. The verifier compares every recorded SHA-256 with the local report, checks coverage and will reject unreviewed changes to existing evidence. Prefer a new run ID when measurements change. For a justified correction, preserve the old record, explain the revision, review every affected lesson and explicitly update its evidence reference.
+
+```sh
+python -S -m gpt.lessons --write
+rust/target/debug/benchmark-report --pages
+python -S -m gpt.lessons
+python -S -m unittest test_lessons test_lesson_evidence test_review_samples
+```
+
+**Worked example.** [GPT-2 at seed 137](https://dmoliveira.github.io/transformer-forge-llms-from-scratch/sampling.html?family=gpt2&seed=137&backend=python#ordering) answered yes to all 256 questions, then no to all 256, then [yes to all 256 again](https://dmoliveira.github.io/transformer-forge-llms-from-scratch/sampling.html?comparison=whole&family=gpt2&seed=137#ordering). Each change lost 128 correct decisions and gained 128 in each runtime. All three policies used one 18-token input per question. Accuracy stayed at 50% throughout.
+
+The [whole-job estimate](https://dmoliveira.github.io/transformer-forge-llms-from-scratch/speed.html#budget) applies a measured factor to a user-selected share of an illustrative budget. Read it as a scenario. Do not multiply speed ratios from different devices, clocks or workloads.
+
 ## Data and matching
 
 - Pin source revisions, tokenizer, shard checksums and split sizes. The first suite uses all four TinyStories training shards and the first English Wikipedia shard. Uniform sampling across packed window starts weights training by corpus size.
@@ -155,9 +178,9 @@ python -S -m gpt.review_holdouts
 python -S -m gpt.review_samples --csv docs/studies/sampling.csv
 ```
 
-Each row describes one worker run. Compare the same model, seed and policy across runtimes using `delta_python_loss` (Rust minus Python). Compare the same model, seed and runtime across adjacent policies using `delta_previous_loss` (next minus previous). Blank cells have no corresponding baseline. The validator reads all four observation logs for each run. It checks step and question counts, recomputes losses, nearest-rank p50, p95 and p99, recounts correct decisions and compares generation hashes.
+Each row describes one worker run. Compare the same model, seed and policy across runtimes using `delta_python_loss` (Rust minus Python). Compare the same model, seed and runtime across adjacent policies using `delta_previous_loss` (next minus previous). The ordering columns count correct decisions lost and gained against those same baselines. Blank comparison cells have no baseline. The validator reads all four observation logs for each run. It checks step and question counts, recomputes losses, nearest-rank p50, p95 and p99, recounts correct decisions and compares generation hashes.
 
-**From local training data.** Set up [the linked training library](datasets/README.md#add-the-proof-steps-to-a-mixed-run) first. Keep the original twelve test tensors, ordering pairs and prompts in `runs/paired-006`. The runner checks their digests against the earlier report. Use the same Rust binary throughout. The following example uses Apple Metal on a Mac. To run on CPU, change **both** training commands to `--device cpu` and keep the results separate. Use fresh output directories. The published run used a checksum-matched local copy of the linked data to avoid timing the removable drive.
+**From local training data.** Set up [the linked training library](datasets/README.md#add-the-proof-steps-to-a-mixed-run) first. Keep the original twelve test tensors, ordering pairs and prompts in `runs/paired-006`. If using the private offline bundle instead, copy its `evaluation` folder to `runs/lesson-evaluation` and add `--reference runs/lesson-evaluation` to the `gpt.sampling_study` command only. The runner checks all 14 input digests against the earlier report. Use the same Rust binary throughout. The following example uses Apple Metal on a Mac. To run on CPU, change **both** training commands to `--device cpu` and keep the results separate. Use fresh output directories. The published run used a checksum-matched local copy of the linked data to avoid timing the removable drive.
 
 ```sh
 source rust/env.sh
@@ -170,7 +193,7 @@ python -m gpt.whole_study --device mps --control runs/reproduced/sampling-001/re
 python -m gpt.screen_report runs/whole-001 --site runs/reproduced
 ```
 
-For a fresh build, choose a `runs/whole-plans` path that does not exist yet. An existing folder must contain the verified plans. The whole-study runner also needs its local `records.json`. The smaller offline lesson includes the plans for direct replay and keeps the public length profile under `studies/coverage-001/report.json`.
+For a fresh build, choose a `runs/whole-plans` path that does not exist yet. An existing folder must contain the verified plans. The whole-study runner also needs its local `records.json`. The offline bundle stores a copy of the public length profile beside the plans for that purpose.
 
 1. **Hold the budget fixed.** Each model starts from scratch at seeds 73, 137 and 211. The same initial weights, training slots and 14 fixed validation windows go to both implementations. Each of 56 updates predicts 256 tokens, for 14,336 targets. Evaluate validation at step zero and every 14 steps. Compare the final checkpoint of every trial. The larger continuations above have different contexts, training histories and budgets.
 2. **Vary source exposure.** A proportional draw samples uniformly among legal training starts. A balanced draw assigns four windows per stream and shuffles the slots. The first 24 runs compare these policies. Report how often each stream was seen. A proof trace and its RuleTaker theory can teach the same fact.
@@ -328,7 +351,7 @@ python -m gpt.checkpoints
 python -m unittest -v
 cargo fmt --manifest-path rust/Cargo.toml --check
 cargo test --locked --manifest-path rust/Cargo.toml
-node --test test_browser_cache.cjs
+node --test test_browser_cache.cjs test_speed_budget.cjs
 rust/target/debug/benchmark-report --pages
 python -m http.server --directory docs 8080
 ```
@@ -353,7 +376,10 @@ Run `python -m gpt.audit_sources` from a full Git clone. It reads file contents 
 | window-audit-001 | `7fae1cd` | Exact row screen and replay of training draws |
 | rescore-001 | `7fae1cd` | Single-window CPU evaluation |
 | packing-001 | `a31a511` | Separate and combined training file reads |
+| coverage-001 | `7b110e4` | Record boundaries and adjusted training starts |
+| sampling-001 | `a8438ff` | Proportional and balanced runs after the shorter-test fix |
+| whole-001 | `4081292` | Whole-record runs using the original balanced controls |
 
-All 112 source entries across twelve studies and the separate screening script match the recorded revisions. For paired-005, all 30 files match `831765b`. For paired-006, 31 of 39 match `68b879f`, including the Python and Rust model, trainer, measurement code and benchmark runner. Eight reporting, diagnostic and other experiment modules were in progress outside that base revision. The audit lists each one. The original hashes remain in the report. Reproduce the language model with the recorded settings and use this release for the additional reports. Do not assume that a checkout of the paired-006 base reproduces the entire analysis directory.
+All 144 source entries across fourteen studies and the two scripts for screening and coverage match the recorded revisions. For paired-005, all 30 files match `831765b`. For paired-006, 31 of 39 match `68b879f`, including the Python and Rust model, trainer, measurement code and benchmark runner. Eight reporting, diagnostic and other experiment modules were in progress outside that base revision. The audit lists each one. The original hashes remain in the report. Reproduce the language model with the recorded settings and use this release for the additional reports. Do not assume that a checkout of the paired-006 base reproduces the entire analysis directory.
 
 When comparing methods, count each model query, including the second question in joint scoring. The matched efficiency check flagged examples where individual successes regressed despite higher aggregate accuracy in the arithmetic and ordering studies. Optimizer alignment is a numerical reproducibility result. A two-question score can consume two calls for one decision. The active-table change kept the call count and all outputs fixed.

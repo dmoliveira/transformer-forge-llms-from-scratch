@@ -21,33 +21,35 @@
       <div>
         <p class="label">Experiment log / Python × Rust</p>
         <h1>Lessons and failures</h1>
-        <p>GPT-2 scored 50% twice. Changing the sampling policy flipped every answer. The score alone hid the failure.</p>
+        <p>GPT-2 scored 50% three times. It answered yes to every question, then no to every question, then yes again. The score hid two complete reversals.</p>
         <div class="jump-links"><a href="#notes">Browse the log ↓</a><a href="#note-answer-switch">Inspect the example</a><a href="studies/lessons.csv" download>Save CSV ↓</a></div>
       </div>
       <figure class="switch-flow">
         <svg viewBox="0 0 360 200" role="img" aria-labelledby="switch-name switch-desc">
           <title id="switch-name">GPT-2 Mini at seed 137, Python and Rust</title>
-          <desc id="switch-desc">With proportional sampling GPT-2 answered yes to all 256 questions. Balanced sampling changed every prediction to no. Each policy answered 128 correctly. None stayed correct.</desc>
-          <g fill="currentColor" font-size="14" font-weight="650">
-            <text x="3" y="18">Proportional</text><text x="357" y="18" text-anchor="end">Balanced</text>
+          <desc id="switch-desc">Proportional sampling produced 256 yes answers, balanced sampling produced 256 no answers and whole-record sampling produced 256 yes answers. Each change lost 128 correct answers and gained 128 others. No reversed pair was solved.</desc>
+          <g text-anchor="middle" font-weight="650" fill="currentColor" font-size="14">
+            <text x="45" y="18">Proportional</text><text x="180" y="18">Balanced</text><text x="315" y="18">Whole record</text>
           </g>
-          <g fill="#b6cddd" font-size="13">
-            <text x="3" y="38">All yes</text><text x="357" y="38" text-anchor="end">All no</text>
+          <g text-anchor="middle" fill="#b6cddd" font-size="14">
+            <text x="45" y="39">All yes</text><text x="180" y="39">All no</text><text x="315" y="39">All yes</text>
           </g>
           <g fill="none" stroke-linecap="butt">
-            <path stroke="#ffac79" stroke-width="27" opacity=".74" d="M85 78 C170 78 190 167 275 167"/>
-            <path stroke="#101f2b" stroke-width="34" d="M85 167 C170 167 190 78 275 78"/>
-            <path stroke="#61e4cd" stroke-width="27" opacity=".82" d="M85 167 C170 167 190 78 275 78"/>
-            <path class="flow-dash" stroke="#edfffe" stroke-opacity=".8" stroke-width="2" stroke-dasharray="3 9" d="M85 167 C170 167 190 78 275 78"/>
+            <path stroke="#ffac79" stroke-width="20" opacity=".76" d="M62 75 C99 75 111 162 148 162 M212 75 C249 75 261 162 298 162"/>
+            <path stroke="#101f2b" stroke-width="27" d="M62 162 C99 162 111 75 148 75 M212 162 C249 162 261 75 298 75"/>
+            <path stroke="#61e4cd" stroke-width="20" opacity=".82" d="M62 162 C99 162 111 75 148 75 M212 162 C249 162 261 75 298 75"/>
+            <path class="flow-dash" stroke="#edfffe" stroke-opacity=".8" stroke-width="2" stroke-dasharray="3 9" d="M62 162 C99 162 111 75 148 75 M212 162 C249 162 261 75 298 75"/>
           </g>
-          <g fill="#61e4cd" font-size="13"><text x="3" y="86">Correct</text><text x="357" y="86" text-anchor="end">Correct</text></g>
-          <g fill="#ffb082" font-size="13"><text x="3" y="176">Missed</text><text x="357" y="176" text-anchor="end">Missed</text></g>
-          <g fill="#f8f8f3" font-size="18" font-weight="700">
-            <text x="3" y="69">128</text><text x="357" y="69" text-anchor="end">128</text>
-            <text x="3" y="159">128</text><text x="357" y="159" text-anchor="end">128</text>
+          <g text-anchor="middle" font-size="14">
+            <g fill="#61e4cd"><text x="29" y="89">Correct</text><text x="180" y="89">Correct</text><text x="331" y="89">Correct</text></g>
+            <g fill="#ffb082"><text x="29" y="176">Missed</text><text x="180" y="176">Missed</text><text x="331" y="176">Missed</text></g>
+          </g>
+          <g fill="#f8f8f3" text-anchor="middle" font-size="18" font-weight="700">
+            <text x="29" y="72">128</text><text x="180" y="72">128</text><text x="331" y="72">128</text>
+            <text x="29" y="159">128</text><text x="180" y="159">128</text><text x="331" y="159">128</text>
           </g>
         </svg>
-        <figcaption>Seed 137 · 256 decisions per runtime · 0 stayed correct</figcaption>
+        <figcaption>Seed 137 · 256 decisions per run · 0 complete pairs</figcaption>
       </figure>
     </header>
     <section id="notes">
@@ -58,23 +60,31 @@
       <!-- BEGIN REVIEWED LESSONS -->
 <div class="finding-controls" id="filters" hidden>
   <div class="finding-switch" role="group" aria-label="Filter by outcome">
-    <button type="button" data-filter="all" aria-pressed="true">All <b>19</b></button><button type="button" data-filter="open" aria-pressed="false" class="f-open">Open <b>5</b></button><button type="button" data-filter="fixed" aria-pressed="false" class="f-fixed">Corrected <b>3</b></button><button type="button" data-filter="trade" aria-pressed="false" class="f-trade">Tradeoff <b>8</b></button><button type="button" data-filter="gain" aria-pressed="false" class="f-gain">Measured gain <b>3</b></button>
+    <button type="button" data-filter="all" aria-pressed="true">All <b>21</b></button><button type="button" data-filter="open" aria-pressed="false" class="f-open">Open <b>6</b></button><button type="button" data-filter="fixed" aria-pressed="false" class="f-fixed">Corrected <b>3</b></button><button type="button" data-filter="trade" aria-pressed="false" class="f-trade">Tradeoff <b>9</b></button><button type="button" data-filter="gain" aria-pressed="false" class="f-gain">Measured gain <b>3</b></button>
   </div>
   <div class="filters">
     <label>Search the notes<input id="search-notes" type="search" placeholder="Try ordering, CPU or context"></label>
     <label>Topic<select id="note-topic"><option value="">All topics</option><option>Architecture</option><option>Compute</option><option>Data</option><option>Engineering</option><option>Evaluation</option><option>Reasoning</option><option>Training</option></select></label>
-    <label>Study<select id="note-study"><option value="">All 21 reports</option><option>active-001</option><option>arithmetic-001</option><option>arithmetic-002</option><option>coverage-001</option><option>decisions-001</option><option>decisions-002</option><option>decoding-001</option><option>decoding-002</option><option>devices-001</option><option>packing-001</option><option>paired-001</option><option>paired-002</option><option>paired-003</option><option>paired-004</option><option>paired-005</option><option>paired-006</option><option>rescore-001</option><option>rules-001</option><option>sampling-001</option><option>steps-001</option><option>window-audit-001</option></select></label>
+    <label>Study<select id="note-study"><option value="">All 22 reports</option><option>active-001</option><option>arithmetic-001</option><option>arithmetic-002</option><option>coverage-001</option><option>decisions-001</option><option>decisions-002</option><option>decoding-001</option><option>decoding-002</option><option>devices-001</option><option>packing-001</option><option>paired-001</option><option>paired-002</option><option>paired-003</option><option>paired-004</option><option>paired-005</option><option>paired-006</option><option>rescore-001</option><option>rules-001</option><option>sampling-001</option><option>steps-001</option><option>whole-001</option><option>window-audit-001</option></select></label>
     <button type="button" id="clear-notes">Reset</button>
   </div>
   <p role="status" id="match-count"></p>
 </div>
-<div id="finding-list"><article class="finding" id="note-answer-switch" data-topic="Reasoning" data-status="open" data-studies="sampling-001">
-  <div class="finding-meta"><span class="finding-kind f-open">Open</span><span>Reasoning</span><a href="#note-answer-switch" aria-label="Link to The same 50% score hid 256 changed decisions">#</a></div>
-  <h3>The same 50% score hid 256 changed decisions</h3>
-  <p>With GPT-2 at seed 137, balancing the sources flipped every ordering decision. Both runtimes lost 128 previously correct answers and gained 128 others. Each policy still scored 128 of 256 and solved zero pairs in both directions.</p>
+<div id="finding-list"><article class="finding" id="note-answer-switch" data-topic="Reasoning" data-status="open" data-studies="sampling-001 whole-001">
+  <div class="finding-meta"><span class="finding-kind f-open">Open</span><span>Reasoning</span><a href="#note-answer-switch" aria-label="Link to The same 50% score hid two complete reversals">#</a></div>
+  <h3>The same 50% score hid two complete reversals</h3>
+  <p>At seed 137, GPT-2 answered yes to every ordering question with proportional sampling, no to every question with balanced sampling and yes to every question with whole records. Each switch lost 128 correct answers and gained 128 others in Python and Rust. All three solved zero complete pairs.</p>
   <dl><dt>What we learned</dt><dd>Keep a one-call record for every question and compare both directions. A constant answer passes half the questions by construction.</dd>
   <dt>Next check</dt><dd>Test new relation words and longer chains. Count previously correct items lost as well as gains.</dd></dl>
-  <div class="finding-links"><a href="sampling.html#quality">sampling-001 ↗</a></div>
+  <div class="finding-links"><a href="sampling.html?family=gpt2&amp;seed=137&amp;backend=python#ordering">First reversal ↗</a> <a href="sampling.html?comparison=whole&amp;family=gpt2&amp;seed=137&amp;backend=python#ordering">Second reversal ↗</a> <a href="sampling.html#quality">sampling-001 ↗</a> <a href="sampling.html?comparison=whole#quality">whole-001 ↗</a></div>
+</article>
+<article class="finding" id="note-complete-tasks" data-topic="Data" data-status="trade" data-studies="coverage-001 sampling-001 whole-001">
+  <div class="finding-meta"><span class="finding-kind f-trade">Tradeoff</span><span>Data</span><a href="#note-complete-tasks" aria-label="Link to Fitting a whole problem helped only one model on average">#</a></div>
+  <h3>Fitting a whole problem helped only one model on average</h3>
+  <p>Moving 39 starts raised complete task coverage from 45/84 to 84/84. With the same source allocation, mean test loss fell by 0.0064 nats on GPT-1 and rose by 0.0084 on GPT-2. Both runtimes agreed on the direction at every seed.</p>
+  <dl><dt>What we learned</dt><dd>The shifted windows lowered loss on three of three seeds for GPT-1 and one of three for GPT-2. In all 36 runs, the models scored zero complete ordering pairs. Keep task success separate from language loss.</dd>
+  <dt>Next check</dt><dd>Hold source counts and target tokens fixed at a longer budget. Include problems of different lengths and report complete-pair scores on held-out templates.</dd></dl>
+  <div class="finding-links"><a href="records.html">coverage-001 ↗</a> <a href="sampling.html#quality">sampling-001 ↗</a> <a href="sampling.html?comparison=whole#quality">whole-001 ↗</a></div>
 </article>
 <article class="finding" id="note-overlap" data-topic="Evaluation" data-status="fixed" data-studies="window-audit-001 rescore-001 paired-005 paired-006">
   <div class="finding-meta"><span class="finding-kind f-fixed">Corrected</span><span>Evaluation</span><a href="#note-overlap" aria-label="Link to One validation window matched 28 test rows">#</a></div>
@@ -219,9 +229,21 @@
   <dl><dt>What we learned</dt><dd>Select within a suite by validation. Both implementations agreed on the direction, but the two suites use different documents and starting points.</dd>
   <dt>Next check</dt><dd>Repeat several seeds and compare equal-budget schedules. These runs do not establish a universal learning rate.</dd></dl>
   <div class="finding-links"><a href="benchmarks.html?experiment=paired-001">paired-001 ↗</a> <a href="benchmarks.html?experiment=paired-002">paired-002 ↗</a></div>
+</article>
+<article class="finding" id="note-test-time" data-topic="Compute" data-status="open" data-studies="sampling-001 whole-001">
+  <div class="finding-meta"><span class="finding-kind f-open">Open</span><span>Compute</span><a href="#note-test-time" aria-label="Link to Testing took more time than training">#</a></div>
+  <h3>Testing took more time than training</h3>
+  <p>Across 36 runs, testing used 2,654.7 seconds of worker time (54.5%). Training with validation used 1,025.0 seconds. Every run scored 1,421 test windows one at a time on CPU.</p>
+  <dl><dt>What we learned</dt><dd>Separate the four stages. These measurements include process startup, waiting and contention. Speeding up training alone would leave the largest stage unchanged.</dd>
+  <dt>Next check</dt><dd>Repeat the test with larger evaluation batches. Recheck per-window loss and token hits, then compare process CPU time, wall time and peak memory.</dd></dl>
+  <div class="finding-links"><a href="sampling.html#quality">sampling-001 ↗</a> <a href="sampling.html?comparison=whole#quality">whole-001 ↗</a></div>
 </article></div>
 <!-- END REVIEWED LESSONS -->
     </section>
+    <aside class="reading-context" id="interpretation" aria-label="Interpretation and sources">
+      <p><strong>How to challenge a perfect score.</strong> Change a name or swap two premises while keeping the answer fixed. Then reverse the question so the right answer must change. A model that follows a familiar template can pass one version and fail its partner. The papers below explore related tests on different tasks.</p>
+      <div><a href="https://arxiv.org/abs/1711.00350">Systematic generalization · 2018 ↗</a><a href="https://arxiv.org/abs/2410.05229">GSM-Symbolic · 2024 ↗</a><a href="sampling.html#ordering">Inspect the 256 decisions →</a></div>
+    </aside>
     <section id="sources">
       <h2>Follow a result back to the run</h2>
       <p>Use the links on each entry to check its measurements. The JSON archive records the full report paths and their SHA-256 digests. Each entry distinguishes an observation, the response and a proposed next test. Proposed tests are future work.</p>

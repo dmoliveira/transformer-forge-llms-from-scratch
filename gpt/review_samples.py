@@ -8,7 +8,7 @@ import json
 import math
 import re
 from pathlib import Path
-from statistics import mean
+from statistics import mean, median
 
 from .review_holdouts import close, load_screen, read, verify
 
@@ -62,7 +62,11 @@ def inspect_run(directory, run, keep, cfg):
     close(1000 * train["timed_targets"] / train["timed"]["total_ms"], train["tokens_per_s"])
     percentiles([r["validation_ms"] for r in validation], train["valid_time"])
     test = verify(logs["test"], keep, run["test"], False)
-    percentiles([r["ms"] for r in logs["test"]], run["test"]["pooled"]["latency"])
+    pooled = run["test"]["pooled"]
+    percentiles([r["ms"] for r in logs["test"]], pooled["latency"])
+    close(1000 * pooled["tokens"] / pooled["latency"]["total_ms"], run["test"]["tokens_per_s"])
+    close(train["targets"], cfg["steps"] * 256)
+    close(train["timed_targets"], (cfg["steps"] - cfg["exclude_first"]) * 256)
     decisions, correct, both = probe(logs["ordering"])
     if correct != run["ordering"]["correct"] or both != run["ordering"]["both"]:
         raise ValueError("Incorrect decision total")
@@ -75,6 +79,14 @@ def inspect_run(directory, run, keep, cfg):
     ):
         raise ValueError("Invalid or unredacted inference log")
     percentiles([r["ms"] for r in generation], run["inference"]["latency"])
+    size = len(generation) * cfg["generated_tokens"]
+    close(size, run["inference"]["tokens"])
+    close(1000 * size / run["inference"]["latency"]["total_ms"], run["inference"]["tokens_per_s"])
+    if set(run["phases"]) != {"train", "test", "inference", "ordering"} or any(
+        not all(math.isfinite(q[k]) and q[k] > 0 for k in ("wall_s", "peak_rss_mib", "rss_samples"))
+        for q in run["phases"].values()
+    ):
+        raise ValueError("Incomplete memory or timing records")
     close(run["worker_s"], sum(q["wall_s"] for q in run["phases"].values()))
     summary = dict(
         model=model,
@@ -125,8 +137,58 @@ def compare(left, right, entry):
             raise ValueError(f"Unexpected {k}")
 
 
+def answer_changes(previous, current):
+    """Compare each binary decision in the original yes, no order, preserving reversals."""
+    if not previous or len(previous) % 2:
+        raise ValueError("Incomplete comparison")
+    lost = gained = 0
+    for i, (a, b) in enumerate(zip(previous, current, strict=True)):
+        if a == b:
+            continue
+        if a == int(i % 2 == 0):
+            lost += 1
+        else:
+            gained += 1
+    return lost, gained
+
+
+def verify_preparation(root, coverage):
+    folder = root / "packing-001"
+    report = read(folder / "report.json")
+    trials = records(folder / "observations.jsonl")
+    ref = report["metadata"]["reference_plans"]
+    if (
+        len(trials) != 8
+        or trials != report["observations"]
+        or len(ref) != 6
+        or any(t["hashes"] != ref for t in [report["warmup"], *trials])
+    ):
+        raise ValueError("Wrong number of trials or changed input plan")
+    for key, sha in ref.items():
+        if coverage["plans"][key]["sha256"] != sha:
+            raise ValueError("Preparation plan differs from the coverage report")
+    for method in ("separate", "combined"):
+        subset = [x for x in trials if x["method"] == method]
+        info = report["summary"][method]
+        if len(subset) != 4 or any(
+            x[k] != info[k] for x in subset for k in ("train_reads", "train_bytes")
+        ):
+            raise ValueError("Unexpected preparation work")
+        for k in ("ms", "cpu_ms", "peak_rss_mib"):
+            values = [x[k] for x in subset]
+            for f in (min, median, max):
+                close(f(values), info[k][f.__name__])
+    a, b = report["summary"]["separate"], report["summary"]["combined"]
+    for k in ("ms", "cpu_ms"):
+        close(a[k]["median"] / b[k]["median"], report["ratios"][k])
+    for k in ("train_bytes", "train_reads"):
+        close(a[k] / b[k], report["ratios"][k])
+    close(sum(x["ms"] for x in trials) / 1000, report["total_s"])
+
+
 def review(root):
     coverage = read(root / "coverage-001/report.json")
+    verify_preparation(root, coverage)
     observations = {}
     for suite, num in zip(SUITES, (24, 12), strict=True):
         directory = root / suite
@@ -163,17 +225,22 @@ def review(root):
             compare(observations[f"{prefix}-{a}-{lang}"], observations[f"{prefix}-{b}-{lang}"], entry)
         close(sum(r["worker_s"] for r in study["runs"].values()), study["total_s"])
     data = []
-    for key, (row, _, _) in observations.items():
+    for key, (row, decisions, _) in observations.items():
         model, seed, policy, runtime = key.split("-")
         rank = POLICIES.index(policy)
-
-        def gap(base, row=row):
-            return row["test_loss"] - observations[base][0]["test_loss"]
-
-        row["delta_previous_loss"] = (
-            gap(f"{model}-{seed}-{POLICIES[rank - 1]}-{runtime}") if rank else ""
-        )
-        row["delta_python_loss"] = gap(f"{model}-{seed}-{policy}-python") if runtime == "rust" else ""
+        for name, base in (
+            ("previous", f"{model}-{seed}-{POLICIES[rank - 1]}-{runtime}" if rank else None),
+            ("python", f"{model}-{seed}-{policy}-python" if runtime == "rust" else None),
+        ):
+            delta = lost = gained = ""
+            if base:
+                prior, old_choices, _ = observations[base]
+                delta = row["test_loss"] - prior["test_loss"]
+                lost, gained = answer_changes(old_choices, decisions)
+                close(prior["ordering_correct"] + gained - lost, row["ordering_correct"])
+            row[f"delta_{name}_loss"] = delta
+            row[f"ordering_lost_vs_{name}"] = lost
+            row[f"ordering_gained_vs_{name}"] = gained
         data.append(row)
     return sorted(data, key=lambda r: (r["model"], r["seed"], POLICIES.index(r["policy"]), r["runtime"]))
 

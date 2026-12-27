@@ -1,5 +1,7 @@
 # Transformer Forge experiment sequence
 
+[Search lessons and failures](https://dmoliveira.github.io/transformer-forge-llms-from-scratch/lessons.html) · [Record a new result](BENCHMARKS.md#publishing-lessons-and-failures)
+
 Start with the [worked comparison](https://dmoliveira.github.io/transformer-forge-llms-from-scratch/workshop.html#evidence) for a source-by-source reading. The [research index](https://dmoliveira.github.io/transformer-forge-llms-from-scratch/references.html#bibliography) links the methods to the code and the [measurement protocol](BENCHMARKS.md) defines each metric.
 
 Run these from the root after installing the benchmark requirements and sourcing `rust/env.sh`. Use fresh output IDs. Each paired suite retains the original logs and test IDs locally. Only publish reviewed summaries, configs and measurements. All reported model choices use validation, including when test rankings disagree.
@@ -114,3 +116,21 @@ All 48 runs completed 56 updates. Combined worker time was 43m 41s. Timed throug
 | GPT-2 · Rust | 460 | 6,281 | 13.65× | 6,099–6,980 |
 
 Validation rescoring on CPU differed from the worker loss by at most 0.00000345 nats per token. The M5 Pro was shared and CPU load varied. In particular, small microbatches could lose the GPU advantage. At a microbatch of four the GPT-2 Python median was 811 targets/s on GPU and 939 on CPU. Compare the individual trials and the per-source scores in the [interactive study](https://dmoliveira.github.io/transformer-forge-llms-from-scratch/devices.html).
+
+## 7 · Sampling and complete questions
+
+[Compare the runs](https://dmoliveira.github.io/transformer-forge-llms-from-scratch/sampling.html) · [Audit coverage](https://dmoliveira.github.io/transformer-forge-llms-from-scratch/records.html) · [Reproduction instructions](BENCHMARKS.md#three-ways-to-spend-56-updates) · [Machine-readable CSV](docs/studies/sampling.csv)
+
+Start from random weights for each seed. Allocate 56 windows in proportion to valid starts, then four per stream, then move only clipped task windows. Each draw predicts 256 tokens. Use the final step for every run. The mean below averages the 12 sources equally, then the three seeds. The Python and Rust runs are paired implementations of the same three trials.
+
+| Mean test loss | Proportional | Balanced | Δ vs proportional | Whole records | Δ vs balanced |
+|---|---:|---:|---:|---:|---:|
+| GPT-1 · Python | 9.86757 | 9.80428 | −0.0633 | 9.79785 | −0.0064 |
+| GPT-1 · Rust | 9.86757 | 9.80428 | −0.0633 | 9.79785 | −0.0064 |
+| GPT-2 · Python | 9.70794 | 9.64997 | −0.0580 | 9.65837 | +0.0084 |
+| GPT-2 · Rust | 9.70794 | 9.64997 | −0.0580 | 9.65837 | +0.0084 |
+
+- **Coverage.** Moving 39 starts raised complete task coverage from 45/84 to 84/84. With the same source allocation, mean test loss fell by 0.0064 nats on GPT-1 and rose by 0.0084 on GPT-2. Both runtimes agreed on the direction at every seed. GPT-1 improved on all three seeds. GPT-2 improved on one. These small differences describe early training.
+- **Ordering.** Each of 36 runs got 128 of 256 decisions right and zero complete pairs. At seed 137, GPT-2 switched from always choosing yes to always choosing no and back. [Inspect the individual gains and losses](https://dmoliveira.github.io/transformer-forge-llms-from-scratch/sampling.html?comparison=whole&family=gpt2&seed=137#ordering). There were no extra calls.
+- **Implementation agreement.** Python and Rust matched 1,800 of 1,800 sampled continuations and 4,608 of 4,608 decisions. The largest absolute gap in mean test loss was 1.44e-07 nats. Both engines used identical training plans. The original interrupted Rust pilot is documented in the [failure log](https://dmoliveira.github.io/transformer-forge-llms-from-scratch/lessons.html#note-short-tests).
+- **Cost.** The 36 runs totaled 2,016 updates and 1h 21m 12s of worker time. Training, including validation, took 1,025.0 s, testing 2,654.7 s, ordering 462.2 s and generation 730.1 s. The [stage breakdown](https://dmoliveira.github.io/transformer-forge-llms-from-scratch/sampling.html#clocks) includes process startup and excludes setup between workers. The third policy reuses existing controls. Differences in shared host load limit timing comparisons.

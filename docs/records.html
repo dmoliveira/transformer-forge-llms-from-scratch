@@ -37,6 +37,12 @@
 <div class="report-notes">
   <div class="notes-nav"><strong>Lessons and failures</strong><a href="lessons.html">Browse the log →</a></div>
   <details>
+    <summary><span class="finding-kind f-trade">Tradeoff</span> Fitting a whole problem helped only one model on average</summary>
+    <p>Moving 39 starts raised complete task coverage from 45/84 to 84/84. With the same source allocation, mean test loss fell by 0.0064 nats on GPT-1 and rose by 0.0084 on GPT-2. Both runtimes agreed on the direction at every seed.</p>
+    <p>The shifted windows lowered loss on three of three seeds for GPT-1 and one of three for GPT-2. In all 36 runs, the models scored zero complete ordering pairs. Keep task success separate from language loss.</p>
+    <p><strong>Next check</strong> · Hold source counts and target tokens fixed at a longer budget. Include problems of different lengths and report complete-pair scores on held-out templates. <a href="lessons.html#note-complete-tasks">Evidence ↗</a></p>
+  </details>
+  <details>
     <summary><span class="finding-kind f-trade">Tradeoff</span> A sampled window can miss the entire question</summary>
     <p>Only 45 of 84 balanced task windows contained a complete record. Shifting the 39 clipped windows to the nearest valid starts raised coverage to 84 of 84. Those windows held 130 complete records, up from 91.</p>
     <p>Preserve the four draws per stream, all 14 validation windows and the starting weights. Measure coverage by problem length as well as source.</p>
@@ -96,6 +102,10 @@
           <a href="https://github.com/dmoliveira/transformer-forge-llms-from-scratch/blob/main/gpt/whole_windows.py">Read the sampler</a></div>
       </section>
     </div>
+    <aside class="reading-context" id="interpretation" aria-label="Interpretation and sources">
+      <p><strong>Two meanings of a complete example.</strong> A record can fit between two delimiters while the model ignores a fact inside it. Our shift moves the window start. It leaves the ordinary causal mask in place, so a token can still attend to earlier records. Compare packing methods that isolate examples and long-context tests that ask whether a model uses the facts.</p>
+      <div><a href="https://arxiv.org/abs/2107.02027">Sequence packing · 2021 ↗</a><a href="https://arxiv.org/abs/2406.10149">BABILong · 2024 ↗</a><a href="sampling.html#ordering">Check the ordering questions →</a></div>
+    </aside>
   </main>
   <footer><a href="sampling.html">Compare sampling</a><a href="rules.html">Test a deduction</a><a href="proofs.html">Find a missing premise</a></footer>
 </body>

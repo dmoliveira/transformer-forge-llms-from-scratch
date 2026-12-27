@@ -101,6 +101,11 @@
       "sha256": "178ef863f2edfbd50d846d843f3a096f4135d6332092eb247f49e01a8148af8f",
       "page": "proofs.html"
     },
+    "whole-001": {
+      "report": "studies/whole-001/report.json",
+      "sha256": "7a6b8604eed5c9fdc56b5290717bc9d2d8bee69689e33756ff10bd289bef6437",
+      "page": "sampling.html?comparison=whole#quality"
+    },
     "window-audit-001": {
       "report": "studies/window-audit-001/report.json",
       "sha256": "8394c71591bdaafb74d2ca8ff0a8899db379cc3733b04ea01dc06a110cf9a7a6",
@@ -112,12 +117,27 @@
       "id": "answer-switch",
       "topic": "Reasoning",
       "status": "Open",
-      "title": "The same 50% score hid 256 changed decisions",
-      "observed": "With GPT-2 at seed 137, balancing the sources flipped every ordering decision. Both runtimes lost 128 previously correct answers and gained 128 others. Each policy still scored 128 of 256 and solved zero pairs in both directions.",
+      "title": "The same 50% score hid two complete reversals",
+      "observed": "At seed 137, GPT-2 answered yes to every ordering question with proportional sampling, no to every question with balanced sampling and yes to every question with whole records. Each switch lost 128 correct answers and gained 128 others in Python and Rust. All three solved zero complete pairs.",
       "response": "Keep a one-call record for every question and compare both directions. A constant answer passes half the questions by construction.",
       "next": "Test new relation words and longer chains. Count previously correct items lost as well as gains.",
       "studies": [
-        "sampling-001"
+        "sampling-001",
+        "whole-001"
+      ]
+    },
+    {
+      "id": "complete-tasks",
+      "topic": "Data",
+      "status": "Tradeoff",
+      "title": "Fitting a whole problem helped only one model on average",
+      "observed": "Moving 39 starts raised complete task coverage from 45/84 to 84/84. With the same source allocation, mean test loss fell by 0.0064 nats on GPT-1 and rose by 0.0084 on GPT-2. Both runtimes agreed on the direction at every seed.",
+      "response": "The shifted windows lowered loss on three of three seeds for GPT-1 and one of three for GPT-2. In all 36 runs, the models scored zero complete ordering pairs. Keep task success separate from language loss.",
+      "next": "Hold source counts and target tokens fixed at a longer budget. Include problems of different lengths and report complete-pair scores on held-out templates.",
+      "studies": [
+        "coverage-001",
+        "sampling-001",
+        "whole-001"
       ]
     },
     {
@@ -347,6 +367,19 @@
       "studies": [
         "paired-001",
         "paired-002"
+      ]
+    },
+    {
+      "id": "test-time",
+      "topic": "Compute",
+      "status": "Open",
+      "title": "Testing took more time than training",
+      "observed": "Across 36 runs, testing used 2,654.7 seconds of worker time (54.5%). Training with validation used 1,025.0 seconds. Every run scored 1,421 test windows one at a time on CPU.",
+      "response": "Separate the four stages. These measurements include process startup, waiting and contention. Speeding up training alone would leave the largest stage unchanged.",
+      "next": "Repeat the test with larger evaluation batches. Recheck per-window loss and token hits, then compare process CPU time, wall time and peak memory.",
+      "studies": [
+        "sampling-001",
+        "whole-001"
       ]
     }
   ]

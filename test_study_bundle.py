@@ -1,9 +1,10 @@
+import hashlib
 import json
 import unittest
 from pathlib import Path
 from tempfile import TemporaryDirectory
 
-from gpt.study_bundle import include, package, publish
+from gpt.study_bundle import CORE, SOURCES, include, package, private_inputs, publish
 
 
 class LocalStudy(unittest.TestCase):
@@ -25,3 +26,36 @@ class LocalStudy(unittest.TestCase):
                 package(Path("docs"), folder)
             with self.assertRaises(ValueError):
                 publish(folder, folder / "other")
+
+    def test_only_pinned_private_inputs_are_copied(self):
+        with TemporaryDirectory() as tmp:
+            root = Path(tmp)
+            reference = root / "paired"
+            reference.mkdir()
+
+            def mock(name):
+                raw = name.encode()
+                (reference / (name + ".safetensors")).write_bytes(raw)
+                return hashlib.sha256(raw).hexdigest()
+
+            datasets = {k: {"test_sha256": mock(k)} for k in (*CORE, *SOURCES)}
+            mock("initial")
+            report = root / "report.json"
+            meta = dict(
+                datasets=datasets, ordering_sha256=mock("ordering"), prompts_sha256=mock("prompts")
+            )
+            report.write_text(json.dumps({"metadata": meta}))
+            private_inputs(root, reference, report)
+            files = {p.stem for p in (root / "evaluation").iterdir()}
+            self.assertEqual(files, set(datasets) | {"ordering", "prompts"})
+            for name in ("changed", "linked"):
+                stage = root / name
+                stage.mkdir()
+                target = reference / "pg19.safetensors"
+                if name == "changed":
+                    target.write_bytes(b"different")
+                else:
+                    target.rename(reference / "bad")
+                    target.symlink_to(root / "evaluation/pg19.safetensors")
+                with self.assertRaises(ValueError):
+                    private_inputs(stage, reference, report)

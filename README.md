@@ -22,7 +22,7 @@ Build a Transformer language model from scratch in **Python and Rust**. Start wi
 
 [📊 Benchmarks](https://dmoliveira.github.io/transformer-forge-llms-from-scratch/benchmarks.html) · [📖 Training guide](https://dmoliveira.github.io/transformer-forge-llms-from-scratch/guide.html) · [🧠 Attention lab](https://dmoliveira.github.io/transformer-forge-llms-from-scratch/#mask) · [📚 References](https://dmoliveira.github.io/transformer-forge-llms-from-scratch/references.html) · [🗃️ Datasets](datasets/README.md) · [📝 Release notes](CHANGELOG.md)
 
-[🧪 Experiment sequence](EXPERIMENTS.md) · [📏 Measurement protocol](BENCHMARKS.md)
+[📓 Lessons and failures](https://dmoliveira.github.io/transformer-forge-llms-from-scratch/lessons.html) · [🧪 Experiment sequence](EXPERIMENTS.md) · [📏 Measurement protocol](BENCHMARKS.md)
 
 ### 🎬 Learn with a worked example
 
@@ -58,6 +58,27 @@ Each recipe starts from the same parent within its family. Every run took 1,600 
 - **Reasoning remains difficult.** The 12-source models scored 512/1,024 and 508/1,024 on separate yes/no questions. Only 0 and 15 of 512 pairs had both answers right. Examine [ordering shortcuts](https://dmoliveira.github.io/transformer-forge-llms-from-scratch/decisions.html), [arithmetic](https://dmoliveira.github.io/transformer-forge-llms-from-scratch/arithmetic.html), [RuleTaker](https://dmoliveira.github.io/transformer-forge-llms-from-scratch/rules.html) and [missing premises](https://dmoliveira.github.io/transformer-forge-llms-from-scratch/proofs.html).
 - **Python and Rust matched 800/800 sampled continuations** across the two studies. Download the validation-selected weights or [try GPT-1](https://dmoliveira.github.io/transformer-forge-llms-from-scratch/playground.html?model=blend12-python) and [GPT-2](https://dmoliveira.github.io/transformer-forge-llms-from-scratch/playground.html?model=gpt2-rotary-blend12-rust) in the browser.
 
+### 🧪 What fits in 56 steps?
+
+Each run started from scratch. We sampled 14,336 targets from the same 14 streams and scored 45,472 held-out targets across 12 sources. Each cell averages seeds 73, 137 and 211. Lower loss is better.
+
+| Mean test loss | Proportional | Balanced | Δ vs proportional | Whole records | Δ vs balanced |
+|---|---:|---:|---:|---:|---:|
+| GPT-1 · Python | 9.86757 | 9.80428 | −0.0633 | 9.79785 | −0.0064 |
+| GPT-1 · Rust | 9.86757 | 9.80428 | −0.0633 | 9.79785 | −0.0064 |
+| GPT-2 · Python | 9.70794 | 9.64997 | −0.0580 | 9.65837 | +0.0084 |
+| GPT-2 · Rust | 9.70794 | 9.64997 | −0.0580 | 9.65837 | +0.0084 |
+
+Moving 39 starts raised complete task coverage from 45/84 to 84/84. With the same source allocation, mean test loss fell by 0.0064 nats on GPT-1 and rose by 0.0084 on GPT-2. Both runtimes agreed on the direction at every seed. The 36 runs totaled 2,016 updates and 1h 21m 12s of worker time.
+
+[Compare all 36 runs](https://dmoliveira.github.io/transformer-forge-llms-from-scratch/sampling.html) · [Where the time went](https://dmoliveira.github.io/transformer-forge-llms-from-scratch/sampling.html#clocks) · [See complete records](https://dmoliveira.github.io/transformer-forge-llms-from-scratch/records.html) · [Download the CSV](docs/studies/sampling.csv) · [Repeat the study](BENCHMARKS.md#three-ways-to-spend-56-updates)
+
+### 📓 When the same score hides a failure
+
+At seed 137, GPT-2 answered yes to every ordering question, then no to every question, then yes to every question again. Each change lost 128 previously correct answers and gained 128 others in both Python and Rust. Accuracy stayed at 50%. No run solved even one of the 128 pairs in both directions.
+
+[Inspect the changed answers](https://dmoliveira.github.io/transformer-forge-llms-from-scratch/sampling.html?family=gpt2&seed=137#ordering) · [Browse lessons and failures](https://dmoliveira.github.io/transformer-forge-llms-from-scratch/lessons.html) · [CSV](docs/studies/lessons.csv) · [Evidence hashes](docs/studies/lessons.json)
+
 ### ⚡ Where did the compute savings come from?
 
 | Workload | Change | Python | Rust |
@@ -68,9 +89,11 @@ Each recipe starts from the same parent within its family. Every run took 1,600 
 
 These factors divide baseline CPU time by optimized CPU time per generated token or per training question. Generation uses the parent checkpoints, 96 eight-token prompts and 16 greedy tokens per request. Every token matched. All six active-row comparisons restored identical model parameters. The row reduction requires a known, closed vocabulary. Batching improves throughput when requests can run together. A single browser request uses caching and rebuilds state when the context slides.
 
+**Preparing shared inputs.** One sweep cut training-file reads for six plans from 68 to 14. Median process CPU time fell from 2.046 to 0.353 seconds (5.79×) and median elapsed time from 9.996 to 1.584 seconds (6.31×). All 48 plan hashes matched. This [preparation study](https://dmoliveira.github.io/transformer-forge-llms-from-scratch/sampling.html#efficiency) used a local copy and a common reader for both trainers.
+
 **What about Apple Silicon?** On the shared M5 Pro with a microbatch of 16, GPU throughput ranged from 6,281 to 8,584 training targets/s across four model and runtime medians. The one-thread CPU medians ranged from 460 to 809. The paired ratios were 10.61× to 15.70×. See all three repeats per setting before planning a run. The busiest trial can have a very different result.
 
-[Generation and cache study](https://dmoliveira.github.io/transformer-forge-llms-from-scratch/speed.html) · [CPU and Apple GPU training](https://dmoliveira.github.io/transformer-forge-llms-from-scratch/devices.html) · [Fine-tuning cost](https://dmoliveira.github.io/transformer-forge-llms-from-scratch/decisions.html#active-cost) · [Measurement protocol](BENCHMARKS.md)
+[Estimate whole-job savings](https://dmoliveira.github.io/transformer-forge-llms-from-scratch/speed.html#budget) · [Generation and cache study](https://dmoliveira.github.io/transformer-forge-llms-from-scratch/speed.html) · [CPU and Apple GPU training](https://dmoliveira.github.io/transformer-forge-llms-from-scratch/devices.html) · [Fine-tuning cost](https://dmoliveira.github.io/transformer-forge-llms-from-scratch/decisions.html#active-cost) · [Measurement protocol](BENCHMARKS.md)
 
 ## 🧪 GPT-1 → GPT-2 Mini
 
