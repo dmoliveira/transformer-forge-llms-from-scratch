@@ -1,0 +1,22 @@
+{
+  "train": {
+    "wall_s": 165.95064633298898,
+    "peak_rss_mib": 194.796875,
+    "rss_samples": 11498
+  },
+  "tinystories": {
+    "wall_s": 25.608612790994812,
+    "peak_rss_mib": 171.015625,
+    "rss_samples": 1615
+  },
+  "wiki": {
+    "wall_s": 37.75496699998621,
+    "peak_rss_mib": 168.015625,
+    "rss_samples": 2084
+  },
+  "inference": {
+    "wall_s": 109.94328545898315,
+    "peak_rss_mib": 129.65625,
+    "rss_samples": 6140
+  }
+}

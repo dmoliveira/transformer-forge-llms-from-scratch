@@ -95,6 +95,7 @@ def compare(a, b):
 
 def report(folder, dest):
     metadata = read(folder / "metadata.json")
+    metadata["tokenizer_sha256"] = "sha256:" + metadata["tokenizer_sha256"]
     settings = metadata["settings"]
     dest.mkdir(parents=True, exist_ok=True)
     results = {}

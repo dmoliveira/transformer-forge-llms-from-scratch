@@ -78,6 +78,19 @@ The [dataset catalog](datasets/catalog.json) also includes English public-domain
 
 The [interactive report](https://dmoliveira.github.io/transformer-forge-llms-from-scratch/benchmarks.html) compares both backends and successive iterations on identical training budgets and test documents. Explore learning curves, token accuracy, perplexity, latency percentiles and resident memory. Each run links its configuration and raw observations.
 
+The first suite used a 2.69M-parameter GPT-1 model, 300 updates and 32,768 held-out target tokens per run. Both backends reached the same test scores to the precision shown.
+
+| Iteration | Backend | Peak LR | Final validation loss | Test loss | Top-1 | Top-5 |
+| --- | --- | ---: | ---: | ---: | ---: | ---: |
+| Baseline | Python | 0.002 | 6.560 | 6.943 | 7.11% | 20.53% |
+| Baseline | Rust | 0.002 | 6.560 | 6.943 | 7.11% | 20.53% |
+| Lower LR | Python | 0.001 | 6.686 | 7.087 | 6.45% | 20.32% |
+| Lower LR | Rust | 0.001 | 6.686 | 7.087 | 6.45% | 20.32% |
+
+- Halving the peak learning rate increased test loss by 0.145 nats per token at this training budget.
+- Baseline test loss was 5.586 on TinyStories and 8.299 on Wikipedia.
+- The host was busy during measurement. The latency and memory tables describe these runs. Repeat the experiment on an idle machine to compare speed.
+
 See the [benchmark protocol](BENCHMARKS.md) for the split policy, reproducible commands and definitions. Use a fresh output folder for each experiment.
 
 ```sh

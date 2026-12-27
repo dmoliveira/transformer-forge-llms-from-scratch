@@ -154,8 +154,11 @@ function metrics() {
       }
       const files = document.createElement("span");
       for (const name of setup.sources) files.append(link(name+".jsonl",title(name)), " ");
+      const phaseLinks = document.createElement("span");
+      phaseLinks.append(link("phases.json", "JSON"));
+      if (r.inference_log) phaseLinks.append(" · ", link("inference-seeded.json", "Rerun"));
       return [label(key), r.config.peak_lr, link("config.json","JSON"),
-        link("metrics.jsonl","JSONL"), files, link(r.inference_log || "inference.jsonl","JSONL"), link("phases.json","JSON")];
+        link("metrics.jsonl","JSONL"), files, link(r.inference_log || "inference.jsonl","JSONL"), phaseLinks];
     }));
 }
 
@@ -194,6 +197,7 @@ function render() {
     m.dtype + " · " + first.config.layers + " blocks · width " + first.config.width + " · " +
     first.config.heads + " heads · context " + first.config.context + " · " + s.requests +
     " requests of " + s.generated_tokens + " generated tokens per run.";
+  $("build-note").textContent = m.build_note || "";
   $("json").href = "experiments/" + report.id + "/report.json";
   $("config").textContent = JSON.stringify({metadata:m, models:Object.fromEntries(keys.map(k => [k,report.runs[k].config]))}, null, 2);
   $("status").hidden = true;

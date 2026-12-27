@@ -46,6 +46,12 @@ Open [the local report](http://127.0.0.1:8000/benchmarks.html). Use a fresh, sor
 
 Run repeated alternating trials on an otherwise idle host for performance claims. The first suite ran under heavy concurrent load. It is a record of observed latency and memory, with no controlled speed ranking.
 
+## First suite notes
+
+The first Rust sampling pass consumed random values during model construction. We reset the seed after loading weights and repeated baseline generation with the corrected binary. The report uses the corrected observations. The original Rust inference log and phase measurements are retained alongside the seeded rerun. The training and test measurements are from the original runs.
+
+The public data includes generated token IDs, scalar measurements and hashes of the source and test files. It excludes input token sequences. Each run has a complete model configuration. Shared settings and data provenance appear in the report JSON.
+
 ## Artifacts and checks
 
 `runs/<id>/` contains input snapshots, initial weights, output checkpoints, runtime settings, stdout and JSONL logs. Never publish this directory. `python -m gpt.report` exports only reviewed per-run configurations, phase summaries, metric observations, generated IDs and aggregate JSON to `docs/experiments/<id>/`. The report index lists completed suites. No retraining is needed to regenerate a report from a complete local run.
