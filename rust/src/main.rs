@@ -4,6 +4,7 @@ mod data;
 mod decide;
 mod model;
 mod plan;
+mod score;
 #[cfg(test)]
 mod tests;
 
@@ -46,6 +47,8 @@ struct Args {
 enum Command {
     Train(Train),
     Bench(bench::Options),
+    /// Measure full-vocabulary test batches and write private per-token results.
+    Score(score::Options),
     /// Train or score binary decisions with a tied output table.
     Decide(decide::Options),
     /// Produce token IDs from a comma-separated prompt.
@@ -295,6 +298,13 @@ fn main() -> Result<()> {
             );
             tch::manual_seed(args.seed);
             decide::run(options, &model, &store, &config)
+        }
+        Command::Score(options) => {
+            ensure!(
+                matches!(device, Device::Cpu | Device::Mps) && args.weights.is_some(),
+                "Score requires weights and CPU or MPS"
+            );
+            tch::no_grad(|| score::run(options, &model, &config, device))
         }
         Command::Bench(options) => {
             ensure!(

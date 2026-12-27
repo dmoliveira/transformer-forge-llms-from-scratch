@@ -1,0 +1,21 @@
+{
+  "reference": "paired-006",
+  "screen": "window-audit-001",
+  "screen_sha256": "8394c71591bdaafb74d2ca8ff0a8899db379cc3733b04ea01dc06a110cf9a7a6",
+  "checkpoints": {
+    "gpt1": "blend12-python",
+    "gpt2": "gpt2-rotary-blend12-python"
+  },
+  "policies": {
+    "single": ["cpu", 1],
+    "batch": ["cpu", 8],
+    "metal": ["mps", 8]
+  },
+  "seed": 73,
+  "rows_per_source": 8,
+  "targets_per_row": 32,
+  "warmup_rows": 8,
+  "threads": 1,
+  "trials": 4,
+  "loss_tolerance": 0.0001
+}
