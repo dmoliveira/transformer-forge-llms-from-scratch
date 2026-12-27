@@ -1,5 +1,13 @@
 # Release notes
 
+## Unreleased · Twelve-source models and compute studies
+
+- Train GPT-2 Mini on the four GPT-1 continuation recipes in Python and Rust. Validation selects 12 sources in both families. Test loss improves on math and science, with a regression on the original data and no clear reasoning gain.
+- Release four 12-source checkpoints and both training reports. Connect [15 streaming choices](https://dmoliveira.github.io/transformer-forge-llms-from-scratch/playground.html) to checksum-verified Hub downloads. Show first-token time, throughput, token counts and total time. Add an optional KV cache with a safe rebuild at the context boundary.
+- Add [matched decoding](https://dmoliveira.github.io/transformer-forge-llms-from-scratch/speed.html), [device training](https://dmoliveira.github.io/transformer-forge-llms-from-scratch/devices.html) and [active vocabulary](https://dmoliveira.github.io/transformer-forge-llms-from-scratch/decisions.html#active-cost) experiments. Compare throughput and cost alongside output and parameter equality.
+- Add [arithmetic](https://dmoliveira.github.io/transformer-forge-llms-from-scratch/arithmetic.html), [deduction](https://dmoliveira.github.io/transformer-forge-llms-from-scratch/rules.html) and [proof steps](https://dmoliveira.github.io/transformer-forge-llms-from-scratch/proofs.html) labs. Preserve the original Python/Rust differences and the repeat with aligned Adam operations.
+- Add 14-stream balanced sampling, a portable 56-update training lesson and a private offline guide. The derived steps reuse RuleTaker training data.
+
 ## Unreleased · Data and reasoning
 
 - Compare four GPT-1 training mixtures across Python and Rust. Paired-005 covers 12 test sources and 1,024 separate decisions. It adds per-source exposure counts, a loss heatmap, paired uncertainty intervals and hashed generation records.

@@ -149,3 +149,145 @@ After finishing each mixture, run `python -m gpt.blend_probe runs/paired-005 --d
 Use the same 32 batches of four documents for each model on each source. Subtract the loss on matched batches, resample those batches with replacement within each source, then average over the desired sources. The 2.5th and 97.5th percentiles of 4,000 draws with seed 73 give the reported intervals. Each of the 12 sources has equal weight in the overall score. These intervals describe sampling variation in this test set. They exclude training-seed uncertainty and do not adjust for multiple comparisons.
 
 Training continues from a single common checkpoint in each family. Within a stage, compare Python and Rust. Within a backend, compare successive mixtures and the final mixture with the four-source control. Record the parent separately to distinguish continued training from a change of source weights. For paired-005 and paired-006 the public inference records contain times, output counts and SHA-256 digests of compact JSON lists of IDs. Full output IDs remain local.
+
+## Autoregressive generation
+
+```sh
+python -m gpt.decode_study --source runs/paired-005 --output runs/decoding-001
+python -m gpt.decode_study --output runs/decoding-001 --report-only
+python -m gpt.decode_study --source runs/paired-005 --cpu-clock --output runs/decoding-002
+python -m gpt.generate hf:gpt2-rotary-python "A small robot" --kv-cache
+python -m gpt.generate hf:gpt2-rotary-python "A small robot" --kv-cache --rust rust/target/debug/transformer-forge
+```
+
+[Generation speed](https://dmoliveira.github.io/transformer-forge-llms-from-scratch/speed.html) compares ordinary full-prefix decoding, KV caching, batching 16 prompts and combining both. For each model and backend, rotate the four methods across four trials and reverse engine order. Use the same first 96 held-out prompts from paired-005. Exactly eight come from each of the 12 sources. Generate 16 tokens by greedy argmax on the entire vocabulary. Discard three warmups per worker.
+
+- Record time to the first appended ID and time through the final appended ID. Input loading, tokenization, checkpoint loading and serialization happen outside the timers. A single slow batch can dominate p95 and p99. At batch size 16 there are six timed observations per trial.
+- Report median throughput, ranges and medians of per-trial latency percentiles. Throughput counts all output tokens in the batch. Check every output token against the first ordinary Python trial for the corresponding model. Keep generated IDs local and publish hashes and mismatch counts.
+- Allocate one cache per request batch and per layer application, including separate slots on repeated passes through shared blocks. A single new query attends to the prefix plus itself. RoPE and learned positions both advance by the stored length. When the context slides, discard the cache and run the full cropped window.
+- The calculator counts decoder positions and estimated matrix multiply–accumulates. It counts the last-position output projection once per token. Keep arithmetic estimates separate from measured performance. GPU memory, general hardware cost and production queue latency are outside this experiment.
+
+The second measurement records elapsed process CPU time in addition to monotonic wall time. Both durations cover the same timed generation loop. Sum CPU microseconds across batches and divide by all output tokens before taking the median across four trials. The ratio compares ordinary cost with each alternative on the same engine. Process CPU time largely excludes waiting for a busy machine and can still depend on scheduling, processor speed and contention. The cost excludes serving queues, tokenization, memory allocation outside the timers and energy. See [the Stanford inference lecture](https://www.youtube.com/watch?v=EfM546A79aM) and [how caching works](https://huggingface.co/docs/transformers/en/cache_explanation).
+
+## RuleTaker context experiment
+
+```sh
+python -m gpt.deduction --root runs/rules
+python -m gpt.rule_study --data runs/rules --output runs/rules-001
+python -m gpt.rule_report runs/rules-001
+python -m gpt.proof_check --study runs/rules-001 --data runs/rules
+```
+
+The [deduction lab](https://dmoliveira.github.io/transformer-forge-llms-from-scratch/rules.html) asks a yes/no question about a theory. We use the training shard of [RuleTaker](https://huggingface.co/datasets/tasksource/ruletaker), a template-based task with a closed-world assumption. Each split has disjoint normalized theories. Remove duplicate theory–claim combinations. Among the theories with both labels and complete prompts of at most 256 tokens, select 8,192 training, 128 validation and 256 test theories. Draw one positive and one negative claim per theory in shuffled order. These can be different claims, so joint ranking of presumed opposites is inappropriate.
+
+- Each condition sees the same rows. At widths 32 and 128, keep the rightmost part of the prompt. At width 256 the full facts, claim and final question fit. Left padding is a visible newline token. No label is part of the input.
+- The GPT-2 Mini rotary parent uses relative rotations. To load the wider settings, pad its unused learned position table with zeros. Score the unchanged parent before training at each width.
+- Use the same training and validation vocabulary at every width. Take 600 Adam steps, eight sampled questions per step with replacement, one seed, no dropout and learning rate 0.0005 at peak. Reconstruct all 40,478 token rows before testing. The final 512 questions include 256 positive and 256 negative claims.
+- Compare with an exact whole-sentence lookup in the available full facts. Score both claims correct per theory, separate explicit and other positive claims, and report how many prompts fit. Use 2,000 paired bootstrap samples over complete theories. These data cover one training seed.
+
+## Comparing sums
+
+```sh
+python -m gpt.arithmetic_study --data runs/library/tasks --output runs/arithmetic-001
+python -m gpt.arithmetic_report runs/arithmetic-001
+```
+
+The [arithmetic lab](https://dmoliveira.github.io/transformer-forge-llms-from-scratch/arithmetic.html) isolates four methods using one frozen vocabulary table per method, the GPT-2 Mini rotary parent and a two-score classification head. Train all four methods from the parent for 900 steps each, with 32 prompts per step, Adam at peak rate 0.001 and seeds 73, 137 and 211. Inspect validation each 100 steps. Validation pilots informed the encoding and budget. Score the final checkpoint for every run.
+
+1. Train with both “more” and “less” for each sum and threshold.
+2. Keep “more” only. For two known non-equal numbers, the opposite inequality has the opposite answer. Negate the model margin for the second question. The input count drops from 512 to 256 across both tests. This shortcut breaks at equality.
+3. Map numbers 0–48 to equally spaced positions. Take the first four numeric token vectors in the parent, use QR to create orthonormal axes and multiply by the mean norm of the 49 original vectors. For an addend use the first direction plus `(n/24 − 0.5)` times the second. For the threshold use the third direction plus `(n/24 − 1)` times the fourth. Reserved threshold rows never appear among the original task IDs. The encoder observes only the three numbers and their roles.
+4. Add training questions with thresholds four or eight units from the sum when the threshold remains within 0–48. Keep the optimizer budget fixed.
+
+Hold out entire unordered operand pairs. The regular test has 32 unseen pairs of numbers in 1–23. The stress test has 32 pairs involving a larger addend in 24–39 and a second in 1–7. All thresholds are one or two units from the correct sum. Score the eight questions about a given pair together for the strict metric and resample those groups for per-seed 95% intervals. The two mirrored answers are dependent. This task does not measure free-form calculation.
+
+### Isolating numerical drift
+
+```sh
+python -m gpt.arithmetic_study --data runs/library/tasks --config configs/arithmetic-aligned.json --output runs/arithmetic-002
+python -m gpt.arithmetic_report runs/arithmetic-002
+python -m gpt.precision_report runs/arithmetic-001 runs/arithmetic-002
+```
+
+The [optimizer comparison](https://dmoliveira.github.io/transformer-forge-llms-from-scratch/arithmetic.html#precision) is a follow-up to the observed disagreement in the first experiment. It reuses the evaluation sets and makes no model selection. The optional `--aligned-adam` flag sorts trainable parameters by name, applies the same global gradient clipping calculation and executes the two Adam moment updates and bias corrections in the same operation order. It requires CPU FP32 parameters. A small unit test compares 100 updates with ordinary PyTorch Adam.
+
+- Check config, software, token table, model source, training, validation and evaluation hashes before comparing results. The optimizer, worker code and binary can differ. Score the full final parameter arrays, the maximum discrepancy in training loss, and the first update with an absolute loss discrepancy greater than 0.0001. Each plotted point is a maximum over 15 successive updates.
+- The counts cover four methods × three seeds × 512 answers. A shared answer reused in the opposite direction still counts as two questions. These counts do not represent independent statistical observations.
+- Matching parameters on this host gives a reproducibility check. The [PyTorch numerical accuracy note](https://docs.pytorch.org/docs/2.15/notes/numerical_accuracy.html) explains why other backends, releases and operation orders can differ. We did not isolate any single floating-point operation as the cause.
+
+## One-step proof questions
+
+```sh
+python -m gpt.proof_data --source runs/rules --output runs/proofs
+python -m gpt.step_study --data runs/proofs --output runs/steps-001
+python -m gpt.step_report runs/steps-001
+```
+
+The [proof exercise](https://dmoliveira.github.io/transformer-forge-llms-from-scratch/proofs.html) uses a different task from full RuleTaker. A deterministic interpreter reads the theory column. It identifies the 91 distinct unordered pairs of same-subject properties required by eligible two-condition deductions in the training partition. No original test claims or labels enter this exercise.
+
+1. Assign 59 requirement pairs to training, 16 to validation and 16 to the test with seed 1627. Generate short, balanced prompts. The answer reports whether both required properties occur. Each test set includes 16 questions per held-out requirement pair. A second set adds an irrelevant property.
+2. Start from the same rotary GPT-2 Mini parent. Compare ordinary words, then rename properties by appearance, then include irrelevant properties in training. Each method uses 750 updates, 16 examples per update, 14 tokens per prompt, three seeds and both engines. Restore the entire vocabulary before scoring.
+3. Score individual decisions, both sides of a pair, all 16 questions per requirement and the separate missing-property and supported-property subsets. Resample by requirement for uncertainty. Renaming creates just six distinct simple inputs and 18 with a distractor. A perfect score can come from recognizing templates.
+4. Keep the deterministic interpreter score on the full 512 RuleTaker questions separate from every neural result. It knows the formal rule grammar and the closed-world assumptions used in this dataset. Its output is a reference check.
+
+## CPU cost of active vocabulary rows
+
+```sh
+python -m gpt.adapt --config configs/active-cost.json --data runs/library/tasks --output runs/active-001
+python -m gpt.choice_report runs/active-001 --data runs/library/tasks
+```
+
+[Active rows](https://dmoliveira.github.io/transformer-forge-llms-from-scratch/decisions.html#active-cost) compares a trainable vocabulary of 40,478 rows with the 68 rows needed to handle all training and validation tokens. Its two-score decision head and Adam without weight decay leave every unused row unchanged. A full vocabulary language-model loss uses all rows. Each test operates on a reconstructed full-size checkpoint.
+
+In decisions-002 each method runs for 2,400 updates. The separate timing repeat retains its seeds, initial weights, questions, batch size 32 and peak rate 0.0005, with an abbreviated 240-update cosine schedule. Rotate the method and engine order. Record wall and process CPU time for each update, including sample selection, forward pass, loss, backward pass, clipping and Adam. Exclude the first 12 updates from the timing repeat's ratios. Report CPU microseconds per question, elapsed throughput, nearest-rank percentiles and sampled worker RSS. For each seed, compare full with compact under the same budget and then take the median ratio. Do not compare final quality across the two budgets as an isolated row effect.
+
+## Training on an Apple GPU
+
+Prepare the [optional proof links](datasets/README.md#add-the-proof-steps-to-a-mixed-run) first. This separate experiment needs an [MPS-capable PyTorch build](https://docs.pytorch.org/docs/2.15/notes/mps.html). The language comparison and inference benchmarks remain CPU measurements.
+
+```sh
+python -m gpt.device_study --data datasets/with-proofs --output runs/devices-001
+python -m gpt.device_report runs/devices-001
+```
+
+The [device study](https://dmoliveira.github.io/transformer-forge-llms-from-scratch/devices.html) compares two devices and two microbatch sizes in a factorial design. Use the same effective batch, one CPU thread per worker, three timing repeats and one seed. The GPT-1 parent is mixed-python. The GPT-2 parent is gpt2-rotary-python. Use a fresh Adam optimizer with peak rate 0.0002, cosine decay and no dropout. These are timing trials with an independent validation check. The selected download checkpoints come from paired-005 and paired-006.
+
+- For each stream, select 64 training starts and eight validation starts without replacement. Adjacent windows can overlap. Sample from separate train and validation files. With 14 streams this gives 896 training and 112 validation windows of 33 IDs each. Shuffle the training windows once. The plan contains no benchmark test windows by design. The same questions may occur in related sources, and the proof presentation deliberately reuses RuleTaker training theories.
+- The optional `--batch-plan` interface in both trainers takes a private SafeTensors file. Store int64 `train[updates, batch, context + 1]` and `validation[windows, context + 1]` arrays. Set `--steps` and `--eval-windows` to their exact sizes. The plan replaces corpus sampling. The worker verifies tensor names, sizes, type and ID range. The study verifies the complete input and initial checkpoint hashes before every run.
+- Each of 56 updates uses 16 sequences of 32 targets. Either process the full 16 at once, or divide each group of four's loss by four before accumulating gradients. Clip once and take one Adam step. Total targets per run are 28,672, with 24,576 counted in steady-state throughput. The first eight updates remain in the published trace. Evaluation occurs at the start and every 14 steps.
+- Include input transfer in the rate. Stop the timer after MPS work has completed, using torch.mps.synchronize in Python and a scalar read after the update in Rust. Both wait on the device. CPU wall measurements use the original synchronous path. Summarize each repeat's rates and report medians and ranges. The p99 over 48 timed updates equals the slowest observed update.
+- Check every final model against a common CPU validation pass, broken down by source. Reject absolute disagreement above 0.0001 nats per token. Rescoring happens after training, outside the measured worker. Record the end-to-end worker duration and sample process RSS at a requested 10 ms interval. RSS is not a measure of total GPU memory. Neither clock measures electrical power.
+
+## Verifying the released site
+
+```sh
+python -m gpt.checkpoints
+python -m unittest -v
+cargo fmt --manifest-path rust/Cargo.toml --check
+cargo test --locked --manifest-path rust/Cargo.toml
+node --test test_browser_cache.cjs
+rust/target/debug/benchmark-report --pages
+python -m http.server --directory docs 8080
+```
+
+Check both mobile and desktop layouts. Exercise every model, engine, study and seed selector. Verify the hosted measurements against the reviewed summaries, verify all Hugging Face weights against the registry, and confirm a streamed generation with caching on and off. Keep the private plans, prompt IDs, generated IDs and local checkpoints outside Git.
+
+## Study source revisions
+
+Run `python -m gpt.audit_sources` from a full Git clone. It reads file contents from the local Git object store and compares SHA-256 digests with the reviewed reports. No historical checkout or data access is required.
+
+| Study | Source revision | What the record covers |
+|---|---|---|
+| decisions-001 | `831765b` | Original closed-choice study |
+| decisions-002 | `0286b80` | Active rows, regularization and premise order |
+| rules-001 | `701d191` | Context sweep |
+| steps-001 and arithmetic-001 | `86ddac2` | Missing premises and number comparisons |
+| arithmetic-002 | `f59449e` | Matched Adam operations |
+| active-001 | `003085d` | Process CPU time for active rows |
+| decoding-001 | `bcb04cf` | Greedy output equality and wall time |
+| decoding-002 | `53f3e53` | Process CPU time per output |
+| devices-001 | `9bb5592` | CPU and Metal, accumulated and full batches |
+
+All 98 source entries across the ten studies match the recorded revisions. For paired-005, all 30 files match `831765b`. For paired-006, 31 of 39 match `68b879f`, including the Python and Rust model, trainer, measurement code and benchmark runner. Eight reporting, diagnostic and other experiment modules were in progress outside that base revision. The audit lists each one. The original hashes remain in the report. Reproduce the language model with the recorded settings and use this release for the additional reports. Do not assume that a checkout of the paired-006 base reproduces the entire analysis directory.
+
+When comparing methods, count each model query, including the second question in joint scoring. The matched efficiency check flagged examples where individual successes regressed despite higher aggregate accuracy in the arithmetic and ordering studies. Optimizer alignment is a numerical reproducibility result. A two-question score can consume two calls for one decision. The active-table change kept the call count and all outputs fixed.

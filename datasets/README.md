@@ -157,3 +157,51 @@ rust/target/debug/transformer-forge --config configs/gpt2-256.json --threads 1 -
 ```
 
 These examples initialize independently. To compare implementations, use the same initial weights with `--weights` and follow [the paired protocol](../BENCHMARKS.md). For a shard with N tokens the sampler has N − 256 possible starts. Sampling across all starts favors large sources. Small sources such as ARC contribute few examples at that weighting.
+
+## Add the proof steps to a mixed run
+
+The [training command builder](https://dmoliveira.github.io/transformer-forge-llms-from-scratch/data.html#combined) supports Python, Rust, CPU and Apple MPS. Complete the 13-source setup and the proof-step preparation first. This command creates a second directory. It leaves the original inventory and training files in place.
+
+```sh
+python -m gpt.link_data --include-proofs
+python -m gpt.train --config configs/gpt2-256.json --device cpu --threads 1 --seed 73 --root datasets/with-proofs --sources pg19 openbooks finemath gsm8k synlogic ruletaker proofs --step-seed 73 --steps 50 --micro-batch 1 --eval-windows 4 --metrics --output runs/lesson-python
+source rust/env.sh
+rust/target/debug/transformer-forge --config configs/gpt2-256.json --device cpu --threads 1 --seed 73 train --root datasets/with-proofs --sources pg19 openbooks finemath gsm8k synlogic ruletaker proofs --step-seed 73 --steps 50 --micro-batch 1 --eval-windows 4 --metrics --output runs/lesson-rust
+```
+
+Open `datasets/with-proofs/index.html` locally. The directory contains 14 streams with 231,926,859 training tokens and 614,889 records. Of those, 5,618,580 tokens in 32,601 records are a second representation of RuleTaker theories. That leaves 226,308,279 training tokens across the original 13 streams. The four checksum lists on the mounted library cover 92 files and 4,614,316,845 bytes in this snapshot, including manifests, indexes and prepared data. Count unique data separately from derived text.
+
+Choose `--device mps` on an MPS-capable Mac. These 256-token examples process one sequence per step and initialize from scratch. The [training speed comparison](https://dmoliveira.github.io/transformer-forge-llms-from-scratch/devices.html) uses different settings, including a shared initialization and an effective batch of 16 shorter windows. Do not transfer speed ratios between workloads.
+
+### Replay small batches from a slow drive
+
+The **Balance streams and replay** setting in the [command builder](https://dmoliveira.github.io/transformer-forge-llms-from-scratch/data.html#combined) prevents a small collection from disappearing in a short run. The following plan fits in 144,080 bytes. Each of the 14 streams contributes four training windows and one validation window. Its 56 updates cover 14,336 prediction targets. Use this to check the training pipeline. The small budget will not teach a useful language model from scratch.
+
+```sh
+python -m gpt.pack_windows --config configs/gpt2-256.json --root datasets/with-proofs \
+  --sources tinystories wiki books edu gsm8k arc_easy arc_hard synlogic finemath pg19 openmath openbooks ruletaker proofs \
+  --step-seed 73 --balanced --steps 56 --eval-windows 14 --output runs/lesson-balanced
+python -m gpt.train --config configs/gpt2-256.json --threads 1 --seed 73 \
+  --batch-plan runs/lesson-balanced/windows.safetensors --step-seed 73 --steps 56 \
+  --eval-every 14 --eval-windows 14 --micro-batch 1 --metrics --output runs/replay-python
+source rust/env.sh
+rust/target/debug/transformer-forge --config configs/gpt2-256.json --threads 1 --seed 73 train \
+  --batch-plan runs/lesson-balanced/windows.safetensors --step-seed 73 --steps 56 \
+  --eval-every 14 --eval-windows 14 --micro-batch 1 --metrics --output runs/replay-rust
+```
+
+- The first command scans each required packed file in order and verifies its digest while extracting the requested windows. The drive can be disconnected after this command finishes. The two training commands read the local plan. All token IDs and the counts and hashes in the local manifest stay under `runs/`.
+- With `--balanced`, assign whole rounds across the streams. A partial final round favors the first streams listed. Shuffle the training slots with the recorded seed. Smaller datasets can repeat more often. Start with an exact multiple of the stream count when comparing subjects.
+- Omit `--balanced` for sampling proportional to the number of available window starts. This reproduces the sampled windows for the same step seed and a single microbatch per update. Replaying windows can affect dropout randomness because the trainer no longer draws window indices. Match initial weights and use a common plan for both engines.
+- The plan is reusable across models with the same context, vocabulary and batch size. The command verifies a matching existing plan and refuses to overwrite one with different settings. Treat these files as private training data. Do not add them to Git or upload them as model weights.
+
+### Offline lesson
+
+After creating the balanced plan above, bundle the 56 updates, the inventory, a checksum list and a self-contained HTML guide. The optional mirror writes under `lessons/balanced-56` on the mounted training drive. It checks each file and refuses to replace differing content.
+
+```sh
+python -m gpt.lesson --output runs/balanced-56 --mirror datasets/extended
+(cd datasets/extended/lessons/balanced-56 && shasum -a 256 -c SHA256SUMS)
+```
+
+Open `datasets/extended/lessons/balanced-56/index.html` to choose GPT-1 or GPT-2 and Python or Rust. The guide links to each source manifest on the drive. The five files add 171,307 bytes to this snapshot. The balanced plan already contains the selected windows, so a second machine can copy the verified plan locally and run with the project and its dependencies. Keep token data private. The browser playground uses the separate, trained checkpoints.

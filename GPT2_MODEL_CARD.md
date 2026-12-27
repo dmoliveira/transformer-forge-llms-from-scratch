@@ -6,6 +6,12 @@ datasets:
 - wikimedia/wikipedia
 - PleIAs/English-PD
 - HuggingFaceFW/fineweb-edu
+- openai/gsm8k
+- allenai/ai2_arc
+- MiniMaxAI/SynLogic
+- HuggingFaceTB/finemath
+- fla-hub/pg19
+- nvidia/OpenMathInstruct-2
 tags:
 - gpt-2
 - educational
@@ -21,7 +27,74 @@ tags:
 
 [Python and Rust source](https://github.com/dmoliveira/transformer-forge-llms-from-scratch) · [Architecture](https://dmoliveira.github.io/transformer-forge-llms-from-scratch/#gpt2) · [Interactive comparison](https://dmoliveira.github.io/transformer-forge-llms-from-scratch/benchmarks.html?experiment=paired-004) · [Download metrics and configs](https://huggingface.co/dmztheone/transformer-forge-gpt2-mini/resolve/main/paired-004.json?download=true)
 
-**A small decoder for studying normalization and residual initialization.** These are the standard GPT-2-style control runs and their rotary-position variants, published so you can follow the code and compare two implementations. Expect frequent repetition and unreliable text after just 400 steps. Use the [longer-trained GPT-1 models](https://huggingface.co/dmztheone/transformer-forge-gpt1-2.7m) for the four-source continuation experiment.
+**2,692,736 parameters · 10.77 MB per checkpoint · English text completion**
+
+Compare the first 400 steps with a 1,600-step continuation on books, mathematics, science and logic. The newer models use rotary positions. All checkpoints use a small custom decoder and a 32-token context. Expect repetition and unreliable answers.
+
+## 📚 Twelve sources · paired-006
+
+[Compare the recipes](https://dmoliveira.github.io/transformer-forge-llms-from-scratch/mixtures.html) · [Every run and log](https://dmoliveira.github.io/transformer-forge-llms-from-scratch/benchmarks.html?experiment=paired-006#transfer) · [Results JSON](https://huggingface.co/dmztheone/transformer-forge-gpt2-mini/blob/main/paired-006.json) · [Source revisions and terms](https://github.com/dmoliveira/transformer-forge-llms-from-scratch/blob/main/datasets/extension.json)
+
+| Download weights | Stream | Config | Validation | Test | Top 1 |
+|---|---:|---:|---:|---:|---:|
+| [gpt2-rotary-blend12-python](https://huggingface.co/dmztheone/transformer-forge-gpt2-mini/resolve/main/gpt2-rotary-blend12-python.safetensors?download=true) | [Run](https://dmoliveira.github.io/transformer-forge-llms-from-scratch/playground.html?model=gpt2-rotary-blend12-python) | [JSON](https://huggingface.co/dmztheone/transformer-forge-gpt2-mini/resolve/main/gpt2-rotary-blend12-python.json) | 6.0525 | 6.1769 | 12.43% |
+| [gpt2-rotary-blend12-rust](https://huggingface.co/dmztheone/transformer-forge-gpt2-mini/resolve/main/gpt2-rotary-blend12-rust.safetensors?download=true) | [Run](https://dmoliveira.github.io/transformer-forge-llms-from-scratch/playground.html?model=gpt2-rotary-blend12-rust) | [JSON](https://huggingface.co/dmztheone/transformer-forge-gpt2-mini/resolve/main/gpt2-rotary-blend12-rust.json) | 6.0525 | 6.1769 | 12.43% |
+
+**What changed?** Both implementations continued from the same `gpt2-rotary-python` checkpoint after 400 earlier updates. We chose the twelve-source recipe by final validation loss. Each row below starts from that same parent with a fresh optimizer. The full eight-run comparison recorded 85.7 minutes of worker time across training, test and generation. Test loss is in nats per token, lower is better.
+
+| Fixed-budget recipe | Python validation | Python test | Rust validation | Rust test |
+|---|---:|---:|---:|---:|
+| Original four | 6.690 | 6.824 | 6.690 | 6.824 |
+| Add literature | 6.687 | 6.824 | 6.687 | 6.824 |
+| Add math | 6.171 | 6.298 | 6.171 | 6.298 |
+| Add logic and science | 6.053 | 6.177 | 6.053 | 6.177 |
+
+- Each run used a pool of 4 million token IDs, with 1,600 Adam updates of 128 targets each. That is 204,800 sampled training targets. Seed 73, peak learning rate 0.001, five warmup steps, cosine decay and dropout 0.1.
+- The final pool is 55% original data, 10% additional English-PD and PG-19 books, 25% FineMath, OpenMathInstruct-2 and GSM8K, and 10% SynLogic and ARC. Both ARC subsets count separately.
+- The 12 streams each provide 128 separate test windows, for 49,152 targets. The table compares the twelve-source recipe with the four-source control on the same inputs. Negative values mean the model predicted the text better.
+
+| Test loss change | Python | Rust |
+|---|---:|---:|
+| Original four | +0.166 | +0.166 |
+| Additional literature | +0.032 | +0.032 |
+| Mathematics | -1.946 | -1.946 |
+| Logic and science | -0.885 | -0.885 |
+| All sources | -0.647 | -0.647 |
+
+**Can it reason?** We used a two-answer readout on ordering, reversed premises, Boolean and addition questions without further training. The last column requires both related answers to be right.
+
+| Checkpoint | Correct | Accuracy | Both in pair |
+|---|---:|---:|---:|
+| Python | 508 / 1,024 | 49.61% | 2.93% |
+| Rust | 508 / 1,024 | 49.61% | 2.93% |
+
+The two ARC subsets share a source card, as do the two English-PD samples. RuleTaker and the derived proof exercises are separate studies. Low language loss on math text does not establish arithmetic ability. The separate [decision studies](https://dmoliveira.github.io/transformer-forge-llms-from-scratch/decisions.html) fine-tune classifiers. Their scores do not describe these downloadable language models.
+
+### ⚡ Timing and inference
+
+| Worker | Train time | Train RSS | p50 | p95 | p99 | Generated tokens/s |
+|---|---:|---:|---:|---:|---:|---:|
+| Python | 1014.9 s | 417.2 MiB | 42.5 ms | 172.1 ms | 255.6 ms | 249.5 |
+| Rust | 713.1 s | 230.2 MiB | 43.3 ms | 317.2 ms | 452.0 ms | 163.4 |
+
+Training time includes initialization and saving. The percentiles time 100 requests with eight input tokens and 16 generated tokens. The CPU was shared, so variation in elapsed time can be large. For a separate test with the **parent** model, batch size 16 plus a KV cache reduced CPU time per generated token by factors of 6.66× in Python and 5.87× in Rust. All greedy tokens matched the uncached reference. [Generation study](https://dmoliveira.github.io/transformer-forge-llms-from-scratch/speed.html) · [Training study](https://dmoliveira.github.io/transformer-forge-llms-from-scratch/devices.html)
+
+A separate 14-stream training test started from the parent checkpoint. With an effective batch and microbatch of 16, median Apple M5 Pro GPU throughput divided by the one-thread CPU rate was 14.06× in Python and 13.65× in Rust. These three-repeat measurements reflect a busy shared machine. The [trial ranges and validation checks](https://dmoliveira.github.io/transformer-forge-llms-from-scratch/devices.html) show how much the rates varied. These speed tests do not change the downloadable weights.
+
+After [installing the project](https://github.com/dmoliveira/transformer-forge-llms-from-scratch/blob/main/README.md), choose either checkpoint in either runtime. The project verifies the weights and config against SHA-256 before inference.
+
+```sh
+python -m gpt.download gpt2-rotary-blend12-python
+python -m gpt.generate hf:gpt2-rotary-blend12-python "The first example" --length 16 --kv-cache
+source rust/env.sh
+cargo build --locked --manifest-path rust/Cargo.toml
+python -m gpt.generate hf:gpt2-rotary-blend12-rust "The first example" --length 16 --kv-cache --rust rust/target/debug/transformer-forge
+python -m gpt.playground hf:gpt2-rotary-blend12-python hf:gpt2-rotary-blend12-rust
+```
+
+**Measurement files** · [decoding-001](https://huggingface.co/dmztheone/transformer-forge-gpt2-mini/blob/main/decoding-001.json) · [decoding-002](https://huggingface.co/dmztheone/transformer-forge-gpt2-mini/blob/main/decoding-002.json) · [devices-001](https://huggingface.co/dmztheone/transformer-forge-gpt2-mini/blob/main/devices-001.json) · [decisions-001](https://huggingface.co/dmztheone/transformer-forge-gpt2-mini/blob/main/decisions-001.json) · [decisions-002](https://huggingface.co/dmztheone/transformer-forge-gpt2-mini/blob/main/decisions-002.json) · [active-001](https://huggingface.co/dmztheone/transformer-forge-gpt2-mini/blob/main/active-001.json) · [rules-001](https://huggingface.co/dmztheone/transformer-forge-gpt2-mini/blob/main/rules-001.json) · [steps-001](https://huggingface.co/dmztheone/transformer-forge-gpt2-mini/blob/main/steps-001.json) · [arithmetic-001](https://huggingface.co/dmztheone/transformer-forge-gpt2-mini/blob/main/arithmetic-001.json) · [arithmetic-002](https://huggingface.co/dmztheone/transformer-forge-gpt2-mini/blob/main/arithmetic-002.json) · [Optimizer comparison](https://huggingface.co/dmztheone/transformer-forge-gpt2-mini/blob/main/arithmetic-comparison.json)
+
+The [arithmetic repeat](https://dmoliveira.github.io/transformer-forge-llms-from-scratch/arithmetic.html#precision) matched all 6,144 Python and Rust decisions after aligning optimizer operations. These are task-specific results from three fine-tuning seeds. [RuleTaker](https://dmoliveira.github.io/transformer-forge-llms-from-scratch/rules.html) and [proof steps](https://dmoliveira.github.io/transformer-forge-llms-from-scratch/proofs.html) are separate reasoning experiments. Neither stream enters the published language checkpoints.
 
 ## ▶ Run a checkpoint
 
@@ -58,7 +131,7 @@ The 2,692,736 FP32 parameters include two pre-norm blocks, four heads each, widt
 
 - Lowest final validation loss came from **rotary-rust** (7.323). Compare the predeclared control and the rotary variant in the playground.
 - Times are single-trial measurements under varying CPU load. Each p95 covers 100 warmed requests generating 16 tokens.
-- Each run starts from scratch with seed 73, batch size 4, dropout 0.1 and 400 Adam updates. Learning rate warms up for five updates to 0.001 and then decays by cosine. Total exposure is 51,200 targets per run.
+- Each run in paired-004 starts from scratch with seed 73, batch size 4, dropout 0.1 and 400 Adam updates. Learning rate warms up for five updates to 0.001 and then decays by cosine. Total exposure is 51,200 targets per run.
 - Postnorm is a fresh GPT-1 comparison. Prenorm moves normalization and adds a final norm. Control adds residual scaling. Rotary changes positions. Loop repeats the same blocks twice. Ordering also replaces 25% of the training pool with synthetic comparisons.
 
 [Full report and logs](https://dmoliveira.github.io/transformer-forge-llms-from-scratch/benchmarks.html?experiment=paired-004)
@@ -93,4 +166,4 @@ Three million training IDs per source were available. The test uses the first 32
 
 ## ⚠️ Limitations
 
-English next-token prediction only. The models may generate incorrect, biased or offensive material. The short run, small context, bounded samples and single seed limit generalization. No chat tuning, safety training or production evaluation was performed. Review source licenses and attribution requirements before redistribution.
+English next-token prediction only. The models may generate incorrect, biased or offensive material. The short runs, small context, bounded samples and single seed limit generalization. No chat tuning, safety training or production evaluation was performed. Review source licenses and attribution requirements before redistribution.

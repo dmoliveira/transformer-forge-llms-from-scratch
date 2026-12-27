@@ -34,6 +34,15 @@ python -m gpt.generate hf:stories-10k "Once upon a time"
 source rust/env.sh
 cargo build --locked --manifest-path rust/Cargo.toml
 python -m gpt.generate hf:stories-10k "Once upon a time" --rust rust/target/debug/transformer-forge</pre>
+      <h2 id="twelve">Try the twelve-source checkpoints</h2>
+      <p><a href="mixtures.html">Compare the four training recipes</a> · <a href="playground.html?model=blend12-python">Stream GPT-1</a> · <a href="playground.html?model=gpt2-rotary-blend12-rust">Stream GPT-2</a> · <a href="https://huggingface.co/dmztheone/transformer-forge-gpt2-mini">GPT-2 card and weights</a></p>
+      <p>Each model is about 10.77 MB. The name identifies the trainer. You can load the same weights in either runtime. After the setup above, try one prompt twice and compare the continuations.</p>
+      <pre>python -m gpt.download blend12-python
+python -m gpt.generate hf:blend12-python "A small robot" --length 16 --kv-cache
+python -m gpt.generate hf:blend12-python "A small robot" --length 16 --kv-cache --rust rust/target/debug/transformer-forge
+python -m gpt.generate hf:gpt2-rotary-blend12-rust "A small robot" --length 16 --kv-cache</pre>
+      <p>The <a href="speed.html">KV cache</a> saves the keys and values of earlier tokens. At the 32-token boundary the model recomputes the retained context. A short prompt leaves more room for reuse. These models learn to continue text and can give wrong answers to simple questions.</p>
+      <p>For a small training exercise, open the <a href="data.html#combined">dataset builder</a>, select all 14 streams including the proof steps and choose balanced replay. Train both implementations on the same 56 updates. The <a href="devices.html">Apple GPU study</a> uses a separate plan with a larger effective batch.</p>
       <h2>Train from scratch</h2>
       <p>Run these commands from the project root. You need Python 3.12, uv and a Rust toolchain for the second implementation. The first data command downloads one training shard and the official validation set, about 259 MB total.</p>
       <pre>uv venv --python 3.12 .venv-gpt

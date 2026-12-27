@@ -1,0 +1,93 @@
+"""Verify recorded study source hashes against immutable, local Git objects."""
+
+from collections import defaultdict
+import hashlib
+import json
+from pathlib import Path
+import re
+import subprocess
+
+
+ROOT = Path(__file__).resolve().parents[1]
+# Single-revision tests record only the files participating in the experiment.
+STUDIES = {
+    "decisions-001": "831765b",
+    "decisions-002": "0286b80",
+    "rules-001": "701d191",
+    "steps-001": "86ddac2",
+    "arithmetic-001": "86ddac2",
+    "arithmetic-002": "f59449e",
+    "active-001": "003085d",
+    "decoding-001": "bcb04cf",
+    "decoding-002": "53f3e53",
+    "devices-001": "9bb5592",
+}
+# paired-006 recorded the entire source tree. These edits were present during
+# collection, outside the model/training/runtime modules.
+EXTRAS = {
+    "gpt/arithmetic_report.py",
+    "gpt/arithmetic_study.py",
+    "gpt/blend_probe.py",
+    "gpt/choice_report.py",
+    "gpt/loss_intervals.py",
+    "gpt/report.py",
+    "gpt/rule_report.py",
+    "gpt/rule_study.py",
+}
+
+
+def check(revision, hashes):
+    if not re.fullmatch(r"[a-f0-9]{7,40}", revision) or not hashes:
+        raise ValueError("Expected a Git commit and at least one source checksum")
+    # Read from the object store without checking out or executing old code.
+    keys = list(hashes)
+    if any(not re.fullmatch(r"(?:gpt|rust)/[-a-zA-Z0-9_./]+", k) or ".." in k for k in keys):
+        raise ValueError("Unexpected source path")
+    req = "".join(f"{revision}:{k}\n" for k in keys)
+    raw = subprocess.check_output(["git", "cat-file", "--batch"], input=req.encode("ascii"), cwd=ROOT)
+    offset = 0
+    diff = defaultdict(list)
+    for k in keys:
+        end = raw.index(b"\n", offset)
+        header = raw[offset:end].split()
+        offset = end + 1
+        if header[-1] == b"missing":
+            diff["missing"].append(k)
+            continue
+        if len(header) != 3 or header[1] != b"blob":
+            raise ValueError(f"Unexpected object for {k}")
+        size = int(header[-1])
+        blob = raw[offset : offset + size]
+        offset += size + 1
+        if hashlib.sha256(blob).hexdigest() != hashes[k]:
+            diff["changed"].append(k)
+    return set(diff["missing"] + diff["changed"])
+
+
+def audit():
+    def read(section, study):
+        path = ROOT / "docs" / section / study / "report.json"
+        return json.loads(path.read_text())["metadata"]
+
+    if not (ROOT / ".git").exists():
+        raise SystemExit("Run in a Git checkout with the full history.")
+    for study, rev in STUDIES.items():
+        hashes = read("studies", study)["sources"]
+        mismatch = check(rev, hashes)
+        if mismatch:
+            raise ValueError(f"Check Git history and sources for {study}: {sorted(mismatch)}")
+        print(f"{study} · {rev} · all {len(hashes)} files match")
+    for study in ("paired-005", "paired-006"):
+        meta = read("experiments", study)
+        rev, hashes = meta["git_base"], meta["source_hashes"]
+        mismatch = check(rev, hashes)
+        expected = EXTRAS if study == "paired-006" else set()
+        if mismatch != expected:
+            raise ValueError(f"Unexpected file differences in {study}: {sorted(mismatch ^ expected)}")
+        print(f"{study} · {rev[:7]} · {len(hashes) - len(mismatch)} of {len(hashes)} files match")
+        for path in sorted(mismatch):
+            print(f"  outside the base revision · {path}")
+
+
+if __name__ == "__main__":
+    audit()

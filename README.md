@@ -4,7 +4,7 @@
 
 # Transformer Forge
 
-**[▶ Try all 11 checkpoints in the browser](https://dmoliveira.github.io/transformer-forge-llms-from-scratch/playground.html)** · [🤗 GPT-1 weights](https://huggingface.co/dmztheone/transformer-forge-gpt1-2.7m) · [🤗 GPT-2 weights](https://huggingface.co/dmztheone/transformer-forge-gpt2-mini) · [GPT-1 card](MODEL_CARD.md) · [GPT-2 card](GPT2_MODEL_CARD.md)
+**[▶ Try all 15 checkpoints in the browser](https://dmoliveira.github.io/transformer-forge-llms-from-scratch/playground.html)** · [🤗 GPT-1 weights](https://huggingface.co/dmztheone/transformer-forge-gpt1-2.7m) · [🤗 GPT-2 weights](https://huggingface.co/dmztheone/transformer-forge-gpt2-mini) · [GPT-1 card](MODEL_CARD.md) · [GPT-2 card](GPT2_MODEL_CARD.md)
 
 <p align="center">
   <a href="https://dmoliveira.github.io/transformer-forge-llms-from-scratch/"><img alt="GitHub Pages" src="https://img.shields.io/badge/Pages-Explore-117f91?style=flat-square&amp;logo=githubpages&amp;logoColor=white"></a>
@@ -24,28 +24,44 @@ Build a Transformer language model from scratch in **Python and Rust**. Start wi
 
 ## 📚 Books, math and reasoning
 
-[Build a training command](https://dmoliveira.github.io/transformer-forge-llms-from-scratch/data.html#combined) · [Decision lab](https://dmoliveira.github.io/transformer-forge-llms-from-scratch/decisions.html) · [Prepare a local copy](datasets/README.md) · [Source pins](datasets/extension.json)
+[Explore the library](https://dmoliveira.github.io/transformer-forge-llms-from-scratch/data.html) · [Build a training command](https://dmoliveira.github.io/transformer-forge-llms-from-scratch/data.html#combined) · [Set up the drive](datasets/README.md#train-on-all-13-sources) · [Reproduce the studies](EXPERIMENTS.md#4--books-math-and-logic)
 
-- **214,308,279 new training tokens.** Eight collections contribute 174,134,748 tokens. A separate RuleTaker supplement adds 40,173,531. The original four 3M-token samples bring the [combined training directory](datasets/README.md#train-on-all-13-sources) to **226,308,279** tokens. Its links point to the mounted drive and its validation files exclude the test records.
-- **Faster yes/no decisions.** Computing two output scores and batching 32 prompts delivered 5.18× the ordinary single-prompt rate in Python and 5.37× in Rust. The same frozen checkpoint made zero different choices on 1,024 questions. These are median CPU throughputs over three trials under variable load. Open-ended generation has a different cost.
-- **An ordering shortcut.** Renaming the entities in order of appearance collapsed the familiar questions to four strings. All six trained replicas scored 100% on the usual wording and 0% when the premises were reversed. The decision page reports each seed and backend separately.
+- **226,308,279 training tokens** across 13 streams. The original four contribute 12 million. More English-PD and PG-19 books, FineMath, OpenMathInstruct-2, GSM8K, SynLogic, ARC Easy and Challenge, and RuleTaker add 214,308,279.
+- **An optional 14th stream** expresses 32,601 RuleTaker training theories as 121,548 checked deductions. Its 5,618,580 tokens reuse the same facts. The [offline lesson](datasets/README.md#offline-lesson) gives every stream equal time in a 56-step run.
+- **Start small.** A 144,080-byte file holds the exact windows for that lesson. Build it once, then disconnect the drive and replay the same input in both trainers.
 
-### 🧭 What changed after adding data?
+### 📊 What did the extra data change?
 
-[GPT-1 study](https://dmoliveira.github.io/transformer-forge-llms-from-scratch/benchmarks.html?experiment=paired-005) · [Python](https://dmoliveira.github.io/transformer-forge-llms-from-scratch/benchmarks-python.html?experiment=paired-005) · [Rust](https://dmoliveira.github.io/transformer-forge-llms-from-scratch/benchmarks-rust.html?experiment=paired-005) · [JSON](docs/experiments/paired-005/report.json) · [Build proof traces](datasets/README.md#proof-steps)
+[Compare mixtures](https://dmoliveira.github.io/transformer-forge-llms-from-scratch/mixtures.html) · [GPT-1 runs](https://dmoliveira.github.io/transformer-forge-llms-from-scratch/benchmarks.html?experiment=paired-005) · [GPT-2 runs](https://dmoliveira.github.io/transformer-forge-llms-from-scratch/benchmarks.html?experiment=paired-006) · [Python](https://dmoliveira.github.io/transformer-forge-llms-from-scratch/benchmarks-python.html?experiment=paired-006) · [Rust](https://dmoliveira.github.io/transformer-forge-llms-from-scratch/benchmarks-rust.html?experiment=paired-006)
 
-Each of the eight GPT-1 Mini runs started from the same four-source checkpoint. We held the budget at 1,600 updates, or 204,800 training targets. Each test source supplied 4,096 targets.
+The separate [10B-token plan](https://dmoliveira.github.io/transformer-forge-llms-from-scratch/data.html#next-steps) tracks a larger collection in progress. Its sources overlap with this library. The numbers below use the completed 12-source runs.
 
-| Training mixture | Python val | Rust val | Python test | Rust test | Top-1, both |
-|---|---:|---:|---:|---:|---:|
-| Original four | 6.269 | 6.269 | 6.418 | 6.418 | 13.46% |
-| Add more books | 6.271 | 6.271 | 6.420 | 6.420 | 13.29% |
-| Add math | 5.772 | 5.772 | 5.920 | 5.920 | 17.29% |
-| Add logic and science | **5.589** | **5.589** | **5.743** | **5.743** | **18.78%** |
+We restarted each row from one parent per family. Every run took 1,600 updates and saw 204,800 sampled targets. We selected the final mixture by validation loss. Here is the **test loss** in nats per token over the same 49,152 held-out targets in each run. Lower is better.
 
-- **Both implementations selected the 12-source mix by validation loss.** Test loss fell by 1.878 nats per token on math and 0.998 on logic and science. It rose by 0.118 on the original four sources.
-- **The frozen reasoning checks stayed at 50%.** Predicting the next word of a worked solution is a different task from checking the answer. See the [1,024 held-out decisions](https://dmoliveira.github.io/transformer-forge-llms-from-scratch/benchmarks.html?experiment=paired-005#diagnostics).
-- **Proof steps are a separate training option.** A rule interpreter produced 121,548 deductions from 32,601 training theories. These traces reuse RuleTaker material and add 5,618,580 tokens in a [separate directory](datasets/README.md#proof-steps).
+| Training mixture | GPT-1 Python | GPT-1 Rust | GPT-2 Python | GPT-2 Rust |
+|---|---:|---:|---:|---:|
+| Original four | 6.418 | 6.418 | 6.824 | 6.824 |
+| Add books | 6.420 | 6.420 | 6.824 | 6.824 |
+| Add math | 5.920 | 5.920 | 6.298 | 6.298 |
+| Add logic and science | **5.743** | **5.743** | **6.177** | **6.177** |
+
+- **Biggest gain on math text.** Test loss fell by 1.878 for GPT-1 and 1.946 for GPT-2 on those sources. It rose on the original four by 0.118 and 0.166. Compare within a family because the two parent models had different training budgets.
+- **Reasoning remains difficult.** The 12-source models scored 512/1,024 and 508/1,024 on separate yes/no questions. Only 0 and 15 of 512 pairs had both answers right. Examine [ordering shortcuts](https://dmoliveira.github.io/transformer-forge-llms-from-scratch/decisions.html), [arithmetic](https://dmoliveira.github.io/transformer-forge-llms-from-scratch/arithmetic.html), [RuleTaker](https://dmoliveira.github.io/transformer-forge-llms-from-scratch/rules.html) and [missing premises](https://dmoliveira.github.io/transformer-forge-llms-from-scratch/proofs.html).
+- **Python and Rust matched 800/800 sampled continuations** across the two studies. Download the validation-selected weights or [try GPT-1](https://dmoliveira.github.io/transformer-forge-llms-from-scratch/playground.html?model=blend12-python) and [GPT-2](https://dmoliveira.github.io/transformer-forge-llms-from-scratch/playground.html?model=gpt2-rotary-blend12-rust) in the browser.
+
+### ⚡ Where did the compute savings come from?
+
+| Workload | Change | Python | Rust |
+|---|---|---:|---:|
+| GPT-1 Mini generation | KV cache + batch 16 | 5.99× | 5.07× |
+| GPT-2 Mini generation | KV cache + batch 16 | 6.66× | 5.87× |
+| Two-answer fine-tuning | Train 68 active token rows | 1.34× | 1.56× |
+
+These factors divide baseline CPU time by optimized CPU time per generated token or per training question. Generation uses the parent checkpoints, 96 eight-token prompts and 16 greedy tokens per request. Every token matched. All six active-row comparisons restored identical model parameters. The row reduction requires a known, closed vocabulary. Batching improves throughput when requests can run together. A single browser request uses caching and rebuilds state when the context slides.
+
+**What about Apple Silicon?** On the shared M5 Pro with a microbatch of 16, GPU throughput ranged from 6,281 to 8,584 training targets/s across four model and runtime medians. The one-thread CPU medians ranged from 460 to 809. The paired ratios were 10.61× to 15.70×. See all three repeats per setting before planning a run. The busiest trial can have a very different result.
+
+[Generation and cache study](https://dmoliveira.github.io/transformer-forge-llms-from-scratch/speed.html) · [CPU and Apple GPU training](https://dmoliveira.github.io/transformer-forge-llms-from-scratch/devices.html) · [Fine-tuning cost](https://dmoliveira.github.io/transformer-forge-llms-from-scratch/decisions.html#active-cost) · [Measurement protocol](BENCHMARKS.md)
 
 ## 🧪 GPT-1 → GPT-2 Mini
 
@@ -85,6 +101,15 @@ python -m gpt.generate hf:stories-10k "Once upon a time"
 The `hf:` prefix selects a named [Hugging Face checkpoint](https://huggingface.co/dmztheone/transformer-forge-gpt1-2.7m/tree/main). The loader checks SHA-256 on first download and on every cached load. It stores each run under `runs/hub/<name>/`. Use `python -m gpt.download stories-10k` for download only.
 
 [⬇ Download](https://github.com/dmoliveira/transformer-forge-llms-from-scratch/blob/main/gpt/download.py) · [🐍 Python inference](https://github.com/dmoliveira/transformer-forge-llms-from-scratch/blob/main/gpt/generate.py) · [🦀 Rust inference](https://github.com/dmoliveira/transformer-forge-llms-from-scratch/blob/main/rust/src/main.rs) · [Streaming server](https://github.com/dmoliveira/transformer-forge-llms-from-scratch/blob/main/gpt/playground.py)
+
+To try the 12-source models, activate the same environment. Either implementation can run either checkpoint.
+
+```sh
+python -m gpt.generate hf:blend12-python "A small robot" --length 16 --kv-cache
+source rust/env.sh
+cargo build --locked --manifest-path rust/Cargo.toml
+python -m gpt.generate hf:gpt2-rotary-blend12-rust "A small robot" --length 16 --kv-cache --rust rust/target/debug/transformer-forge
+```
 
 ## 🧠 Inside GPT-1 Mini
 

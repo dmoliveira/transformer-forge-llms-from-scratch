@@ -16,3 +16,10 @@ Read [BENCHMARKS.md](BENCHMARKS.md) before changing the model, training loop or 
 - Distinguish available corpus size, training pool size, actual sampled targets and test targets. For short contexts report how much evidence fits. Never use test outcomes for model selection.
 - Report language loss, closed-choice accuracy and exact group success separately. Document any use of templates, rule engines, paired answers, extra calls, caching or numeric features. Verify full-vocabulary output equality for decoding speed claims.
 - Preserve negatives and failures. Use process CPU time alongside wall time where available, report repetitions and keep shortcuts for constrained tasks out of free-text generation.
+
+## Reproducing and publishing follow-up work
+
+- For training speed, change only one factor per comparison. Keep the effective batch, windows, initial checkpoint, weight precision, dropout and optimizer schedule fixed. When changing devices, use a shared batch plan and synchronize device work. Separate warmup and report trial ranges. Mark process RSS, wall time and process CPU time distinctly.
+- When two implementations disagree, keep the initial evidence. Compare the actual weights, logits, decisions and per-update losses. For the arithmetic study, reproduce both optimizer settings before interpreting alignment. Distinguish numerical agreement from improved learning.
+- Use the held-out validation split to select language checkpoints. Never count the derived proof steps as a new independent source. Include negative transfer, template counts, missed tasks and any extra model calls alongside headline gains.
+- Update the native checksum list and immutable Hub revisions together. Regenerate the browser registry with `python -m gpt.checkpoints --write`. Check fresh downloads and streaming locally and on Pages. Upload only the selected language weights, matching configs, model cards, checksum lists and reviewed report summaries to the public model repositories. Keep classification experiment weights local.
