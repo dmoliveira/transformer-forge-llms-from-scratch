@@ -2068,5 +2068,496 @@
       "Dean, Jeff"
     ],
     "publisher": "arXiv"
+  },
+  "bpe-dropout": {
+    "name": "BPE-Dropout",
+    "url": "https://aclanthology.org/2020.acl-main.170/",
+    "title": "BPE-Dropout: Simple and Effective Subword Regularization",
+    "kind": "Paper",
+    "year": 2020,
+    "authors": [
+      "Provilkov, Ivan",
+      "Emelianenko, Dmitrii",
+      "Voita, Elena"
+    ],
+    "publisher": "ACL",
+    "fullText": "https://aclanthology.org/2020.acl-main.170.pdf",
+    "venue": "ACL",
+    "doi": "10.18653/v1/2020.acl-main.170",
+    "pages": "1882--1892"
+  },
+  "dsir": {
+    "name": "Data selection with importance resampling · DSIR",
+    "url": "https://proceedings.neurips.cc/paper_files/paper/2023/hash/6b9aa8f418bde2840d5f4ab7a02f663b-Abstract-Conference.html",
+    "title": "Data Selection for Language Models via Importance Resampling",
+    "kind": "Paper",
+    "year": 2023,
+    "authors": [
+      "Xie, Sang Michael",
+      "Santurkar, Shibani",
+      "Ma, Tengyu",
+      "Liang, Percy S."
+    ],
+    "publisher": "NeurIPS",
+    "fullText": "https://proceedings.neurips.cc/paper_files/paper/2023/file/6b9aa8f418bde2840d5f4ab7a02f663b-Paper-Conference.pdf",
+    "venue": "NeurIPS",
+    "doi": "10.52202/075280-1482",
+    "pages": "34201--34227"
+  },
+  "temp-scaling": {
+    "name": "Temperature scaling",
+    "url": "https://proceedings.mlr.press/v70/guo17a.html",
+    "title": "On Calibration of Modern Neural Networks",
+    "kind": "Paper",
+    "year": 2017,
+    "authors": [
+      "Guo, Chuan",
+      "Pleiss, Geoff",
+      "Sun, Yu",
+      "Weinberger, Kilian Q."
+    ],
+    "publisher": "ICML",
+    "fullText": "https://proceedings.mlr.press/v70/guo17a/guo17a.pdf",
+    "venue": "ICML",
+    "pages": "1321--1330"
+  },
+  "context-calibration": {
+    "name": "Contextual calibration",
+    "url": "https://proceedings.mlr.press/v139/zhao21c.html",
+    "title": "Calibrate Before Use: Improving Few-shot Performance of Language Models",
+    "kind": "Paper",
+    "year": 2021,
+    "authors": [
+      "Zhao, Zihao",
+      "Wallace, Eric",
+      "Feng, Shi",
+      "Klein, Dan",
+      "Singh, Sameer"
+    ],
+    "publisher": "ICML",
+    "fullText": "https://proceedings.mlr.press/v139/zhao21c/zhao21c.pdf",
+    "venue": "ICML",
+    "pages": "12697--12706"
+  },
+  "adafactor": {
+    "name": "Adafactor",
+    "url": "https://proceedings.mlr.press/v80/shazeer18a.html",
+    "title": "Adafactor: Adaptive Learning Rates with Sublinear Memory Cost",
+    "kind": "Paper",
+    "year": 2018,
+    "authors": [
+      "Shazeer, Noam",
+      "Stern, Mitchell"
+    ],
+    "publisher": "ICML",
+    "fullText": "https://proceedings.mlr.press/v80/shazeer18a/shazeer18a.pdf",
+    "venue": "ICML",
+    "pages": "4596--4604"
+  },
+  "galore": {
+    "name": "GaLore",
+    "url": "https://proceedings.mlr.press/v235/zhao24s.html",
+    "title": "GaLore: Memory-Efficient LLM Training by Gradient Low-Rank Projection",
+    "kind": "Paper",
+    "year": 2024,
+    "authors": [
+      "Zhao, Jiawei",
+      "Zhang, Zhenyu",
+      "Chen, Beidi",
+      "Wang, Zhangyang",
+      "Anandkumar, Anima",
+      "Tian, Yuandong"
+    ],
+    "publisher": "ICML",
+    "fullText": "https://raw.githubusercontent.com/mlresearch/v235/main/assets/zhao24s/zhao24s.pdf",
+    "venue": "ICML",
+    "pages": "61121--61143"
+  },
+  "lora": {
+    "name": "LoRA",
+    "url": "https://openreview.net/forum?id=nZeVKeeFYf9",
+    "title": "LoRA: Low-Rank Adaptation of Large Language Models",
+    "kind": "Paper",
+    "year": 2022,
+    "authors": [
+      "Hu, Edward J.",
+      "Shen, Yelong",
+      "Wallis, Phillip",
+      "Allen-Zhu, Zeyuan",
+      "Li, Yuanzhi",
+      "Wang, Shean",
+      "Wang, Lu",
+      "Chen, Weizhu"
+    ],
+    "publisher": "ICLR",
+    "fullText": "https://arxiv.org/pdf/2106.09685",
+    "venue": "ICLR"
+  },
+  "schedule-free": {
+    "name": "Schedule-free optimization",
+    "url": "https://proceedings.neurips.cc/paper_files/paper/2024/hash/136b9a13861308c8948cd308ccd02658-Abstract-Conference.html",
+    "title": "The Road Less Scheduled",
+    "kind": "Paper",
+    "year": 2024,
+    "authors": [
+      "Defazio, Aaron",
+      "Yang, Xingyu",
+      "Mehta, Harsh",
+      "Mishchenko, Konstantin",
+      "Khaled, Ahmed",
+      "Cutkosky, Ashok"
+    ],
+    "publisher": "NeurIPS",
+    "fullText": "https://proceedings.neurips.cc/paper_files/paper/2024/file/136b9a13861308c8948cd308ccd02658-Paper-Conference.pdf",
+    "venue": "NeurIPS",
+    "doi": "10.52202/079017-0320",
+    "pages": "9974--10007"
+  },
+  "alibi": {
+    "name": "Attention with linear biases · ALiBi",
+    "url": "https://openreview.net/forum?id=R8sQPpGCv0",
+    "title": "Train Short, Test Long: Attention with Linear Biases Enables Input Length Extrapolation",
+    "kind": "Paper",
+    "year": 2022,
+    "authors": [
+      "Press, Ofir",
+      "Smith, Noah A.",
+      "Lewis, Mike"
+    ],
+    "publisher": "ICLR",
+    "fullText": "https://arxiv.org/pdf/2108.12409",
+    "venue": "ICLR"
+  },
+  "nope": {
+    "name": "No positional encoding · NoPE",
+    "url": "https://proceedings.neurips.cc/paper_files/paper/2023/hash/4e85362c02172c0c6567ce593122d31c-Abstract-Conference.html",
+    "title": "The Impact of Positional Encoding on Length Generalization in Transformers",
+    "kind": "Paper",
+    "year": 2023,
+    "authors": [
+      "Kazemnejad, Amirhossein",
+      "Padhi, Inkit",
+      "Natesan Ramamurthy, Karthikeyan",
+      "Das, Payel",
+      "Reddy, Siva"
+    ],
+    "publisher": "NeurIPS",
+    "fullText": "https://proceedings.neurips.cc/paper_files/paper/2023/file/4e85362c02172c0c6567ce593122d31c-Paper-Conference.pdf",
+    "venue": "NeurIPS",
+    "doi": "10.52202/075280-1082",
+    "pages": "24892--24928"
+  },
+  "transformer-xl": {
+    "name": "Transformer-XL",
+    "url": "https://aclanthology.org/P19-1285/",
+    "title": "Transformer-XL: Attentive Language Models beyond a Fixed-Length Context",
+    "kind": "Paper",
+    "year": 2019,
+    "authors": [
+      "Dai, Zihang",
+      "Yang, Zhilin",
+      "Yang, Yiming",
+      "Carbonell, Jaime G.",
+      "Le, Quoc",
+      "Salakhutdinov, Ruslan"
+    ],
+    "publisher": "ACL",
+    "fullText": "https://aclanthology.org/P19-1285.pdf",
+    "venue": "ACL",
+    "doi": "10.18653/v1/P19-1285",
+    "pages": "2978--2988"
+  },
+  "streamingllm": {
+    "name": "StreamingLLM",
+    "url": "https://proceedings.iclr.cc/paper_files/paper/2024/hash/5e5fd18f863cbe6d8ae392a93fd271c9-Abstract-Conference.html",
+    "title": "Efficient Streaming Language Models with Attention Sinks",
+    "kind": "Paper",
+    "year": 2024,
+    "authors": [
+      "Xiao, Guangxuan",
+      "Tian, Yuandong",
+      "Chen, Beidi",
+      "Han, Song",
+      "Lewis, Mike"
+    ],
+    "publisher": "ICLR",
+    "fullText": "https://proceedings.iclr.cc/paper_files/paper/2024/file/5e5fd18f863cbe6d8ae392a93fd271c9-Paper-Conference.pdf",
+    "venue": "ICLR"
+  },
+  "h2o": {
+    "name": "Heavy-Hitter Oracle · H₂O",
+    "url": "https://proceedings.neurips.cc/paper_files/paper/2023/hash/6ceefa7b15572587b78ecfcebb2827f8-Abstract-Conference.html",
+    "title": "H2O: Heavy-Hitter Oracle for Efficient Generative Inference of Large Language Models",
+    "kind": "Paper",
+    "year": 2023,
+    "authors": [
+      "Zhang, Zhenyu",
+      "Sheng, Ying",
+      "Zhou, Tianyi",
+      "Chen, Tianlong",
+      "Zheng, Lianmin",
+      "Cai, Ruisi",
+      "Song, Zhao",
+      "Tian, Yuandong",
+      "Ré, Christopher",
+      "Barrett, Clark",
+      "Wang, Zhangyang",
+      "Chen, Beidi"
+    ],
+    "publisher": "NeurIPS",
+    "fullText": "https://proceedings.neurips.cc/paper_files/paper/2023/file/6ceefa7b15572587b78ecfcebb2827f8-Paper-Conference.pdf",
+    "venue": "NeurIPS",
+    "doi": "10.52202/075280-1506",
+    "pages": "34661--34710"
+  },
+  "kivi": {
+    "name": "KIVI",
+    "url": "https://proceedings.mlr.press/v235/liu24bz.html",
+    "title": "KIVI: A Tuning-Free Asymmetric 2bit Quantization for KV Cache",
+    "kind": "Paper",
+    "year": 2024,
+    "authors": [
+      "Liu, Zirui",
+      "Yuan, Jiayi",
+      "Jin, Hongye",
+      "Zhong, Shaochen",
+      "Xu, Zhaozhuo",
+      "Braverman, Vladimir",
+      "Chen, Beidi",
+      "Hu, Xia"
+    ],
+    "publisher": "ICML",
+    "fullText": "https://raw.githubusercontent.com/mlresearch/v235/main/assets/liu24bz/liu24bz.pdf",
+    "venue": "ICML",
+    "pages": "32332--32344"
+  },
+  "layerskip": {
+    "name": "LayerSkip",
+    "url": "https://aclanthology.org/2024.acl-long.681/",
+    "title": "LayerSkip: Enabling Early Exit Inference and Self-Speculative Decoding",
+    "kind": "Paper",
+    "year": 2024,
+    "authors": [
+      "Elhoushi, Mostafa",
+      "Shrivastava, Akshat",
+      "Liskovich, Diana",
+      "Hosmer, Basil",
+      "Wasti, Bram",
+      "Lai, Liangzhen",
+      "Mahmoud, Anas",
+      "Acun, Bilge",
+      "Agarwal, Saurabh",
+      "Roman, Ahmed",
+      "Aly, Ahmed",
+      "Chen, Beidi",
+      "Wu, Carole-Jean"
+    ],
+    "publisher": "ACL",
+    "fullText": "https://aclanthology.org/2024.acl-long.681.pdf",
+    "venue": "ACL",
+    "doi": "10.18653/v1/2024.acl-long.681",
+    "pages": "12622--12642"
+  },
+  "rest": {
+    "name": "Retrieval-based speculative decoding · REST",
+    "url": "https://aclanthology.org/2024.naacl-long.88/",
+    "title": "REST: Retrieval-Based Speculative Decoding",
+    "kind": "Paper",
+    "year": 2024,
+    "authors": [
+      "He, Zhenyu",
+      "Zhong, Zexuan",
+      "Cai, Tianle",
+      "Lee, Jason",
+      "He, Di"
+    ],
+    "publisher": "NAACL",
+    "fullText": "https://aclanthology.org/2024.naacl-long.88.pdf",
+    "venue": "NAACL",
+    "doi": "10.18653/v1/2024.naacl-long.88",
+    "pages": "1582--1595"
+  },
+  "cot": {
+    "name": "Chain-of-thought prompting",
+    "url": "https://proceedings.neurips.cc/paper_files/paper/2022/hash/9d5609613524ecf4f15af0f7b31abca4-Abstract-Conference.html",
+    "title": "Chain-of-Thought Prompting Elicits Reasoning in Large Language Models",
+    "kind": "Paper",
+    "year": 2022,
+    "authors": [
+      "Wei, Jason",
+      "Wang, Xuezhi",
+      "Schuurmans, Dale",
+      "Bosma, Maarten",
+      "Ichter, Brian",
+      "Xia, Fei",
+      "Chi, Ed",
+      "Le, Quoc V.",
+      "Zhou, Denny"
+    ],
+    "publisher": "NeurIPS",
+    "fullText": "https://proceedings.neurips.cc/paper_files/paper/2022/file/9d5609613524ecf4f15af0f7b31abca4-Paper-Conference.pdf",
+    "venue": "NeurIPS",
+    "doi": "10.52202/068431-1800",
+    "pages": "24824--24837"
+  },
+  "least-to-most": {
+    "name": "Least-to-most prompting",
+    "url": "https://openreview.net/forum?id=WZH7099tgfM",
+    "title": "Least-to-Most Prompting Enables Complex Reasoning in Large Language Models",
+    "kind": "Paper",
+    "year": 2023,
+    "authors": [
+      "Zhou, Denny",
+      "Schärli, Nathanael",
+      "Hou, Le",
+      "Wei, Jason",
+      "Scales, Nathan",
+      "Wang, Xuezhi",
+      "Schuurmans, Dale",
+      "Cui, Claire",
+      "Bousquet, Olivier",
+      "Le, Quoc",
+      "Chi, Ed"
+    ],
+    "publisher": "ICLR",
+    "fullText": "https://arxiv.org/pdf/2205.10625",
+    "venue": "ICLR"
+  },
+  "pal": {
+    "name": "PAL",
+    "url": "https://proceedings.mlr.press/v202/gao23f.html",
+    "title": "PAL: Program-aided Language Models",
+    "kind": "Paper",
+    "year": 2023,
+    "authors": [
+      "Gao, Luyu",
+      "Madaan, Aman",
+      "Zhou, Shuyan",
+      "Alon, Uri",
+      "Liu, Pengfei",
+      "Yang, Yiming",
+      "Callan, Jamie",
+      "Neubig, Graham"
+    ],
+    "publisher": "ICML",
+    "fullText": "https://proceedings.mlr.press/v202/gao23f/gao23f.pdf",
+    "venue": "ICML",
+    "pages": "10764--10799"
+  },
+  "star": {
+    "name": "Self-taught reasoning · STaR",
+    "url": "https://proceedings.neurips.cc/paper_files/paper/2022/hash/639a9a172c044fbb64175b5fad42e9a5-Abstract-Conference.html",
+    "title": "STaR: Bootstrapping Reasoning With Reasoning",
+    "kind": "Paper",
+    "year": 2022,
+    "authors": [
+      "Zelikman, Eric",
+      "Wu, Yuhuai",
+      "Mu, Jesse",
+      "Goodman, Noah"
+    ],
+    "publisher": "NeurIPS",
+    "fullText": "https://proceedings.neurips.cc/paper_files/paper/2022/file/639a9a172c044fbb64175b5fad42e9a5-Paper-Conference.pdf",
+    "venue": "NeurIPS",
+    "doi": "10.52202/068431-1126",
+    "pages": "15476--15488"
+  },
+  "numeric-cal": {
+    "name": "Calibration in numeric contexts",
+    "url": "https://aclanthology.org/2025.acl-long.1417/",
+    "title": "Language Model Probabilities are Not Calibrated in Numeric Contexts",
+    "kind": "Paper",
+    "year": 2025,
+    "authors": [
+      "Lovering, Charles J.",
+      "Krumdick, Michael",
+      "Lai, Viet Dac",
+      "Reddy, Varshini",
+      "Ebner, Seth",
+      "Kumar, Nilesh",
+      "Koncel-Kedziorski, Rik",
+      "Tanner, Chris"
+    ],
+    "publisher": "ACL",
+    "fullText": "https://aclanthology.org/2025.acl-long.1417.pdf",
+    "venue": "ACL",
+    "doi": "10.18653/v1/2025.acl-long.1417",
+    "pages": "29218--29257"
+  },
+  "lora-svd": {
+    "name": "LoRA and full fine-tuning",
+    "url": "https://proceedings.neurips.cc/paper_files/paper/2025/hash/ff541950d1e885af90f523571564a401-Abstract-Conference.html",
+    "title": "LoRA vs Full Fine-tuning: An Illusion of Equivalence",
+    "kind": "Paper",
+    "year": 2025,
+    "authors": [
+      "Shuttleworth, Reece",
+      "Andreas, Jacob",
+      "Torralba, Antonio",
+      "Sharma, Pratyusha"
+    ],
+    "publisher": "NeurIPS",
+    "fullText": "https://proceedings.neurips.cc/paper_files/paper/2025/file/ff541950d1e885af90f523571564a401-Paper-Conference.pdf",
+    "venue": "NeurIPS",
+    "doi": "10.52202/085713-5808",
+    "pages": "174627--174662"
+  },
+  "nope-length": {
+    "name": "Length limits of NoPE",
+    "url": "https://aclanthology.org/2024.findings-acl.834/",
+    "title": "Length Generalization of Causal Transformers without Position Encoding",
+    "kind": "Paper",
+    "year": 2024,
+    "authors": [
+      "Wang, Jie",
+      "Ji, Tao",
+      "Wu, Yuanbin",
+      "Yan, Hang",
+      "Gui, Tao",
+      "Zhang, Qi",
+      "Huang, Xuan-Jing",
+      "Wang, Xiaoling"
+    ],
+    "publisher": "Findings of ACL",
+    "fullText": "https://aclanthology.org/2024.findings-acl.834.pdf",
+    "venue": "Findings of ACL",
+    "doi": "10.18653/v1/2024.findings-acl.834",
+    "pages": "14024--14040"
+  },
+  "real-kv": {
+    "name": "Failure-aware cache eviction · REAL",
+    "url": "https://aclanthology.org/2026.acl-long.1811/",
+    "title": "REAL: REtrieval-reAsoning and Logic-constructed Attention Behaviors for Long-Context KV Cache Compression",
+    "kind": "Paper",
+    "year": 2026,
+    "authors": [
+      "Li, Mengjie",
+      "Feng, Yuan",
+      "Xie, Xike",
+      "Song, William J."
+    ],
+    "publisher": "ACL",
+    "fullText": "https://aclanthology.org/2026.acl-long.1811.pdf",
+    "venue": "ACL",
+    "doi": "10.18653/v1/2026.acl-long.1811",
+    "pages": "39035--39052"
+  },
+  "cot-dynamics": {
+    "name": "Reasoning faithfulness",
+    "url": "https://aclanthology.org/2025.emnlp-main.1516/",
+    "title": "Analysing Chain of Thought Dynamics: Active Guidance or Unfaithful Post-hoc Rationalisation?",
+    "kind": "Paper",
+    "year": 2025,
+    "authors": [
+      "Lewis-Lim, Samuel",
+      "Tan, Xingwei",
+      "Zhao, Zhixue",
+      "Aletras, Nikolaos"
+    ],
+    "publisher": "EMNLP",
+    "fullText": "https://aclanthology.org/2025.emnlp-main.1516.pdf",
+    "venue": "EMNLP",
+    "doi": "10.18653/v1/2025.emnlp-main.1516",
+    "pages": "29838--29853"
   }
 }

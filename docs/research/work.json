@@ -10,7 +10,8 @@
     "steps": [
       "05",
       "43",
-      "44"
+      "44",
+      "81"
     ]
   },
   "corpus": {
@@ -38,7 +39,9 @@
     "steps": [
       "75",
       "76",
-      "77"
+      "77",
+      "83",
+      "84"
     ]
   },
   "training": {
@@ -70,7 +73,8 @@
     "steps": [
       "45",
       "47",
-      "74"
+      "74",
+      "82"
     ]
   },
   "blocks": {
@@ -103,7 +107,11 @@
       "03",
       "04",
       "49",
-      "50"
+      "50",
+      "85",
+      "86",
+      "87",
+      "88"
     ]
   },
   "arithmetic": {
@@ -170,7 +178,8 @@
     "steps": [
       "29",
       "30",
-      "35"
+      "35",
+      "100"
     ]
   },
   "kv": {
@@ -202,7 +211,9 @@
     "steps": [
       "21",
       "22",
-      "23"
+      "23",
+      "89",
+      "90"
     ]
   },
   "attention": {
@@ -251,7 +262,9 @@
     "acceptance": "Compare a next-token control to each lookahead length separately. Require greedy agreement and test the sampling distribution for stochastic decoding. Include draft and verification time, acceptance by position and peak resident memory.",
     "steps": [
       "10",
-      "19"
+      "19",
+      "95",
+      "96"
     ]
   },
   "quant": {
@@ -266,7 +279,8 @@
     "acceptance": "Keep calibration examples in the training split. Report scale metadata, packed file bytes, runtime memory, generation drift and held-out loss. Identify any unpacking or fallback to floating point.",
     "steps": [
       "17",
-      "18"
+      "18",
+      "94"
     ]
   },
   "sparse": {
@@ -333,7 +347,10 @@
       "61",
       "62",
       "63",
-      "64"
+      "64",
+      "97",
+      "98",
+      "99"
     ]
   },
   "lookup": {
@@ -365,7 +382,10 @@
       "56",
       "67",
       "68",
-      "69"
+      "69",
+      "91",
+      "92",
+      "93"
     ]
   },
   "gpt3": {

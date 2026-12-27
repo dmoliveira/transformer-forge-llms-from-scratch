@@ -351,7 +351,7 @@ python -m gpt.checkpoints
 python -m unittest -v
 cargo fmt --manifest-path rust/Cargo.toml --check
 cargo test --locked --manifest-path rust/Cargo.toml
-node --test test_browser_cache.cjs test_speed_budget.cjs
+node --test test_browser_cache.cjs test_speed_budget.cjs test_strategy_plans.cjs
 rust/target/debug/benchmark-report --pages
 python -m http.server --directory docs 8080
 ```
@@ -359,6 +359,10 @@ python -m http.server --directory docs 8080
 Check both mobile and desktop layouts. Exercise every model, engine, study and seed selector. Verify the hosted measurements against the reviewed summaries, verify all Hugging Face weights against the registry, and confirm a streamed generation with caching on and off. Keep the private plans, prompt IDs, generated IDs and local checkpoints outside Git.
 
 ## Interpreting evidence in the atlas
+
+The [experiment planner](https://dmoliveira.github.io/transformer-forge-llms-from-scratch/strategies.html) exports a proposal as JSON. Record an actual run with its own ID and effective configuration. Preserve the proposal, source selection, tokenizer, seeds, update budget and both execution paths. The planner’s calculations explain a cost or probability under stated assumptions. They supply no performance estimates for these checkpoints.
+
+For a new plan, add its control, primary paper and section, comparison across runtimes, measurement and failure case to [the catalog](docs/research/techniques.json). Connect it to a [goal](docs/research/strategies.json), a [related issue](docs/research/work.json) and [suitable inputs](docs/research/sources.json). Keep follow-up studies distinct from the original method. Add measured status only after reviewing linked reports and recording failures. Run `python -S -m unittest test_learning test_atlas` and `node --test test_strategy_plans.cjs` to validate the links and calculations.
 
 [Technique entries](https://dmoliveira.github.io/transformer-forge-llms-from-scratch/techniques.html#catalog) use two kinds of source links. A paper describes a method or supplies context. A repository link identifies the reviewed code. For an empirical claim, use the associated run JSON and the study’s own recorded revision. A component can participate in a run without having an isolated measurement.
 

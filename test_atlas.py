@@ -40,6 +40,7 @@ class ResearchAtlas(unittest.TestCase):
         cls.refs = load("research/references")
         cls.sources = load("research/sources")
         cls.index = load("experiments/index")
+        cls.plan_ids = {k for path in load("research/strategies").values() for k in path["steps"]}
 
     def local_link(self, url):
         parts = urlsplit(url)
@@ -50,16 +51,20 @@ class ResearchAtlas(unittest.TestCase):
             self.assertIn(parts.fragment[2:], self.methods)
         elif parts.path == "techniques.html" and parts.fragment.startswith("work-"):
             self.assertIn(parts.fragment[5:], self.groups)
+        elif parts.path == "strategies.html" and parts.fragment.startswith("plan-"):
+            key = parts.fragment.removeprefix("plan-")
+            self.assertIn(key, self.plan_ids, url)
+            self.assertTrue(self.methods[key]["plan"], url)
         elif parts.fragment:
             self.assertIn(parts.fragment, Anchors(page).ids, url)
         for name in parse_qs(parts.query).get("experiment", []):
             self.assertIn(name, self.index)
 
     def test_navigation_and_assets(self):
-        for name in ("index", "guide", "references", "data", "techniques", "corpora"):
+        for name in ("index", "guide", "references", "data", "techniques", "corpora", "strategies"):
             page = Anchors(SITE / (name + ".html"))
             self.assertIn("techniques.html", page.urls)
-            if name in {"techniques", "corpora"}:
+            if name in {"techniques", "corpora", "strategies"}:
                 self.assertEqual(len(page.ids), len(set(page.ids)))
                 for href in page.urls:
                     if urlsplit(href).scheme:
@@ -105,7 +110,7 @@ class ResearchAtlas(unittest.TestCase):
                 self.assertEqual(self.methods[key]["work"], name)
                 self.assertEqual(group["area"], self.methods[key]["area"])
                 counts[key] += 1
-        self.assertTrue({f"{i:02}" for i in range(1, 81)} <= counts.keys())
+        self.assertTrue({f"{i:02}" for i in range(1, 101)} <= counts.keys())
         self.assertEqual(set(counts), {key for key in self.methods if not key.startswith("B")})
         self.assertEqual(set(counts.values()), {1})
 

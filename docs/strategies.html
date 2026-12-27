@@ -1,0 +1,94 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Choose a transformer experiment · Transformer Forge</title>
+  <meta name="description" content="Plan a controlled GPT experiment in Python and Rust. Explore 20 published methods for training, calibration, reasoning, attention and inference with five interactive examples.">
+  <meta property="og:image" content="https://dmoliveira.github.io/transformer-forge-llms-from-scratch/assets/forge.png">
+  <link rel="icon" href="assets/mini.png">
+  <link rel="stylesheet" href="style.css">
+  <link rel="stylesheet" href="research/atlas.css">
+  <link rel="stylesheet" href="research/strategies.css">
+  <script defer src="assets/d3.v7.min.js"></script>
+  <script defer src="research/shared.js"></script>
+  <script defer src="research/strategies.js"></script>
+</head>
+<body class="atlas planner">
+  <a href="#main" class="skip">Skip to experiments</a>
+  <nav aria-label="Main">
+    <a href="index.html">Transformer Forge</a><a href="techniques.html">Techniques</a>
+    <a href="strategies.html" aria-current="page">Planner</a><a href="corpora.html">Data atlas</a>
+    <a href="benchmarks.html">Benchmarks</a><a href="references.html">Papers</a>
+  </nav>
+  <main id="main">
+    <header class="plan-heading">
+      <p class="label">Research atlas / Python × Rust</p>
+      <h1>What will you test next?</h1>
+      <p>Choose a goal and compare four approaches. Each plan starts from a published paper and an existing Forge baseline. All 20 experiments are proposals.</p>
+      <div class="shortcuts">
+        <a href="techniques.html#studies">Browse all 20 methods →</a>
+        <a href="references.html#study-sources">Read the 25 papers →</a>
+        <a href="techniques.html#results">Measured results →</a>
+      </div>
+    </header>
+    <p id="notice" role="status">Loading the study plans…</p>
+    <noscript>Read the <a href="research/techniques.json">complete catalog</a> or <a href="research/strategies.json">five study paths</a> without JavaScript.</noscript>
+    <div id="selection" hidden>
+      <div id="goals" aria-label="Choose an experiment goal" role="group"></div>
+      <div class="strategy-grid">
+        <div>
+          <h2 id="question"></h2>
+          <p id="start"></p>
+          <div id="paths" aria-label="Choose a proposed experiment"></div>
+          <div class="links"><a id="path-file">Download four plans · JSON ↓</a><a id="prior"></a></div>
+        </div>
+        <aside class="instrument" id="lab" aria-labelledby="demo-title">
+          <div class="line"><span class="stamp">Interactive example</span><a id="demo-study"></a></div>
+          <h3 id="demo-title"></h3>
+          <p id="setup"></p>
+          <div id="bars"></div>
+          <div class="line"><label for="dial" id="dial-label"></label><output for="dial" id="amount"></output></div>
+          <input type="range" id="dial" aria-describedby="setup formula">
+          <p id="formula"></p>
+          <p id="constraint" class="fine"></p>
+        </aside>
+      </div>
+      <article id="protocol" aria-labelledby="plan-title">
+        <header class="plan-head">
+          <div class="line"><p class="label" id="plan-label"></p><a id="permanent">Link to this plan ↗</a></div>
+          <h2 id="plan-title" tabindex="-1"></h2>
+          <p id="mechanism"></p>
+          <div class="links"><a id="plan-file">Download this plan · JSON ↓</a><a id="baseline"></a><a id="catalog"></a></div>
+          <div id="inputs" class="links"></div>
+        </header>
+        <div class="test-layout">
+          <div class="recipe">
+            <h3>How to run the comparison</h3>
+            <dl id="steps"></dl>
+          </div>
+          <div class="evidence">
+            <div id="study"></div>
+            <div id="limit"></div>
+          </div>
+        </div>
+        <div class="follow">
+          <div><span class="stamp">Further reading for this goal</span><p id="challenge"></p><div class="links" id="followup"></div></div>
+          <a href="#selection">Choose another experiment ↑</a>
+        </div>
+      </article>
+    </div>
+    <aside class="reading-context" id="interpretation">
+      <p><strong>Before you compare runs.</strong> Change one factor at a time. Freeze splits, evaluation inputs and the selection rule. Match Python and Rust, then compare each runtime to its own baseline. Keep extra calls, preparation time and failed attempts in the totals. The sliders illustrate calculations and use no benchmark measurements.</p>
+      <p>Start with <a href="techniques.html#t-B01">GPT-1 Mini</a> and repeat separately with <a href="techniques.html#t-B02">GPT-2 Mini</a>. Record how much of each input fits. For long prompts, check <a href="records.html#lengths">record coverage</a> first. <a href="techniques.html#t-37">GPT-3 Mini</a> still needs a baseline.</p>
+      <div><a href="https://proceedings.mlr.press/v70/guo17a.html">Confidence calibration ↗</a>
+      <a href="https://proceedings.mlr.press/v80/shazeer18a.html">Optimizer memory ↗</a>
+      <a href="techniques.html#position-check">Inspect a matched experiment →</a></div>
+    </aside>
+  </main>
+  <footer><a href="techniques.html#queue">Priorities</a>
+    <a href="workshop.html">Visual workshop</a>
+    <a href="https://github.com/dmoliveira/transformer-forge-llms-from-scratch/blob/main/BENCHMARKS.md">Benchmark protocol</a>
+    <a href="https://github.com/dmoliveira/transformer-forge-llms-from-scratch">Source</a></footer>
+</body>
+</html>

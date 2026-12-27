@@ -3,6 +3,8 @@
 import json
 import re
 import unittest
+from collections import Counter
+from statistics import mean
 from urllib.parse import parse_qs, urlsplit
 
 from test_atlas import SITE, Anchors, load
@@ -16,6 +18,7 @@ class LearningMaterial(unittest.TestCase):
         cls.refs = load("research/references")
         cls.sources = load("research/sources")
         cls.work = load("research/work")
+        cls.paths = load("research/strategies")
 
     def test_site_navigation(self):
         """Check the paths in rendered HTML, including the IDs created by the atlas scripts."""
@@ -23,6 +26,9 @@ class LearningMaterial(unittest.TestCase):
             "techniques.html": {"t-" + k for k in self.methods}
             | {"work-" + k for k in self.work},
             "references.html": {"ref-" + k for k in self.refs},
+            "strategies.html": set(self.paths) | {
+                "plan-" + k for k, item in self.methods.items() if "plan" in item
+            },
             "corpora.html": {"source-" + k for k in self.sources["streams"]},
         }
         for name, page in self.pages.items():
@@ -41,6 +47,103 @@ class LearningMaterial(unittest.TestCase):
                     if parts.fragment and dest in self.pages:
                         legal = set(self.pages[dest].ids) | dynamic.get(dest, set())
                         self.assertIn(parts.fragment, legal, (name, url))
+
+    def test_strategy_paths_and_proceedings(self):
+        planned = {k for k, v in self.methods.items() if "plan" in v}
+        papers = {k for k, r in self.refs.items() if "venue" in r}
+        visits, required = Counter(), set()
+        for name, path in self.paths.items():
+            with self.subTest(goal=name):
+                self.assertEqual(len(path["steps"]), 4)
+                self.assertIn(path["example"], path["steps"])
+                self.assertTrue(path["challenge"])
+                target = urlsplit(path["related"])
+                self.assertIn(target.path, self.pages)
+                if target.fragment:
+                    self.assertIn(target.fragment, self.pages[target.path].ids)
+                visits.update(path["steps"])
+                required.add(path["counterpoint"])
+                self.assertTrue(
+                    any(
+                        path["counterpoint"] in self.methods[k]["papers"]
+                        for k in path["steps"]
+                    )
+                )
+        self.assertEqual(visits, Counter({k: 1 for k in planned}))
+        for k in planned:
+            item = self.methods[k]
+            self.assertEqual(item["status"], "proposed")
+            self.assertIn(item["basis"], self.methods)
+            self.assertEqual(len(item["methodSources"]), 1)
+            required.update(item["methodSources"])
+            for key in ["read", "finding", "control", "metric", "parity"]:
+                self.assertTrue(item["plan"][key].strip(), (k, key))
+        self.assertEqual(papers, required)
+        self.assertEqual(len(papers), len(planned) + len(self.paths))
+        for key in required:
+            ref = self.refs[key]
+            self.assertEqual(ref["kind"], "Paper")
+            self.assertTrue(ref["fullText"].startswith("https://"))
+            self.assertTrue(ref["venue"] and ref["title"])
+            if "doi" in ref:
+                self.assertRegex(ref["doi"], r"^10[.]\d+/\S+$")
+
+    def test_catalog_totals_and_numbering(self):
+        counts = Counter(v["status"] for v in self.methods.values())
+        n = counts["proposed"] + counts["pilot"]
+        self.assertEqual(
+            {f"{i:02d}" for i in range(1, n + 1)},
+            {k for k in self.methods if not k.startswith("B")},
+        )
+        names = (SITE / "index.html").read_text()
+        self.assertIn(f"{n} experiments to try", names)
+        self.assertIn(f"{len(self.methods) - n} techniques in code", names)
+        readme = (SITE.parent / "README.md").read_text()
+        self.assertIn(f"Search {len(self.refs)} sources", readme)
+        self.assertIn(f"{counts['measured']} measured entries", readme)
+        self.assertIn(f"{counts['implemented']} other components", readme)
+        self.assertIn(f"{n} planned experiments", readme)
+        planner = (SITE / "strategies.html").read_text()
+        plans = sum(len(item["steps"]) for item in self.paths.values())
+        self.assertIn(f"All {plans} experiments are proposals", planner)
+        self.assertIn(f"Read the {plans + len(self.paths)} papers", planner)
+
+    def test_balanced_sampling_claim_uses_each_seed_and_runtime(self):
+        report = load("studies/sampling-001/report")
+        entry = self.methods["B31"]
+        self.assertEqual(entry["status"], "measured")
+        self.assertIn("studies/sampling-001/report.json", entry["records"])
+        meta, runs = report["metadata"], report["runs"]
+        seeds = meta["settings"]["seeds"]
+        self.assertEqual(seeds, [73, 137, 211])
+        self.assertEqual(meta["settings"]["steps"], 56)
+        for seed in seeds:
+            windows = meta["plans"][f"balanced-{seed}"]["windows"]
+            self.assertEqual(Counter(windows.values()), {4: 14})
+        for family in ("gpt1", "gpt2"):
+            for engine in ("python", "rust"):
+                changes = {"loss": [], "top1": []}
+                for seed in seeds:
+                    a, b = [
+                        runs[f"{family}-{seed}-{policy}-{engine}"]
+                        for policy in ["proportional", "balanced"]
+                    ]
+                    for run in (a, b):
+                        self.assertEqual(run["train"]["targets"], 14336)
+                        self.assertEqual(len(run["test"]["datasets"]), 12)
+                    self.assertEqual(
+                        a["test"]["datasets"].keys(), b["test"]["datasets"].keys()
+                    )
+                    for metric, deltas in changes.items():
+                        scores = [
+                            mean(t[metric] for t in run["test"]["datasets"].values())
+                            for run in (a, b)
+                        ]
+                        deltas.append(scores[1] - scores[0])
+                for metric, digits in [("loss", 4), ("top1", 3)]:
+                    delta = mean(changes[metric])
+                    self.assertLess(delta, 0)
+                    self.assertIn(f"{-delta:.{digits}f}", entry["check"])
 
     def test_lesson_targets_and_links(self):
         directory = self.pages["references.html"]

@@ -1,0 +1,87 @@
+/* The planner uses the atlas palette. Warm text marks caveats and examples. */
+.planner .plan-heading {padding:clamp(2rem,5vw,3.65rem) 0 2rem}
+.planner .plan-heading h1 {font-size:clamp(2.45rem,5.35vw,4.25rem);text-wrap:balance}
+.planner .plan-heading>p:not(.label) {max-width:70ch;font-size:1.04rem;margin:.7rem 0 0}
+.planner #goals {display:grid;grid-template-columns:repeat(5,1fr);gap:.55rem}
+.planner #goals button {background:#13212e;color:#cfdeea;border:1px solid #304558;
+  font-size:.92rem;line-height:1.35;padding:.83rem .4rem;border-radius:.75rem}
+.planner #goals button:hover {border-color:var(--mint);color:white}
+.planner #goals button[aria-pressed=true] {color:#092122;background:var(--mint);border-color:var(--mint)}
+.planner .strategy-grid {display:grid;grid-template-columns:1.13fr 1fr;gap:clamp(1.1rem,3.8vw,3.6rem);
+  margin:2rem 0 0;align-items:start}
+.planner h2 {font-size:clamp(1.55rem,3vw,2.15rem);text-wrap:balance}
+.planner h3 {font-size:1.19rem;line-height:1.25}
+.planner #start {font-size:.97rem;margin:.8rem 0 1rem;line-height:1.58}
+.planner #paths {display:grid;gap:.47rem;margin:1rem 0 1.25rem}
+.planner #paths a {display:grid;grid-template-columns:2.1rem 1fr 1.1rem;gap:.52rem;align-items:center;
+  padding:.88rem .95rem;background:#111e29;font-size:.94rem;border-radius:11px;border:1px solid #293d4f;
+  text-decoration:none;line-height:1.35}
+.planner #paths a:hover,.planner #paths [aria-current] {border-color:#70e3cb90;background:#112b30;color:var(--mint)}
+.planner #paths [aria-current] strong {color:var(--mint)}
+.planner #paths .arrow {text-align:center;color:var(--mint);font-size:1.13rem}
+.planner .mono {color:#bcd4e1}
+.planner #lab {background:linear-gradient(152deg,#1e2a40 0,#131e2c 50%,#101823);padding:clamp(1.1rem,2.3vw,1.8rem)}
+.planner #lab .stamp {color:#d0bcff}
+.planner #demo-study,.planner #permanent {font-size:.83rem}
+.planner #demo-title {margin:.95rem 0 .6rem;font-size:clamp(1.15rem,2.1vw,1.48rem)}
+.planner #lab p {font-size:.89rem;line-height:1.55;margin:.65rem 0 0}
+.planner #lab #constraint {border-top:1px solid #364559;padding-top:.85rem;margin-top:.95rem;color:#b5c9d8;font-size:.81rem}
+.planner #lab #formula {color:#e9edf8}
+.planner #lab label {display:block;font-size:.88rem;flex:1 1 auto}
+.planner #lab output {margin:0;font:650 1.1rem var(--mono);color:var(--mint)}
+.planner #dial {width:100%;accent-color:var(--mint);cursor:pointer;height:1.8rem;padding:0;margin:.22rem 0 0;display:block}
+.planner #bars {margin:1rem 0 1.35rem}
+.planner .mark {font-size:.86rem;color:#d9e2ea;margin-bottom:.8rem}
+.planner .rail {height:.66rem;border-radius:5px;background:#29394c;margin-top:.28rem}
+.planner .rail i {display:block;background:var(--purple);border-radius:5px;height:100%}
+.planner .mark+.mark .rail i {background:var(--mint)}
+.planner #protocol {border-top:1px solid var(--line);padding-top:2rem;margin:2.3rem 0 2rem}
+.planner .plan-head {margin-bottom:1.6rem}
+.planner .plan-head .line {margin-bottom:.65rem}
+.planner #plan-label {margin:0}
+.planner #plan-title:focus {outline:none}
+.planner #mechanism {font-size:1.02rem;max-width:78ch;margin:.8rem 0}
+.planner #path-file,.planner #plan-file {color:var(--mint);font-weight:620}
+.planner .test-layout {display:grid;grid-template-columns:1.14fr 1fr;gap:clamp(1.1rem,3.8vw,3rem)}
+.planner .recipe {padding-top:.55rem}
+.planner #steps {margin:.85rem 0 0;counter-reset:stage}
+.planner #steps>div {position:relative;counter-increment:stage;padding:.8rem 0 .8rem 2.25rem;border-top:1px solid var(--line)}
+.planner #steps>div:before {position:absolute;left:0;content:counter(stage,decimal-leading-zero);
+  font:.87rem/1.9 var(--mono);color:var(--mint)}
+.planner #steps dt {font-weight:640;font-size:.96rem}
+.planner #steps dd,.planner .evidence p,.planner .follow p {margin:.28rem 0 0;font-size:.93rem;color:var(--muted);line-height:1.6}
+.planner .evidence {display:grid;gap:1rem;align-content:start}
+.planner .evidence>div {padding:clamp(1rem,2.3vw,1.5rem);border-radius:15px;background:#11232e;border:1px solid #254351}
+.planner #study h3 {margin-top:.65rem}
+.planner #limit {background:#271e19;border-color:#53392a}
+.planner #limit h3 {color:#ffc089}
+.planner #limit p {color:#efdbce}
+.planner .evidence .links,.planner .follow .links {margin-top:1rem}
+.planner .follow {display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:1rem 2rem;
+  padding:1.5rem 0 0;margin:1.5rem 0 0;border-top:1px solid var(--line);font-size:.93rem}
+.planner .follow>div {max-width:74ch}
+.planner .follow .stamp {color:var(--purple)}
+@media(prefers-reduced-motion:no-preference) {
+  .planner .rail i {transition:width .15s ease-out}
+  .planner #paths a,.planner #goals button {transition:background .16s,border-color .16s}
+}
+@media(max-width:870px) {
+  .planner #goals {display:flex;flex-wrap:wrap}
+  .planner #goals button {flex:1 1 9rem}
+  .planner .strategy-grid,.planner .test-layout {grid-template-columns:1fr;gap:1.4rem}
+  .planner #paths {grid-template-columns:1fr 1fr}
+  .planner .evidence {grid-template-columns:1fr 1fr}
+}
+@media(max-width:590px) {
+  .planner #paths,.planner .evidence {grid-template-columns:1fr}
+  .planner #goals {gap:.4rem}
+  .planner #goals button {flex:1 1 44%;font-size:.84rem;padding:.7rem .3rem}
+  .planner .strategy-grid {margin-top:1.4rem}
+  .planner #paths a {font-size:.92rem;padding:.82rem .85rem}
+  .planner #steps>div {padding-left:1.8rem}
+  .planner #steps>div:before {font-size:.76rem}
+  .planner #plan-label {font-size:.72rem}
+}
+.planner #inputs {margin-top:.8rem;gap:.4rem .72rem}
+.planner #inputs .stamp {color:#b3c5d6}
+.planner .input-link {display:inline-block;padding:.18rem .65rem;border-radius:.45rem;background:#1c2b39;color:#cce5f9;font-size:.81rem}
