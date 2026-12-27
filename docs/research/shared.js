@@ -1,5 +1,5 @@
 "use strict";
-// Small DOM helpers shared by the two research pages. All data comes from this site.
+// Small DOM helpers shared by the research pages and reading library. All data comes from this site.
 const get = id => document.getElementById(id);
 const github = "https://github.com/dmoliveira/transformer-forge-llms-from-scratch";
 const int = d3.format(",d"), percent = d3.format(".1%"), decimal = d3.format(".4f"), change = d3.format("+.4f");
@@ -107,9 +107,14 @@ async function loadAtlas() {
 function technique(id, label) {
   return link("techniques.html#t-" + id, label || atlas.techniques[id].name);
 }
+function candidateId(item) {
+  return "candidate-"+item.name.toLowerCase().replace(/[^a-z0-9]+/g,"-").replace(/-$/,"");
+}
 function paper(id) {
   const ref = atlas.references[id];
-  return link(ref.url,ref.name + " ↗","paper");
+  const a=link(ref.url,ref.name + " ↗","paper");
+  a.title=ref.title || ref.name;
+  return a;
 }
 function issue(key) {
   const group = atlas.work[key];

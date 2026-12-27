@@ -3,6 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="description" content="Try GPT-1 and GPT-2 Mini with local browser generation, measured token counts and checkpoint downloads.">
 <title>GPT Mini playground · Transformer Forge</title>
 <link rel="icon" href="assets/mini.png">
 <link rel="stylesheet" href="style.css">
@@ -12,15 +13,16 @@
   <meta name="twitter:card" content="summary_large_image">
 </head>
 <body>
-<nav aria-label="Main">
+<a class="skip-reading" href="#main">Skip to main content</a>
+  <nav aria-label="Main">
   <a href="index.html">Transformer Forge</a>
   <a href="guide.html">Training guide</a>
   <a href="data.html">Datasets</a>
-  <a href="references.html">References</a>
+  <a href="references.html">Media &amp; papers</a>
   <a href="benchmarks.html">Benchmarks</a>
   <a href="playground.html" aria-current="page">Playground</a>
 </nav>
-<main>
+<main id="main">
 <header><div><div class="label">Text completion &nbsp; / &nbsp; Playground</div>
 <h1 id="family">GPT Mini</h1>
 <p>Ask a question or start a story. This model predicts what comes next. It can invent facts and rarely follows instructions.</p></div>
@@ -70,6 +72,10 @@ cargo build --locked --manifest-path rust/Cargo.toml
 python -m gpt.playground</pre>
 <p><a href="https://github.com/dmoliveira/transformer-forge-llms-from-scratch/blob/main/gpt/generate.py">Python inference</a> · <a href="https://github.com/dmoliveira/transformer-forge-llms-from-scratch/blob/main/rust/src/main.rs">Rust inference</a> · <a href="https://huggingface.co/dmztheone/transformer-forge-gpt1-2.7m/tree/main">Hugging Face files</a></p>
 <a href="http://127.0.0.1:8787/">Open local playground →</a></details>
-</main>
+  <aside class="study-next" aria-label="Practice and related material">
+      <div><strong>Try a cache experiment</strong><p>Use the same checkpoint, prompt and generation settings twice. Toggle reuse and compare the printed token counts. Separate a first download from a warm request. Sampling can change the continuation.</p></div>
+      <div><a href="https://dmoliveira.github.io/transformer-forge-llms-from-scratch/workshop.html#cache">Step through reuse →</a><a href="https://dmoliveira.github.io/transformer-forge-llms-from-scratch/references.html#watch-inference">Inference lecture →</a></div>
+    </aside>
+  </main>
 <footer><a href="https://huggingface.co/dmztheone/transformer-forge-gpt1-2.7m">🤗 Model card &amp; files</a><a href="benchmarks.html">Compare training runs</a></footer>
 </body></html>

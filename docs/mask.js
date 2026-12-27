@@ -21,7 +21,7 @@ function select(index) {
     });
   });
   document.querySelector("output").textContent =
-    "Visible: " + tokens.slice(0, index + 1).join(" ") + " · Next: " + (tokens[index + 1] ?? "?");
+    "Visible · " + tokens.slice(0, index + 1).join(" ") + " · Target · " + (tokens[index + 1] ?? "unknown");
 }
 buttons.forEach((button, i) => button.addEventListener("click", () => select(i)));
 select(1);

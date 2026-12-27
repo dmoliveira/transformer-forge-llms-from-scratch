@@ -14,12 +14,13 @@
   <script defer src="classification.js"></script>
 </head>
 <body>
+  <a class="skip-reading" href="#main">Skip to main content</a>
   <nav aria-label="Main">
     <a href="index.html">Transformer Forge</a><a href="data.html#deduction">Datasets</a>
     <a href="rules.html">Deduction</a><a href="proofs.html" aria-current="page">Proof steps</a>
     <a href="arithmetic.html">Arithmetic</a><a href="decisions.html">Decisions</a>
   </nav>
-  <main>
+  <main id="main">
     <header class="lab-hero">
       <div>
         <p class="label">GPT-2 Mini / Proof steps</p>
@@ -137,6 +138,10 @@
         <div class="jump-links"><a href="studies/steps-001/report.json" download>Summary JSON</a><a href="https://github.com/dmoliveira/transformer-forge-llms-from-scratch/blob/main/BENCHMARKS.md">Reproduce</a><a href="references.html">Research</a></div>
       </section>
     </div>
+    <aside class="study-next" aria-label="Practice and related material">
+      <div><strong>Remove one condition</strong><p>Replace a required premise with an unrelated true fact. A sound checker must reject the proposed step even if the final property looks plausible.</p></div>
+      <div><a href="references.html#watch-rewards">Verifiable rewards lecture →</a><a href="techniques.html#t-32">Predictive proof states →</a></div>
+    </aside>
   </main>
   <footer><a href="https://github.com/dmoliveira/transformer-forge-llms-from-scratch">Source on GitHub</a><a href="decisions.html">Decision lab</a></footer>
 </body>

@@ -1,5 +1,12 @@
 # Release notes
 
+## Unreleased · Visual workshop and source library
+
+- Follow [one prediction](https://dmoliveira.github.io/transformer-forge-llms-from-scratch/workshop.html) through six scenes with English captions, a transcript and a downloadable MP4. Change the mask, token probabilities and cache boundary, then compare measured results.
+- Pair [15 video lessons](https://dmoliveira.github.io/transformer-forge-llms-from-scratch/references.html#watch) with practical questions. Search 122 papers, reports and guides by full title or associated technique. Follow references back to data and tests.
+- Add three entries on overlap screening, source weighting and shared initialization. The workshop and both atlases now show the screened mixture scores first and offer the original evaluation alongside them.
+- Clarify setup and forward checks for Python and Rust. Add study prompts to the experiment pages and distinguish related literature from measured work.
+
 ## Unreleased · Test overlap and reproducible results
 
 - Inspect all 1,536 original rows in the [test audit](https://dmoliveira.github.io/transformer-forge-llms-from-scratch/holdouts.html). The screen retains 1,421 windows. Four to twelve sources lowered loss by 0.677 for GPT-1 and 0.642 for GPT-2, with a regression on the original four sources.

@@ -3,80 +3,277 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <meta name="description" content="Learn how GPT-1 works. Build a decoder language model in Python and Rust, prepare training data and compare predictions.">
-  <title>Research and implementation · Transformer Forge</title>
+  <meta name="description" content="Find a video lesson, diagram or original paper for a Transformer Forge technique. Follow each source to a hands-on exercise or a measured result.">
+  <title>Video lessons and research library · Transformer Forge</title>
   <link rel="stylesheet" href="style.css">
+  <link rel="stylesheet" href="research/atlas.css">
+  <link rel="stylesheet" href="lessons/learn.css">
+  <link rel="stylesheet" href="lessons/library.css">
+  <script defer src="assets/d3.v7.min.js"></script>
+  <script defer src="research/shared.js"></script>
+  <script defer src="lessons/library.js"></script>
   <link rel="icon" href="assets/mini.png">
   <meta property="og:image" content="https://dmoliveira.github.io/transformer-forge-llms-from-scratch/assets/forge.png">
   <meta name="twitter:card" content="summary_large_image">
 </head>
-<body>
+<body class="atlas learn library">
+  <a href="#main" class="skip">Skip to the library</a>
   <nav aria-label="Main">
     <a href="index.html">Transformer Forge</a>
+    <a href="workshop.html">Workshop</a>
     <a href="guide.html">Training guide</a>
     <a href="techniques.html">Techniques</a>
     <a href="data.html">Datasets</a>
-    <a href="references.html" aria-current="page">References</a>
+    <a href="references.html" aria-current="page">Media &amp; papers</a>
     <a href="benchmarks.html">Benchmarks</a>
     <a href="playground.html">Playground</a>
   </nav>
-  <main>
-    <article>
-      <h1>Research and implementation</h1>
-      <p>Check the <a href="lessons.html">lessons and failures</a> for measured results and remaining open problems. The <a href="speed.html#budget">speed calculator</a> applies <a href="https://hpc.llnl.gov/documentation/tutorials/introduction-parallel-computing-tutorial">Amdahl’s law</a> to one stage at a time.</p>
-      <p>Search the <a href="techniques.html#catalog">technique atlas</a> by method or paper, then compare the evidence with the <a href="techniques.html#queue">implementation roadmap</a>. The <a href="corpora.html#candidates">dataset recommendations</a> separate training material from external tests.</p>
-      <h2>Research paths</h2>
-      <ul>
-        <li>For a smaller vocabulary table, start with <a href="https://arxiv.org/abs/1909.11942">ALBERT</a> and try the <a href="techniques.html#capacity">capacity calculator</a>.</li>
-        <li>For long documents, compare the <a href="https://subq.ai/docs/subq-1-1-small-model-card.pdf">SubQ report</a> with <a href="https://arxiv.org/abs/2502.13189">MoBA</a>. Count routing as well as attention in the <a href="techniques.html#t-28">proposed retrieval test</a>.</li>
-        <li>For latent prediction, read <a href="https://arxiv.org/abs/2509.14252">LLM-JEPA</a> together with the <a href="https://arxiv.org/abs/2605.15394">independent audit</a>. Compare the <a href="techniques.html#t-31">planned decoded-answer checks</a> with an embedding-only metric.</li>
-      </ul>
-      <h2>Watch the decoder take shape</h2>
-      <p><a href="https://www.youtube.com/watch?v=wjZofJX0v4M">Transformers explained visually</a> · 3Blue1Brown. Start with the path from token embeddings to a probability distribution over the next token.</p>
-      <p><a href="https://www.youtube.com/watch?v=eMlx5fFNoYc">Attention in transformers, step by step</a> · 3Blue1Brown. Follow one query through the key comparisons, softmax and weighted sum of values. Try the <a href="index.html">mask exercise</a> alongside it.</p>
-      <p><a href="https://www.youtube.com/watch?v=kCc8FmEb1nY">Let’s build GPT from scratch</a> · Andrej Karpathy. Build a character model and add attention, residuals and training. Compare the teaching model with our byte lesson and then the GPT-1 implementation.</p>
-      <p><a href="https://www.youtube.com/watch?v=l8pRSuU81PU">Let’s reproduce GPT-2 (124M)</a> · Andrej Karpathy. Follow the residual stream and weight initialization, then compare the full-scale training recipe with our controlled Mini runs.</p>
-      <p><a href="https://www.youtube.com/watch?v=EfM546A79aM">Stanford CS336 · Inference</a> · Spring 2026, lecture 10. Connect the cost of processing a prompt with the cost of producing each new token.</p>
-      <p><a href="https://www.youtube.com/watch?v=-qm0ln33G24">Stanford CS336 · Data sources and datasets</a> · Spring 2026, lecture 13. Compare the choices behind a pretraining collection with the <a href="data.html">sources in the Forge library</a>.</p>
-      <p><a href="https://www.youtube.com/watch?v=5sxHosTLPF8">Stanford CS336 · Filtering, deduplication and mixing</a> · Spring 2026, lecture 14. Try the <a href="holdouts.html#inspect">overlap explorer</a>, then change the <a href="sampling.html">sampling policy</a> without changing the number of training targets.</p>
-      <h2>Inference and test-time computation</h2>
-      <p>Use the <a href="speed.html#calculator">generation calculator</a> to estimate repeated work, then see what <a href="speed.html">actual CPU measurements</a> show. The <a href="decisions.html">decision lab</a> examines a different shortcut when only two answers are possible.</p>
-      <p><a href="https://huggingface.co/docs/transformers/en/cache_explanation">How caching works</a> · Track keys and values per layer. Then compare the prefix and incremental paths in both implementations.</p>
-      <p><a href="https://pytorch.org/blog/accelerating-generative-ai-2/">GPT, Fast</a> · PyTorch’s guide to avoiding repeated work, compilation and memory traffic. Our measurements are from small CPU models.</p>
-      <p><a href="https://arxiv.org/abs/2211.17192">Fast Inference from Transformers via Speculative Decoding</a> · Leviathan, Kalman and Matias. Study when a draft model can amortize target-model calls. This is an unmeasured follow-up here.</p>
-      <p><a href="https://arxiv.org/abs/2408.03314">Scaling LLM Test-Time Compute Optimally</a> · Snell et al. Explore how to allocate extra inference work. In our paired exercise, choosing among two opposite statements changes what information is available.</p>
-      <h2>Hardware and reproducibility</h2>
-      <p>Start with the <a href="https://docs.pytorch.org/docs/2.15/notes/mps.html">PyTorch MPS backend</a> and <a href="https://docs.pytorch.org/docs/2.15/generated/torch.mps.synchronize.html">device synchronization</a>. The <a href="devices.html">training experiment</a> times completed updates on identical batches.</p>
-      <p>Read <a href="https://docs.pytorch.org/docs/2.15/notes/numerical_accuracy.html">Numerical accuracy</a> and the <a href="https://docs.pytorch.org/docs/2.15/generated/torch.optim.Adam.html">Adam update equations</a>. Inspect <a href="arithmetic.html#precision">how optimizer differences grew through training</a> and what happened in the repeat.</p>
-      <h2>Position and depth experiments</h2>
-      <p><a href="https://arxiv.org/abs/2104.09864">RoFormer</a> explains the rotation applied to queries and keys. Our short-context experiment cannot test extrapolation to long sequences.</p>
-      <p><a href="https://arxiv.org/abs/2502.05171">Scaling up Test-Time Compute with Latent Reasoning</a> explores recurrence. Our fixed two-pass experiment shares weights and leaves the number of passes constant during evaluation.</p>
-      <h2>Read the decoder in context</h2>
-      <p><a href="https://arxiv.org/abs/1706.03762">Attention Is All You Need</a> · Vaswani et al., 2017. Sections 3.1–3.3 explain scaled dot-product attention, multiple heads and position-wise feed-forward layers. GPT-1 keeps causal self-attention and omits the encoder and cross-attention.</p>
-      <p><a href="https://cdn.openai.com/research-covers/language-unsupervised/language_understanding_paper.pdf">Improving Language Understanding by Generative Pre-Training</a> · Radford et al., 2018. Read §3.1 for the language model objective, §3.2–3.3 for supervised adaptation and §4.1 for the training recipe. The project implements the pretraining stage.</p>
-      <p><a href="https://github.com/openai/finetune-transformer-lm/blob/master/train.py">OpenAI's original training code</a> · Compare the functions <code>attn</code>, <code>block</code> and <code>model</code>. The repository's fine-tuning example uses a classification head and special task tokens. Our language model scores only vocabulary tokens.</p>
-      <h2>Tokenization and optimization</h2>
-      <p><a href="https://arxiv.org/abs/1508.07909">Neural Machine Translation of Rare Words with Subword Units</a> · Sennrich et al., 2016. See §3.2 for byte pair encoding. GPT-1's BPE merges characters within words, with a marker for the final symbol.</p>
-      <p><a href="https://github.com/openai/finetune-transformer-lm/blob/master/text_utils.py">Original text processing</a> and <a href="https://huggingface.co/openai-community/openai-gpt/blob/1e0d4f3028acbffb47fe933cea64619c5ec1a002/tokenizer.json">published fast tokenizer</a>. The project uses the original vocabulary and merges with fast lowercasing and punctuation splitting. The original pipeline uses ftfy and spaCy, which can produce different boundaries.</p>
-      <p><a href="https://arxiv.org/abs/1606.08415">Gaussian Error Linear Units</a> · Hendrycks and Gimpel. The decoder uses the tanh approximation to GELU.</p>
-      <p><a href="https://arxiv.org/abs/1607.06450">Layer Normalization</a> · Ba, Kiros and Hinton. The model normalizes the feature vector at each position after both residual additions.</p>
-      <p><a href="https://arxiv.org/abs/1412.6980">Adam</a> · Kingma and Ba. Both trainers use Adam with a linear warmup and cosine decay. The full config sets the peak to 0.00025 and the warmup to 2,000 updates.</p>
-      <p><a href="https://docs.pytorch.org/docs/stable/generated/torch.nn.functional.scaled_dot_product_attention.html">PyTorch scaled dot-product attention</a> and <a href="https://github.com/LaurentMazare/tch-rs">tch-rs</a>. The two implementations share LibTorch kernels and use a single packed projection for Q, K and V.</p>
-      <h2>Mathematics and reasoning data</h2>
-      <p><a href="https://arxiv.org/abs/2310.02989">xVal</a> represents a real number by scaling a learned embedding. <a href="https://arxiv.org/abs/2405.17399">Transformers Can Do Arithmetic with the Right Embeddings</a> gives digits a position within a number. The <a href="arithmetic.html">arithmetic exercise</a> explores a simpler variation. We encode small integers on two fixed axes, one for addends and one for thresholds.</p>
-      <p><a href="https://huggingface.co/datasets/HuggingFaceTB/finemath">FineMath</a>, <a href="https://huggingface.co/datasets/nvidia/OpenMathInstruct-2">OpenMathInstruct-2</a> and <a href="https://huggingface.co/datasets/openai/gsm8k">GSM8K</a> illustrate the difference between web explanations, generated solutions and worked word problems.</p>
-      <p><a href="https://huggingface.co/datasets/allenai/ai2_arc">ARC</a> and <a href="https://huggingface.co/datasets/MiniMaxAI/SynLogic">SynLogic</a> supply science and logic records. <a href="https://doi.org/10.24963/ijcai.2020/537">Transformers as Soft Reasoners over Language</a> introduces the RuleTaker task of predicting whether a conclusion follows from a theory. Try the <a href="rules.html">matched context experiment</a> to see what the model does when it can read all the facts.</p>
-      <p>Read sections 3.3 and 3.4 of the <a href="https://www.ijcai.org/proceedings/2020/0537.pdf">RuleTaker paper</a> for how negation and question generation work. Then inspect the <a href="proofs.html">proof traces and missing-premise exercise</a>. The interpreter handles this controlled language only.</p>
-      <p><a href="data.html">The training library</a> links the source cards, pinned revisions, terms and measured sample sizes.</p>
-      <h2>How should we sample and evaluate text?</h2>
-      <p><a href="https://aclanthology.org/2022.acl-long.577/">Deduplicating Training Data Makes Language Models Better</a> · Lee et al., 2022. The authors investigate repeated passages and evaluation overlap. Inspect the <a href="holdouts.html">exact 33-token matches</a> in our own test and check how much they move the scores.</p>
-      <p><a href="https://arxiv.org/abs/2305.10429">DoReMi</a> · Xie et al., 2023. A smaller model estimates how much weight to give each domain. Our <a href="sampling.html">56-step study</a> starts with two simpler policies, sampling by stream size and giving each stream an equal number of windows.</p>
-      <h2>Data and the next model</h2>
-      <p><a href="https://arxiv.org/abs/1506.06724">BookCorpus</a> · Zhu et al., 2015. The GPT-1 paper used unpublished books. See the <a href="data.html">dataset catalog</a> for the collections used here.</p>
-      <p><a href="https://arxiv.org/abs/2305.07759">TinyStories</a> · Eldan and Li, 2023. Short synthetic narratives are useful for studying the capacity of small models.</p>
-      <p><a href="https://arxiv.org/abs/2406.17557">The FineWeb Datasets</a> · Penedo et al., 2024. See the educational-quality filtering experiment for a large web-scale training option.</p>
-      <p><a href="https://cdn.openai.com/better-language-models/language_models_are_unsupervised_multitask_learners.pdf">Language Models are Unsupervised Multitask Learners</a> · Radford et al., 2019. For GPT-2, study the move to pre-normalization, final normalization, byte-level BPE and residual initialization.</p>
-    </article>
+
+  <main id="main">
+    <header class="cinema">
+      <div>
+        <p class="label">Learning library / GPT-1 to research</p>
+        <h1>Watch, read and experiment</h1>
+        <p>Choose a visual explanation, follow the source, then try a small change. Check the <a href="lessons.html">lessons and failures</a> against the evidence in each experiment.</p>
+        <div class="shortcuts"><a class="cta" href="#watch">16 video lessons ↓</a><a href="#bibliography">Search the sources</a><a href="#notes">Reading notes</a></div>
+      </div>
+      <a class="feature-film" href="workshop.html">
+        <img src="lessons/one-prediction.jpg" width="1280" height="720" alt="A shifted sequence shows how the token cat predicts sat.">
+        <span><b>Inside one prediction</b><small>00:48 · Four exercises →</small></span>
+      </a>
+    </header>
+    <section id="paths">
+      <p class="label">01 / Start with a question</p>
+      <h2>Where should I begin?</h2>
+      <div class="visuals">
+        <div class="visual"><small>01 · First model</small><h3>How does a decoder learn?</h3>
+          <p>Try the <a href="workshop.html#loss">loss sliders</a>. Follow a single example through <a href="https://bbycroft.net/llm">Brendan Bycroft’s 3D walkthrough</a>. Then <a href="guide.html#setup">run the Mini model</a>.</p>
+        </div>
+        <div class="visual"><small>02 · Attention</small><h3>What changes between layers?</h3>
+          <p>Use <a href="https://poloclub.github.io/transformer-explainer/">Georgia Tech’s Transformer Explainer</a> to follow GPT-2. Compare <a href="https://jalammar.github.io/illustrated-gpt2/">Jay Alammar’s diagrams</a> with the <a href="index.html#gpt2">Mini block</a>.</p>
+        </div>
+        <div class="visual"><small>03 · Data</small><h3>Does a lower loss help?</h3>
+          <p>Check the <a href="corpora.html#impact">changes by source</a>. Read <a href="https://arxiv.org/abs/2312.10523">Paloma</a> on measuring fit across domains and <a href="https://arxiv.org/abs/2005.04118">CheckList</a> on testing behavior.</p>
+        </div>
+        <div class="visual"><small>04 · Research</small><h3>What could fail?</h3>
+          <p>Contrast <a href="#routing">sparse routing</a> with <a href="#latent">latent prediction</a>. List the controls you would require before combining them, then inspect the <a href="techniques.html#t-40">proposed ablation</a>.</p>
+        </div>
+      </div>
+    </section>
+    <section id="watch">
+      <p class="label">02 / Video lessons</p>
+      <h2>Watch with a task in mind</h2>
+      <p>Each title opens the creator’s video on YouTube. The accompanying links lead to written material and an exercise. Stanford numbers follow the <a href="https://cs336.stanford.edu/">Spring 2026 CS336 syllabus</a>. The descriptions below are study prompts for this project.</p>
+      <div class="toolbox" id="video-tools" hidden>
+        <label>Search videos<input type="search" id="video-query" placeholder="Try Karpathy, attention, JEPA…" autocomplete="off"></label>
+        <label>Track<select id="video-track"><option value="">All tracks</option><option>Foundations</option><option>Build</option><option>Systems</option><option>Research</option><option>Evidence</option></select></label>
+        <button id="clear-video" class="quiet">Reset</button>
+      </div>
+      <p class="fine" role="status" id="video-count"></p>
+      <div class="watch-grid">
+        <article id="watch-intro" data-track="Foundations" class="watch-card">
+          <div class="line"><span class="stamp">01 / Foundations</span><a class="permalink" aria-label="Link to Transformers, visually" href="#watch-intro">#</a></div>
+          <h3><a href="https://www.youtube.com/watch?v=wjZofJX0v4M" class="watch-title"><span aria-hidden="true">▶</span>Transformers, visually</a></h3>
+          <small>3Blue1Brown · Ch. 5</small>
+          <p>Follow a token vector into the final distribution over possible continuations. Then point to the shared table in the Mini diagram.</p>
+          <div class="links"><a href="https://www.3blue1brown.com/lessons/gpt/">Illustrated notes ↗</a><a href="index.html#prediction">Trace the decoder →</a></div>
+        </article>
+        <article id="watch-attention" data-track="Foundations" class="watch-card">
+          <div class="line"><span class="stamp">02 / Foundations</span><a class="permalink" aria-label="Link to Attention step by step" href="#watch-attention">#</a></div>
+          <h3><a href="https://www.youtube.com/watch?v=eMlx5fFNoYc" class="watch-title"><span aria-hidden="true">▶</span>Attention step by step</a></h3>
+          <small>3Blue1Brown · Ch. 6</small>
+          <p>Trace the query, keys and values separately. Before removing the causal mask, predict the weight a future word should receive.</p>
+          <div class="links"><a href="https://www.3blue1brown.com/lessons/attention/">Illustrated notes ↗</a><a href="workshop.html#attention">Change the mask →</a></div>
+        </article>
+        <article id="watch-features" data-track="Foundations" class="watch-card">
+          <div class="line"><span class="stamp">03 / Foundations</span><a class="permalink" aria-label="Link to How might a model store facts?" href="#watch-features">#</a></div>
+          <h3><a href="https://www.youtube.com/watch?v=9-Jl0dxWQs8" class="watch-title"><span aria-hidden="true">▶</span>How might a model store facts?</a></h3>
+          <small>3Blue1Brown · Ch. 7</small>
+          <p>Look for the expansion and contraction inside a feed-forward layer. The visual intuition is a hypothesis about features. It cannot locate a particular fact in Forge.</p>
+          <div class="links"><a href="https://www.3blue1brown.com/lessons/mlp/">Illustrated notes ↗</a><a href="techniques.html#t-B07">Find the MLP →</a></div>
+        </article>
+        <article id="watch-tokenizer" data-track="Build" class="watch-card">
+          <div class="line"><span class="stamp">04 / Build</span><a class="permalink" aria-label="Link to Build a GPT tokenizer" href="#watch-tokenizer">#</a></div>
+          <h3><a href="https://www.youtube.com/watch?v=zduSFxRajkE" class="watch-title"><span aria-hidden="true">▶</span>Build a GPT tokenizer</a></h3>
+          <small>Andrej Karpathy</small>
+          <p>Compare raw bytes, repeated pairs and merged tokens. A byte-level BPE demonstration differs from GPT-1’s word-boundary convention.</p>
+          <div class="links"><a href="https://github.com/karpathy/minbpe">minbpe code ↗</a><a href="techniques.html#capacity">Resize the vocabulary →</a></div>
+        </article>
+        <article id="watch-decoder" data-track="Build" class="watch-card">
+          <div class="line"><span class="stamp">05 / Build</span><a class="permalink" aria-label="Link to Build GPT from scratch" href="#watch-decoder">#</a></div>
+          <h3><a href="https://www.youtube.com/watch?v=kCc8FmEb1nY" class="watch-title"><span aria-hidden="true">▶</span>Build GPT from scratch</a></h3>
+          <small>Andrej Karpathy</small>
+          <p>Start with a character model. Compare its input alphabet, shifted labels and attention mask with the 256-byte teaching model.</p>
+          <div class="links"><a href="https://github.com/karpathy/ng-video-lecture">Lecture code ↗</a><a href="techniques.html#t-B33">Find the byte model →</a></div>
+        </article>
+        <article id="watch-gpt2" data-track="Build" class="watch-card">
+          <div class="line"><span class="stamp">06 / Build</span><a class="permalink" aria-label="Link to Reproduce GPT-2 at 124M" href="#watch-gpt2">#</a></div>
+          <h3><a href="https://www.youtube.com/watch?v=l8pRSuU81PU" class="watch-title"><span aria-hidden="true">▶</span>Reproduce GPT-2 at 124M</a></h3>
+          <small>Andrej Karpathy</small>
+          <p>Find the two residual projections. In the Mini comparison, separate the effect of moving normalization from changing the initialization scale.</p>
+          <div class="links"><a href="https://github.com/karpathy/build-nanogpt">Lecture code ↗</a><a href="index.html#gpt2">Compare both blocks →</a></div>
+        </article>
+        <article id="watch-systems" data-track="Systems" class="watch-card">
+          <div class="line"><span class="stamp">07 / Systems</span><a class="permalink" aria-label="Link to Tensor shapes and compute" href="#watch-systems">#</a></div>
+          <h3><a href="https://www.youtube.com/watch?v=kuYAsz7zspQ" class="watch-title"><span aria-hidden="true">▶</span>Tensor shapes and compute</a></h3>
+          <small>Stanford CS336 · 02</small>
+          <p>Count the elements in a batch of activations. Predict which tensors shrink with a smaller microbatch and check peak process memory.</p>
+          <div class="links"><a href="https://cs336.stanford.edu/">Course notes ↗</a><a href="devices.html#rates">Compare update rates →</a></div>
+        </article>
+        <article id="watch-blocks" data-track="Build" class="watch-card">
+          <div class="line"><span class="stamp">08 / Build</span><a class="permalink" aria-label="Link to Decoder architectures" href="#watch-blocks">#</a></div>
+          <h3><a href="https://www.youtube.com/watch?v=lVynu4bo1rY" class="watch-title"><span aria-hidden="true">▶</span>Decoder architectures</a></h3>
+          <small>Stanford CS336 · 03</small>
+          <p>Mark every normalization on the path through a residual block. Decide which comparison isolates that change in the two-layer model.</p>
+          <div class="links"><a href="https://cs336.stanford.edu/">Course notes ↗</a><a href="benchmarks.html?experiment=paired-004">Read the ablations →</a></div>
+        </article>
+        <article id="watch-sparse" data-track="Research" class="watch-card">
+          <div class="line"><span class="stamp">09 / Research</span><a class="permalink" aria-label="Link to Attention alternatives" href="#watch-sparse">#</a></div>
+          <h3><a href="https://www.youtube.com/watch?v=cKSwj_qZ8Jg" class="watch-title"><span aria-hidden="true">▶</span>Attention alternatives</a></h3>
+          <small>Stanford CS336 · 04</small>
+          <p>Distinguish sharing KV heads from reading fewer positions. For a sparse method, include selection work and count missed facts.</p>
+          <div class="links"><a href="https://cs336.stanford.edu/">Course notes ↗</a><a href="techniques.html#t-28">Design a retrieval test →</a></div>
+        </article>
+        <article id="watch-scaling" data-track="Systems" class="watch-card">
+          <div class="line"><span class="stamp">10 / Systems</span><a class="permalink" aria-label="Link to Scaling laws" href="#watch-scaling">#</a></div>
+          <h3><a href="https://www.youtube.com/watch?v=Q15rhEWZPQ4" class="watch-title"><span aria-hidden="true">▶</span>Scaling laws</a></h3>
+          <small>Stanford CS336 · 09</small>
+          <p>Hold a training budget fixed. Ask how much work goes to the vocabulary versus the decoder, then decide which size comparison would be fair.</p>
+          <div class="links"><a href="https://cs336.stanford.edu/">Course notes ↗</a><a href="techniques.html#t-55">Plan a timed run →</a></div>
+        </article>
+        <article id="watch-inference" data-track="Systems" class="watch-card">
+          <div class="line"><span class="stamp">11 / Systems</span><a class="permalink" aria-label="Link to Inference and memory" href="#watch-inference">#</a></div>
+          <h3><a href="https://www.youtube.com/watch?v=EfM546A79aM" class="watch-title"><span aria-hidden="true">▶</span>Inference and memory</a></h3>
+          <small>Stanford CS336 · 10</small>
+          <p>Separate processing the prompt from generating each token. Compare a short prompt with one that fills the entire context window.</p>
+          <div class="links"><a href="https://cs336.stanford.edu/">Course notes ↗</a><a href="workshop.html#cache">Slide the window →</a></div>
+        </article>
+        <article id="watch-evaluation" data-track="Evidence" class="watch-card">
+          <div class="line"><span class="stamp">12 / Evidence</span><a class="permalink" aria-label="Link to Evaluate a language model" href="#watch-evaluation">#</a></div>
+          <h3><a href="https://www.youtube.com/watch?v=JpAxdTWQJxM" class="watch-title"><span aria-hidden="true">▶</span>Evaluate a language model</a></h3>
+          <small>Stanford CS336 · 12</small>
+          <p>Choose a metric before looking at scores. Compare a next-token loss, a yes/no decision and a pair where both answers must be correct.</p>
+          <div class="links"><a href="https://cs336.stanford.edu/">Course notes ↗</a><a href="decisions.html#accuracy">Inspect the task scores →</a></div>
+        </article>
+        <article id="watch-sources" data-track="Evidence" class="watch-card">
+          <div class="line"><span class="stamp">13 / Evidence</span><a class="permalink" aria-label="Link to Choose a data source" href="#watch-sources">#</a></div>
+          <h3><a href="https://www.youtube.com/watch?v=-qm0ln33G24" class="watch-title"><span aria-hidden="true">▶</span>Choose a data source</a></h3>
+          <small>Stanford CS336 · 13</small>
+          <p>Which problems fit into one example? Compare the length of a worked math solution with a short science question and adjust the context.</p>
+          <div class="links"><a href="https://cs336.stanford.edu/">Course notes ↗</a><a href="records.html#lengths">Compare 14 streams →</a></div>
+        </article>
+        <article id="watch-data" data-track="Evidence" class="watch-card">
+          <div class="line"><span class="stamp">14 / Evidence</span><a class="permalink" aria-label="Link to Curate training data" href="#watch-data">#</a></div>
+          <h3><a href="https://www.youtube.com/watch?v=5sxHosTLPF8" class="watch-title"><span aria-hidden="true">▶</span>Curate training data</a></h3>
+          <small>Stanford CS336 · 14</small>
+          <p>Separate filtering, deduplication and sampling. Compare the size of one source in the inventory with its actual training exposure.</p>
+          <div class="links"><a href="https://cs336.stanford.edu/">Course notes ↗</a><a href="mixtures.html#draws">Measure exposure →</a><a href="sampling.html">Inspect missed sources →</a></div>
+        </article>
+        <article id="watch-rewards" data-track="Research" class="watch-card">
+          <div class="line"><span class="stamp">15 / Research</span><a class="permalink" aria-label="Link to Verifiable rewards" href="#watch-rewards">#</a></div>
+          <h3><a href="https://www.youtube.com/watch?v=dIFAi87Ws4E" class="watch-title"><span aria-hidden="true">▶</span>Verifiable rewards</a></h3>
+          <small>Stanford CS336 · 16</small>
+          <p>Decide what a checker can certify. Try removing a required premise, then ask whether a correct last word is enough to certify a proof.</p>
+          <div class="links"><a href="https://cs336.stanford.edu/">Course notes ↗</a><a href="proofs.html#try">Break a proof →</a></div>
+        </article>
+        <article id="watch-latent" data-track="Research" class="watch-card">
+          <div class="line"><span class="stamp">16 / Research</span><a class="permalink" aria-label="Link to Predictive world models" href="#watch-latent">#</a></div>
+          <h3><a href="https://www.youtube.com/watch?v=pd0JmT6rYcI" class="watch-title"><span aria-hidden="true">▶</span>Predictive world models</a></h3>
+          <small>Yann LeCun · LMU Munich</small>
+          <p>Start with the motivation for predicting a hidden representation. Then compare the language extension with the audit of decoded answers.</p>
+          <div class="links"><a href="https://ai.meta.com/blog/yann-lecun-ai-model-i-jepa/">Vision background ↗</a><a href="techniques.html#t-31">Inspect the JEPA test →</a></div>
+        </article>
+      </div>
+    </section>
+    <section id="bibliography">
+      <p class="label">03 / Source index</p>
+      <h2>Find the paper and its experiment</h2>
+      <p>Search full titles, arXiv identifiers or related technique names. A link to an experiment identifies where a source is relevant. Check the status on the technique card to see what Forge has tested.</p>
+      <div class="toolbox" id="source-tools" hidden>
+        <label>Search sources<input type="search" id="ref-query" placeholder="Try LayerNorm, RoPE, 1706.03762…" autocomplete="off"></label>
+        <label>Source type<select id="ref-kind"><option value="">All sources</option><option>Paper</option><option>Report</option><option>Guide</option></select></label>
+        <label>Connected to<select id="ref-stage"><option value="">All uses</option><option value="existing">Existing work</option><option value="roadmap">Roadmap</option><option value="datasets">Dataset notes</option></select></label>
+        <button id="clear-sources" class="quiet">Reset</button>
+      </div>
+      <div class="line"><p id="source-count" class="fine" role="status"></p><div class="links"><a href="research/references.json" download>All sources · JSON ↓</a><a id="reading-csv" hidden>Selection · CSV ↓</a></div></div>
+      <div id="refs"></div>
+      <div class="pager line" id="ref-pager" hidden><button id="back">← Previous</button><span id="ref-page"></span><button id="forward">Next →</button></div>
+      <p class="fine">Paper links may lead to preprints. The source type describes the document, without implying peer review or independent replication.</p>
+    </section>
+    <section id="notes">
+      <p class="label">04 / Reading notes</p>
+      <h2>Read the methods in context</h2>
+      <p>Use the first two notes to assess research proposals. The remaining notes connect the original architecture, training data, implementation and measurements.</p>
+      <article class="note" id="routing">
+        <h3>Can we skip attention work without losing evidence?</h3>
+        <p><a href="https://arxiv.org/abs/2205.14135">FlashAttention</a> reorganizes exact attention to reduce memory traffic. <a href="https://arxiv.org/abs/2502.13189">MoBA</a> selects blocks. The <a href="https://subq.ai/docs/subq-1-1-small-model-card.pdf">SubQ technical report</a> describes a company’s sparse model. Its performance figures belong to that report.</p>
+        <p>In the <a href="techniques.html#t-28">proposed Forge test</a>, hold the number of retrieved blocks fixed as context grows. Time index construction and updates, check for access to future tokens, and move the decisive clue from the edges to the middle. See <a href="https://arxiv.org/abs/2307.03172">Lost in the Middle</a> and the <a href="corpora.html#candidates">long-context evaluation options</a>.</p>
+      </article>
+      <article class="note" id="latent">
+        <h3>Does a better representation improve the answer?</h3>
+        <p><a href="https://arxiv.org/abs/2301.08243">I-JEPA</a> predicts image representations. Read <a href="https://arxiv.org/abs/2509.14252">LLM-JEPA</a> and the <a href="https://arxiv.org/abs/2605.15394">fine-tuning audit</a> together. The second asks whether a change in hidden states improves the actual decoded output.</p>
+        <p>For the <a href="techniques.html#t-31">proposed language experiment</a>, match training cost, shuffle the targets in a control, and remove the target encoder at inference. Check variation across embeddings and score held-out answers. <a href="https://arxiv.org/abs/2611.40377">StepJEPA</a> motivates a separate <a href="techniques.html#t-32">proof-step experiment</a>.</p>
+      </article>
+      <article class="note" id="vocabulary">
+        <h3>What if most parameters live in the vocabulary?</h3>
+        <p><a href="https://arxiv.org/abs/1909.11942">ALBERT</a> separates embedding size from model width in an encoder. The <a href="techniques.html#capacity">decoder calculator</a> models a tied projection. Count the extra projection and compare equal input bytes. A smaller vocabulary can lengthen the input sequence.</p>
+      </article>
+      <article class="note" id="reading-inference">
+        <h3>Inference and test-time computation</h3>
+        <p>Use the <a href="speed.html#calculator">generation calculator</a> to estimate repeated work, then see what <a href="speed.html">actual CPU measurements</a> show. The <a href="decisions.html">decision lab</a> examines a different shortcut when only two answers are possible.</p>
+        <p><a href="https://huggingface.co/docs/transformers/en/cache_explanation">How caching works</a> · Track keys and values per layer. Then compare the prefix and incremental paths in both implementations.</p>
+        <p><a href="https://pytorch.org/blog/accelerating-generative-ai-2/">GPT, Fast</a> · PyTorch’s guide to avoiding repeated work, compilation and memory traffic. Our measurements are from small CPU models.</p>
+        <p><a href="https://arxiv.org/abs/2211.17192">Fast Inference from Transformers via Speculative Decoding</a> · Leviathan, Kalman and Matias. Study when a draft model can amortize target-model calls. This is an unmeasured follow-up here.</p>
+        <p><a href="https://arxiv.org/abs/2408.03314">Scaling LLM Test-Time Compute Optimally</a> · Snell et al. Explore how to allocate extra inference work. In our paired exercise, choosing among two opposite statements changes what information is available.</p>
+      </article>
+      <article class="note" id="reading-hardware">
+        <h3>Hardware and reproducibility</h3>
+        <p>Start with the <a href="https://docs.pytorch.org/docs/2.15/notes/mps.html">PyTorch MPS backend</a> and <a href="https://docs.pytorch.org/docs/2.15/generated/torch.mps.synchronize.html">device synchronization</a>. The <a href="devices.html">training experiment</a> times completed updates on identical batches.</p>
+        <p>Read <a href="https://docs.pytorch.org/docs/2.15/notes/numerical_accuracy.html">Numerical accuracy</a> and the <a href="https://docs.pytorch.org/docs/2.15/generated/torch.optim.Adam.html">Adam update equations</a>. Inspect <a href="arithmetic.html#precision">how optimizer differences grew through training</a> and what happened in the repeat.</p>
+      </article>
+      <article class="note" id="reading-positions">
+        <h3>Position and depth experiments</h3>
+        <p><a href="https://arxiv.org/abs/2104.09864">RoFormer</a> explains the rotation applied to queries and keys. Our short-context experiment cannot test extrapolation to long sequences.</p>
+        <p><a href="https://arxiv.org/abs/2502.05171">Scaling up Test-Time Compute with Latent Reasoning</a> explores recurrence. Our fixed two-pass experiment shares weights and leaves the number of passes constant during evaluation.</p>
+      </article>
+      <article class="note" id="reading-decoder">
+        <h3>Read the decoder in context</h3>
+        <p><a href="https://arxiv.org/abs/1706.03762">Attention Is All You Need</a> · Vaswani et al., 2017. Sections 3.1–3.3 explain scaled dot-product attention, multiple heads and position-wise feed-forward layers. GPT-1 keeps causal self-attention and omits the encoder and cross-attention.</p>
+        <p><a href="https://cdn.openai.com/research-covers/language-unsupervised/language_understanding_paper.pdf">Improving Language Understanding by Generative Pre-Training</a> · Radford et al., 2018. Read §3.1 for the language model objective, §3.2–3.3 for supervised adaptation and §4.1 for the training recipe. The core GPT-1 trainer implements the language objective. The later decision studies use their own adaptation tasks.</p>
+        <p><a href="https://github.com/openai/finetune-transformer-lm/blob/master/train.py">OpenAI's original training code</a> · Compare the functions <code>attn</code>, <code>block</code> and <code>model</code>. The repository's fine-tuning example uses a classification head and special task tokens. Our language model scores only vocabulary tokens.</p>
+      </article>
+      <article class="note" id="reading-tokens">
+        <h3>Tokenization and optimization</h3>
+        <p><a href="https://arxiv.org/abs/1508.07909">Neural Machine Translation of Rare Words with Subword Units</a> · Sennrich et al., 2016. See §3.2 for byte pair encoding. GPT-1's BPE merges characters within words, with a marker for the final symbol.</p>
+        <p><a href="https://github.com/openai/finetune-transformer-lm/blob/master/text_utils.py">Original text processing</a> and <a href="https://huggingface.co/openai-community/openai-gpt/blob/1e0d4f3028acbffb47fe933cea64619c5ec1a002/tokenizer.json">published fast tokenizer</a>. The project uses the original vocabulary and merges with fast lowercasing and punctuation splitting. The original pipeline uses ftfy and spaCy, which can produce different boundaries.</p>
+        <p><a href="https://arxiv.org/abs/1606.08415">Gaussian Error Linear Units</a> · Hendrycks and Gimpel. The decoder uses the tanh approximation to GELU.</p>
+        <p><a href="https://arxiv.org/abs/1607.06450">Layer Normalization</a> · Ba, Kiros and Hinton. GPT-1 normalizes the feature vector after each residual addition. GPT-2 Mini normalizes before each branch and once before scoring.</p>
+        <p><a href="https://arxiv.org/abs/1412.6980">Adam</a> · Kingma and Ba. Both GPT trainers use Adam with a linear warmup and cosine decay. The separate byte lesson uses AdamW. The full config sets the peak to 0.00025 and the warmup to 2,000 updates.</p>
+        <p><a href="https://docs.pytorch.org/docs/stable/generated/torch.nn.functional.scaled_dot_product_attention.html">PyTorch scaled dot-product attention</a> and <a href="https://github.com/LaurentMazare/tch-rs">tch-rs</a>. The two implementations share LibTorch kernels and use a single packed projection for Q, K and V.</p>
+      </article>
+      <article class="note" id="reading-reasoning">
+        <h3>Mathematics and reasoning data</h3>
+        <p><a href="https://arxiv.org/abs/2310.02989">xVal</a> represents a real number by scaling a learned embedding. <a href="https://arxiv.org/abs/2405.17399">Transformers Can Do Arithmetic with the Right Embeddings</a> gives digits a position within a number. The <a href="arithmetic.html">arithmetic exercise</a> explores a simpler variation. We encode small integers on two fixed axes, one for addends and one for thresholds.</p>
+        <p><a href="https://huggingface.co/datasets/HuggingFaceTB/finemath">FineMath</a>, <a href="https://huggingface.co/datasets/nvidia/OpenMathInstruct-2">OpenMathInstruct-2</a> and <a href="https://huggingface.co/datasets/openai/gsm8k">GSM8K</a> illustrate the difference between web explanations, generated solutions and worked word problems.</p>
+        <p><a href="https://huggingface.co/datasets/allenai/ai2_arc">ARC</a> and <a href="https://huggingface.co/datasets/MiniMaxAI/SynLogic">SynLogic</a> supply science and logic records. <a href="https://doi.org/10.24963/ijcai.2020/537">Transformers as Soft Reasoners over Language</a> introduces the RuleTaker task of predicting whether a conclusion follows from a theory. Try the <a href="rules.html">matched context experiment</a> to see what the model does when it can read all the facts.</p>
+        <p>Read sections 3.3 and 3.4 of the <a href="https://www.ijcai.org/proceedings/2020/0537.pdf">RuleTaker paper</a> for how negation and question generation work. Then inspect the <a href="proofs.html">proof traces and missing-premise exercise</a>. The interpreter handles this controlled language only.</p>
+        <p><a href="data.html">The training library</a> links the source cards, pinned revisions, terms and measured sample sizes.</p>
+      </article>
+      <article class="note" id="reading-evaluation">
+        <h3>How should we sample and evaluate text?</h3>
+        <p><a href="https://aclanthology.org/2022.acl-long.577/">Deduplicating Training Data Makes Language Models Better</a> · Lee et al., 2022. The authors investigate repeated passages and evaluation overlap. Inspect the <a href="holdouts.html">exact 33-token matches</a> in our own test and check how much they move the scores.</p>
+        <p><a href="https://arxiv.org/abs/2305.10429">DoReMi</a> · Xie et al., 2023. A smaller model estimates how much weight to give each domain. Our <a href="sampling.html">56-step study</a> starts with two simpler policies and checks all three seeds. Try the <a href="data.html#combined">command builder</a>.</p>
+        <p><a href="https://hpc.llnl.gov/documentation/tutorials/introduction-parallel-computing-tutorial">Amdahl’s law</a> · The <a href="speed.html#budget">time calculator</a> applies the measured speedup to one stage of the job.</p>
+      </article>
+      <article class="note" id="reading-training-data">
+        <h3>Data and the next model</h3>
+        <p><a href="https://arxiv.org/abs/1506.06724">BookCorpus</a> · Zhu et al., 2015. The GPT-1 paper used unpublished books. See the <a href="data.html">dataset catalog</a> for the collections used here.</p>
+        <p><a href="https://arxiv.org/abs/2305.07759">TinyStories</a> · Eldan and Li, 2023. Short synthetic narratives are useful for studying the capacity of small models.</p>
+        <p><a href="https://arxiv.org/abs/2406.17557">The FineWeb Datasets</a> · Penedo et al., 2024. See the educational-quality filtering experiment for a large web-scale training option.</p>
+        <p><a href="https://cdn.openai.com/better-language-models/language_models_are_unsupervised_multitask_learners.pdf">Language Models are Unsupervised Multitask Learners</a> · Radford et al., 2019. Study pre-normalization, final normalization, byte-level BPE and residual initialization. The <a href="benchmarks.html?experiment=paired-004">Mini experiment</a> deliberately keeps the GPT-1 tokenizer to isolate other changes.</p>
+      </article>
+      <div class="shortcuts"><a href="#main">Back to the top ↑</a><a href="techniques.html#queue">See the implementation roadmap →</a></div>
+    </section>
   </main>
   <footer><a href="https://github.com/dmoliveira/transformer-forge-llms-from-scratch">Source on GitHub</a><a href="https://github.com/dmoliveira/transformer-forge-llms-from-scratch/releases">Release notes</a></footer>
 </body>

@@ -13,12 +13,13 @@
   <script defer src="speed.js"></script>
 </head>
 <body>
+  <a class="skip-reading" href="#main">Skip to main content</a>
   <nav aria-label="Main">
     <a href="index.html">Transformer Forge</a><a href="benchmarks.html">Language benchmarks</a>
     <a href="devices.html">Training speed</a><a href="speed.html" aria-current="page">Generation speed</a>
     <a href="playground.html">Playground</a>
   </nav>
-  <main>
+  <main id="main">
     <header class="lab-hero">
       <div>
         <p class="label">Performance / Inference</p>
@@ -146,6 +147,10 @@
       </div>
     </section>
     <p><a href="sampling.html#efficiency">Prepare six training plans in one pass</a> · <a href="devices.html">Compare CPU and GPU updates</a></p>
+    <aside class="study-next" aria-label="Practice and related material">
+      <div><strong>Count work before timing</strong><p>Start with 31 prompt tokens and request four more. Predict which calls need a full window. Compare processed positions with elapsed time to see what the count leaves out.</p></div>
+      <div><a href="workshop.html#cache">Step through four passes →</a><a href="references.html#watch-inference">Inference lecture →</a></div>
+    </aside>
   </main>
   <footer><a href="https://github.com/dmoliveira/transformer-forge-llms-from-scratch">Source on GitHub</a><a href="data.html">Datasets</a></footer>
 </body>

@@ -319,8 +319,11 @@ The [device study](https://dmoliveira.github.io/transformer-forge-llms-from-scra
 
 ## Verifying the released site
 
+Run in the activated Python environment from the [setup guide](https://dmoliveira.github.io/transformer-forge-llms-from-scratch/guide.html#setup). On macOS, if Cargo cannot load LibTorch after the build, use the guide’s command-scoped fallback path for the test runner.
+
 ```sh
 source rust/env.sh
+cargo build --locked --manifest-path rust/Cargo.toml
 python -m gpt.checkpoints
 python -m unittest -v
 cargo fmt --manifest-path rust/Cargo.toml --check

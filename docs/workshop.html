@@ -1,0 +1,165 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Inside one GPT prediction · Transformer Forge</title>
+  <meta name="description" content="Watch a 48-second decoder animation, then change the attention mask, calculate token loss, slide the cache and interpret a Python and Rust benchmark.">
+  <meta property="og:image" content="https://dmoliveira.github.io/transformer-forge-llms-from-scratch/lessons/one-prediction.jpg">
+  <meta name="twitter:card" content="summary_large_image">
+  <link rel="icon" href="assets/mini.png">
+  <link rel="stylesheet" href="style.css">
+  <link rel="stylesheet" href="research/atlas.css">
+  <link rel="stylesheet" href="lessons/learn.css">
+  <script defer src="research/scores.js"></script>
+  <script defer src="lessons/workshop.js"></script>
+</head>
+<body class="atlas learn">
+  <a class="skip" href="#main">Skip to the workshop</a>
+  <nav aria-label="Main">
+    <a href="index.html">Transformer Forge</a>
+    <a href="workshop.html" aria-current="page">Workshop</a>
+    <a href="guide.html">Training guide</a>
+    <a href="techniques.html">Techniques</a>
+    <a href="corpora.html">Data atlas</a>
+    <a href="references.html">Media &amp; papers</a>
+  </nav>
+  <main id="main">
+    <header class="cinema">
+      <div>
+        <p class="label">Visual workshop / 01–04</p>
+        <h1>Inside one prediction</h1>
+        <p>After “the cat”, how does a decoder learn to expect “sat”? Follow the numbers in a short animation, then change them yourself.</p>
+        <p class="fine">The first three exercises use teaching examples. The fourth reads the published experiment files.</p>
+        <div class="shortcuts"><a class="cta" href="#attention">Try the first exercise ↓</a><a href="#transcript">Read the transcript</a></div>
+      </div>
+      <div class="screen">
+        <video id="film" controls playsinline preload="none" poster="lessons/one-prediction.jpg" width="1280" height="720" aria-label="One prediction in six steps, silent with on-screen text" aria-describedby="film-info">
+          <source src="lessons/one-prediction.mp4" type="video/mp4">
+          <track kind="captions" label="English" srclang="en" src="lessons/one-prediction.vtt">
+          <a href="lessons/one-prediction.mp4">Open the animation</a>
+        </video>
+        <div class="subtitle" id="film-subtitle" hidden>
+          <span id="scene" class="stamp">01 / 06</span><span id="spoken"></span>
+        </div>
+        <div id="film-info" class="line fine"><span>00:48 · Silent with on-screen text</span><a href="lessons/one-prediction.mp4" download>Download MP4 ↓</a></div>
+      </div>
+    </header>
+    <details id="transcript" class="explain">
+      <summary>Six scenes with text descriptions and chapter controls</summary>
+      <ol>
+        <li><a href="lessons/one-prediction.mp4#t=0" data-seek="0">0:00 · Targets</a> Read “the cat sat” across the top row. The row underneath shifts by one token to “cat sat down”. Each column is a prediction task. This example uses one word per token. The trained models use subwords.</li>
+        <li><a href="lessons/one-prediction.mp4#t=8" data-seek="8">0:08 · Causality</a> Two lines connect the query at “cat” to the keys for “the” and “cat”. A cross blocks “sat”, which would give away the target.</li>
+        <li><a href="lessons/one-prediction.mp4#t=16" data-seek="16">0:16 · Softmax</a> The visible scaled scores are zero and the natural logarithm of three. Their exponentials are one and three. Dividing by four gives 25% and 75%. The masked key gets zero.</li>
+        <li><a href="lessons/one-prediction.mp4#t=24" data-seek="24">0:24 · Values</a> Follow one feature of two value vectors. One quarter of 2 plus three quarters of 6 equals 5. Other channels and layers still contribute before the final vocabulary scores.</li>
+        <li><a href="lessons/one-prediction.mp4#t=32" data-seek="32">0:32 · Loss</a> An orange bar assigns “sat” a quarter of the output probability. All other possible next tokens share the rest. The negative natural log of one quarter is about 1.386 nats.</li>
+        <li><a href="lessons/one-prediction.mp4#t=40" data-seek="40">0:40 · Reuse</a> After the first pass, reuse the keys and values for “the cat” and process the new token “sat”. When the prefix grows past 32 positions, the Mini implementation recomputes the retained window.</li>
+      </ol>
+      <div class="links"><a href="lessons/one-prediction.vtt" download>English captions ↓</a><a href="https://github.com/dmoliveira/transformer-forge-llms-from-scratch/tree/main/media">Animation source ↗</a></div>
+    </details>
+    <div role="navigation" class="lesson-index" aria-label="Exercises">
+      <a href="#attention">01 · Attention</a><a href="#loss">02 · Loss</a>
+      <a href="#cache">03 · Cache</a><a href="#evidence">04 · Evidence</a>
+    </div>
+    <noscript>The film and descriptions work without scripts. Enable JavaScript for the calculations and exercises.</noscript>
+    <section id="attention">
+      <p class="label">01 / Scaled dot-product attention</p>
+      <h2>Can the model see the answer?</h2>
+      <div class="lesson-pair">
+        <div>
+          <p>The query is at “cat”. Imagine the dot products have already been divided by the square root of the head width. We set the score of “the” to zero. The score of “cat” is ln(<i>r</i>), where <i>r</i> is the ratio below. A later word, “sat”, has a tempting score of ln(8).</p>
+          <p>The <i>v</i> beside each token is a single channel of its value vector. A causal mask replaces future scores with −∞ before softmax. This makes their exponential zero. Remove the mask to see how much weight leaks to the target.</p>
+          <div class="links"><a href="references.html#watch-attention">Watch the attention lesson</a><a href="techniques.html#t-B04">Inspect both implementations →</a></div>
+        </div>
+        <div class="instrument">
+          <div class="line"><strong>Query · cat</strong><button class="quiet" id="mask-reset">Reset</button></div>
+          <label class="range" for="ratio">Relative weight of “cat” <output for="ratio" id="ratio-out">3×</output></label>
+          <input id="ratio" type="range" min="1" max="9" step="1" value="3">
+          <label class="check"><input type="checkbox" id="mask" checked> Mask future tokens</label>
+          <div id="attention-bars"></div>
+          <p class="equation" id="weighted"></p>
+          <p class="fine" id="leak" role="status"></p>
+        </div>
+      </div>
+      <details class="explain"><summary>Predict first · If the two visible scores tie, what happens to the feature?</summary>
+        <p>Set the ratio to 1 and keep the mask on. Both visible weights become ½. With values 2 and 6, the result is 4. Even a very large score for “sat” contributes nothing while the mask is on.</p>
+      </details>
+    </section>
+    <section id="loss">
+      <p class="label">02 / Cross-entropy</p>
+      <h2>What does a confident mistake cost?</h2>
+      <div class="lesson-pair">
+        <div>
+          <p>Attention weights mix values at known positions. A separate softmax over the vocabulary gives the probabilities of possible next tokens. These sliders set the probability the model gives the correct token at three <em>different</em> positions.</p>
+          <p>For each target, take −ln(probability). Average those losses across tokens and exponentiate the mean to obtain perplexity. One very low probability can dominate this short sequence.</p>
+          <div class="links"><a href="https://docs.pytorch.org/docs/stable/generated/torch.nn.CrossEntropyLoss.html">Cross-entropy definition ↗</a><a href="benchmarks.html#test">Compare held-out loss →</a></div>
+        </div>
+        <div class="instrument">
+          <div class="line"><strong>Correct-token probabilities</strong><button class="quiet" id="loss-reset">Reset</button></div>
+          <div id="probabilities">
+            <label for="p1" class="range">cat <output for="p1" id="l1"></output></label><input id="p1" type="range" min="1" max="100" value="50">
+            <label for="p2" class="range">sat <output for="p2" id="l2"></output></label><input id="p2" type="range" min="1" max="100" value="25">
+            <label for="p3" class="range">down <output for="p3" id="l3"></output></label><input id="p3" type="range" min="1" max="100" value="50">
+          </div>
+          <div id="penalties" class="stacked" aria-hidden="true"></div>
+          <p class="fine">Bar widths show each token’s share of total loss in sequence order.</p>
+          <div class="readouts" role="status"><span>Mean loss<strong id="nats"></strong></span><span>Perplexity<strong id="ppl"></strong></span></div>
+        </div>
+      </div>
+      <details class="explain"><summary>Predict first · If each correct token has probability 25%, what is perplexity?</summary>
+        <p>Every loss is ln(4). The mean stays ln(4), and exp(ln(4)) = 4. Comparing models with different tokenizers requires another unit, such as bits per byte on the same text.</p>
+      </details>
+    </section>
+<section id="cache">
+      <p class="label">03 / Incremental decoding</p>
+      <h2>When does the cache stop helping?</h2>
+      <div class="lesson-pair">
+        <div>
+          <p>Forge Mini accepts 32 positions. The first forward pass reads the prompt and predicts one token. Each later pass can reuse keys and values while the prefix fits. Once an older token leaves the window, retained states may still encode it, so this implementation rebuilds the window.</p>
+          <p>Count input positions processed for each prediction. Position counts leave out the vocabulary projection, memory traffic and overhead. Use the timed study for actual speed.</p>
+          <div class="links"><a href="references.html#watch-inference">Watch the inference lecture</a><a href="speed.html#calculator">Open the full calculator →</a></div>
+        </div>
+        <div class="instrument">
+          <div class="line"><strong>Generate four tokens</strong><button class="quiet" id="cache-reset">Reset</button></div>
+          <label class="range" for="prompt">Prompt length <output for="prompt" id="prompt-out"></output></label>
+          <input type="range" id="prompt" min="1" max="32" value="30">
+          <div id="passes"></div>
+          <div class="readouts" role="status"><span>Ordinary positions<strong id="plain"></strong></span><span>With cache<strong id="cached"></strong></span></div>
+          <p id="boundary" class="fine"></p>
+        </div>
+      </div>
+      <details class="explain"><summary>Predict first · What happens with a 31-token prompt?</summary>
+        <p>Process 31 positions, then one new position. On the next two predictions the window has moved, so each needs a full 32 positions. Total work is 96 input positions with reuse and 127 without it.</p>
+      </details>
+    </section>
+    <section id="evidence">
+      <p class="label">04 / Measured results</p>
+      <h2>Can the average hide a regression?</h2>
+      <p>In each family, two continuations share a starting checkpoint and training budget. Compare the original four-source recipe with the twelve-source recipe on the same test windows. The language models predict tokens. A lower loss on worked math solutions alone cannot establish that the model solves new problems.</p>
+      <div class="instrument">
+        <div class="line">
+          <label for="family">Experiment <select id="family"><option value="paired-005">GPT-1 Mini · 005</option><option value="paired-006">GPT-2 Mini · 006</option></select></label>
+          <label id="which-rows">Test windows<select id="sample"><option value="screened">1,421 · screened</option><option value="original">1,536 · original</option></select></label>
+          <div class="links"><a id="to-report" href="benchmarks.html?experiment=paired-005#transfer">Run report →</a><a id="to-raw" href="experiments/paired-005/report.json">Run JSON ↓</a></div>
+        </div>
+        <p id="data-note" class="fine" role="status">Loading the two runs for each backend…</p>
+        <div id="actual" class="scroll" tabindex="0" role="region" aria-label="Before and after loss. Scroll horizontally to see all columns."></div>
+        <p id="conclusion"></p>
+      </div>
+      <details class="explain"><summary>Why did 115 windows leave the test set?</summary>
+        <p>The <a href="holdouts.html#inspect">overlap audit</a> excludes repeated 33-token sequences and exact matches in the training or validation material. The reasons can overlap. The surviving 1,421 windows contribute 32 targets each, for 45,472 scored tokens per evaluation.</p>
+        <p>The check found no exact match in the 25,600 replayed continuation draws. One fixed validation window matched 28 original test rows. The screen cannot detect every paraphrase or reconstruct earlier pretraining. The original model selection still used those validation windows.</p>
+      </details>
+      <details class="explain"><summary>Which parts can I reproduce?</summary>
+        <p>Run <code>python -m gpt.review_holdouts</code> from the repository root to recompute the losses from public row logs. The <a href="https://github.com/dmoliveira/transformer-forge-llms-from-scratch/blob/main/BENCHMARKS.md#study-source-revisions">source audit</a> matches all 30 GPT-1 mixture files and 31 of 39 GPT-2 files to their recorded revisions.</p>
+        <p>The GPT-2 matches include the model, trainers, measurement code and benchmark runner. Eight reporting, diagnostic and other experiment modules were outside that revision. Use the published reports and hashes when checking the analysis.</p>
+      </details>
+      <details class="explain"><summary>Check your interpretation · Which split should decide the recipe?</summary>
+        <p>Choose on the validation split and lock that decision before scoring the test set. This is a retrospective check of fixed recipes. For a new experiment, reserve unseen documents, report source-level changes and repeat the training with new seeds.</p>
+      </details>
+      <div class="shortcuts"><a href="corpora.html#impact">See all 12 datasets →</a><a href="references.html#watch-evaluation">Study evaluation →</a><a href="guide.html">Train a decoder →</a></div>
+    </section>
+  </main>
+  <footer><a href="index.html">Transformer Forge</a><a href="references.html">Media &amp; papers</a><a href="https://github.com/dmoliveira/transformer-forge-llms-from-scratch">Source on GitHub</a></footer>
+</body>
+</html>

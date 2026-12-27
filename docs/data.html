@@ -17,16 +17,17 @@
   <meta name="twitter:card" content="summary_large_image">
 </head>
 <body>
+  <a class="skip-reading" href="#main">Skip to main content</a>
   <nav aria-label="Main">
     <a href="index.html">Transformer Forge</a>
     <a href="guide.html">Training guide</a>
     <a href="techniques.html">Techniques</a>
     <a href="data.html" aria-current="page">Datasets</a>
-    <a href="references.html">References</a>
+    <a href="references.html">Media &amp; papers</a>
     <a href="benchmarks.html">Benchmarks</a>
     <a href="playground.html">Playground</a>
   </nav>
-  <main>
+  <main id="main">
     <header class="lab-hero">
       <div>
         <p class="label">Training data / 02</p>
@@ -249,6 +250,10 @@ python -m gpt.train --sources tinystories wiki --steps 1000 --output runs/mix</p
       <p>The packer verifies SHA-256, reads Parquet batches, tokenizes with the GPT-1 vocabulary and appends a newline token to each document. It preserves TinyStories' own validation split. For the other sources a deterministic document hash assigns about 1% to validation.</p>
       <p>Both trainers memory-map the packed 16-bit token files. They sample uniformly across valid window starts, so larger sources contribute proportionally more examples. Each window stays within one shard. Review the linked dataset cards for attribution and licensing.</p>
     </article>
+    <aside class="study-next" aria-label="Practice and related material">
+      <div><strong>Before adding another source</strong><p>Choose the unit you want to hold out, such as a book, article or puzzle template. Group near duplicates across collections, then split those groups before drawing windows.</p></div>
+      <div><a href="references.html#watch-data">Data curation lecture →</a><a href="techniques.html#t-07">Deduplication experiment →</a></div>
+    </aside>
   </main>
   <footer><a href="https://github.com/dmoliveira/transformer-forge-llms-from-scratch">Source on GitHub</a><a href="https://github.com/dmoliveira/transformer-forge-llms-from-scratch/releases">Release notes</a></footer>
 </body>

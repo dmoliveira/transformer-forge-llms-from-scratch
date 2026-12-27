@@ -1,4 +1,4 @@
-/* Editorial atlas, sharing the Forge palette and navigation. */
+/* Shared navigation, controls and charts for the research guides. */
 .atlas {
   --mint:#68e4ca;
   --purple:#c3abff;
@@ -61,6 +61,8 @@
 .metrics a:nth-child(1) strong {color:var(--mint)}
 .metrics a:nth-child(3) strong {color:var(--accent)}
 .atlas .twocol,.atlas .proof-layout,.atlas .architecture {display:grid;grid-template-columns:1.17fr 1fr;gap:5%;align-items:center;margin:1.4rem 0}
+.atlas .watch-lesson {font-weight:620;color:var(--mint)}
+.atlas #ideas .card:target {outline:2px solid var(--mint);outline-offset:3px}
 .atlas #areas button {padding:.35rem .5rem;background:transparent;color:var(--ink);width:100%;display:grid;grid-template-columns:6.8rem 1fr 2rem;align-items:center;text-align:left;font-size:.84rem}
 .atlas #areas button:hover,.atlas #areas button[aria-pressed=true] {background:#192d3c}
 .atlas #areas button b {text-align:right;font:inherit;color:var(--muted)}
