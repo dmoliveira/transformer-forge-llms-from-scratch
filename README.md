@@ -98,6 +98,22 @@ The fast tokenizer lowercases text and separates punctuation. This short run mea
 
 **Next architecture.** Add a new configuration and model implementation behind the architecture selector. For GPT-2, study pre-normalization, a final normalization layer, byte-level BPE and residual initialization. Keep the data interface and validation harness, and give each tokenizer its own packed corpus.
 
+## 🌐 Preview the documentation
+
+The private repository includes a static site in `docs/`. GitHub Pages is disabled. Preview it locally from the repository root.
+
+```sh
+python -m http.server 8000 --bind 127.0.0.1 --directory docs
+```
+
+Open [the local site](http://127.0.0.1:8000/). After making the repository public, enable Pages with **Settings → Pages → Deploy from a branch → main → /docs → Save**, or run this command once from the checkout.
+
+```sh
+gh api --method POST "repos/{owner}/{repo}/pages" -f "source[branch]=main" -f "source[path]=/docs"
+```
+
+GitHub serves the four pages directly from `docs/`. All assets and internal links use relative paths so the site works under the project URL. The `.nojekyll` file lets Pages serve the static files without a Jekyll build.
+
 ## 📖 Start with the fundamentals
 
 [Lesson 1](lesson-01.md) uses a 119,424-parameter byte model and a generated corpus to show the attention mask explicitly. Run `python train.py` and `python generate.py "Ada found a"` for the original exercise.
