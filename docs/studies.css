@@ -39,3 +39,54 @@
   .figures div { padding:.8rem .65rem }
   .figures small { font-size:.79rem }
 }
+section { scroll-margin-top:1rem }
+html { scroll-behavior:smooth }
+summary { cursor:pointer; color:var(--blue) }
+.filters { display:flex; gap:1rem; flex-wrap:wrap; align-items:flex-end; margin:1rem 0 }
+.filters label { display:grid; gap:.3rem; font-size:.86rem; max-width:100%; color:var(--muted) }
+.filters select { background:#142131; color:#eff6fc; border:1px solid #42546a; border-radius:8px; padding:.6rem .8rem; font:inherit; font-size:.98rem; min-width:0; width:100%; max-width:100% }
+.exercise-grid { display:grid; grid-template-columns:repeat(auto-fit,minmax(min(100%,410px),1fr)); gap:1rem; margin-top:1.4rem }
+.exercise-grid p,.fine { font-size:.9rem; margin:0 }
+#ready h3:not(.panel h3) { margin-top:2rem }
+#ready li { margin-bottom:.4rem; max-width:90ch }
+#ready li::marker { color:#55e3c3 }
+#ready .scroll { margin:1rem 0 1.3rem }
+#ready table { white-space:nowrap; font-size:.88rem }
+#ready td,#ready th { padding:.64rem .85rem; text-align:right }
+#ready th { color:var(--muted); font-size:.8rem }
+#ready :is(th,td):first-child { text-align:left; position:sticky; left:0; background:#101b27; font-weight:650; z-index:1 }
+#ready tbody tr:hover { background:#142339 }
+#task-map td { border:3px solid #090e14; border-radius:9px; font-weight:700 }
+#task-map small { display:block; font-weight:500; opacity:.9 }
+#curve svg { display:block; width:100%; overflow:visible; font:12px system-ui }
+#curve .tick text { fill:#d1dfe9 }
+#curve .domain,#curve .tick line { stroke:#334454 }
+#speed-chart { font-size:.88rem }
+#speed-chart .bar-label { display:flex; justify-content:space-between; gap:.5rem; line-height:1.35; margin:1rem 0 .25rem }
+#speed-chart small { color:var(--muted) }
+#speed-chart .track { margin:.35rem 0; height:11px }
+#speed-chart .track + .track { margin-bottom:.9rem }
+@media(max-width:550px) {
+  #ready td,#ready th { padding:.55rem .62rem; font-size:.82rem }
+  #ready :is(td,th):first-child { white-space:normal; min-width:108px; max-width:140px }
+  .panel { padding:1rem }
+}
+@media(prefers-reduced-motion:reduce) { html { scroll-behavior:auto } }
+#token-strip p { margin:.8rem 0 0; font-size:.96rem }
+#token-strip strong, .stored { color:#59e3c2 }
+.ordinary { color:#ffac6b }
+.sliders { display:flex; align-items:center; flex-wrap:wrap; gap:1rem 2rem; margin:.2rem 0 1.6rem }
+.sliders label { flex:1 1 275px; max-width:100%; color:#ccdae5 }
+.sliders output { color:#6ceace }
+.sliders input { width:100%; display:block; accent-color:#60e5c8; margin:.7rem 0 0 }
+#work-chart svg, #performance svg { display:block; width:100%; font:12px system-ui; color:#bdccdb }
+#work-chart .domain, #work-chart .tick line { stroke:#314456 }
+#work-chart .tick text { font-size:11px }
+#performance .metric { fill:#e4ecf3; font-size:13px; font-variant-numeric:tabular-nums }
+#performance .category { fill:white; font-size:14px; font-weight:600 }
+#explanation { max-width:none; margin:0 }
+@media(prefers-reduced-motion:no-preference) {
+ #performance rect { transform-origin:left; transform-box:fill-box; animation:fill-in .38s ease-out }
+}
+.sliders label { display:block }
+.sliders output { display:inline; padding:0; border:none; background:none }

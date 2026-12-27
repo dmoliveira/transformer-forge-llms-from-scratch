@@ -1,0 +1,13 @@
+{
+  "repo": "tasksource/ruletaker",
+  "revision": "a3e0880baeb6ec3d478f4c4d85afe04b21b6cf7f",
+  "license": "Apache-2.0 per dataset card",
+  "paper": "https://doi.org/10.24963/ijcai.2020/537",
+  "shard": {
+    "rfilename": "data/train-00000-of-00001-52adaa842dd7ed92.parquet",
+    "size": 28594899,
+    "lfs": {
+      "sha256": "beade0ce8650bfaf3f1d57bae54e686db029bbef277fa75617e35edc1d53b2c9"
+    }
+  }
+}

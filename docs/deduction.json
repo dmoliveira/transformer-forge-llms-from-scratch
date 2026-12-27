@@ -1,0 +1,77 @@
+{
+  "format": 1,
+  "file": "raw/ruletaker/train.parquet",
+  "sha256": "beade0ce8650bfaf3f1d57bae54e686db029bbef277fa75617e35edc1d53b2c9",
+  "source": {
+    "repo": "tasksource/ruletaker",
+    "revision": "a3e0880baeb6ec3d478f4c4d85afe04b21b6cf7f",
+    "license": "Apache-2.0 per dataset card",
+    "paper": "https://doi.org/10.24963/ijcai.2020/537",
+    "shard": {
+      "rfilename": "data/train-00000-of-00001-52adaa842dd7ed92.parquet",
+      "size": 28594899,
+      "lfs": {
+        "sha256": "beade0ce8650bfaf3f1d57bae54e686db029bbef277fa75617e35edc1d53b2c9"
+      }
+    }
+  },
+  "tokenizer_sha256": "ad8b2a00566d1cce8f64b3bb73243c716ddb130ef09ae073cecf217c84cc42d3",
+  "sampling": {
+    "rows": 480152,
+    "duplicates": 139420,
+    "theories": {
+      "train": 41923,
+      "test": 930,
+      "validation": 859
+    },
+    "labels": {
+      "train": {
+        "yes": 164643,
+        "no": 162240
+      },
+      "validation": {
+        "yes": 3213,
+        "no": 3149
+      },
+      "test": {
+        "yes": 3766,
+        "no": 3721
+      }
+    },
+    "fits": {
+      "train": {
+        "32": 3045,
+        "128": 200952,
+        "256": 326703,
+        "512": 326883
+      },
+      "validation": {
+        "32": 76,
+        "128": 4083,
+        "256": 6362,
+        "512": 6362
+      },
+      "test": {
+        "32": 81,
+        "128": 4523,
+        "256": 7487,
+        "512": 7487
+      }
+    }
+  },
+  "documents": {
+    "train": 326883,
+    "validation": 6362,
+    "test": 7487
+  },
+  "tokens": {
+    "train": 40173531,
+    "validation": 763770,
+    "test": 931542
+  },
+  "checksums": {
+    "train": "a5b6f9652d4f29f3295cbd3a441c9a26ead39d64bbcd16f26da749da8f7c5f21",
+    "validation": "17e7a6634ec2341abc0ef1a88f3d867107190bd09d433422d506ca812ab7566e",
+    "test": "81f92a790bfb352358fac5057f1fe04370970f42f6ef669fe951cc7c1dbb58ce"
+  }
+}

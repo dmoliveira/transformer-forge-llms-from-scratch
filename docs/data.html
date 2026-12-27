@@ -3,7 +3,7 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <meta name="description" content="Explore eight new datasets for books, mathematics, science and logic. Reproduce a 174 million token library and compare the learning curves.">
+  <meta name="description" content="Explore eight new datasets for books, mathematics, science and logic. Reproduce a 214 million token library and compare the learning curves.">
   <title>Datasets · Transformer Forge</title>
   <link rel="stylesheet" href="style.css">
   <link rel="stylesheet" href="studies.css">
@@ -27,8 +27,8 @@
       <div>
         <p class="label">Training data / 02</p>
         <h1>Books, math<br>&amp; reasoning</h1>
-        <p>Follow the data from a book or a worked example to a training window. The new library adds eight collections to the four sources used in our first experiments.</p>
-        <div class="jump-links"><a href="#collections">Browse the library ↓</a><a href="#prepare">Prepare locally</a><a href="library.json" download>Save inventory</a></div>
+        <p>Follow the data from a book or a worked example to a training window. The eight-source extension and a separate RuleTaker supplement add 214,308,279 training tokens. The counts below the chart cover the extension alone.</p>
+        <div class="jump-links"><a href="#collections">Browse the library ↓</a><a href="#deduction">RuleTaker</a><a href="#prepare">Prepare locally</a><a href="library.json" download>Save inventory</a></div>
       </div>
       <div id="composition" role="img" aria-label="Training tokens by subject"></div>
     </header>
@@ -40,6 +40,16 @@
       <div class="controls" id="filters" aria-label="Filter by subject"></div>
       <div id="collections-list" class="collection-grid"><p>Loading the local inventory…</p></div>
       <p>English-PD and PG-19 may include the same titles. Rights vary by work and jurisdiction. Web pages and generated solutions can contain errors. The <a href="https://github.com/dmoliveira/transformer-forge-llms-from-scratch/blob/main/datasets/extension.json">pinned manifest</a> lists the upstream files and checksums.</p>
+    </section>
+    <section id="deduction">
+      <p class="label">Supplement / Deduction</p>
+      <h2>How much of a problem fits?</h2>
+      <p><a href="https://huggingface.co/datasets/tasksource/ruletaker">RuleTaker</a> asks whether a claim follows from facts and rules. The long prompts make it useful for studying context length. Each bar shows the share of training questions whose facts and claim fit before the first answer token.</p>
+      <div class="panel" id="rule-fit"></div>
+      <p>The source has 480,152 training rows. Removing 139,420 repeat claims leaves 326,883 training examples, 6,362 for validation and 7,487 for testing. All claims about one theory stay in a single split, even when the sentences are reordered. The supplement adds <strong>40,173,531 training tokens</strong> outside the twelve-source comparison.</p>
+      <pre>mkdir -p "$FORGE_LIBRARY/deduction"
+python -m gpt.deduction --root runs/rules --mirror "$FORGE_LIBRARY/deduction"</pre>
+      <p>Use a mounted destination and set <code>FORGE_LIBRARY</code> first. The <a href="deduction.json">deduction manifest</a> gives the split sizes and checksums. See <a href="https://github.com/allenai/ruletaker">the original project</a> and the <a href="https://huggingface.co/datasets/tasksource/ruletaker/blob/main/README.md">Apache-2.0 dataset card</a>.</p>
     </section>
     <section id="prepare">
       <p class="label">02 / Reproducible snapshot</p>

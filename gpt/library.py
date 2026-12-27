@@ -293,13 +293,13 @@ def index_library(root):
     (root / "SHA256SUMS").write_text("".join(lines))
 
 
-def mirror(src, dst, reserve=10 * 1024**3):
+def mirror(src, dst, reserve=10 * 1024**3, *, files=library_files):
     """Publish each file only after verifying the copy. Refuse to replace changed files."""
     if not dst.is_dir():
         raise ValueError("Mount and select an existing library directory")
     if src.resolve() == dst.resolve() or src.resolve() in dst.resolve().parents:
         raise ValueError("Keep the working cache and the mirror separate")
-    for path in library_files(src):
+    for path in files(src):
         if not path.is_file() or path.is_symlink() or path.name.endswith(".part"):
             continue
         relative = path.relative_to(src)

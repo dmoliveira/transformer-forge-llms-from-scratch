@@ -56,3 +56,15 @@ d3.json("library.json").then(info => {
   }
   draw("All");
 }).catch(()=>d3.select("#collections-list").text("The inventory is unavailable. Open library.json or serve the docs folder over HTTP."));
+
+d3.json("deduction.json").then(info=>{
+  const grid=d3.select("#rule-fit");
+  const {train}=info.documents;
+  for(const [size,count] of Object.entries(info.sampling.fits.train)){
+    const row=grid.append("div").style("--tone",size==="256"?"#59e3c2":"#73bdff");
+    const fraction=100*count/train;
+    row.append("strong").text(size+" tokens · "+fraction.toFixed(2)+"%");
+    row.append("span").text(" · "+comma(count)+" complete prompts");
+    row.append("div").attr("class","track").append("div").style("width",fraction+"%");
+  }
+}).catch(()=>d3.select("#rule-fit").text("Read the deduction manifest for context coverage."));

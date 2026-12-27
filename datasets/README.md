@@ -85,3 +85,26 @@ These commands are independent training examples. Use the paired protocol in [BE
 2. Books use a passage of at most 36,000 characters starting one fifth into the text when there is room. Retain up to 8,192 IDs per book and 2,048 per other record. FineMath starts with up to 10,000 characters. Stop FineMath and OpenMath after the first round that reaches 64M training IDs. Keep complete worked answers or skip overlong pairs.
 3. SynLogic uses structured English question and answer fields from Boolean expressions, web of lies, word sorting, Dyck language, object properties, spatial reasoning, time sequences and zebra puzzles. The filter excludes questions containing CJK ideographs. ARC expressions include choices, answer letter and answer text.
 4. Reserve a seeded sample of 256 eligible records per source. Split it at the midpoint for the paired benchmarks. Choose a central 33-ID window for prose and FineMath and prefer the answer end for questions. If a window repeats a prior window or occurs in the sampled training pieces, try other offsets in the same record. Three OpenMath windows needed a different offset. A one-step loss on an answer suffix cannot establish problem-solving ability.
+
+## RuleTaker supplement
+
+The [pinned RuleTaker training split](deduction.json) comes from the [tasksource mirror](https://huggingface.co/datasets/tasksource/ruletaker) of [Clark, Tafjord and Richardson’s data](https://github.com/allenai/ruletaker). The mirror lists Apache-2.0. Only the training file is used. Its original development and test files stay outside the library.
+
+```sh
+mkdir -p "$FORGE_LIBRARY/deduction"
+python -m gpt.deduction --root runs/rules --mirror "$FORGE_LIBRARY/deduction"
+(cd datasets/extended/deduction && shasum -a 256 -c SHA256SUMS)
+```
+
+Use the same mounted library and symlink as above. The nine supplement files use a separate directory and receipt. The two inventories cover 69 files and 4,549,237,476 bytes. The records add 40,173,531 training tokens outside the eight-source extension, for **214,308,279** new training tokens overall.
+
+We group normalized facts and rules by sorted sentence set. Case, whitespace and sentence order do not affect assignment. Two percent of hash buckets go to validation and two percent to testing. One theory and claim appear together at most once. Conflicting labels abort preparation. We retain the original language of the first instance. Out of 480,152 rows, 139,420 repeat a theory and claim. The three resulting splits contain 41,923, 859 and 930 distinct theories.
+
+| Context length | Complete training prompts | Share of 326,883 |
+|---:|---:|---:|
+| 32 | 3,045 | 0.93% |
+| 128 | 200,952 | 61.48% |
+| 256 | 326,703 | 99.94% |
+| 512 | 326,883 | 100% |
+
+Counts include the facts, claim and question prefix before predicting the answer. Windowed language-model training can still sample partial examples. Use [GPT-1 Mini 256](../configs/gpt1-256.json) or [GPT-2 Mini 256](../configs/gpt2-256.json) for a longer context from scratch. A longer context changes the positional table shape. Avoid loading the 32-token weights directly with these recipes. See the [split receipt](../docs/deduction.json).

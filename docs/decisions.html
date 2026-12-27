@@ -1,0 +1,95 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Reasoning and decision speed · Transformer Forge</title>
+  <meta name="description" content="Explore paired experiments on binary reasoning tasks with GPT-2 Mini. Compare speed, accuracy and computation across Python and Rust.">
+  <link rel="icon" href="assets/mini.png">
+  <link rel="stylesheet" href="style.css">
+  <link rel="stylesheet" href="studies.css">
+  <script defer src="assets/d3.v7.min.js"></script>
+  <script defer src="decisions.js"></script>
+</head>
+<body>
+  <nav aria-label="Main">
+    <a href="index.html">Transformer Forge</a><a href="data.html">Datasets</a>
+    <a href="benchmarks.html">Language benchmarks</a><a href="decisions.html" aria-current="page">Decisions</a>
+    <a href="playground.html">Playground</a>
+  </nav>
+  <main>
+    <header class="lab-hero">
+      <div>
+        <p class="label">GPT-2 Mini / Decision lab</p>
+        <h1>How fast is<br>a yes or no?</h1>
+        <p>Take one checkpoint and score the same 1,024 questions. Compare all 40,478 next-token scores with the two scores needed for a decision. Then try 32 questions at a time.</p>
+        <div class="jump-links"><a href="#speed">Throughput</a><a href="#accuracy">Reasoning</a><a href="#curves">Training</a><a href="#logs">Logs</a></div>
+      </div>
+      <div class="panel" id="speed-chart"></div>
+    </header>
+    <p id="progress" role="status">Reading the benchmark files…</p>
+    <div hidden id="ready">
+      <section id="speed">
+        <p class="label">01 / Frozen weights</p>
+        <h2>Where the time went</h2>
+        <ul id="speed-notes"></ul>
+        <p>Each entry is the median of three trials. The timer covers the model forward pass after three warmup batches per task. Percentiles are milliseconds for a whole batch. Peak RSS includes worker startup. This machine had other CPU work running, so compare techniques cautiously.</p>
+        <div class="scroll" id="speed-table"></div>
+        <details><summary>Inspect all timing trials and raw logs</summary>
+          <div class="scroll" id="speed-files"></div>
+        </details>
+        <p>A two-row projection gives the same mathematical decision between two known alternatives. It cannot return the most likely word from the whole vocabulary. For open-ended text, see the <a href="benchmarks.html">generation measurements</a>.</p>
+      </section>
+      <section id="accuracy">
+        <p class="label">02 / Fine-tuning</p>
+        <h2>Which tasks did the model learn?</h2>
+        <div class="filters">
+          <label>Experiment <select id="study"></select></label>
+          <label>Implementation <select id="engine"><option value="all">Python and Rust</option><option value="python">Python</option><option value="rust">Rust</option></select></label>
+          <label>Seed <select id="seed"></select></label>
+        </div>
+        <div class="figures" id="totals"></div>
+        <p id="design"></p>
+        <ul id="observations"></ul>
+        <div class="filters"><label>How to score each pair
+          <select id="scoring"><option value="accuracy">Individual answers</option><option value="both">Both correct</option><option value="joint">One known opposite</option></select>
+        </label></div>
+        <p id="scoring-note"></p>
+        <div id="task-map" class="scroll"></div>
+        <p class="fine">Cells give percentages and the lowest to highest score across selected seeds. The three standard tasks have 128 held-out pairs each. Reversed wording uses the same 128 ordering pairs with new premises. Keep this stress test separate.</p>
+        <div class="exercise-grid">
+          <div class="panel"><h3>Ordering</h3><p>Two height facts imply which of two people is taller. Test names were held out. Consistent renaming reduces the ordinary questions to just four unique strings.</p></div>
+          <div class="panel"><h3>Boolean gates</h3><p>Evaluate six bits joined by five AND or OR gates. Check both possible outputs on a fixed expression shape. No complete expression crosses the split.</p></div>
+          <div class="panel"><h3>Nearby sums</h3><p>Compare the sum of two integers with a threshold one or two units away. Training excludes each held-out operand pair in either order.</p></div>
+          <div class="panel"><h3>Reversed wording</h3><p>Switch the premises from taller to shorter, keep the final comparison unchanged and flip the answer. A model relying on the usual word order can fail every example.</p></div>
+        </div>
+      </section>
+      <section id="curves">
+        <p class="label">03 / Learning curves</p>
+        <h2>Follow the optimizer</h2>
+        <div class="filters"><label>Validation task <select id="task"><option value="boolean">Boolean gates</option><option value="ordering">Ordering</option><option value="addition">Nearby sums</option></select></label>
+          <label>Measure <select id="measure"><option value="accuracy">Accuracy</option><option value="loss">Binary loss</option></select></label></div>
+        <p>Validation uses held-out examples throughout training. Each line shows the selected seeds’ mean. Solid lines show Python. Dashes show Rust. Matching lines can overlap.</p>
+        <div class="panel"><div class="topic-legend" id="line-legend"></div><div id="curve"></div></div>
+        <h3>Training and test quality</h3>
+        <p>Each row averages the selected seeds. Validation and test losses give each standard task one third of the weight. Loss is binary cross-entropy in nats per decision. The last 60 steps give a balanced sample from the three tasks.</p>
+        <div class="scroll" id="quality"></div>
+        <h3>Changes from the preceding step</h3>
+        <p>Read the accuracy difference in percentage points. Training speed is examples per second divided by the previous method’s rate. Compare the same seed and backend. Changed answers include the stress test.</p>
+        <div class="scroll" id="delta"></div>
+      </section>
+      <section id="logs">
+        <p class="label">04 / Measurements</p>
+        <h2>Time, memory and raw logs</h2>
+        <p>Train time includes validation in the same process. Test workers start separately. The timing percentiles are per training update, per validation task or per test batch. Throughput excludes process startup, logging and checkpoint I/O. Wall time includes them. Validation shares the training process and its memory peak.</p>
+        <div class="filters"><label>Phase <select id="phase"><option value="train">Training</option><option value="validation">Validation</option><option value="test">Test</option></select></label></div>
+        <div class="scroll" id="resources"></div>
+        <p id="parity"></p>
+        <details><summary>Full run settings, input hashes and environment</summary><pre id="configuration"></pre></details>
+        <div class="jump-links"><a id="export" download>Summary JSON</a><a href="https://github.com/dmoliveira/transformer-forge-llms-from-scratch/blob/main/BENCHMARKS.md">Reproduce</a><a href="references.html">Research</a></div>
+      </section>
+    </div>
+  </main>
+  <footer><a href="https://github.com/dmoliveira/transformer-forge-llms-from-scratch">Source on GitHub</a><a href="data.html">Training library</a></footer>
+</body>
+</html>
