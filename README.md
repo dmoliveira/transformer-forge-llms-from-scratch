@@ -4,15 +4,19 @@
 
 # Transformer Forge
 
-[![Release](https://img.shields.io/badge/release-v0.2.0-f97316)](CHANGELOG.md)
-[![Python](https://img.shields.io/badge/Python-3.12-3776AB?logo=python&logoColor=white)](gpt/)
-[![Rust](https://img.shields.io/badge/Rust-tch_0.27-9b4933?logo=rust)](rust/)
-[![PyTorch](https://img.shields.io/badge/LibTorch-2.15.0-EE4C2C?logo=pytorch&logoColor=white)](requirements-gpt.txt)
-[![GPT-1](https://img.shields.io/badge/GPT--1-116.5M-116880)](configs/gpt1.json)
+<p align="center">
+  <a href="https://dmoliveira.github.io/transformer-forge-llms-from-scratch/"><img alt="GitHub Pages" src="https://img.shields.io/badge/Pages-Explore-117f91?style=flat-square&amp;logo=githubpages&amp;logoColor=white"></a>
+  <a href="https://dmoliveira.github.io/transformer-forge-llms-from-scratch/benchmarks.html"><img alt="Interactive benchmarks" src="https://img.shields.io/badge/Benchmarks-View_report-c65b13?style=flat-square&amp;logo=d3dotjs&amp;logoColor=white"></a>
+  <a href="CHANGELOG.md"><img alt="Release notes v0.3.0" src="https://img.shields.io/badge/Release-v0.3.0-5368ac?style=flat-square"></a>
+  <a href="gpt/"><img alt="Python 3.12" src="https://img.shields.io/badge/Python-3.12-3776ab?style=flat-square&amp;logo=python&amp;logoColor=white"></a>
+  <a href="rust/"><img alt="Rust with tch 0.27" src="https://img.shields.io/badge/Rust-tch_0.27-a34e2f?style=flat-square&amp;logo=rust&amp;logoColor=white"></a>
+  <a href="requirements-gpt.txt"><img alt="LibTorch 2.15" src="https://img.shields.io/badge/LibTorch-2.15-cc4024?style=flat-square&amp;logo=pytorch&amp;logoColor=white"></a>
+  <a href="configs/gpt1.json"><img alt="GPT-1 116.5M parameters" src="https://img.shields.io/badge/GPT--1-116.5M-116880?style=flat-square"></a>
+</p>
 
 Build a Transformer language model from scratch in **Python and Rust**. Start with a short byte-level lesson, then pretrain a GPT-1 decoder using the published BPE vocabulary and your own randomly initialized weights.
 
-[📖 Training guide](docs/guide.html) · [🧠 Architecture and attention lab](docs/index.html) · [📚 References](docs/references.html) · [🗃️ Datasets](datasets/README.md) · [📝 Release notes](CHANGELOG.md)
+[📊 Benchmarks](https://dmoliveira.github.io/transformer-forge-llms-from-scratch/benchmarks.html) · [📖 Training guide](https://dmoliveira.github.io/transformer-forge-llms-from-scratch/guide.html) · [🧠 Attention lab](https://dmoliveira.github.io/transformer-forge-llms-from-scratch/) · [📚 References](https://dmoliveira.github.io/transformer-forge-llms-from-scratch/references.html) · [🗃️ Datasets](datasets/README.md) · [📝 Release notes](CHANGELOG.md)
 
 ## 🔥 Start with GPT-1
 
@@ -70,7 +74,23 @@ python -m gpt.train --config configs/gpt1-lab.json --sources tinystories wiki --
 
 The [dataset catalog](datasets/catalog.json) also includes English public-domain books and FineWeb-Edu, with both a 10B-token sample and the full collection. Use `--root` for external storage. The packer checks upstream hashes and streams Parquet batches into memory-mapped token files. See [storage, split policy and attribution](datasets/README.md) before preparing larger corpora.
 
-## 📊 Verified runs
+## 📊 Python vs. Rust
+
+The [interactive report](https://dmoliveira.github.io/transformer-forge-llms-from-scratch/benchmarks.html) compares both backends and successive iterations on identical training budgets and test documents. Explore learning curves, token accuracy, perplexity, latency percentiles and resident memory. Each run links its configuration and raw observations.
+
+See the [benchmark protocol](BENCHMARKS.md) for the split policy, reproducible commands and definitions. Use a fresh output folder for each experiment.
+
+```sh
+uv pip install -r requirements-bench.txt
+source rust/env.sh
+cargo build --locked --manifest-path rust/Cargo.toml
+python -m gpt.prepare tinystories --all
+python -m gpt.prepare wiki --shards 1
+python -m gpt.benchmark --output runs/paired-002
+python -m gpt.report runs/paired-002
+```
+
+## 📈 Earlier experiments
 
 The full GPT-1 configuration completed a 512-token gradient check in Python and one update in Rust. Both backends returned identical logits on the full Rust checkpoint across eight input positions. The maximum absolute difference across 323,824 scores was zero.
 
@@ -100,22 +120,19 @@ The fast tokenizer lowercases text and separates punctuation. This short run mea
 
 ## 🌐 Preview the documentation
 
-The private repository includes a static site in `docs/`. GitHub Pages is disabled. Preview it locally from the repository root.
+The [public site](https://dmoliveira.github.io/transformer-forge-llms-from-scratch/) serves the static pages and benchmark JSON from `main` under `docs/`. To preview locally, run this command and open [the benchmark page](http://127.0.0.1:8000/benchmarks.html).
 
 ```sh
 python -m http.server 8000 --bind 127.0.0.1 --directory docs
 ```
 
-Open [the local site](http://127.0.0.1:8000/). After making the repository public, enable Pages with **Settings → Pages → Deploy from a branch → main → /docs → Save**, or run this command once from the checkout.
-
-```sh
-gh api --method POST "repos/{owner}/{repo}/pages" -f "source[branch]=main" -f "source[path]=/docs"
-```
-
-GitHub serves the four pages directly from `docs/`. All assets and internal links use relative paths so the site works under the project URL. The `.nojekyll` file lets Pages serve the static files without a Jekyll build.
-
 ## 📖 Start with the fundamentals
 
 [Lesson 1](lesson-01.md) uses a 119,424-parameter byte model and a generated corpus to show the attention mask explicitly. Run `python train.py` and `python generate.py "Ada found a"` for the original exercise.
 
-Read [Attention Is All You Need](https://arxiv.org/abs/1706.03762), [Improving Language Understanding by Generative Pre-Training](https://cdn.openai.com/research-covers/language-unsupervised/language_understanding_paper.pdf) and [OpenAI's original GPT-1 code](https://github.com/openai/finetune-transformer-lm). The [research guide](docs/references.html) links the relevant sections, tokenizer, optimization papers and dataset sources.
+Read [Attention Is All You Need](https://arxiv.org/abs/1706.03762), [Improving Language Understanding by Generative Pre-Training](https://cdn.openai.com/research-covers/language-unsupervised/language_understanding_paper.pdf) and [OpenAI's original GPT-1 code](https://github.com/openai/finetune-transformer-lm). The [research guide](https://dmoliveira.github.io/transformer-forge-llms-from-scratch/references.html) links the relevant sections, tokenizer, optimization papers and dataset sources.
+
+### 🎥 Video walkthroughs
+
+- [Transformers explained visually](https://www.youtube.com/watch?v=wjZofJX0v4M) and [Attention step by step](https://www.youtube.com/watch?v=eMlx5fFNoYc) by 3Blue1Brown. Follow a token through the network, then work through the attention weights.
+- [Let’s build GPT from scratch](https://www.youtube.com/watch?v=kCc8FmEb1nY) by Andrej Karpathy. Build the decoder in Python and compare it with the first lesson.

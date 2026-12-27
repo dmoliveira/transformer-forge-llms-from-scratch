@@ -1,0 +1,36 @@
+body { max-width: 1280px; }
+.heading, .legend { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: .75rem 1.4rem; }
+.heading h1, .heading h2 { margin: 0; }
+.heading .label { margin-bottom: .5rem; }
+label, select, summary { font-size: .94rem; }
+select { padding: .5rem .8rem; border: 1px solid #3d5368; border-radius: 6px; background: #111b25; color: var(--ink); }
+summary { cursor: pointer; color: var(--blue); }
+.legend { justify-content: start; font-size: .9rem; color: var(--muted); }
+.legend span { display: flex; gap: .5rem; align-items: center; }
+.legend i { width: 13px; height: 4px; border-radius: 2px; }
+.split { display: grid; grid-template-columns: 1fr 2fr; gap: 2rem; align-items: center; }
+svg { display: block; max-width: 100%; overflow: visible; font-family: system-ui, sans-serif; }
+svg text { fill: var(--muted); font-size: 13px; }
+svg .domain, svg .tick line { stroke: #344351; }
+svg .data-point:hover, svg .data-point:focus { stroke: white; stroke-width: 3px; outline: none; }
+svg .emphasis { fill: var(--ink); font-size: 22px; font-weight: 700; }
+.scroll { margin: .9rem 0 1.7rem; max-width: 100%; }
+.split > div { min-width: 0; }
+table { font-size: .88rem; white-space: nowrap; }
+td, th { padding: .65rem .8rem; text-align: right; }
+td:first-child, th:first-child { text-align: left; }
+th { font-size: .82rem; color: var(--muted); }
+td:first-child { font-weight: 600; }
+#heat td { text-align: center; border: 3px solid #090e14; }
+#heat td:first-child { text-align: left; }
+#files td { text-align: left; }
+#highlights { padding-left: 1.25rem; margin: 1.3rem 0 2rem; }
+#highlights li { max-width: 92ch; margin-bottom: .35rem; }
+#highlights li::marker { color: var(--accent); }
+@media (max-width: 760px) {
+  .split { grid-template-columns: minmax(0, 1fr); gap: 0; }
+  .heading { align-items: flex-start; }
+  .legend { display: grid; grid-template-columns: repeat(2, 1fr); font-size: .8rem; }
+  #mix svg { max-width: 340px; margin: auto; }
+  table { font-size: .83rem; }
+}

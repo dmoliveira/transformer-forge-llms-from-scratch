@@ -1,0 +1,69 @@
+use crate::model::{Config, Gpt1};
+use anyhow::{ensure, Result};
+use clap::Parser;
+use serde_json::json;
+use std::{path::PathBuf, time::Instant};
+use tch::{Kind, Tensor};
+
+#[derive(Parser)]
+pub struct Options {
+    #[arg(long)]
+    input: PathBuf,
+    #[arg(long)]
+    generate: Option<usize>,
+    #[arg(long, default_value_t = 4)]
+    batch: i64,
+}
+
+pub fn run(args: Options, model: &Gpt1, config: &Config) -> Result<()> {
+    let inputs = Tensor::read_safetensors(args.input)?;
+    ensure!(inputs.len() == 1 && inputs[0].0 == "ids", "Expected ids");
+    let ids = &inputs[0].1;
+    let (rows, width) = ids.size2()?;
+    ensure!(
+        rows > 0 && width > 0 && args.batch > 0 && ids.kind() == Kind::Int64,
+        "Bad inputs"
+    );
+    ensure!(
+        ids.min().int64_value(&[]) >= 0 && ids.max().int64_value(&[]) < config.vocab_size,
+        "Invalid ID"
+    );
+    if let Some(count) = args.generate {
+        ensure!(
+            count > 0 && width <= config.context,
+            "Invalid generation settings"
+        );
+        for i in -3..rows {
+            let prompt = ids.narrow(0, i.max(0), 1);
+            let start = Instant::now();
+            let output = model.sample(prompt, count, 0.8, 40);
+            let ms = start.elapsed().as_secs_f64() * 1000.;
+            if i >= 0 {
+                let tokens =
+                    Vec::<i64>::try_from(output.narrow(1, width, count as i64).view([-1]))?;
+                println!("{}", json!({"ms": ms, "tokens": tokens}));
+            }
+        }
+    } else {
+        ensure!(width == config.context + 1, "Expected one extra target");
+        for window in ids.split(args.batch, 0) {
+            let x = window.narrow(1, 0, width - 1);
+            let target = window.narrow(1, 1, width - 1).reshape([-1]);
+            let start = Instant::now();
+            let logits = model.forward(&x, false, false).flatten(0, 1);
+            let loss = logits.cross_entropy_for_logits(&target).double_value(&[]);
+            let ms = start.elapsed().as_secs_f64() * 1000.;
+            let hits = logits
+                .topk(5, -1, true, true)
+                .1
+                .eq_tensor(&target.unsqueeze(1));
+            let top1 = hits.select(1, 0).sum(Kind::Int64).int64_value(&[]);
+            let top5 = hits.sum(Kind::Int64).int64_value(&[]);
+            println!(
+                "{}",
+                json!({"ms": ms, "loss": loss, "top1": top1, "top5": top5, "tokens": target.numel()})
+            );
+        }
+    }
+    Ok(())
+}

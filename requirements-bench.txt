@@ -1,0 +1,2 @@
+-r requirements-gpt.txt
+psutil>=6,<9

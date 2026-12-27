@@ -1,5 +1,11 @@
 # Release notes
 
+## v0.3.0 — Paired benchmarks
+
+- Added matched Python and Rust experiments on TinyStories and English Wikipedia, with a document-level test split and full run configurations.
+- Recorded optimizer-step loss, held-out quality, throughput, latency percentiles and phase memory. Added a D3 report with dataset breakdowns, previous-iteration deltas and historical validation curves.
+- Published the educational site on GitHub Pages and linked three video lessons in the reference guide.
+
 ## v0.2.0 — GPT-1 in Python and Rust
 
 - Added a 116,534,784-parameter GPT-1 decoder and two smaller training configurations.

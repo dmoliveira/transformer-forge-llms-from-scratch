@@ -1,0 +1,201 @@
+{
+  "source": "Previous console observations from the initial GPT-1 experiments. Rounded to the recorded precision.",
+  "series": [
+    {
+      "name": "python-stories",
+      "backend": "Python",
+      "dataset": "TinyStories, first training shard",
+      "config": {
+        "architecture": "gpt1",
+        "vocab_size": 40478,
+        "context": 32,
+        "layers": 2,
+        "width": 64,
+        "heads": 4,
+        "dropout": 0.1,
+        "peak_lr": 0.002,
+        "warmup": 5,
+        "batch_size": 4,
+        "epochs": 1
+      },
+      "validation": [
+        [
+          0,
+          10.623304
+        ],
+        [
+          100,
+          6.139338
+        ],
+        [
+          200,
+          5.875066
+        ],
+        [
+          300,
+          5.656697
+        ],
+        [
+          400,
+          5.554978
+        ],
+        [
+          500,
+          5.536011
+        ]
+      ],
+      "eval_windows": 32,
+      "seed": 42,
+      "device": "cpu",
+      "threads": 4
+    },
+    {
+      "name": "rust-stories",
+      "backend": "Rust",
+      "dataset": "TinyStories, two training shards",
+      "config": {
+        "architecture": "gpt1",
+        "vocab_size": 40478,
+        "context": 32,
+        "layers": 2,
+        "width": 64,
+        "heads": 4,
+        "dropout": 0.1,
+        "peak_lr": 0.002,
+        "warmup": 5,
+        "batch_size": 4,
+        "epochs": 1
+      },
+      "validation": [
+        [
+          0,
+          10.616967
+        ],
+        [
+          100,
+          6.105013
+        ],
+        [
+          200,
+          5.732147
+        ],
+        [
+          300,
+          5.440358
+        ],
+        [
+          400,
+          5.314646
+        ],
+        [
+          500,
+          5.288151
+        ]
+      ],
+      "eval_windows": 32,
+      "seed": 42,
+      "device": "cpu",
+      "threads": 4
+    },
+    {
+      "name": "stories-10k",
+      "backend": "Python",
+      "dataset": "TinyStories, first training shard",
+      "config": {
+        "architecture": "gpt1",
+        "vocab_size": 40478,
+        "context": 32,
+        "layers": 2,
+        "width": 64,
+        "heads": 4,
+        "dropout": 0.1,
+        "peak_lr": 0.002,
+        "warmup": 5,
+        "batch_size": 4,
+        "epochs": 1
+      },
+      "validation": [
+        [
+          0,
+          10.623304
+        ],
+        [
+          1000,
+          4.415282
+        ],
+        [
+          2000,
+          4.153398
+        ],
+        [
+          3000,
+          3.9593
+        ],
+        [
+          4000,
+          3.854927
+        ],
+        [
+          5000,
+          3.745809
+        ],
+        [
+          6000,
+          3.669767
+        ],
+        [
+          7000,
+          3.602541
+        ],
+        [
+          8000,
+          3.578878
+        ],
+        [
+          9000,
+          3.559125
+        ],
+        [
+          10000,
+          3.556689
+        ]
+      ],
+      "eval_windows": 32,
+      "seed": 42,
+      "device": "cpu",
+      "threads": 4
+    },
+    {
+      "name": "rust-gpt1-check",
+      "backend": "Rust",
+      "dataset": "TinyStories",
+      "config": {
+        "architecture": "gpt1",
+        "vocab_size": 40478,
+        "context": 512,
+        "layers": 12,
+        "width": 768,
+        "heads": 12,
+        "dropout": 0.1,
+        "peak_lr": 0.00025,
+        "warmup": 2000,
+        "batch_size": 64,
+        "epochs": 100
+      },
+      "validation": [
+        [
+          0,
+          10.818299
+        ],
+        [
+          1,
+          9.353774
+        ]
+      ],
+      "eval_windows": 1,
+      "seed": 42,
+      "device": "cpu",
+      "threads": 4
+    }
+  ]
+}

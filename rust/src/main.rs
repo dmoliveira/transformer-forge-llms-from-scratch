@@ -1,3 +1,4 @@
+mod bench;
 mod data;
 mod model;
 
@@ -5,7 +6,12 @@ use anyhow::{ensure, Result};
 use clap::{Parser, Subcommand, ValueEnum};
 use data::Windows;
 use model::{Config, Gpt1};
-use std::{fs, path::PathBuf, time::Instant};
+use std::{
+    fs,
+    io::{BufWriter, Write},
+    path::PathBuf,
+    time::Instant,
+};
 use tch::{nn, nn::OptimizerConfig, Device, Tensor};
 
 #[derive(Clone, ValueEnum)]
@@ -34,6 +40,7 @@ struct Args {
 #[derive(Subcommand)]
 enum Command {
     Train(Train),
+    Bench(bench::Options),
     /// Produce token IDs from a comma-separated prompt.
     Sample {
         #[arg(long, value_delimiter = ',', required = true)]
@@ -56,6 +63,8 @@ enum Command {
 
 #[derive(Parser)]
 struct Train {
+    #[arg(long)]
+    metrics: bool,
     #[arg(long, default_value = "datasets")]
     root: PathBuf,
     #[arg(long, num_args = 1.., default_value = "tinystories")]
@@ -118,19 +127,45 @@ fn train(
     fs::write(args.output.join("config.json"), json)?;
     let parameters: usize = store.trainable_variables().iter().map(Tensor::numel).sum();
     println!("parameters={parameters} steps={total} tokens/update={tokens}");
+    let mut trace = if args.metrics {
+        Some(BufWriter::new(fs::File::create(
+            args.output.join("metrics.jsonl"),
+        )?))
+    } else {
+        None
+    };
     let start = Instant::now();
     for step in 0..=total {
         if step > 0 {
-            optimizer.set_lr(rate(config, step, total));
+            let tick = Instant::now();
+            let lr = rate(config, step, total);
+            optimizer.set_lr(lr);
             optimizer.zero_grad();
+            let mut losses = Vec::new();
             for _ in 0..accumulation {
                 let window = train.batch(micro, device, false)?;
-                (model.loss(&window, true) / accumulation as f64).backward();
+                let loss = model.loss(&window, true);
+                (&loss / accumulation as f64).backward();
+                if trace.is_some() {
+                    losses.push(loss.detach());
+                }
             }
             optimizer.clip_grad_norm(1.);
             optimizer.step();
+            if let Some(log) = &mut trace {
+                let train_ms = tick.elapsed().as_secs_f64() * 1000.;
+                let train_loss = Tensor::stack(&losses, 0)
+                    .mean(tch::Kind::Float)
+                    .double_value(&[]);
+                writeln!(
+                    log,
+                    "{}",
+                    serde_json::json!({"step": step, "lr": lr, "train_loss": train_loss, "train_ms": train_ms})
+                )?;
+            }
         }
         if step == total || step % args.eval_every == 0 {
+            let tick = Instant::now();
             let value = tch::no_grad(|| {
                 held_out
                     .split(micro as i64, 0)
@@ -142,6 +177,15 @@ fn train(
                     / args.eval_windows as f64
             });
             ensure!(value.is_finite(), "Non-finite validation loss");
+            if let Some(log) = &mut trace {
+                let validation_ms = tick.elapsed().as_secs_f64() * 1000.;
+                writeln!(
+                    log,
+                    "{}",
+                    serde_json::json!({"step": step, "val_loss": value, "validation_ms": validation_ms})
+                )?;
+                log.flush()?;
+            }
             let speed = (step * tokens) as f64 / start.elapsed().as_secs_f64();
             println!(
                 "step={step} val_loss={value:.6} ppl={:.2} tokens/s={speed:.0}",
@@ -185,7 +229,21 @@ fn main() -> Result<()> {
         Ok(Tensor::from_slice(ids).unsqueeze(0).to_device(device))
     };
     match args.command {
-        Command::Train(options) => train(options, &model, &store, &config, &json),
+        Command::Train(options) => {
+            if options.metrics {
+                ensure!(device == Device::Cpu, "Benchmark timings require CPU");
+                tch::manual_seed(args.seed);
+            }
+            train(options, &model, &store, &config, &json)
+        }
+        Command::Bench(options) => {
+            ensure!(
+                device == Device::Cpu && args.weights.is_some(),
+                "Bench requires CPU and weights"
+            );
+            tch::manual_seed(args.seed);
+            tch::no_grad(|| bench::run(options, &model, &config))
+        }
         Command::Sample {
             ids,
             length,
