@@ -22,6 +22,12 @@ Build a Transformer language model from scratch in **Python and Rust**. Start wi
 
 [🧪 Experiment sequence](EXPERIMENTS.md) · [📏 Measurement protocol](BENCHMARKS.md)
 
+## 🔬 [GPT-1 experiments](https://dmoliveira.github.io/transformer-forge-llms-from-scratch/benchmarks.html?experiment=paired-003)
+
+**The control performed best on validation.** Test loss rose from 5.847 to 5.863 with rotary positions, then to 5.954 with a shared second pass and 6.040 after adding ordering examples. The curriculum scored 127/256. No variant got both directions right for any of the 128 pairs. This experiment found no reasoning gain.
+
+Python and Rust matched all 400 sampled continuations. The eight runs took 18m 31s of measured worker time. Concurrent CPU load varied significantly, so these timings cannot rank the backends.
+
 ## 🌐 Four-source GPT-1 Mini
 
 [Compare the training runs](https://dmoliveira.github.io/transformer-forge-llms-from-scratch/benchmarks.html?experiment=paired-002) · [Try the mixed checkpoint](https://dmoliveira.github.io/transformer-forge-llms-from-scratch/playground.html?model=mixed-python) · [Reproduce the experiments](EXPERIMENTS.md)

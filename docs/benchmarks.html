@@ -3,8 +3,8 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>GPT-1 benchmarks · Transformer Forge</title>
-  <meta name="description" content="Compare Python and Rust training, test quality, response times and memory on matched GPT-1 experiments.">
+  <title>GPT benchmarks · Transformer Forge</title>
+  <meta name="description" content="Compare Python and Rust training, test quality, response times and memory on matched GPT experiments.">
   <link rel="stylesheet" href="style.css">
   <link rel="stylesheet" href="benchmarks.css">
   <script src="assets/d3.v7.min.js" defer></script>
@@ -35,12 +35,19 @@
     <div id="results" hidden>
       <header class="hero">
         <p class="label" id="context"></p>
-        <h1 id="headline">GPT-1 benchmarks</h1>
+        <h1 id="headline">GPT benchmarks</h1>
         <p id="finding"></p>
         <div class="stats" id="summary"></div>
       </header>
       <div id="budget"></div>
       <ul id="highlights"></ul>
+      <section id="stages" hidden>
+        <h2>One change at a time</h2>
+        <p>Compare each stage with the previous row in its column. Lower loss is better. “Both” counts pairs of ordering questions answered correctly in both directions. Each row is a separate training run.</p>
+        <div id="stage-grid"></div>
+        <p id="starts"></p>
+        <a href="#ordering">Inspect the ordering probe ↓</a>
+      </section>
       <div class="jump"><a href="#runtime">Run time</a><a href="#learning">Learning curves</a><a href="#data">Datasets</a><a href="#test">Test quality</a><a href="#performance">Latency &amp; memory</a><a href="#changes">Comparisons</a><a href="#logs">Logs &amp; settings</a></div>
       <section id="runtime">
         <div class="heading"><h2>Where the time went</h2><a href="playground.html">Try the checkpoints →</a></div>
@@ -86,7 +93,7 @@
         <p>Given “A is taller than B” and “B is taller than C”, the model must choose yes or no for both directions of the comparison. The 128 pairs use letters withheld from the synthetic training examples. A constant answer scores 50% and gets zero pairs fully correct.</p>
         <div id="reason-bars"></div>
         <div class="scroll" id="reason-results"></div>
-        <p>Rotary replaces learned positions. Loop runs the same blocks twice. Ordering replaces 25% of each training pool with synthetic examples. Each row starts from the same weights. This narrow probe cannot establish general reasoning ability.</p>
+        <p>Rotary replaces learned positions. Loop runs the same blocks twice. Ordering replaces 25% of each training pool with synthetic examples. Python and Rust share the same starting weights within each stage. This narrow probe cannot establish general reasoning ability.</p>
       </section>
       <section id="performance">
         <h2>Latency and memory</h2>

@@ -131,3 +131,18 @@ td:first-child { font-weight: 600; }
  .runtime div { grid-column:1/-1; grid-row:2; }
  #durations .legend { grid-template-columns:1fr 1fr; gap:.5rem; font-size:.72rem; }
 }
+
+.stage { display:grid; grid-template-columns:1.25fr repeat(2,1fr); gap:1rem; padding:1rem 0; border-top:1px solid var(--line); font-variant-numeric:tabular-nums; }
+.stage b, .stage span { display:block; font-size:.88rem; }
+.stage b { text-transform:uppercase; letter-spacing:.07em; color:var(--muted); }
+.stage span { color:#c6d5df; }
+.stage strong { font-size:1.12rem; }
+.stage small { margin-left:.6rem; font-weight:bold; }
+.stage .down { color:#50e6ca; }
+.stage .up { color:#ffad61; }
+body:not([data-view=compare]) .stage { grid-template-columns:1fr 1fr; }
+@media (max-width:740px) {
+  .stage { grid-template-columns:1fr 1fr; gap:.6rem; }
+  .stage > div:first-child { grid-column:1/-1; }
+  .stage small { display:block; margin-left:0; }
+}

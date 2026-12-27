@@ -1,0 +1,15 @@
+{
+  "architecture": "gpt1",
+  "vocab_size": 40478,
+  "context": 32,
+  "layers": 2,
+  "width": 64,
+  "heads": 4,
+  "dropout": 0.1,
+  "peak_lr": 0.001,
+  "warmup": 5,
+  "batch_size": 4,
+  "epochs": 1,
+  "rotary": true,
+  "passes": 2
+}

@@ -3,7 +3,7 @@ const number = d3.format(",.0f");
 const fixed = d3.format(",.2f");
 const loss = d3.format(".3f");
 const signed = d3.format("+.2f");
-const colors = ["#50e6ca", "#ffad61", "#70b7ff", "#ff85b4", "#c4a4ff", "#f6db71", "#91e87e", "#ffa09e"];
+const colors = ["#50e6ca", "#ffad61", "#70b7ff", "#ff85b4", "#c4a4ff", "#f6db71", "#91e87e", "#ffa09e", "#8fe3ff", "#e7a2ff", "#dcf17b", "#fac3a1"];
 const label = key => key.replace(/-python$/, " · Python").replace(/-rust$/, " · Rust");
 const title = name => ({tinystories: "TinyStories", wiki: "Wikipedia", books: "English-PD", edu: "FineWeb-Edu", all: "All sources"}[name] || name);
 const embedded = document.getElementById("embedded-data");
@@ -271,6 +271,43 @@ function metrics() {
     }));
 }
 
+function stages(settings, metadata) {
+  $("stages").hidden = !settings.ordering;
+  if (!settings.ordering) return;
+  const changes = {
+    postnorm: "GPT-1 · post-norm",
+    prenorm: "Move norms before branches and add a final norm",
+    control: metadata.starts ? "GPT-2 · scale residual initialization" : "Continue the four-source model",
+    rotary: "Replace learned positions with RoPE",
+    loop: "Run both blocks twice, sharing weights",
+    ordering: "Train on 25% synthetic ordering data"
+  };
+  const grid = d3.select("#stage-grid");
+  grid.selectAll("*").remove();
+  const backends = isComparison ? ["python", "rust"] : [view];
+  settings.iterations.forEach(({name},i) => {
+    const row = grid.append("div").attr("class","stage");
+    const label = row.append("div");
+    label.append("b").text(String(i+1).padStart(2,"0") + " / " + name);
+    label.append("span").text(changes[name] || name);
+    for (const backend of backends) {
+      const key = name+"-"+backend, run = report.runs[key];
+      const cell = row.append("div");
+      cell.append("b").text(backend === "rust" ? "Rust" : "Python").style("color", color(key));
+      cell.append("strong").text(loss(run.test.loss)+" loss");
+      if (i) {
+        const prev = report.runs[settings.iterations[i-1].name+"-"+backend];
+        const change = run.test.loss-prev.test.loss;
+        cell.append("small").attr("class",change < 0 ? "down" : "up").text(d3.format("+.3f")(change));
+      }
+      cell.append("span").text(fixed(run.ordering.both)+"% both · "+fixed(run.inference.p95)+" ms p95");
+    }
+  });
+  $("starts").textContent = metadata.starts ?
+    "Fresh starts with the same random seed. GPT-2 Mini adds 128 final normalization parameters. Scaling halves the initial residual projection weights. All stages keep the same vocabulary." :
+    "Each stage starts from the same mixed-python checkpoint. The second pass adds compute without adding parameters.";
+}
+
 function render() {
   const m = report.metadata;
   const s = m.settings;
@@ -281,9 +318,10 @@ function render() {
   const maxGap = d3.max(differences, c => Math.abs(c.loss_delta));
   const bestRun = report.runs[best];
   const selected = isComparison ? "Python and Rust" : view === "rust" ? "Rust" : "Python";
-  const family = first.config.architecture === "gpt2" ? "GPT-2" : "GPT-1";
+  const family = m.starts ? "GPT-1 → GPT-2" : first.config.architecture === "gpt2" ? "GPT-2" : "GPT-1";
   $("headline").textContent = family + " benchmarks";
   document.title = selected + " · " + family + " benchmarks · Transformer Forge";
+  stages(s, m);
   $("pool-note").textContent = s.ordering ? "The chart shows the control pool. The ordering variant replaces 25% of each source with synthetic examples. " : "";
   $("ordering").hidden = !s.ordering;
   if (s.ordering) {
@@ -320,7 +358,7 @@ function render() {
     card.append("dd").text(value);
   }
   const highlights = [
-    number(m.parameters) + " parameters · " + number(s.steps) + " updates · " + number(first.train_tokens) + " training tokens per run.",
+    (m.starts ? number(m.starts[s.iterations[0].name].parameters)+" → "+number(m.parameters) : number(m.parameters)) + " parameters · " + number(s.steps) + " updates · " + number(first.train_tokens) + " training tokens per run.",
     "Test loss by dataset · " + Object.entries(bestRun.datasets).map(([name, q]) => title(name) + " " + loss(q.loss)).join(" · ") + ".",
     "Largest Python–Rust test loss gap " + (maxGap < 1e-6 ? "below 0.000001" : d3.format(".6f")(maxGap)) + " nats per token across matched iterations.",
     "Identical generations across backends · " + differences.map(c => label(c.base).split(" · ")[0] + " " + c.identical_generations + "/" + s.requests).join(" · ") + ".",
@@ -370,6 +408,11 @@ function render() {
 
 async function load(id) {
   report = await file(id + "/report.json");
+  if (!snapshot) {
+    const url = new URL(location.href);
+    url.searchParams.set("experiment", id);
+    window.history.replaceState(null, "", url);
+  }
   render();
 }
 
@@ -385,7 +428,7 @@ Promise.all([file("index.json"), file("history.json")]).then(([ids, history]) =>
   table("history", ["Run", "Backend", "Corpus", "Updates", "Initial val", "Final val"], history.series.filter(r => isComparison || r.backend.toLowerCase() === view).map(r =>
     [r.name, r.backend, r.dataset, number(r.validation.at(-1)[0]), loss(r.validation[0][1]), loss(r.validation.at(-1)[1])]));
   if (!ids.length) throw Error("No completed experiments");
-  $("experiment").replaceChildren(...ids.reverse().map(id => new Option(id, id)));
+  $("experiment").replaceChildren(...ids.reverse().map(id => new Option(({ "paired-001":"001 · Two sources", "paired-002":"002 · Four sources", "paired-003":"003 · GPT-1 variants", "paired-004":"004 · GPT-1 → GPT-2" })[id] || id, id)));
   $("experiment").closest("label").hidden = ids.length === 1;
   const selected = params.get("experiment");
   $("experiment").value = ids.includes(selected) ? selected : ids[0];

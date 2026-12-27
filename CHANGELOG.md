@@ -2,6 +2,8 @@
 
 ## Unreleased
 
+- Published all eight GPT-1 variant runs. The control had the best validation loss. No stage solved both directions of any ordering pair.
+
 - Released mixed-python and mixed-rust on Hugging Face. Four-source test loss fell from 7.889 to 5.841. TinyStories loss rose to 2.527.
 
 - Added independent controls for rotary query/key positions, shared decoder passes and a synthetic two-hop ordering curriculum. The reports show both individual decisions and correct answer pairs.

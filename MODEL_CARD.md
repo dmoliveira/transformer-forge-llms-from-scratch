@@ -44,6 +44,29 @@ Each paired-001 run sampled 38,400 training targets from four TinyStories shards
 
 The lower learning rate raised aggregate test loss by 0.145 nats and perplexity from 1,035.52 to 1,196.71. Python and Rust matched on 120 of 120 seeded continuations per setting after correcting the Rust sampling seed. These are single trials on a busy CPU. See the [run configurations and per-source results](https://dmoliveira.github.io/transformer-forge-llms-from-scratch/experiments/paired-001/report.json) and [measurement protocol](https://github.com/dmoliveira/transformer-forge-llms-from-scratch/blob/main/BENCHMARKS.md).
 
+## 🔁 GPT-1 variants · 003
+
+All stages start from mixed-python. Each receives 400 updates. Rotary replaces learned position inputs. Loop also repeats both blocks with shared weights. Ordering adds a synthetic curriculum in place of one quarter of the training pool. The two-hop task asks the model to rank yes versus no on 128 pairs of reversed questions. A constant answer gets 50% accuracy and 0% for both directions. This is a narrow diagnostic.
+
+[Full report and logs](https://dmoliveira.github.io/transformer-forge-llms-from-scratch/benchmarks.html?experiment=paired-003)
+
+| Run | Val | Test | Top-1 | P95 generation | Train RSS | Ordering | Both |
+|---|---:|---:|---:|---:|---:|---:|---:|
+| control-python | 6.104 | 5.847 | 21.84% | 43.6 ms | 439.4 MiB | 50.00% | 0.00% |
+| control-rust | 6.104 | 5.847 | 21.84% | 108.0 ms | 201.6 MiB | 50.00% | 0.00% |
+| rotary-python | 6.124 | 5.863 | 21.67% | 270.9 ms | 439.8 MiB | 50.00% | 0.00% |
+| rotary-rust | 6.124 | 5.863 | 21.67% | 275.5 ms | 197.3 MiB | 50.00% | 0.00% |
+| loop-python | 6.187 | 5.954 | 20.21% | 89.2 ms | 441.8 MiB | 50.00% | 0.00% |
+| loop-rust | 6.187 | 5.954 | 20.21% | 523.7 ms | 209.1 MiB | 50.00% | 0.00% |
+| ordering-python | 6.302 | 6.040 | 18.99% | 139.7 ms | 442.2 MiB | 49.61% | 0.00% |
+| ordering-rust | 6.302 | 6.040 | 18.99% | 155.3 ms | 208.7 MiB | 49.61% | 0.00% |
+
+**The control performed best on validation.** Test loss rose from 5.847 to 5.863 with rotary positions, then to 5.954 with a shared second pass and 6.040 after adding ordering examples. The curriculum scored 127/256. No variant got both directions right for any of the 128 pairs. This experiment found no reasoning gain.
+
+Python and Rust matched all 400 sampled continuations. The eight runs took 18m 31s of measured worker time. Concurrent CPU load varied significantly, so these timings cannot rank the backends.
+
+[Download 002 JSON](https://huggingface.co/dmztheone/transformer-forge-gpt1-2.7m/resolve/main/paired-002.json) · [Download 003 JSON](https://huggingface.co/dmztheone/transformer-forge-gpt1-2.7m/resolve/main/paired-003.json) · [Study design and reproduction](https://github.com/dmoliveira/transformer-forge-llms-from-scratch/blob/main/EXPERIMENTS.md)
+
 ## 🌐 Four sources · 002
 
 **7.889 → 5.841 test loss** on the same 16,384 targets. The 10k TinyStories model continued training for 2,000 updates with a fresh Adam optimizer. Both learning rates saw the same 256,000 training targets. We chose the mixed checkpoint by final validation loss. Single-seed results are preliminary.
