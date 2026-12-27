@@ -1,0 +1,420 @@
+{
+  "vocab": {
+    "title": "Measure smaller vocabularies and factorized embeddings",
+    "priority": "P0",
+    "area": "architecture",
+    "issue": 1,
+    "requires": [],
+    "question": "The 40,478 × 64 tied table uses 2,590,592 parameters. How much capacity can move into transformer blocks at fixed model size?",
+    "acceptance": "Train tokenizers only on the training split. Hold the original test text fixed, count all projection parameters and publish bits per UTF-8 byte, bytes/s, memory and unknown-token rates. Run the parameter reallocation as its own comparison.",
+    "steps": [
+      "05",
+      "43",
+      "44"
+    ]
+  },
+  "corpus": {
+    "title": "Audit overlap and isolate documents in packed sequences",
+    "priority": "P0",
+    "area": "data",
+    "issue": 2,
+    "requires": [],
+    "question": "Neighboring books, educational web pages and worked solutions can repeat the same examples. How much survives a split audit?",
+    "acceptance": "Publish before/after document and byte counts, held-out overlap and source-level loss. Test a boundary with an adversarial preceding document. Review the candidate corpora in the data guide before selecting any samples.",
+    "steps": [
+      "06",
+      "07",
+      "46"
+    ]
+  },
+  "generalization": {
+    "title": "Build held-out reasoning tests that expose shortcuts",
+    "priority": "P0",
+    "area": "evaluation",
+    "issue": 3,
+    "requires": [],
+    "question": "The ordering pilot can memorize entity names and premise positions. Can the same model answer systematic variants of a question?",
+    "acceptance": "Split by generating template, fact graph and operand family before augmentation. Preserve an untouched test bank, count unique prompts and report exact-match, all-variants-correct and confidence intervals by family. Include an evaluation-only manifest for external checks.",
+    "steps": [
+      "75",
+      "76",
+      "77"
+    ]
+  },
+  "training": {
+    "title": "Benchmark full-vocabulary training under a fixed time budget",
+    "priority": "P0",
+    "area": "performance",
+    "issue": 4,
+    "requires": [],
+    "question": "Can we fit more useful updates in the same time while preserving full-vocabulary loss and gradients?",
+    "acceptance": "Use one replay plan, FP32 reference gradients and synchronized device measurements. Record kernel availability and fallbacks. Separate warmup, validation, process RSS and device allocations. Publish time to quality with failures to reach the target marked explicitly.",
+    "steps": [
+      "11",
+      "12",
+      "13",
+      "14",
+      "55"
+    ]
+  },
+  "mixtures": {
+    "title": "Tune corpus weights without sacrificing general text",
+    "priority": "P0",
+    "area": "data",
+    "issue": 5,
+    "requires": [
+      "corpus"
+    ],
+    "question": "A larger math and logic share improved aggregate loss but hurt performance on the four original sources. Which weights retain both skills?",
+    "acceptance": "Compare fixed and learned weights from a common parent at equal targets. Use separate development data for weight selection. Save exposure per source and report the held-out macro mean, worst source and original-four mean.",
+    "steps": [
+      "45",
+      "47",
+      "74"
+    ]
+  },
+  "blocks": {
+    "title": "Ablate RMSNorm, SwiGLU and query-key normalization",
+    "priority": "P1",
+    "area": "architecture",
+    "issue": 6,
+    "requires": [
+      "vocab"
+    ],
+    "question": "Can a modern block help both post-norm GPT-1 and pre-norm GPT-2 at this size?",
+    "acceptance": "Keep the baseline position of each normalization fixed. Solve for a matched feed-forward width, document any remaining capacity gap and report gradient norms, loss and time to target. Enable each change separately before combinations.",
+    "steps": [
+      "01",
+      "02",
+      "09"
+    ]
+  },
+  "optimizer": {
+    "title": "Compare AdamW, Muon and learning-rate schedules",
+    "priority": "P1",
+    "area": "training",
+    "issue": 7,
+    "requires": [
+      "training"
+    ],
+    "question": "Can fewer updates offset the additional cost of changing the optimizer?",
+    "acceptance": "Publish a parameter-group map including tied weights and bias exclusions. Use the same validation tuning budget for all optimizers and compare gradient norms, final loss, wall time and optimizer memory at matched updates.",
+    "steps": [
+      "03",
+      "04",
+      "49",
+      "50"
+    ]
+  },
+  "arithmetic": {
+    "title": "Test digit positions and arithmetic length generalization",
+    "priority": "P1",
+    "area": "reasoning",
+    "issue": 8,
+    "requires": [
+      "generalization"
+    ],
+    "question": "A trained sum comparator does not establish the ability to generate a multi-digit answer. Can explicit place values help?",
+    "acceptance": "Freeze carry counts and digit-length buckets. Hold out longer numbers and additional operands. Report exact generated sums and carry errors with the comparator kept separate. Verify that the encoder sees no answer digits.",
+    "steps": [
+      "57",
+      "58",
+      "59",
+      "60"
+    ]
+  },
+  "curriculum": {
+    "title": "Compare example order, sequence length and replay schedules",
+    "priority": "P1",
+    "area": "data",
+    "issue": 9,
+    "requires": [
+      "mixtures"
+    ],
+    "question": "Does a curriculum improve the use of a limited token budget and retain earlier skills?",
+    "acceptance": "Compare every schedule with a shuffled control and log the actual token and domain counts. Measure validation curves, final held-out scores and forgetting on earlier skills. Keep validation triggers independent of the test set.",
+    "steps": [
+      "08",
+      "48",
+      "73",
+      "79",
+      "80"
+    ]
+  },
+  "teacher": {
+    "title": "Distill verified solutions into a smaller decoder",
+    "priority": "P1",
+    "area": "training",
+    "issue": 10,
+    "requires": [
+      "generalization"
+    ],
+    "question": "Which teacher signals transfer to unseen questions at a fixed student budget?",
+    "acceptance": "Use a teacher permitted for distillation. Record teacher revision, data permissions, verification failures and teacher costs. Compare answer-only, supervised intermediate steps and soft targets using the same examples. Evaluate without the teacher.",
+    "steps": [
+      "41",
+      "42",
+      "78"
+    ]
+  },
+  "proofs": {
+    "title": "Train and verify multi-step deductions",
+    "priority": "P1",
+    "area": "reasoning",
+    "issue": 11,
+    "requires": [
+      "generalization"
+    ],
+    "question": "Can the model derive every required intermediate fact when names, distractors and proof depth change?",
+    "acceptance": "Use disjoint theories and separate generator and verifier evaluation. Report answer correctness, complete valid proofs, rejection of invalid steps and extra calls. Keep symbolic checks and neural predictions in separate columns.",
+    "steps": [
+      "29",
+      "30",
+      "35"
+    ]
+  },
+  "kv": {
+    "title": "Measure KV compression with grouped, shared and latent heads",
+    "priority": "P1",
+    "area": "performance",
+    "issue": 12,
+    "requires": [
+      "training"
+    ],
+    "question": "How much cache memory can we remove before retrieval or language scores decline?",
+    "acceptance": "Start with four query heads and test two and one KV heads. Compare each cache against full recomputation for that same architecture. Include projection costs, cache bytes per token and prefill versus generation latency.",
+    "steps": [
+      "15",
+      "16",
+      "20"
+    ]
+  },
+  "windows": {
+    "title": "Extend dense context and test local attention windows",
+    "priority": "P1",
+    "area": "context",
+    "issue": 13,
+    "requires": [
+      "generalization"
+    ],
+    "question": "How many distant facts can a model use when the visible window grows?",
+    "acceptance": "Create a dense reference at every supported length. Record complete-prompt fit, distant evidence recall, multi-hop accuracy, training cost and peak memory. Vary window width separately from positional scaling.",
+    "steps": [
+      "21",
+      "22",
+      "23"
+    ]
+  },
+  "attention": {
+    "title": "Compare gated, differential and residual attention",
+    "priority": "P1",
+    "area": "architecture",
+    "issue": 14,
+    "requires": [
+      "blocks",
+      "generalization"
+    ],
+    "question": "Can a decoder suppress distracting facts without erasing relevant evidence?",
+    "acceptance": "Ablate one mechanism per run at comparable parameter counts. Add causal masking and gradient tests. Measure distractor success, ordinary language loss and throughput alongside any change in attention patterns.",
+    "steps": [
+      "52",
+      "53",
+      "54"
+    ]
+  },
+  "depth": {
+    "title": "Compare recurrent depth, halting and token routing",
+    "priority": "P1",
+    "area": "reasoning",
+    "issue": 15,
+    "requires": [
+      "generalization",
+      "training"
+    ],
+    "question": "Our fixed loop incurred extra computation. When does a learned recurrence earn back its cost?",
+    "acceptance": "Use both an unshared deeper baseline and a fixed-pass shared baseline. Count all executed token-block operations and report accuracy per second, worst-case latency and failures to halt. Check causal routing at inference.",
+    "steps": [
+      "33",
+      "34",
+      "51"
+    ]
+  },
+  "draft": {
+    "title": "Predict additional tokens and verify speculative drafts",
+    "priority": "P2",
+    "area": "performance",
+    "issue": 16,
+    "requires": [
+      "training"
+    ],
+    "question": "Can a second head or smaller drafter reduce end-to-end generation time?",
+    "acceptance": "Compare a next-token control to each lookahead length separately. Require greedy agreement and test the sampling distribution for stochastic decoding. Include draft and verification time, acceptance by position and peak resident memory.",
+    "steps": [
+      "10",
+      "19"
+    ]
+  },
+  "quant": {
+    "title": "Evaluate 8-bit and 4-bit checkpoint inference",
+    "priority": "P2",
+    "area": "performance",
+    "issue": 17,
+    "requires": [
+      "training"
+    ],
+    "question": "How much memory does actual quantized inference save on the available CPU and GPU backends?",
+    "acceptance": "Keep calibration examples in the training split. Report scale metadata, packed file bytes, runtime memory, generation drift and held-out loss. Identify any unpacking or fallback to floating point.",
+    "steps": [
+      "17",
+      "18"
+    ]
+  },
+  "sparse": {
+    "title": "Implement causal block routing and compressed sparse attention",
+    "priority": "P2",
+    "area": "context",
+    "issue": 18,
+    "requires": [
+      "windows"
+    ],
+    "question": "Can selected remote blocks retain the supporting facts that local attention misses?",
+    "acceptance": "Use past-only indices and unit tests for partially written blocks. Compare with the dense and fixed-window controls. Include block scoring, selection, gather and cache maintenance in time and memory totals.",
+    "steps": [
+      "24",
+      "25",
+      "26"
+    ]
+  },
+  "subq": {
+    "title": "Build a SubQ-inspired retrieval benchmark with bounded routing",
+    "priority": "P2",
+    "area": "context",
+    "issue": 19,
+    "requires": [
+      "sparse"
+    ],
+    "question": "A sparse output mask alone can still require a quadratic search. Can we bound the complete retrieval path?",
+    "acceptance": "Use public methods and disclose the differences from SubQ. Log nodes visited and blocks read at each context size. Include index construction and updates. Measure retrieval recall, multi-hop success and end-to-end runtime without assuming linear scaling.",
+    "steps": [
+      "27",
+      "28",
+      "70",
+      "71"
+    ]
+  },
+  "jepa": {
+    "title": "Test JEPA objectives on language and proof transitions",
+    "priority": "P2",
+    "area": "reasoning",
+    "issue": 20,
+    "requires": [
+      "proofs"
+    ],
+    "question": "Can a predictor improve the answer the decoder emits on a new theory?",
+    "acceptance": "Use a language-only control, shuffled targets and matched training compute. Keep target-only inputs inaccessible to the generator. Measure representation variance, rank, decoded exact match and valid proof rate on held-out theories.",
+    "steps": [
+      "31",
+      "32",
+      "72"
+    ]
+  },
+  "thinking": {
+    "title": "Compare pause tokens, continuous states and sampled answers",
+    "priority": "P2",
+    "area": "reasoning",
+    "issue": 21,
+    "requires": [
+      "generalization",
+      "depth"
+    ],
+    "question": "Which form of additional inference work yields more correct answers per second?",
+    "acceptance": "Compare with one direct answer at matched time budgets. Count all hidden positions, samples and tokens. Report pass-at-one, aggregate answer accuracy, failure to finish and total latency. Keep private generation text out of reports.",
+    "steps": [
+      "61",
+      "62",
+      "63",
+      "64"
+    ]
+  },
+  "lookup": {
+    "title": "Compare conditional n-gram memory and nearest-neighbor retrieval",
+    "priority": "P2",
+    "area": "memory",
+    "issue": 22,
+    "requires": [
+      "corpus"
+    ],
+    "question": "How much does external lookup help rare words or stable facts relative to a larger dense model?",
+    "acceptance": "Build indexes from training records only. Include a no-memory and a parameter-matched control. Measure rare-token loss, lookup hit rates, collision rates, bytes on disk and retrieval-inclusive latency.",
+    "steps": [
+      "65",
+      "66"
+    ]
+  },
+  "memory": {
+    "title": "Compare compressed prompts, landmarks and recurrent memory",
+    "priority": "P2",
+    "area": "memory",
+    "issue": 23,
+    "requires": [
+      "windows"
+    ],
+    "question": "Can a decoder retain distant facts using bounded memory during generation?",
+    "acceptance": "Use a paired long-context suite and a dense reference. Reset all adaptive state between independent documents. Report prefill cost, memory growth, distant-fact recall, and failures on contradictory evidence.",
+    "steps": [
+      "56",
+      "67",
+      "68",
+      "69"
+    ]
+  },
+  "gpt3": {
+    "title": "Establish a GPT-3 Mini learning baseline",
+    "priority": "P2",
+    "area": "architecture",
+    "issue": 24,
+    "requires": [
+      "blocks",
+      "windows"
+    ],
+    "question": "What changes when the historical architecture and the few-shot evaluation are introduced separately?",
+    "acceptance": "Keep GPT-2 Mini reproducible. Document deviations from GPT-3, separate sparse-layer changes from scale, and compare zero-, one- and few-shot prompts using disjoint demonstrations. Track the full prompt and generation budgets.",
+    "steps": [
+      "37"
+    ]
+  },
+  "hybrid": {
+    "title": "Evaluate expert routing and recurrent hybrid decoders",
+    "priority": "P3",
+    "area": "architecture",
+    "issue": 25,
+    "requires": [
+      "gpt3",
+      "sparse",
+      "jepa",
+      "depth"
+    ],
+    "question": "Do conditional capacity or recurrent blocks beat a matched dense model on the same device?",
+    "acceptance": "Report both active and total parameters. Account for routing imbalance, overflow, state memory and all computation. Combine components only after individual wins and remove each component once to check its contribution.",
+    "steps": [
+      "38",
+      "39",
+      "40"
+    ]
+  },
+  "rewards": {
+    "title": "Test reinforcement learning on independently verifiable answers",
+    "priority": "P3",
+    "area": "reasoning",
+    "issue": 26,
+    "requires": [
+      "proofs",
+      "teacher"
+    ],
+    "question": "Can a small model improve beyond supervised solutions without exploiting the checker?",
+    "acceptance": "Start from a supervised model with nonzero verified success. Fuzz the checker before optimization. Use an independent evaluator and a fixed total rollout budget. Report reward hacking failures and performance on unrelated text.",
+    "steps": [
+      "36"
+    ]
+  }
+}

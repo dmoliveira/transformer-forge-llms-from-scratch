@@ -1,0 +1,1527 @@
+{
+  "B01": {
+    "name": "GPT-1 post-norm decoder",
+    "explanation": "Add a residual connection, then normalize the result of each attention and feed-forward sublayer. Causal masking keeps a prediction from using future words.",
+    "check": "Compare post-norm with pre-norm inside paired-004. Mini models use two blocks. The full configuration has twelve.",
+    "papers": [
+      "gpt1",
+      "2002.04745"
+    ],
+    "area": "architecture",
+    "status": "measured",
+    "evidence": "benchmarks.html?experiment=paired-004",
+    "code": [
+      "gpt/model.py",
+      "rust/src/model.rs",
+      "configs/gpt1.json"
+    ]
+  },
+  "B02": {
+    "name": "GPT-2 pre-norm decoder",
+    "explanation": "Normalize the input of each sublayer before the residual addition and apply a final normalization before the language head.",
+    "check": "In paired-004, compare postnorm and prenorm before changing initialization. Treat the rotary model as a later step.",
+    "papers": [
+      "gpt2",
+      "2002.04745"
+    ],
+    "area": "architecture",
+    "status": "measured",
+    "evidence": "benchmarks.html?experiment=paired-004",
+    "code": [
+      "gpt/model.py",
+      "rust/src/model.rs",
+      "configs/gpt2-variants.json"
+    ]
+  },
+  "B03": {
+    "name": "Scaled residual initialization",
+    "explanation": "Reduce the initial scale of residual output projections by the square root of twice the number of layers. Each path starts with a smaller contribution.",
+    "check": "Compare prenorm with control inside paired-004. The small loss change is one observation at shallow depth.",
+    "papers": [
+      "gpt2"
+    ],
+    "area": "architecture",
+    "status": "measured",
+    "evidence": "benchmarks.html?experiment=paired-004",
+    "code": [
+      "gpt/model.py",
+      "rust/src/model.rs"
+    ]
+  },
+  "B04": {
+    "name": "Causal multi-head attention",
+    "explanation": "One projection produces queries, keys and values. Each head combines earlier positions independently before an output projection mixes their results.",
+    "check": "Inspect the attention mask and select an earlier query. Every later key is inaccessible. The four-head Mini block has 16 features per head.",
+    "papers": [
+      "1706.03762"
+    ],
+    "area": "architecture",
+    "status": "implemented",
+    "evidence": "index.html",
+    "code": [
+      "gpt/model.py",
+      "rust/src/model.rs"
+    ]
+  },
+  "B05": {
+    "name": "Learned absolute positions",
+    "explanation": "Add a learned vector for the slot of each input token. The lookup table has a fixed size determined by the configured context.",
+    "check": "Use the control model as the reference for rotary positions. A longer position table alone cannot establish long-context ability.",
+    "papers": [
+      "gpt1"
+    ],
+    "area": "context",
+    "status": "implemented",
+    "evidence": "benchmarks.html?experiment=paired-003",
+    "code": [
+      "gpt/model.py",
+      "rust/src/model.rs"
+    ]
+  },
+  "B06": {
+    "name": "Rotary positions · RoPE",
+    "explanation": "Rotate pairs of query and key coordinates by position. Their dot product depends on the relative displacement. The unused absolute table stays in the checkpoint.",
+    "check": "Compare rotary with control separately in paired-003 and paired-004. The first suite starts from a GPT-1 checkpoint. The second trains from scratch.",
+    "papers": [
+      "2104.09864"
+    ],
+    "area": "context",
+    "status": "measured",
+    "evidence": "benchmarks.html?experiment=paired-004",
+    "code": [
+      "gpt/model.py",
+      "rust/src/model.rs"
+    ]
+  },
+  "B07": {
+    "name": "GELU feed-forward layer",
+    "explanation": "Expand each position to four times its hidden width, apply the tanh approximation of GELU and contract the result before residual addition.",
+    "check": "Use this block as the capacity and speed reference for SwiGLU. Count its two matrices, both biases and output width.",
+    "papers": [
+      "1606.08415"
+    ],
+    "area": "architecture",
+    "status": "implemented",
+    "evidence": "index.html",
+    "code": [
+      "gpt/model.py",
+      "rust/src/model.rs"
+    ]
+  },
+  "B08": {
+    "name": "Tied input and output weights",
+    "explanation": "Use the token lookup table again for the vocabulary projection. A single matrix serves the two roles and receives both gradients.",
+    "check": "Inspect the parameter calculator. A model summary must count the shared tensor only once.",
+    "papers": [
+      "1608.05859"
+    ],
+    "area": "architecture",
+    "status": "implemented",
+    "evidence": "guide.html",
+    "code": [
+      "gpt/model.py",
+      "rust/src/model.rs"
+    ]
+  },
+  "B09": {
+    "name": "Subword tokenization",
+    "explanation": "A fixed BPE vocabulary rewrites text into reusable subword IDs. Sequence length, the vocabulary table and the output distribution all depend on it.",
+    "check": "Check the pinned tokenizer and preprocessing. Across different vocabularies compare the same original bytes instead of token perplexities.",
+    "papers": [
+      "1508.07909",
+      "gpt1"
+    ],
+    "area": "data",
+    "status": "implemented",
+    "evidence": "data.html",
+    "code": [
+      "gpt/tokenizer.py",
+      "datasets/README.md"
+    ]
+  },
+  "B10": {
+    "name": "Adam, clipping and warmup",
+    "explanation": "Both trainers accumulate first and second moments. They clip the gradient norm before each optimizer update and increase the learning rate gradually at the start.",
+    "check": "Paired-001 changes peak learning rate with the same training budget. It cannot separate the effect of clipping from the effect of Adam.",
+    "papers": [
+      "1412.6980"
+    ],
+    "area": "training",
+    "status": "implemented",
+    "evidence": "benchmarks.html?experiment=paired-001",
+    "code": [
+      "gpt/train.py",
+      "rust/src/main.rs"
+    ]
+  },
+  "B11": {
+    "name": "Learning-rate sweep",
+    "explanation": "The peak learning rate controls the largest step in a warmup and cosine-decay schedule. Continued training and training from scratch can respond differently.",
+    "check": "Compare the two rates in paired-001 or the two in paired-002. Each suite has a separate starting point and budget.",
+    "papers": [
+      "1412.6980",
+      "1608.03983"
+    ],
+    "area": "training",
+    "status": "measured",
+    "evidence": "benchmarks.html?experiment=paired-002",
+    "code": [
+      "gpt/train.py",
+      "rust/src/main.rs"
+    ]
+  },
+  "B12": {
+    "name": "Fixed two-pass recurrence",
+    "explanation": "The same block stack runs twice on the evolving hidden representation. This adds work while keeping the number of learned matrices fixed.",
+    "check": "Compare loop to rotary. Neither short run reduced language loss with the extra pass. This is a simple shared-weight baseline.",
+    "papers": [
+      "2502.05171"
+    ],
+    "area": "reasoning",
+    "status": "measured",
+    "evidence": "benchmarks.html?experiment=paired-003",
+    "code": [
+      "gpt/model.py",
+      "rust/src/model.rs"
+    ]
+  },
+  "B13": {
+    "name": "Two-hop ordering mix",
+    "explanation": "Generate pairs of comparative premises and replace a quarter of the training stream with ordering examples. Held-out entities differ from training entities.",
+    "check": "Compare ordering to loop in the same suite. Inspect ordering decisions alongside the cost to ordinary language loss.",
+    "papers": [
+      "rules"
+    ],
+    "area": "reasoning",
+    "status": "measured",
+    "evidence": "benchmarks.html?experiment=paired-004",
+    "code": [
+      "gpt/reasoning.py"
+    ]
+  },
+  "B14": {
+    "name": "Source mixture ablations",
+    "explanation": "Start each continuation from the same parent. Add literature, then mathematics, then logic and science to the sampling mix at a fixed target budget.",
+    "check": "Read the aggregate loss alongside changes on the four original sources. In the GPT-1 mixture study, the mean loss decreased while the frozen decisions stayed at 50%.",
+    "papers": [
+      "2502.02737",
+      "2305.10429"
+    ],
+    "area": "data",
+    "status": "measured",
+    "evidence": "mixtures.html",
+    "code": [
+      "gpt/blend.py"
+    ]
+  },
+  "B15": {
+    "name": "Grouped splits and replayed exposure",
+    "explanation": "Hold out complete records and replay the draws from each source. The available training library, sampled pool and consumed target count measure different things.",
+    "check": "Inspect exposure by dataset. Check repeated documents across sources separately because a split by source alone cannot remove them.",
+    "papers": [
+      "2107.06499"
+    ],
+    "area": "data",
+    "status": "implemented",
+    "evidence": "benchmarks.html?experiment=paired-005",
+    "code": [
+      "gpt/blend.py"
+    ]
+  },
+  "B16": {
+    "name": "Frozen yes/no probes",
+    "explanation": "Keep the language weights fixed and compare two output logits. This measures a constrained decision before any task-specific training.",
+    "check": "Read the ordering, reversed-order, Boolean and sum checks. Always compare against the balanced chance level and inspect both directions.",
+    "papers": [
+      "rules"
+    ],
+    "area": "evaluation",
+    "status": "measured",
+    "evidence": "benchmarks.html?experiment=paired-005",
+    "code": [
+      "gpt/blend_probe.py"
+    ]
+  },
+  "B17": {
+    "name": "Task adaptation with a frozen token table",
+    "explanation": "Train decoder weights on binary labels while preserving token vectors. This isolates learning a constrained task from changing the vocabulary.",
+    "check": "Compare before and after adaptation for each seed. Keep binary loss separate from next-token loss over the entire vocabulary.",
+    "papers": [
+      "gpt1"
+    ],
+    "area": "reasoning",
+    "status": "measured",
+    "evidence": "decisions.html",
+    "code": [
+      "gpt/decide.py",
+      "rust/src/decide.rs"
+    ]
+  },
+  "B18": {
+    "name": "Entity renaming and reversed premises",
+    "explanation": "Rename entities by first appearance to reduce superficial variation. That can also collapse distinct questions into very few templates.",
+    "check": "The first decision study scored perfectly on familiar ordering and failed after reversal. Inspect distinct input counts and compare reversed facts.",
+    "papers": [
+      "2410.05229"
+    ],
+    "area": "evaluation",
+    "status": "measured",
+    "evidence": "decisions.html",
+    "code": [
+      "gpt/tasks.py"
+    ]
+  },
+  "B19": {
+    "name": "Two-logit shortlist and batching",
+    "explanation": "For a known pair of legal answers, calculate only those two scores and group independent prompts into batches. This does not produce full-vocabulary probabilities.",
+    "check": "Compare dense, pair-only and batched scoring on identical prompts. Count every changed decision and distinguish throughput from request latency.",
+    "papers": [
+      "1706.03762"
+    ],
+    "area": "performance",
+    "status": "measured",
+    "evidence": "decisions.html",
+    "code": [
+      "gpt/decide.py",
+      "rust/src/decide.rs"
+    ]
+  },
+  "B20": {
+    "name": "Checked deduction traces",
+    "explanation": "A rule interpreter derives consequences and records supporting premises from training theories. Traces reuse the same underlying material as RuleTaker.",
+    "check": "Read the depth histogram and the separate validation counts. A rule interpreter’s deductions are supervision material, separate from neural predictions.",
+    "papers": [
+      "rules",
+      "2012.13048"
+    ],
+    "area": "data",
+    "status": "implemented",
+    "evidence": "data.html#proofs",
+    "code": [
+      "gpt/proof.py"
+    ]
+  },
+  "B21": {
+    "name": "Temperature and top-k sampling",
+    "explanation": "Restrict generation to high-scoring candidates and scale logits before drawing a token. Repeated sampling can produce different continuations.",
+    "check": "Try the same prompt with different settings. A reproducibility comparison requires the same sampler, tokenizer and seed.",
+    "papers": [
+      "1904.09751"
+    ],
+    "area": "performance",
+    "status": "implemented",
+    "evidence": "playground.html",
+    "code": [
+      "gpt/generate.py",
+      "rust/src/main.rs",
+      "docs/sampler.js"
+    ]
+  },
+  "B22": {
+    "name": "Incremental KV cache",
+    "explanation": "Store keys and values for previous positions so only the new token traverses the blocks. Rebuild on eviction to match the fixed sliding window.",
+    "check": "In decoding-002, compare plain generation with the cache alone before adding batching. Check every generated ID and the first-token delay.",
+    "papers": [
+      "cache",
+      "1706.03762"
+    ],
+    "area": "performance",
+    "status": "measured",
+    "evidence": "speed.html",
+    "code": [
+      "gpt/model.py",
+      "rust/src/model.rs"
+    ]
+  },
+  "B23": {
+    "name": "Batched greedy decoding",
+    "explanation": "Process multiple independent prefixes together while retaining one greedy continuation per input. Batch throughput and user-visible delay answer different questions.",
+    "check": "Compare batch 16 to one stream, with and without the KV cache. Use per-token process CPU time as well as elapsed time.",
+    "papers": [
+      "cache"
+    ],
+    "area": "performance",
+    "status": "measured",
+    "evidence": "speed.html",
+    "code": [
+      "gpt/measure.py",
+      "rust/src/bench.rs"
+    ]
+  },
+  "B24": {
+    "name": "Active token rows",
+    "explanation": "When the allowed inputs and outputs are fixed, map relevant rows into a compact table and scatter the trained rows back into the full checkpoint afterward.",
+    "check": "Check every restored parameter against the full-table control. This optimization depends on known token support and cannot replace open-ended pretraining.",
+    "papers": [
+      "1608.05859"
+    ],
+    "area": "performance",
+    "status": "measured",
+    "evidence": "decisions.html",
+    "code": [
+      "gpt/adapt.py",
+      "rust/src/decide.rs",
+      "gpt/decide.py"
+    ]
+  },
+  "B25": {
+    "name": "Controlled distractors in proof steps",
+    "explanation": "Build a one-step missing-premise exercise from training proofs, hold out goals and add irrelevant facts to probe reliance on position.",
+    "check": "Compare original words, renamed properties and distractor training. After renaming, the hard exercise has only 18 distinct inputs.",
+    "papers": [
+      "rules",
+      "2012.13048"
+    ],
+    "area": "reasoning",
+    "status": "measured",
+    "evidence": "proofs.html",
+    "code": [
+      "gpt/step_study.py"
+    ]
+  },
+  "B26": {
+    "name": "Context coverage for deduction",
+    "explanation": "Present the same claims with 32, 128 or 256 positions. Record whether all supporting material fits as well as whether the answer is correct.",
+    "check": "At 256 positions all 512 prompts fit. The trained classifier still reached only 50% accuracy. Check the separate symbolic control.",
+    "papers": [
+      "rules"
+    ],
+    "area": "context",
+    "status": "measured",
+    "evidence": "rules.html",
+    "code": [
+      "gpt/rule_study.py",
+      "gpt/decide.py"
+    ]
+  },
+  "B27": {
+    "name": "Complementary inequality reuse",
+    "explanation": "When equality is excluded, a “less than” decision is the inverse of “greater than” for the same operands and threshold. Reuse the score for a pair.",
+    "check": "Compare 512 direct prompts with 256 scored prompts. The shortcut does not apply when equality is possible or the inputs differ.",
+    "papers": [
+      "2405.17399"
+    ],
+    "area": "reasoning",
+    "status": "measured",
+    "evidence": "arithmetic.html",
+    "code": [
+      "gpt/arithmetic_study.py"
+    ]
+  },
+  "B28": {
+    "name": "Numeric coordinates and wider thresholds",
+    "explanation": "Assign addends and thresholds separate linear coordinates. Train on a wider range of gaps without revealing a sum or label to the model.",
+    "check": "Compare one direction, number scale and wider gaps. Inspect larger-addend accuracy separately from held-out pairs inside the original range.",
+    "papers": [
+      "2310.02989",
+      "2405.17399"
+    ],
+    "area": "reasoning",
+    "status": "measured",
+    "evidence": "arithmetic.html",
+    "code": [
+      "gpt/arithmetic_study.py"
+    ]
+  },
+  "B29": {
+    "name": "Aligned FP32 Adam",
+    "explanation": "Sort parameters and execute gradient clipping and moment updates in the same order in both backends. Small numerical differences can compound over many updates.",
+    "check": "The native arithmetic runs disagreed on 622 of 6,144 paired decisions. The aligned repeat disagreed on zero. This tests reproducibility across both test sets, all methods and seeds.",
+    "papers": [
+      "1412.6980",
+      "accuracy"
+    ],
+    "area": "training",
+    "status": "measured",
+    "evidence": "arithmetic.html",
+    "code": [
+      "gpt/aligned_adam.py",
+      "rust/src/aligned_adam.rs"
+    ]
+  },
+  "B30": {
+    "name": "Synchronized CPU and Apple GPU replay",
+    "explanation": "Send the same packed training windows to both trainers. The GPU path waits for queued work before measuring update time.",
+    "check": "Compare CPU and MPS at the same effective batch. Exclude the eight warmup updates and distinguish elapsed time and process memory. Process RSS does not isolate GPU allocations.",
+    "papers": [
+      "mps"
+    ],
+    "area": "performance",
+    "status": "measured",
+    "evidence": "devices.html",
+    "code": [
+      "gpt/device_study.py",
+      "rust/src/main.rs"
+    ]
+  },
+  "B31": {
+    "name": "Balanced training windows",
+    "explanation": "Sample training windows per source in advance and save a local replay plan. A balanced schedule changes the exposure of smaller collections.",
+    "check": "Check plan checksums and exposure before a matched run. Keep the local token windows out of public reports.",
+    "papers": [
+      "2305.10429"
+    ],
+    "area": "data",
+    "status": "implemented",
+    "evidence": "guide.html",
+    "code": [
+      "gpt/pack_windows.py",
+      "rust/src/data.rs"
+    ]
+  },
+  "B32": {
+    "name": "Joint scoring for opposite claims",
+    "explanation": "Score both questions about one relation together when exactly one must be true. The second question supplies additional information.",
+    "check": "See the joint metric in the decision study. Count two calls per pair and retain independent accuracy so no extra query is hidden.",
+    "papers": [
+      "rules"
+    ],
+    "area": "evaluation",
+    "status": "measured",
+    "evidence": "decisions.html",
+    "code": [
+      "gpt/choice_report.py",
+      "gpt/decide.py"
+    ]
+  },
+  "01": {
+    "name": "RMSNorm",
+    "explanation": "Normalize each token by its root mean square and learn a scale. Removing mean subtraction changes the residual stream.",
+    "check": "Swap LayerNorm in place. Check gradient norms, validation loss and elapsed time on both block orders.",
+    "papers": [
+      "1910.07467"
+    ],
+    "area": "architecture",
+    "status": "proposed",
+    "work": "blocks"
+  },
+  "02": {
+    "name": "SwiGLU",
+    "explanation": "One projection passes through SiLU and gates a second projection element by element. A third matrix projects back to the residual width.",
+    "check": "Match the parameter count of the GELU block by reducing the intermediate width. Compare quality per second.",
+    "papers": [
+      "2002.05202"
+    ],
+    "area": "architecture",
+    "status": "proposed",
+    "work": "blocks"
+  },
+  "03": {
+    "name": "AdamW",
+    "explanation": "Apply weight decay outside the adaptive gradient update. The Python byte lesson already uses AdamW. The paired subword trainers currently use Adam.",
+    "check": "Compare against Adam at zero and nonzero decay. Keep decay exclusions explicit for tied embeddings, norms and biases.",
+    "papers": [
+      "1711.05101"
+    ],
+    "area": "training",
+    "status": "pilot",
+    "work": "optimizer",
+    "basis": "B33"
+  },
+  "04": {
+    "name": "Learning-rate schedules",
+    "explanation": "Warmup raises the step size gradually. The existing cosine schedule then shrinks it over the remaining updates.",
+    "check": "Keep peak rate, warmup and budget fixed. Compare cosine, constant and linear decay with time to a fixed validation loss.",
+    "papers": [
+      "1608.03983",
+      "2508.01483"
+    ],
+    "area": "training",
+    "status": "pilot",
+    "work": "optimizer",
+    "basis": "B11"
+  },
+  "05": {
+    "name": "Smaller BPE vocabularies",
+    "explanation": "A smaller merge list reduces the size of the embedding matrix and output projection. It can also lengthen the same sentence.",
+    "check": "Train 4K, 8K and 16K variants on training text only. Compare loss in bits per byte, input coverage and bytes per second.",
+    "papers": [
+      "1508.07909"
+    ],
+    "area": "architecture",
+    "status": "proposed",
+    "work": "vocab"
+  },
+  "06": {
+    "name": "Document-aware sequence packing",
+    "explanation": "Packing can fill a batch with several short texts. A segmented causal mask and reset positions can prevent one document from seeing another.",
+    "check": "Change a previous document and confirm the next document’s logits stay fixed. Count non-padding targets per second.",
+    "papers": [
+      "2107.02027"
+    ],
+    "area": "data",
+    "status": "proposed",
+    "work": "corpus",
+    "basis": "B31"
+  },
+  "07": {
+    "name": "Cross-source deduplication",
+    "explanation": "Repeated passages can cross source boundaries and inflate scores. Exact hashes catch copies, while approximate matching finds lightly edited text.",
+    "check": "Fit thresholds on a reviewed sample and remove training overlaps. Publish removals by source and hold the test set constant.",
+    "papers": [
+      "2107.06499"
+    ],
+    "area": "data",
+    "status": "pilot",
+    "work": "corpus",
+    "basis": "B15"
+  },
+  "08": {
+    "name": "Curriculum learning",
+    "explanation": "Present simpler examples first, then gradually introduce harder ones. The existing ordering pilot mixes in fixed examples throughout training.",
+    "check": "Compare staged and shuffled presentations of the same records. Measure retention on early skills after each stage.",
+    "papers": [
+      "1704.03003"
+    ],
+    "area": "data",
+    "status": "pilot",
+    "work": "curriculum",
+    "basis": "B13"
+  },
+  "09": {
+    "name": "Query-key normalization",
+    "explanation": "Normalize queries and keys before the dot product. A learned scale then controls how sharply attention concentrates.",
+    "check": "Hold positions and head count fixed. Compare attention entropy, unstable updates and test loss.",
+    "papers": [
+      "2010.04245"
+    ],
+    "area": "architecture",
+    "status": "proposed",
+    "work": "blocks"
+  },
+  "10": {
+    "name": "Multi-token prediction",
+    "explanation": "Extra prediction heads learn to predict later positions from the current representation, adding supervision at longer horizons.",
+    "check": "Add one extra head at a time. Hold the text budget fixed and report next-token loss, training cost and accuracy per horizon.",
+    "papers": [
+      "2404.19737",
+      "2412.19437"
+    ],
+    "area": "performance",
+    "status": "proposed",
+    "work": "draft"
+  },
+  "11": {
+    "name": "Optimized scaled dot-product attention",
+    "explanation": "Both backends already call the library’s causal attention operation. The hardware and tensor shapes determine which implementation runs.",
+    "check": "Identify the selected kernel. Compare outputs and gradients with an explicit masked reference and profile memory over context length.",
+    "papers": [
+      "2307.08691"
+    ],
+    "area": "performance",
+    "status": "pilot",
+    "work": "training",
+    "basis": "B04"
+  },
+  "12": {
+    "name": "Mixed-precision training",
+    "explanation": "Lower-precision matrix operations can reduce traffic while sensitive reductions and optimizer state stay in FP32.",
+    "check": "Test supported types separately on each device. Log overflows, skipped updates, numeric drift and time to quality.",
+    "papers": [
+      "1710.03740"
+    ],
+    "area": "performance",
+    "status": "proposed",
+    "work": "training"
+  },
+  "13": {
+    "name": "Microbatching and accumulation",
+    "explanation": "Several smaller forward and backward passes can contribute to one optimizer update. Splitting the same effective batch changes memory demand and launch overhead.",
+    "check": "Replay identical windows at several microbatch sizes with dropout disabled. Compare gradients, peak allocation and synchronized time.",
+    "papers": [
+      "2212.14034"
+    ],
+    "area": "performance",
+    "status": "pilot",
+    "work": "training",
+    "basis": "B30"
+  },
+  "14": {
+    "name": "Chunked or fused cross-entropy",
+    "explanation": "The vocabulary projection can dominate activation memory. Computing log-normalizers in tiles avoids storing a complete matrix of scores.",
+    "check": "Validate loss and gradients against the dense reference on the full vocabulary. Record any pruning or approximation separately.",
+    "papers": [
+      "2411.09009"
+    ],
+    "area": "performance",
+    "status": "proposed",
+    "work": "training"
+  },
+  "15": {
+    "name": "Grouped-query attention · GQA",
+    "explanation": "Groups of query heads share key and value heads. Sharing shrinks the state kept for each earlier token.",
+    "check": "Reduce four KV heads to two. Measure actual cache bytes, decoding speed and source-level loss after matched training.",
+    "papers": [
+      "2305.13245"
+    ],
+    "area": "performance",
+    "status": "proposed",
+    "work": "kv"
+  },
+  "16": {
+    "name": "Multi-query attention · MQA",
+    "explanation": "All query heads share one key head and one value head. It is the most aggressive grouping for this four-head baseline.",
+    "check": "Compare one KV head with two and four. Test distant retrieval as well as generation latency.",
+    "papers": [
+      "1911.02150",
+      "2305.13245"
+    ],
+    "area": "performance",
+    "status": "proposed",
+    "work": "kv"
+  },
+  "17": {
+    "name": "8-bit inference",
+    "explanation": "Store weights or selected matrix operations in eight bits with explicit scales. Outlier handling and kernel support affect quality and speed.",
+    "check": "Calibrate on training data. Compare file size including scales, peak runtime memory, token drift and loss with FP32.",
+    "papers": [
+      "2208.07339"
+    ],
+    "area": "performance",
+    "status": "proposed",
+    "work": "quant"
+  },
+  "18": {
+    "name": "4-bit weight quantization",
+    "explanation": "Group weights and encode each with four bits plus group metadata. Reconstruction error depends on group size and calibration.",
+    "check": "Compare multiple group sizes with the 8-bit control. Measure dequantization overhead and the loss increase per saved MiB.",
+    "papers": [
+      "2210.17323"
+    ],
+    "area": "performance",
+    "status": "proposed",
+    "work": "quant"
+  },
+  "19": {
+    "name": "Speculative decoding",
+    "explanation": "A cheaper model drafts a short sequence. The target verifies it in parallel and corrects rejected proposals to preserve its distribution.",
+    "check": "Check greedy equivalence, sampled frequencies and accepted tokens per verification. Include draft time and both caches.",
+    "papers": [
+      "2211.17192"
+    ],
+    "area": "performance",
+    "status": "proposed",
+    "work": "draft"
+  },
+  "20": {
+    "name": "Multi-head latent attention · MLA",
+    "explanation": "Compress keys and values into a smaller shared representation. A separate position-sensitive path can retain rotary information.",
+    "check": "Vary latent width while holding context fixed. Include reconstruction costs and all positional state in the memory comparison.",
+    "papers": [
+      "2412.19437"
+    ],
+    "area": "performance",
+    "status": "proposed",
+    "work": "kv"
+  },
+  "21": {
+    "name": "Sliding-window attention",
+    "explanation": "Each token sees only the most recent window. Stacking layers can propagate information beyond one window, but direct long-range edges disappear.",
+    "check": "Sweep window widths and move a supporting fact progressively farther back. Compare recall with dense attention.",
+    "papers": [
+      "2310.06825"
+    ],
+    "area": "context",
+    "status": "proposed",
+    "work": "windows"
+  },
+  "22": {
+    "name": "Local and global layers",
+    "explanation": "Use inexpensive local attention in most layers and occasional dense layers to restore direct long-range communication.",
+    "check": "Vary the frequency of dense layers at fixed depth. Record distant retrieval, peak memory and prefill latency.",
+    "papers": [
+      "2503.19786"
+    ],
+    "area": "context",
+    "status": "proposed",
+    "work": "windows"
+  },
+  "23": {
+    "name": "RoPE extension with YaRN",
+    "explanation": "Rescale rotary frequencies so a model can adapt to positions beyond its original training window. The existing rotary variant uses the original scale.",
+    "check": "Extend context in stages with continued training. Measure lost short-context accuracy as well as new usable context.",
+    "papers": [
+      "2309.00071"
+    ],
+    "area": "context",
+    "status": "proposed",
+    "work": "windows",
+    "basis": "B06"
+  },
+  "24": {
+    "name": "Fixed block-sparse attention",
+    "explanation": "Split the sequence into blocks and allow each query block to see only a predetermined subset of earlier blocks.",
+    "check": "First compare with the same mask implemented densely. Confirm skipped blocks actually save runtime on the chosen device.",
+    "papers": [
+      "1904.10509"
+    ],
+    "area": "context",
+    "status": "proposed",
+    "work": "sparse"
+  },
+  "25": {
+    "name": "Mixture of Block Attention · MoBA",
+    "explanation": "A query scores summary vectors for previous blocks and attends to selected blocks plus the causal part of its current block.",
+    "check": "Measure recall of known support blocks, selection cost and failures when a key fact sits near a boundary.",
+    "papers": [
+      "2502.13189"
+    ],
+    "area": "context",
+    "status": "proposed",
+    "work": "sparse"
+  },
+  "26": {
+    "name": "Native Sparse Attention · NSA",
+    "explanation": "Combine compressed context, selected detailed blocks and a local window. The three paths can recover different kinds of evidence.",
+    "check": "Ablate each branch and charge all compression, retrieval and gather work to the sparse variant.",
+    "papers": [
+      "2502.11089"
+    ],
+    "area": "context",
+    "status": "proposed",
+    "work": "sparse"
+  },
+  "27": {
+    "name": "Hierarchical block retrieval",
+    "explanation": "Organize past blocks into coarse groups. A query shortlists groups before choosing individual blocks, reducing the candidate set.",
+    "check": "Compare two-stage retrieval to flat block search. Count both missed facts and exact scores computed at each stage.",
+    "papers": [
+      "2603.28458"
+    ],
+    "area": "context",
+    "status": "proposed",
+    "work": "subq"
+  },
+  "28": {
+    "name": "SubQ-inspired bounded routing",
+    "explanation": "Use a content-dependent index to visit a bounded set of past regions. This is an independent design inspired by SubQ’s report. Its internal implementation is not assumed.",
+    "check": "Plot index construction, updates, search, reads and attention separately. Check scaling and multi-hop recall before making any complexity claim.",
+    "papers": [
+      "subq",
+      "2610.42112"
+    ],
+    "area": "context",
+    "status": "proposed",
+    "work": "subq"
+  },
+  "29": {
+    "name": "Verified solution training",
+    "explanation": "Filter generated solutions with a deterministic checker and supervise the decoder on complete valid examples. The current proof builder verifies data, while a small classifier tests a narrower skill.",
+    "check": "Compare answer-only and complete-solution training. Check generated solutions on unseen theories and numbers without a teacher.",
+    "papers": [
+      "2110.14168",
+      "2305.02301"
+    ],
+    "area": "reasoning",
+    "status": "pilot",
+    "work": "proofs",
+    "basis": "B20"
+  },
+  "30": {
+    "name": "Process supervision",
+    "explanation": "Provide feedback on intermediate steps. A correct final answer can conceal a faulty derivation.",
+    "check": "Introduce one invalid transition into verified traces. Measure first-error localization and the independent final answer score.",
+    "papers": [
+      "2305.20050"
+    ],
+    "area": "reasoning",
+    "status": "proposed",
+    "work": "proofs",
+    "basis": "B25"
+  },
+  "31": {
+    "name": "JEPA auxiliary prediction",
+    "explanation": "Add a predictor that maps the visible context to an embedding of a related target. Keep the ordinary language head for generation.",
+    "check": "Compare language-only, paired and shuffled targets at equal compute. Track rank, variance and decoded accuracy. A better embedding score alone is insufficient.",
+    "papers": [
+      "2509.14252",
+      "2605.15394"
+    ],
+    "area": "reasoning",
+    "status": "proposed",
+    "work": "jepa"
+  },
+  "32": {
+    "name": "Predictive proof states",
+    "explanation": "Represent the current facts and one legal action, then predict the embedding of the resulting state. The full target state is visible only to the training objective.",
+    "check": "Hold out whole theories and proof depths. Compare one-step and multi-step decoded validity against direct generation.",
+    "papers": [
+      "2612.35332",
+      "2012.13048"
+    ],
+    "area": "reasoning",
+    "status": "proposed",
+    "work": "jepa"
+  },
+  "33": {
+    "name": "Recurrent-depth reasoning",
+    "explanation": "Reuse a reasoning block to refine a state. Forge currently repeats the complete stack a fixed number of times. A recurrent core could also read the original question each pass.",
+    "check": "Train variable depth and compare against both the current fixed loop and an equally expensive unshared stack.",
+    "papers": [
+      "2502.05171"
+    ],
+    "area": "reasoning",
+    "status": "pilot",
+    "work": "depth",
+    "basis": "B12"
+  },
+  "34": {
+    "name": "Adaptive computation time",
+    "explanation": "Learn when to stop refining a state. A small cost for additional steps encourages earlier termination on easy cases.",
+    "check": "Set a hard pass limit. Report steps by difficulty, accuracy per second, tail latency and cap hits.",
+    "papers": [
+      "1603.08983"
+    ],
+    "area": "reasoning",
+    "status": "proposed",
+    "work": "depth"
+  },
+  "35": {
+    "name": "Answer verifier",
+    "explanation": "A second model ranks proposed solutions. A symbolic checker can provide labels and an independently measured ceiling.",
+    "check": "Use the same candidate bank for each ranking rule. Compare single-answer accuracy, selection accuracy and best possible accuracy in the bank.",
+    "papers": [
+      "2110.14168"
+    ],
+    "area": "reasoning",
+    "status": "proposed",
+    "work": "proofs",
+    "basis": "B20"
+  },
+  "36": {
+    "name": "Verifiable reward training",
+    "explanation": "A checker assigns a reward to a generated answer or proof. Optimize a policy on sampled solutions only once supervised generations sometimes succeed.",
+    "check": "Use a separately tested judge. Count rollout tokens, false rewards and regressions on regular language tests.",
+    "papers": [
+      "2402.03300",
+      "2501.12948"
+    ],
+    "area": "reasoning",
+    "status": "proposed",
+    "work": "rewards"
+  },
+  "37": {
+    "name": "GPT-3 Mini baseline",
+    "explanation": "Study the historical combination of dense and locally banded attention and evaluate learning from examples in the prompt.",
+    "check": "Compare against GPT-2 at fixed scale before increasing size. Hold demonstration selection fixed and charge all few-shot input tokens.",
+    "papers": [
+      "2005.14165"
+    ],
+    "area": "architecture",
+    "status": "proposed",
+    "work": "gpt3"
+  },
+  "38": {
+    "name": "Mixture of Experts · MoE",
+    "explanation": "A router activates a small subset of feed-forward experts for each token. Total parameter count and executed work can differ substantially.",
+    "check": "Compare matched active capacity and matched total capacity separately. Log per-expert load, dropped tokens and dispatch overhead.",
+    "papers": [
+      "1701.06538",
+      "2412.19437"
+    ],
+    "area": "architecture",
+    "status": "proposed",
+    "work": "hybrid"
+  },
+  "39": {
+    "name": "Gated DeltaNet hybrid",
+    "explanation": "Update a compact recurrent memory with a gated correction rule and interleave it with ordinary attention layers.",
+    "check": "Compare long-document recall and incremental memory growth with a dense model. Reset state between documents.",
+    "papers": [
+      "2412.06464"
+    ],
+    "area": "architecture",
+    "status": "proposed",
+    "work": "hybrid"
+  },
+  "40": {
+    "name": "Combined architecture ablation",
+    "explanation": "Combine independently validated sparse retrieval, recurrent computation and an auxiliary representation objective. This combination is a Forge proposal.",
+    "check": "Start from the strongest single method. Remove each component in turn and measure quality, interaction costs and memory at matched budgets.",
+    "papers": [
+      "2502.11089",
+      "2502.05171",
+      "2509.14252"
+    ],
+    "area": "architecture",
+    "status": "proposed",
+    "work": "hybrid"
+  },
+  "41": {
+    "name": "Knowledge distillation",
+    "explanation": "Use a stronger teacher’s output distribution to supervise a smaller model. Relative probabilities can expose alternatives hidden by a single target token.",
+    "check": "Start with a shared tokenizer. Compare hard labels with temperature-scaled targets and include the cost of generating teacher predictions.",
+    "papers": [
+      "2306.08543"
+    ],
+    "area": "training",
+    "status": "proposed",
+    "work": "teacher"
+  },
+  "42": {
+    "name": "Step-by-step distillation",
+    "explanation": "Use verified explanations as additional targets so a student can learn operations that connect a question to its answer.",
+    "check": "Train one student with answers alone and one with verified intermediate steps. Evaluate both without the teacher on novel compositions.",
+    "papers": [
+      "2305.02301"
+    ],
+    "area": "training",
+    "status": "proposed",
+    "work": "teacher"
+  },
+  "43": {
+    "name": "Factorized embeddings",
+    "explanation": "Give each token a short vector and project it to the hidden width. Reuse the transposed projection and table for output to preserve weight tying.",
+    "check": "Keep all 40,478 token IDs. Sweep 32, 16 and 8 dimensions and compare a fixed-width model with one that reinvests the savings in depth.",
+    "papers": [
+      "1909.11942"
+    ],
+    "area": "architecture",
+    "status": "proposed",
+    "work": "vocab"
+  },
+  "44": {
+    "name": "SuperBPE",
+    "explanation": "Learn across word boundaries in a second merge stage so frequent phrases can take fewer token positions.",
+    "check": "Hold vocabulary size and source bytes fixed. Measure bytes per token, whitespace round-trips and per-domain bits per byte.",
+    "papers": [
+      "2503.13423"
+    ],
+    "area": "architecture",
+    "status": "proposed",
+    "work": "vocab"
+  },
+  "45": {
+    "name": "DoReMi-style mixture tuning",
+    "explanation": "A small proxy model increases the sampling weight of domains whose loss is high relative to a reference model. Freeze the weights before the final run.",
+    "check": "Compare with uniform and existing fixed blends. Include proxy training time, worst-domain loss and original-source retention.",
+    "papers": [
+      "2305.10429"
+    ],
+    "area": "data",
+    "status": "proposed",
+    "work": "mixtures"
+  },
+  "46": {
+    "name": "Quality-based filtering",
+    "explanation": "Use training-only quality signals to filter repetitive, corrupted or low-information text while retaining a range of difficulty.",
+    "check": "Compare equal-size samples before and after filtering. Audit false rejections, source balance and overlap with evaluation records.",
+    "papers": [
+      "2406.11794",
+      "2406.17557"
+    ],
+    "area": "data",
+    "status": "proposed",
+    "work": "corpus"
+  },
+  "47": {
+    "name": "Controlled data repetition",
+    "explanation": "Repeat a known fraction of the training data to trade unique examples for additional exposures when the corpus is limited.",
+    "check": "Hold sampled targets constant and vary unique document counts. Plot memorization and held-out loss against effective passes.",
+    "papers": [
+      "2305.16264"
+    ],
+    "area": "data",
+    "status": "proposed",
+    "work": "mixtures"
+  },
+  "48": {
+    "name": "Short-to-long sequence training",
+    "explanation": "Train on short contexts first to reduce initial attention work, then expose the decoder to longer sequences. This tests one idea from Shortformer.",
+    "check": "Match total training tokens and compare against fixed-length runs. Score both short passages and distant dependencies.",
+    "papers": [
+      "2012.15832"
+    ],
+    "area": "data",
+    "status": "proposed",
+    "work": "curriculum"
+  },
+  "49": {
+    "name": "Muon for hidden matrices",
+    "explanation": "Approximately orthogonalize momentum updates on hidden weight matrices. Other parameter groups can retain AdamW.",
+    "check": "Publish exactly which tensors use each optimizer. Compare quality per update and per second including orthogonalization time.",
+    "papers": [
+      "2502.16982"
+    ],
+    "area": "training",
+    "status": "proposed",
+    "work": "optimizer"
+  },
+  "50": {
+    "name": "Warmup–stable–decay",
+    "explanation": "Keep the learning rate nearly constant after warmup, then branch into cooldown schedules when a stopping budget is chosen.",
+    "check": "Save a shared pre-cooldown checkpoint. Compare several cooldown lengths with the existing cosine schedule without counting reused work twice.",
+    "papers": [
+      "2508.01483"
+    ],
+    "area": "training",
+    "status": "proposed",
+    "work": "optimizer"
+  },
+  "51": {
+    "name": "Mixture of Depths",
+    "explanation": "A learned router sends some tokens through expensive blocks and lets others skip them under a capacity limit.",
+    "check": "Test several routing budgets. Verify that generation never relies on later tokens to decide which earlier tokens to process.",
+    "papers": [
+      "2404.02258"
+    ],
+    "area": "reasoning",
+    "status": "proposed",
+    "work": "depth"
+  },
+  "52": {
+    "name": "Gated attention output",
+    "explanation": "Scale the output of an attention head with a gate derived from its input. A head can suppress a retrieved value before the residual addition.",
+    "check": "Compare head-wise and element-wise gates in separate trials. Measure gate saturation, distractor accuracy and time per token.",
+    "papers": [
+      "2505.06708"
+    ],
+    "area": "architecture",
+    "status": "proposed",
+    "work": "attention"
+  },
+  "53": {
+    "name": "Differential attention",
+    "explanation": "Subtract one normalized attention map from another with a learned coefficient. Shared emphasis can cancel, which may reduce interference.",
+    "check": "Hold block capacity comparable. Test whether distractors hurt less and measure the cost of the second score map.",
+    "papers": [
+      "2410.05258"
+    ],
+    "area": "architecture",
+    "status": "proposed",
+    "work": "attention"
+  },
+  "54": {
+    "name": "Value residual learning",
+    "explanation": "Mix values from an early layer into later layers so depth can retain a direct signal from the original token representations.",
+    "check": "Sweep the mixing coefficient with an unchanged baseline at zero. Track downstream accuracy and layerwise attention concentration.",
+    "papers": [
+      "2410.17897"
+    ],
+    "area": "architecture",
+    "status": "proposed",
+    "work": "attention"
+  },
+  "55": {
+    "name": "Fixed-time training · Cramming",
+    "explanation": "Optimize the best model reachable within a fixed wall-clock budget. This adapts the paper’s resource-constrained methodology to causal decoders.",
+    "check": "Predeclare a time budget and a separate token-matched control. Include compilation, data movement and validation in total cost.",
+    "papers": [
+      "2212.14034"
+    ],
+    "area": "performance",
+    "status": "proposed",
+    "work": "training"
+  },
+  "56": {
+    "name": "Gist tokens",
+    "explanation": "Train a short set of hidden positions to carry a reusable instruction. The answer can attend to these positions while the original instruction is masked.",
+    "check": "Compare repeated-prefix sessions with ordinary prefix caching. Count compression cost and check when the cost is recovered.",
+    "papers": [
+      "2304.08467"
+    ],
+    "area": "memory",
+    "status": "proposed",
+    "work": "memory"
+  },
+  "57": {
+    "name": "Abacus digit embeddings",
+    "explanation": "Assign a position inside each number to every digit. This gives the model a signal for units, tens and hundreds that is independent of sentence position.",
+    "check": "Use digit-level input and train on one to three digits. Test longer lengths, leading zeros and carry chains independently.",
+    "papers": [
+      "2405.17399"
+    ],
+    "area": "reasoning",
+    "status": "proposed",
+    "work": "arithmetic",
+    "basis": "B28"
+  },
+  "58": {
+    "name": "Position coupling",
+    "explanation": "Give corresponding digit places in different operands a shared position identifier. This supplies alignment while leaving the arithmetic to the model.",
+    "check": "Change only the coupling rule. Compare different operand lengths with alignment shifted or removed as controls.",
+    "papers": [
+      "2405.20671"
+    ],
+    "area": "reasoning",
+    "status": "proposed",
+    "work": "arithmetic"
+  },
+  "59": {
+    "name": "Randomized positions",
+    "explanation": "Train with ordered positions sampled from a longer range. The model encounters larger distances without processing additional text.",
+    "check": "Reuse identical arithmetic examples with and without randomized indices. Measure extrapolation and familiar-length accuracy.",
+    "papers": [
+      "2305.16843"
+    ],
+    "area": "reasoning",
+    "status": "proposed",
+    "work": "arithmetic"
+  },
+  "60": {
+    "name": "Operand-count generalization",
+    "explanation": "Vary operand count separately from digit length to distinguish learning a repeatable operation from fitting a fixed input shape.",
+    "check": "Withhold complete length-by-count cells. Report exact answers by cell, including problems that change both dimensions.",
+    "papers": [
+      "2410.15787"
+    ],
+    "area": "reasoning",
+    "status": "proposed",
+    "work": "arithmetic"
+  },
+  "61": {
+    "name": "Learned pause tokens",
+    "explanation": "Insert dedicated positions before the answer so later positions can attend to additional computed states. The pauses must be part of training.",
+    "check": "Compare zero, two and four pauses with neutral filler and an equally expensive deeper control. Include time to the first answer token.",
+    "papers": [
+      "2310.02226"
+    ],
+    "area": "reasoning",
+    "status": "proposed",
+    "work": "thinking"
+  },
+  "62": {
+    "name": "Self-consistency voting",
+    "explanation": "Sample several independent completions, normalize their final answers and choose the most frequent one using a fixed tie rule.",
+    "check": "Compare one, three and five samples. Include every failed parse, generated token and call when reporting correctness per second.",
+    "papers": [
+      "2203.11171"
+    ],
+    "area": "reasoning",
+    "status": "proposed",
+    "work": "thinking"
+  },
+  "63": {
+    "name": "Quiet-STaR-style training",
+    "explanation": "Learn intermediate continuations at selected positions that improve prediction of subsequent text. This is a training intervention beyond prompting.",
+    "check": "Compare next-token loss and task accuracy at matched compute. Publish counts and aggregate metrics without private intermediate text.",
+    "papers": [
+      "2403.09629"
+    ],
+    "area": "reasoning",
+    "status": "proposed",
+    "work": "thinking"
+  },
+  "64": {
+    "name": "Continuous reasoning · Coconut",
+    "explanation": "Feed a hidden vector back as the next input embedding for several steps, delaying discrete output until an answer is required.",
+    "check": "Compare latent steps with the same number of pauses and recurrent passes. Track answer accuracy, memory, latency and non-termination.",
+    "papers": [
+      "2412.06769"
+    ],
+    "area": "reasoning",
+    "status": "proposed",
+    "work": "thinking"
+  },
+  "65": {
+    "name": "Conditional n-gram memory · Engram",
+    "explanation": "Look up embeddings for local token patterns in a hashed table and mix the result into the decoder with a context-dependent gate.",
+    "check": "Compare against extra dense parameters at the same storage budget. Count collisions, lookup overhead and loss on rare patterns.",
+    "papers": [
+      "2601.07372"
+    ],
+    "area": "memory",
+    "status": "proposed",
+    "work": "lookup"
+  },
+  "66": {
+    "name": "Nearest-neighbor language model",
+    "explanation": "Index training hidden states and their next tokens. At inference, combine the network distribution with the labels of nearby stored states.",
+    "check": "Build from training records only and tune the interpolation on validation. Include index size, retrieval time and rare-token accuracy.",
+    "papers": [
+      "1911.00172"
+    ],
+    "area": "memory",
+    "status": "proposed",
+    "work": "lookup"
+  },
+  "67": {
+    "name": "Landmark attention",
+    "explanation": "Insert summary positions for earlier chunks. A later query can use the landmarks to select chunks whose full keys and values should be read.",
+    "check": "Vary landmark spacing. Place relevant facts at chunk boundaries and count both cache reads and missed supporting chunks.",
+    "papers": [
+      "2305.16300"
+    ],
+    "area": "memory",
+    "status": "proposed",
+    "work": "memory"
+  },
+  "68": {
+    "name": "Infini-attention",
+    "explanation": "Keep precise local attention and a compressed recurrent representation of prior segments. The recurrent state trades exact recall for bounded storage.",
+    "check": "Measure state size and loss as document length grows. Test overwritten or conflicting facts and verify document resets.",
+    "papers": [
+      "2404.07143"
+    ],
+    "area": "memory",
+    "status": "proposed",
+    "work": "memory"
+  },
+  "69": {
+    "name": "Test-time training layers",
+    "explanation": "Use a small adaptive model as the sequence state. Update that temporary state on observations during inference.",
+    "check": "Start with a linear state. Verify deterministic session resets and no cross-document carryover. Include the cost of every update.",
+    "papers": [
+      "2407.04620"
+    ],
+    "area": "memory",
+    "status": "proposed",
+    "work": "memory"
+  },
+  "70": {
+    "name": "Tree-structured indexer",
+    "explanation": "Organize prior blocks in a tree and expand promising branches instead of evaluating every leaf. Search quality depends on pruning decisions.",
+    "check": "Sweep beam width and tree depth. Log visited nodes, missed supports and time including incremental tree maintenance.",
+    "papers": [
+      "2610.42112"
+    ],
+    "area": "context",
+    "status": "proposed",
+    "work": "subq"
+  },
+  "71": {
+    "name": "Hierarchical fine-grained selection · HISA",
+    "explanation": "Select promising coarse regions before ranking individual tokens within them, so an important detail need not require reading a whole block.",
+    "check": "Compare a fixed token budget with block-only selection. Measure false negatives at each stage and gather overhead.",
+    "papers": [
+      "2603.28458"
+    ],
+    "area": "context",
+    "status": "proposed",
+    "work": "subq"
+  },
+  "72": {
+    "name": "LeJEPA-inspired regularization",
+    "explanation": "Regularize projected representations toward a chosen reference distribution to discourage collapse. Applying the method to causal text is exploratory.",
+    "check": "Add the regularizer to the same paired-objective run. Track embedding variance, effective rank and independent decoded task scores.",
+    "papers": [
+      "2511.08544",
+      "2605.15394"
+    ],
+    "area": "reasoning",
+    "status": "proposed",
+    "work": "jepa"
+  },
+  "73": {
+    "name": "Difficulty-balanced sampling",
+    "explanation": "Estimate difficulty with training-only properties such as proof depth, carry count or a frozen reference loss. Draw from explicit strata.",
+    "check": "Compare proportional and balanced sampling at equal targets. Publish each stratum’s exposure and accuracy.",
+    "papers": [
+      "1704.03003"
+    ],
+    "area": "data",
+    "status": "proposed",
+    "work": "curriculum"
+  },
+  "74": {
+    "name": "Validation-guided source weights",
+    "explanation": "Adjust a domain sampler in response to a development split. Repeated tuning can overfit this signal, so retain an independent final test.",
+    "check": "Predefine update frequency and weight limits. Compare with static mixtures and evaluate both the worst source and the original four.",
+    "papers": [
+      "2305.10429"
+    ],
+    "area": "data",
+    "status": "proposed",
+    "work": "mixtures"
+  },
+  "75": {
+    "name": "Counterfactual augmentation",
+    "explanation": "Vary names, values, distractors or premise order in a controlled generator. Recompute answers when the transformation changes the truth.",
+    "check": "Split families before augmentation. Hold out entire transformation types and measure consistent answers across all variants.",
+    "papers": [
+      "2410.05229"
+    ],
+    "area": "evaluation",
+    "status": "pilot",
+    "work": "generalization",
+    "basis": "B18"
+  },
+  "76": {
+    "name": "Hard negatives",
+    "explanation": "Pair a valid deduction with a plausible but invalid one that differs by a single premise or operator. A checker must confirm the negative label.",
+    "check": "Compare with random negatives and balance lexical cues. Report false acceptance on novel errors and performance on valid steps.",
+    "papers": [
+      "2104.08821",
+      "2305.20050"
+    ],
+    "area": "evaluation",
+    "status": "proposed",
+    "work": "generalization",
+    "basis": "B25"
+  },
+  "77": {
+    "name": "Compositional holdouts",
+    "explanation": "Reserve combinations of known operations or relations from training so that every primitive is familiar but some compositions are new.",
+    "check": "Report separate results for familiar structures, unseen combinations and longer chains. Audit overlap after renaming entities.",
+    "papers": [
+      "1711.00350"
+    ],
+    "area": "evaluation",
+    "status": "pilot",
+    "work": "generalization",
+    "basis": "B25"
+  },
+  "78": {
+    "name": "Teacher disagreement filtering",
+    "explanation": "Use disagreement between separately generated answers as a flag for verification. Agreement alone cannot establish correctness.",
+    "check": "Compare checker-only filtering with reviewed disagreement. Record acceptance, error rates and cost on a stratified audit sample.",
+    "papers": [
+      "2604.17112",
+      "2203.11171"
+    ],
+    "area": "training",
+    "status": "proposed",
+    "work": "teacher"
+  },
+  "79": {
+    "name": "Continual learning with replay",
+    "explanation": "When introducing a new source, mix in a small fixed sample of older material to reduce loss of previous skills.",
+    "check": "Compare new-domain training alone against several replay shares at the same budget. Plot peak-to-final forgetting for each domain.",
+    "papers": [
+      "1811.11682"
+    ],
+    "area": "data",
+    "status": "proposed",
+    "work": "curriculum"
+  },
+  "80": {
+    "name": "Automatic curriculum progression",
+    "explanation": "Advance difficulty when a validation criterion is met. Freeze the rule before training and retain an independent test bank.",
+    "check": "Compare against a fixed schedule. Record transitions, stalled stages and final performance at the same number of training targets.",
+    "papers": [
+      "1704.03003"
+    ],
+    "area": "data",
+    "status": "proposed",
+    "work": "curriculum"
+  },
+  "B33": {
+    "name": "Byte-level TinyGPT",
+    "explanation": "The introductory Python model represents text as UTF-8 bytes. It has 256 possible byte values and an explicit triangular attention mask. No BPE training is required. Its optimizer is AdamW.",
+    "check": "Step through the mask and compare text lengths after byte and BPE encoding. The paired GPT-1 and GPT-2 studies use subword IDs instead of this toy alphabet.",
+    "papers": [
+      "2105.13626",
+      "1706.03762",
+      "1711.05101"
+    ],
+    "area": "architecture",
+    "status": "implemented",
+    "evidence": "index.html",
+    "code": [
+      "model.py",
+      "train.py",
+      "lesson-01.md"
+    ]
+  },
+  "B34": {
+    "name": "Dropout in task adaptation",
+    "explanation": "Random masks remove part of the signal during training. Evaluation disables them. The second decisions study changes dropout after restricting trainable vocabulary rows.",
+    "check": "Compare Active rows with No dropout at the same seed. Keep the Varied facts step separate because that step changes the training examples.",
+    "papers": [
+      "dropout"
+    ],
+    "area": "training",
+    "status": "measured",
+    "evidence": "decisions.html",
+    "code": [
+      "gpt/adapt.py",
+      "gpt/model.py",
+      "rust/src/model.rs"
+    ]
+  },
+  "B35": {
+    "name": "Last-position vocabulary projection",
+    "explanation": "During next-token sampling, only the final hidden position needs a vocabulary distribution. The entire context still influences it through attention.",
+    "check": "Compare final logits with the corresponding slice of a full forward pass. Count this saving separately from KV caching and from a closed list of two answers.",
+    "papers": [
+      "gpt2",
+      "1706.03762"
+    ],
+    "area": "performance",
+    "status": "implemented",
+    "evidence": "speed.html",
+    "code": [
+      "gpt/model.py",
+      "rust/src/model.rs"
+    ]
+  },
+  "B36": {
+    "name": "Memory-mapped token windows",
+    "explanation": "Open a packed file as a read-only array of 16-bit IDs. Locate a sampled start using cumulative shard lengths, then copy only that window into a training tensor.",
+    "check": "Compare the selected windows with an ordinary array for small shards. Token windows stay inside shards but may cross document boundaries within a shard.",
+    "papers": [
+      "gpt1"
+    ],
+    "area": "data",
+    "status": "implemented",
+    "evidence": "data.html#prepare",
+    "code": [
+      "gpt/data.py",
+      "rust/src/data.rs"
+    ]
+  },
+  "B37": {
+    "name": "Shifted next-token prediction",
+    "explanation": "Take a window with one extra token. Use all but its final token for input and all but its first as labels. Cross-entropy measures how much probability each true continuation received.",
+    "check": "Read loss in nats per token and exponentiate it for perplexity. Compare only identical tokenization and evaluation windows across language runs.",
+    "papers": [
+      "gpt1",
+      "gpt2"
+    ],
+    "area": "training",
+    "status": "implemented",
+    "evidence": "benchmarks.html?experiment=paired-001",
+    "code": [
+      "gpt/model.py",
+      "rust/src/model.rs"
+    ]
+  },
+  "B38": {
+    "name": "Symbolic forward chaining",
+    "explanation": "A hand-written grammar turns facts and rules into predicates. Apply rules until no new facts follow, then check the claim under the task’s assumptions.",
+    "check": "The interpreter answered all 512 fixed claims correctly. It knows the grammar. Compare separately with neural predictions and count unsupported cases.",
+    "papers": [
+      "rules",
+      "2012.13048"
+    ],
+    "area": "evaluation",
+    "status": "measured",
+    "evidence": "rules.html",
+    "code": [
+      "gpt/proof.py",
+      "gpt/proof_check.py"
+    ]
+  },
+  "B39": {
+    "name": "Paired loss intervals",
+    "explanation": "Keep baseline and candidate errors aligned by test batch, then resample batches within each source 4,000 times. This preserves the paired comparison across mixtures.",
+    "check": "Read the 95% interval for the loss difference. Sampling batches measures sensitivity to held-out examples and excludes variation due to retraining on a different seed.",
+    "papers": [
+      "bootstrap"
+    ],
+    "area": "evaluation",
+    "status": "measured",
+    "evidence": "mixtures.html",
+    "code": [
+      "gpt/loss_intervals.py"
+    ]
+  },
+  "B40": {
+    "name": "Streaming and checkpoint reuse",
+    "explanation": "The browser checks the downloaded file against its expected digest and can reuse matching weights across requests. Token history and optional KV state start fresh for each request.",
+    "check": "Compare a cold download with a repeated prompt. Inspect time to first token, input and output counts and elapsed generation time. The local server can run Python or Rust.",
+    "papers": [
+      "cache",
+      "gpt2"
+    ],
+    "area": "performance",
+    "status": "implemented",
+    "evidence": "playground.html",
+    "code": [
+      "docs/sampler.js",
+      "docs/playground.js",
+      "gpt/playground.py",
+      "rust/src/main.rs"
+    ]
+  }
+}

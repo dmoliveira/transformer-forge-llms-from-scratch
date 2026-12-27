@@ -1,5 +1,11 @@
 # Release notes
 
+## Unreleased · Research atlas
+
+- Link 40 existing techniques to code and evidence. Organize 80 experiments into 26 [prioritized implementation issues](https://dmoliveira.github.io/transformer-forge-llms-from-scratch/techniques.html#queue) with papers and completion tests.
+- Compare Python and Rust test loss with each previous iteration, explore three architecture diagrams and estimate parameter allocation in [the technique guide](https://dmoliveira.github.io/transformer-forge-llms-from-scratch/techniques.html).
+- Explore 226,308,279 available training tokens, separate proof traces, the 10B expansion plan and ten upstream suggestions in [the data atlas](https://dmoliveira.github.io/transformer-forge-llms-from-scratch/corpora.html). The dated packing scan counted 166,500,000 training IDs. It checked manifest pins and file lengths without rehashing corpus contents.
+
 ## Unreleased · Twelve-source models and compute studies
 
 - Train GPT-2 Mini on the four GPT-1 continuation recipes in Python and Rust. Validation selects 12 sources in both families. Test loss improves on math and science, with a regression on the original data and no clear reasoning gain.
