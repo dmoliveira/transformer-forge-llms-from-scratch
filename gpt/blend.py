@@ -154,6 +154,43 @@ def build_pools(out, settings, context):
     return result
 
 
+def replay_exposure(folder, metadata, config):
+    """Reconstruct target counts from the per-step CPU sampler, including boundary crossings."""
+    import hashlib
+    import torch
+    settings = metadata["settings"]
+    if not settings.get("ordering") or config["batch_size"] != settings["micro_batch"]:
+        raise ValueError("Replay requires per-step seeding and one microbatch per update")
+    if metadata["torch"] != torch.__version__:
+        raise ValueError("Replay with the same Torch version as training")
+    model_context = config["context"]
+    rng = torch.Generator(device="cpu")
+    starts = np.concatenate([torch.randint(POOL-model_context, (config["batch_size"],),
+                            generator=rng.manual_seed(settings["seed"]+step)).numpy()
+                            for step in range(1, settings["steps"]+1)])
+    targets = starts[:, None] + np.arange(1, model_context+1)
+    names = settings["sources"]
+    by_token = np.tile(np.repeat(np.arange(len(CORE), dtype=np.uint8),5000), POOL//20000)
+    end = POOL
+    result = {}
+    for stage, spec in metadata["pools"].items():
+        file = folder / "pools" / stage / "packed/blend/v1/train.bin"
+        if spec["train_sha256"] != checksum(file):
+            raise ValueError("Training pool changed")
+        additions = REPLACEMENTS.get(stage, {})
+        end -= sum(additions.values())
+        cursor = end
+        for key, n in additions.items():
+            by_token[cursor:cursor+n] = names.index(key)
+            cursor += n
+        if np.bincount(by_token, minlength=len(names)).tolist() != [spec["tokens"].get(k,0) for k in names]:
+            raise ValueError("Cannot reconcile blend and replay")
+        counts = np.bincount(by_token[targets].flatten(), minlength=len(names))
+        result[stage] = dict(zip(names, counts.tolist()))
+    return dict(targets=result, starts_sha256=hashlib.sha256(starts.astype("<i8").tobytes()).hexdigest(),
+                windows=len(starts), unique_starts=len(np.unique(starts)))
+
+
 if __name__ == "__main__":
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--base", type=Path, default=Path("runs/mix-extended"))

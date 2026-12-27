@@ -23,7 +23,7 @@ def score(margin, yes):
     if (len(margin) != len(yes) or len(yes) % 2 or not len(yes)
             or not np.isfinite(margin).all() or (yes[::2] == yes[1::2]).any()):
         raise ValueError("Invalid paired test")
-    correct = (margin > 0) == yes
+    correct = (margin >= 0) == yes  # argmax chooses index zero (yes) on ties
     difference = margin[::2] - margin[1::2]
     forced = ((difference > 0) == yes[::2]) & (difference != 0)
     loss = np.logaddexp(0, np.where(yes, -margin, margin))
@@ -71,7 +71,7 @@ def training(records, settings, inputs):
 def compare(a, b):
     if a.shape != b.shape:
         raise ValueError("Unequal prediction counts")
-    return dict(n=len(a), changed=int(((a > 0) != (b > 0)).sum()),
+    return dict(n=len(a), changed=int(((a >= 0) != (b >= 0)).sum()),
                 max_margin_gap=float(np.abs(a-b).max()))
 
 
@@ -101,8 +101,9 @@ def report(root, data, site):
                 key = f"speed-{i}-{method}-{backend}"
                 speed[key], logits[key] = tested(observations(key),truth,batch)
                 checks[key] = compare(logits["speed-0-dense-python"],logits[key])
+    methods = settings.get("methods", ["dense","pair","alias"])
     for seed in settings["seeds"]:
-        for method in ("dense","pair","alias"):
+        for method in methods:
             for backend in BACKENDS:
                 key = f"{method}-{seed}-{backend}"
                 train = training(observations("train-"+key), settings, splits)
@@ -110,8 +111,19 @@ def report(root, data, site):
                 runs[key] = dict(train=train,test=test,weights_sha256=digest(root / f"{key}.safetensors"))
             checks[f"{method}-{seed}"] = compare(*(logits[f"{method}-{seed}-{b}"] for b in BACKENDS))
 
+    # Within each seed, compare each successive intervention against its predecessor.
+    changes = {}
+    for seed in settings["seeds"]:
+        for backend in BACKENDS:
+            for before, after in zip(methods, methods[1:]):
+                base, candidate = (f"{tag}-{seed}-{backend}" for tag in (before, after))
+                p, q = runs[base], runs[candidate]
+                changes[candidate] = dict(base=base, **compare(logits[base],logits[candidate]),
+                    train_factor=q["train"]["examples_per_s"]/p["train"]["examples_per_s"],
+                    accuracy_pp={task:q["test"]["tasks"][task]["accuracy"] -
+                                      p["test"]["tasks"][task]["accuracy"] for task in PROBES})
     rates = {}
-    for backend in BACKENDS:
+    for backend in BACKENDS if settings["trials"] else () :
         rates[backend] = {}
         for method in ("dense","pair","batch"):
             trials = [speed[f"speed-{i}-{method}-{backend}"] for i in range(settings["trials"])]
@@ -122,12 +134,21 @@ def report(root, data, site):
                 p95_ms=median(r["latency"]["p95"] for r in trials),
                 p99_ms=median(r["latency"]["p99"] for r in trials))
     total = sum(phase["wall_s"] for phase in phases.values())
+    # Keep the public schema explicit. Reject accidentally logged prompts or fine-tuning inputs.
+    for key in phases:
+        if key.startswith("train-"):
+            allowed = {"step","task","train_ms","train_loss","lr","validation_ms","val_loss","correct","n"}
+        else:
+            allowed = {"task","index","ms","margins","loss"}
+        if any(set(row)-allowed for row in rows(root / (key+".jsonl"))):
+            raise ValueError("Unexpected public field")
     target = site / root.name
     target.mkdir(parents=True, exist_ok=True)
     for key in phases:
         shutil.copyfile(root / (key+".jsonl"),target / (key+".jsonl"))
     write(target / "report.json", dict(metadata=meta, total_s=total, phases=phases,
-                                      rates=rates,speed=speed,runs=runs,checks=checks))
+                                      rates=rates,speed=speed,runs=runs,checks=checks,changes=changes,methods=methods))
+    write(site / "index.json", sorted(p.parent.name for p in site.glob("decisions-*/report.json")))
     print(f"{len(runs)} runs, {len(speed)} speed trials, {total:.1f}s worker time")
 
 

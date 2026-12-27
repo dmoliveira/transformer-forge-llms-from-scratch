@@ -1,5 +1,6 @@
 """Train or time a closed-set classifier using a Forge decoder's tied output rows."""
 import argparse
+from dataclasses import replace
 import json
 from pathlib import Path
 import time
@@ -40,8 +41,8 @@ def log(**entry):
 def train(model, args):
     data = load(args.data, "train", args.alias, model.config)
     validation = load(args.data, "validation", args.alias, model.config)
-    # No token-table gradient or Adam state. The same rows are frozen in both modes.
-    model.tokens.weight.requires_grad_(False)
+    # A fixed table is the default. Active training can use an explicitly remapped vocabulary.
+    model.tokens.weight.requires_grad_(args.active_rows is not None)
     optimizer = torch.optim.Adam(model.parameters(), lr=model.config.peak_lr)
     for step in range(args.steps + 1):
         if step:
@@ -102,12 +103,19 @@ def main():
     parser.add_argument("--seed", type=int, default=73)
     parser.add_argument("--alias", action="store_true")
     parser.add_argument("--shortlist", action="store_true")
+    parser.add_argument("--active-rows", type=int,
+                        help="Train the tied table of this size on already remapped IDs")
     args = parser.parse_args()
     if (min(args.eval_every, args.batch, args.threads) < 1 or args.steps < 0
             or bool(args.steps) != bool(args.output) or (args.output and args.output.exists())):
         parser.error("Use positive batch size, threads and interval, and a fresh training output.")
     torch.set_num_threads(args.threads)
-    model = build_model(Config.load(args.config))
+    config = Config.load(args.config)
+    if args.active_rows is not None:
+        if not (args.steps and args.shortlist and 2 <= args.active_rows <= config.vocab_size):
+            parser.error("Active rows require training, a shortlist and a valid vocabulary size")
+        config = replace(config, vocab_size=args.active_rows)
+    model = build_model(config)
     model.load_state_dict(load_file(args.weights))
     torch.manual_seed(args.seed)
     (train if args.steps else evaluate)(model, args)

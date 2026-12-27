@@ -108,3 +108,63 @@ class DecisionTests(unittest.TestCase):
                 results.append([z.detach(), *(p.grad for p in model.parameters() if p.grad is not None)])
             for x,y in zip(*results,strict=True):
                 torch.testing.assert_close(x,y,atol=1e-5,rtol=1e-5)
+
+
+class ValidationTests(unittest.TestCase):
+    def test_window_fallback_and_impossible(self):
+        from gpt.blend import choose_windows
+        docs = np.array([[i+10,i+11,i+12,i+13,40477] for i in range(256)],dtype="<u2")
+        # Leave exactly one alternate window per document, with non-overlapping contents.
+        docs[:,0] = np.arange(256) + 5000
+        pool = docs[0,1:4].tobytes()
+        result, count = choose_windows("openmath",docs.ravel(),set(),pool,3)
+        self.assertEqual(count,1)
+        self.assertEqual(result[:3].tolist(),docs[0,:3].tolist())
+        with self.assertRaises(ValueError):
+            choose_windows("openmath",docs.ravel(),set(),docs[0].tobytes(),3)
+
+    def test_mirror_is_scoped_and_idempotent(self):
+        with TemporaryDirectory() as tmp:
+            src, dst = Path(tmp)/"cache",Path(tmp)/"drive"
+            src.mkdir()
+            dst.mkdir()
+            (src/"tokenizer.json").write_text("ok")
+            (src/"junk").write_text("unrelated")
+            for _ in range(2):
+                mirror(src,dst,reserve=0)
+            self.assertEqual([p.name for p in dst.iterdir()],["tokenizer.json"])
+            with self.assertRaises(ValueError):
+                mirror(src,src,reserve=0)
+
+    def test_adaptive_remap_has_exact_gradient_and_restores_inactive_rows(self):
+        from gpt.adapt import compress, restore
+        rows = torch.tensor([[33,2,19,111,7,0],[66,19,401,111,7,1]])
+        vocab, data = compress({"sample":rows})
+        local = data["sample"]
+        self.assertTrue(torch.equal(vocab[local[:,:-1]],rows[:,:-1]))
+        self.assertTrue(torch.equal(rows[:,-1],local[:,-1]))
+        self.assertNotIn(0,vocab)
+        self.assertNotIn(1,vocab)
+        table = torch.randn(450,4)
+        full = table.clone().requires_grad_()
+        active = table[vocab].clone().requires_grad_()
+        for weight, ids in [(full,rows),(active,local)]:
+            optimizer=torch.optim.Adam([weight],lr=.001)
+            features=weight[ids[:,:-3]].mean(1)
+            scores=F.linear(features,weight[ids[0,-3:-1]])
+            F.cross_entropy(scores,1-ids[:,-1]).backward()
+            optimizer.step()
+        torch.testing.assert_close(full,restore(active,table,vocab))
+        with self.assertRaises(ValueError):
+            restore(active,table,vocab[:-1])
+
+    def test_decision_log_integrity(self):
+        from gpt.choice_report import PROBES, tested
+        truth = {name:[1,0] for name in PROBES}
+        logs = [dict(task=name,index=0,ms=1.,margins=[1.,-1.],loss=np.logaddexp(0,-1.)) for name in PROBES]
+        result,_ = tested(logs,truth,2)
+        self.assertEqual(result["decisions_per_s"],2000.)
+        with self.assertRaises(ValueError):
+            tested(logs+logs,truth,2)
+        with self.assertRaises(ValueError):
+            tested(logs[:-1],truth,2)

@@ -25,6 +25,9 @@ pub struct Options {
     alias: bool,
     #[arg(long)]
     shortlist: bool,
+    /// Update a remapped tied token table during shortlist training.
+    #[arg(long)]
+    pub active_rows: Option<i64>,
 }
 
 struct Task {
@@ -35,6 +38,17 @@ struct Task {
 }
 
 impl Options {
+    pub fn configure(&self, config: &mut Config) -> Result<()> {
+        if let Some(n) = self.active_rows {
+            ensure!(
+                self.steps > 0 && self.shortlist && (2..=config.vocab_size).contains(&n),
+                "Active rows require training, a shortlist and a valid vocabulary size"
+            );
+            config.vocab_size = n;
+        }
+        Ok(())
+    }
+
     fn load(&self, split: &str, config: &Config) -> Result<Vec<Task>> {
         let mut tasks = Vec::new();
         for name in ["ordering", "boolean", "addition", "reversed"] {
@@ -139,7 +153,7 @@ pub fn run(args: Options, model: &Decoder, store: &nn::VarStore, config: &Config
     );
     let tasks = args.load("train", config)?;
     let validation = args.load("validation", config)?;
-    let _ = store.variables()["tokens.weight"].set_requires_grad(false);
+    let _ = store.variables()["tokens.weight"].set_requires_grad(args.active_rows.is_some());
     let mut optimizer = nn::Adam::default().build(store, config.peak_lr)?;
     for step in 0..=args.steps {
         if step > 0 {

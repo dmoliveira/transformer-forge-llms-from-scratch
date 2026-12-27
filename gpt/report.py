@@ -98,6 +98,11 @@ def report(folder, dest):
     metadata["tokenizer_sha256"] = "sha256:" + metadata["tokenizer_sha256"]
     settings = metadata["settings"]
     dest.mkdir(parents=True, exist_ok=True)
+    if settings.get("blend"):
+        from .blend import replay_exposure
+        metadata["draws"] = replay_exposure(folder,metadata,read(folder / "base.json"))
+        metadata["timing_context"] = ("One trial per language and stage under concurrent CPU load. "
+                                      "Use these timings to budget an experiment. Avoid ranking backends.")
     if (folder / "parent.json").exists():
         metadata["parent"] = read(folder / "parent.json")
         for backend in ("python", "rust"):

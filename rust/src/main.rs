@@ -42,7 +42,7 @@ struct Args {
 enum Command {
     Train(Train),
     Bench(bench::Options),
-    /// Train or score binary decisions with a frozen embedding table.
+    /// Train or score binary decisions with a tied output table.
     Decide(decide::Options),
     /// Produce token IDs from a comma-separated prompt.
     Sample {
@@ -218,8 +218,11 @@ fn main() -> Result<()> {
     tch::set_num_threads(args.threads);
     tch::manual_seed(args.seed);
     let json = fs::read_to_string(args.config)?;
-    let config: Config = serde_json::from_str(&json)?;
+    let mut config: Config = serde_json::from_str(&json)?;
     config.validate()?;
+    if let Command::Decide(options) = &args.command {
+        options.configure(&mut config)?;
+    }
     let device = match args.device {
         Backend::Cpu => Device::Cpu,
         Backend::Cuda if tch::Cuda::is_available() => Device::Cuda(0),
