@@ -94,6 +94,10 @@
       <section id="results">
         <p class="label">03 / Held-out rules</p>
         <h2>Does the extra fact change the result?</h2>
+        <aside class="reading-context" id="interpretation" aria-label="Interpretation and sources">
+          <p><strong>Count distinct tasks.</strong> Renaming can make different prompts identical. Check how many token sequences remain and whether every case in a group was solved. This exercise tests one step with supplied premises.</p>
+          <div><a href="https://arxiv.org/abs/2012.13048" title="ProofWriter: Generating Implications, Proofs, and Abductive Statements over Natural Language">ProofWriter · 2020 ↗</a><a href="https://arxiv.org/abs/2005.04118" title="Beyond Accuracy: Behavioral Testing of NLP models with CheckList">Behavioral checks · 2020 ↗</a><a href="techniques.html#t-B25">Trace distractor generation →</a></div>
+        </aside>
         <div id="totals" class="figures"></div>
         <ul id="highlights"></ul>
         <p>Each test uses 256 questions from 16 held-out pairs of properties. “Both” requires a supported case and its near miss to be correct. “All 16” requires every ordering and substitution for one property pair to be right.</p>

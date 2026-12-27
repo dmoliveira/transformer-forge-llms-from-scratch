@@ -176,6 +176,10 @@
           <label>Metric <select id="metric"><option value="loss">Loss</option><option value="perplexity">Perplexity</option><option value="top1">Top-1 accuracy</option><option value="top5">Top-5 accuracy</option></select></label>
         </div>
         <p>One window per selected document. Loss is in nats per token. Top-k accuracy measures whether the true token appeared among the k highest scores.</p>
+        <aside class="reading-context" id="interpretation" aria-label="Interpretation and sources">
+          <p><strong>Read the unit first.</strong> Lower loss means the model assigned a higher geometric mean probability to the held-out tokens. This cannot tell you whether it can solve a new problem. Compare within one suite and tokenizer.</p>
+          <div><a href="https://cdn.openai.com/research-covers/language-unsupervised/language_understanding_paper.pdf" title="Improving Language Understanding by Generative Pre-Training">Token objective §3.1 · 2018 ↗</a><a href="https://arxiv.org/abs/2312.10523" title="Paloma: A Benchmark for Evaluating Language Model Fit">Domain-level loss · 2023 ↗</a><a href="holdouts.html#sensitivity">Check the screened results →</a></div>
+        </aside>
         <div id="transfer" hidden>
           <p><strong>Original test results.</strong> This view includes 115 rows that repeated or matched other material. <a href="holdouts.html#sensitivity">View all 20 evaluations on the screened test</a> or <a href="holdouts.html#inspect">inspect the exclusions</a>.</p>
           <h3>Which sources gained or lost?</h3>

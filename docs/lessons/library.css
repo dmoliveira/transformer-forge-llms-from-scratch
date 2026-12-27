@@ -44,3 +44,13 @@
 @media(max-width:900px){.library .cinema {gap:1.3rem}.library .note {display:block}.library .note>*+* {margin-top:1rem}}
 @media(max-width:670px){.library .watch-grid,.library .visuals{grid-template-columns:1fr}.library .cinema {margin:1.7rem 0}.feature-film span {padding:.8rem}}
 @media print {.library .watch-grid,.library .visuals,.library .note{display:block}.library .watch-card,.library .visual{break-inside:avoid;background:white;margin:1rem 0}}
+
+.library .reference-item .byline {color:#c6d5e2;font-size:.88rem;margin-top:.35rem}
+.library .reference-item .role-name {color:#b3c6d7;margin-right:.28rem;font-weight:600}
+.library .reference-item .links+.links {margin-top:.45rem}
+.library .reference-item:target {background:#11212c;border-left:3px solid var(--mint);padding-inline:1.1rem}
+.library #source-tools {align-items:end}
+.library #source-tools label:first-child {flex:2 1 18rem}
+.library #source-tools label {flex:1 1 9rem}
+.library #source-tools :is(input,select) {width:100%}
+.library .reference-item :is(h3,.links,.byline) {overflow-wrap:anywhere}

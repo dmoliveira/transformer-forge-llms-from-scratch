@@ -188,30 +188,33 @@
     <section id="bibliography">
       <p class="label">03 / Source index</p>
       <h2>Find the paper and its experiment</h2>
-      <p>Search full titles, arXiv identifiers or related technique names. A link to an experiment identifies where a source is relevant. Check the status on the technique card to see what Forge has tested.</p>
+      <p>Search by author, paper, year, arXiv ID or technique. <strong>Method</strong> marks a source that describes the approach. <strong>Background</strong> marks a related idea, control or critique. Follow the links to see what Forge implemented and what remains a proposal.</p>
       <div class="toolbox" id="source-tools" hidden>
-        <label>Search sources<input type="search" id="ref-query" placeholder="Try LayerNorm, RoPE, 1706.03762…" autocomplete="off"></label>
+        <label>Search sources<input type="search" id="ref-query" placeholder="Try Radford, RoPE, 1706.03762…" autocomplete="off"></label>
         <label>Source type<select id="ref-kind"><option value="">All sources</option><option>Paper</option><option>Report</option><option>Guide</option></select></label>
+        <label>Year<select id="ref-year"></select></label>
         <label>Connected to<select id="ref-stage"><option value="">All uses</option><option value="existing">Existing work</option><option value="roadmap">Roadmap</option><option value="datasets">Dataset notes</option></select></label>
         <button id="clear-sources" class="quiet">Reset</button>
       </div>
-      <div class="line"><p id="source-count" class="fine" role="status"></p><div class="links"><a href="research/references.json" download>All sources · JSON ↓</a><a id="reading-csv" hidden>Selection · CSV ↓</a></div></div>
+      <div class="line"><p id="source-count" class="fine" role="status"></p><div class="links"><a href="research/references.json" download>All sources · JSON ↓</a><a id="reading-csv" hidden>Selection · CSV ↓</a><a id="reading-bib" hidden>Selection · BibTeX ↓</a></div></div>
       <div id="refs"></div>
       <div class="pager line" id="ref-pager" hidden><button id="back">← Previous</button><span id="ref-page"></span><button id="forward">Next →</button></div>
-      <p class="fine">Paper links may lead to preprints. The source type describes the document, without implying peer review or independent replication.</p>
+      <p class="fine">For arXiv, the year is the first posting date. Team reports use the collective byline. Software guides have no assigned publication year. Linked work may be a preprint. A citation alone establishes neither peer review nor independent replication.</p>
     </section>
     <section id="notes">
       <p class="label">04 / Reading notes</p>
       <h2>Read the methods in context</h2>
-      <p>Use the first two notes to assess research proposals. The remaining notes connect the original architecture, training data, implementation and measurements.</p>
+      <p>For a worked comparison, follow <a href="techniques.html#position-check">RoPE from paper to measured loss</a>. Use the first two notes to assess research proposals. The remaining notes connect the original architecture, training data, implementation and measurements.</p>
       <article class="note" id="routing">
         <h3>Can we skip attention work without losing evidence?</h3>
-        <p><a href="https://arxiv.org/abs/2205.14135">FlashAttention</a> reorganizes exact attention to reduce memory traffic. <a href="https://arxiv.org/abs/2502.13189">MoBA</a> selects blocks. The <a href="https://subq.ai/docs/subq-1-1-small-model-card.pdf">SubQ technical report</a> describes a company’s sparse model. Its performance figures belong to that report.</p>
+        <p><a href="https://arxiv.org/abs/2205.14135">FlashAttention</a> reorganizes exact attention to reduce memory traffic. <a href="https://arxiv.org/abs/2502.13189">MoBA</a> selects blocks. At one million tokens, the <a href="https://subq.ai/docs/subq-1-1-small-model-card.pdf">SubQ report</a> puts the ratio of dense to sparse attention FLOPs at 64.5 to 1. That ratio covers attention work. End-to-end latency also includes indexing, transfers, feed-forward layers and output projection.</p>
+        <p>The <a href="https://arxiv.org/abs/2610.42112">Zyphra tree indexer</a> is a separate design. A query descends through summaries of earlier keys. A poor choice near the root can remove the only branch that contains the answer. Compare with an exhaustive search over the same keys.</p>
         <p>In the <a href="techniques.html#t-28">proposed Forge test</a>, hold the number of retrieved blocks fixed as context grows. Time index construction and updates, check for access to future tokens, and move the decisive clue from the edges to the middle. See <a href="https://arxiv.org/abs/2307.03172">Lost in the Middle</a> and the <a href="corpora.html#candidates">long-context evaluation options</a>.</p>
       </article>
       <article class="note" id="latent">
         <h3>Does a better representation improve the answer?</h3>
-        <p><a href="https://arxiv.org/abs/2301.08243">I-JEPA</a> predicts image representations. Read <a href="https://arxiv.org/abs/2509.14252">LLM-JEPA</a> and the <a href="https://arxiv.org/abs/2605.15394">fine-tuning audit</a> together. The second asks whether a change in hidden states improves the actual decoded output.</p>
+        <p><a href="https://arxiv.org/abs/2301.08243">I-JEPA</a> predicts image representations. <a href="https://arxiv.org/abs/2509.14252">LLM-JEPA</a> reports gains across several language tasks, including GSM8K. The question for a decoder is whether predicting an embedding also improves the answer it generates.</p>
+        <p>A <a href="https://arxiv.org/abs/2605.15394">fine-tuning audit</a> compared 22 auxiliary objectives for generating regular expressions from natural language. None cleared its correction for multiple comparisons. This narrower result concerns a particular task and training setup. It gives a reason to score decoded answers independently.</p>
         <p>For the <a href="techniques.html#t-31">proposed language experiment</a>, match training cost, shuffle the targets in a control, and remove the target encoder at inference. Check variation across embeddings and score held-out answers. <a href="https://arxiv.org/abs/2611.40377">StepJEPA</a> motivates a separate <a href="techniques.html#t-32">proof-step experiment</a>.</p>
       </article>
       <article class="note" id="vocabulary">
@@ -221,6 +224,7 @@
       <article class="note" id="reading-inference">
         <h3>Inference and test-time computation</h3>
         <p>Use the <a href="speed.html#calculator">generation calculator</a> to estimate repeated work, then see what <a href="speed.html">actual CPU measurements</a> show. The <a href="decisions.html">decision lab</a> examines a different shortcut when only two answers are possible.</p>
+        <p><a href="https://arxiv.org/abs/1805.04833">Top-k story generation</a> samples from a shortlist. The <a href="playground.html#interpretation">Forge browser sampler</a> uses 40 candidates. It can draw different continuations from the same prompt as the seed changes.</p>
         <p><a href="https://huggingface.co/docs/transformers/en/cache_explanation">How caching works</a> · Track keys and values per layer. Then compare the prefix and incremental paths in both implementations.</p>
         <p><a href="https://pytorch.org/blog/accelerating-generative-ai-2/">GPT, Fast</a> · PyTorch’s guide to avoiding repeated work, compilation and memory traffic. Our measurements are from small CPU models.</p>
         <p><a href="https://arxiv.org/abs/2211.17192">Fast Inference from Transformers via Speculative Decoding</a> · Leviathan, Kalman and Matias. Study when a draft model can amortize target-model calls. This is an unmeasured follow-up here.</p>
@@ -233,8 +237,8 @@
       </article>
       <article class="note" id="reading-positions">
         <h3>Position and depth experiments</h3>
-        <p><a href="https://arxiv.org/abs/2104.09864">RoFormer</a> explains the rotation applied to queries and keys. Our short-context experiment cannot test extrapolation to long sequences.</p>
-        <p><a href="https://arxiv.org/abs/2502.05171">Scaling up Test-Time Compute with Latent Reasoning</a> explores recurrence. Our fixed two-pass experiment shares weights and leaves the number of passes constant during evaluation.</p>
+        <p>Read <a href="https://arxiv.org/abs/2104.09864">RoFormer §3.2</a> and trace <a href="techniques.html#t-B06">the rotation in both implementations</a>. The old position table remains in the checkpoint but is skipped in the rotary path. The <a href="techniques.html#position-check">two short-context comparisons</a> point in opposite directions. Neither tests extrapolation to long sequences.</p>
+        <p><a href="https://arxiv.org/abs/1807.03819">Universal Transformers</a> share a transition across depth. <a href="https://arxiv.org/abs/2502.05171">Recurrent depth</a> explores varying the work at inference. Forge’s <a href="techniques.html#t-B12">fixed two-pass loop</a> increased loss in both runs. It leaves open whether learning when to stop would help.</p>
       </article>
       <article class="note" id="reading-decoder">
         <h3>Read the decoder in context</h3>
@@ -248,7 +252,7 @@
         <p><a href="https://github.com/openai/finetune-transformer-lm/blob/master/text_utils.py">Original text processing</a> and <a href="https://huggingface.co/openai-community/openai-gpt/blob/1e0d4f3028acbffb47fe933cea64619c5ec1a002/tokenizer.json">published fast tokenizer</a>. The project uses the original vocabulary and merges with fast lowercasing and punctuation splitting. The original pipeline uses ftfy and spaCy, which can produce different boundaries.</p>
         <p><a href="https://arxiv.org/abs/1606.08415">Gaussian Error Linear Units</a> · Hendrycks and Gimpel. The decoder uses the tanh approximation to GELU.</p>
         <p><a href="https://arxiv.org/abs/1607.06450">Layer Normalization</a> · Ba, Kiros and Hinton. GPT-1 normalizes the feature vector after each residual addition. GPT-2 Mini normalizes before each branch and once before scoring.</p>
-        <p><a href="https://arxiv.org/abs/1412.6980">Adam</a> · Kingma and Ba. Both GPT trainers use Adam with a linear warmup and cosine decay. The separate byte lesson uses AdamW. The full config sets the peak to 0.00025 and the warmup to 2,000 updates.</p>
+        <p><a href="https://arxiv.org/abs/1412.6980">Adam</a> defines the optimizer. The paired trainers add <a href="https://arxiv.org/abs/1211.5063">gradient norm clipping</a>, a linear warmup and a single cosine decay. The full GPT-1 config sets a 0.00025 peak and 2,000 warmup updates. Check the <a href="techniques.html#t-B10">training code</a> before using those values for a shorter run. The byte lesson instead uses <a href="https://arxiv.org/abs/1711.05101">AdamW</a>.</p>
         <p><a href="https://docs.pytorch.org/docs/stable/generated/torch.nn.functional.scaled_dot_product_attention.html">PyTorch scaled dot-product attention</a> and <a href="https://github.com/LaurentMazare/tch-rs">tch-rs</a>. The two implementations share LibTorch kernels and use a single packed projection for Q, K and V.</p>
       </article>
       <article class="note" id="reading-reasoning">

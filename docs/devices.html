@@ -53,6 +53,10 @@
       <section id="rates">
         <p class="label">01 / Same data and model</p>
         <h2>How many targets per second?</h2>
+        <aside class="reading-context" id="interpretation" aria-label="Interpretation and sources">
+          <p><strong>What the timer includes.</strong> Use synchronized steps after warmup for throughput. Check the full worker duration for end-to-end cost. Only 48 measured updates remain per trial, so p99 is close to the slowest observation. Process RSS does not isolate device memory.</p>
+          <div><a href="https://arxiv.org/abs/2212.14034" title="Cramming: Training a Language Model on a Single GPU in One Day">Fixed-time training · 2022 ↗</a><a href="https://docs.pytorch.org/docs/2.15/notes/mps.html" title="PyTorch MPS backend">MPS backend guide ↗</a><a href="techniques.html#t-B30">Inspect both timers →</a></div>
+        </aside>
         <div class="filters">
           <label>Model <select id="model"><option value="gpt1">GPT-1 Mini</option><option value="gpt2">GPT-2 Mini · rotary</option></select></label>
           <label>Measure <select id="measure">

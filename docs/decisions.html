@@ -61,6 +61,10 @@
       <section id="accuracy">
         <p class="label">02 / Fine-tuning</p>
         <h2>Which tasks did the model learn?</h2>
+        <aside class="reading-context" id="interpretation" aria-label="Interpretation and sources">
+          <p><strong>What counts as a correct answer?</strong> The model ranks two fixed labels. Joint scoring also uses the opposite question and the fact that exactly one answer must be true. Keep independent accuracy visible when assessing transfer to a single new question.</p>
+          <div><a href="https://arxiv.org/abs/2005.04118" title="Beyond Accuracy: Behavioral Testing of NLP models with CheckList">Behavioral tests · 2020 ↗</a><a href="https://arxiv.org/abs/2410.05229" title="GSM-Symbolic: Understanding the Limitations of Mathematical Reasoning in Large Language Models">Controlled variations · 2024 ↗</a><a href="techniques.html#t-B32">Check the paired rule →</a></div>
+        </aside>
         <div class="filters">
           <label>Experiment <select id="study"></select></label>
           <label>Implementation <select id="engine"><option value="all">Python and Rust</option><option value="python">Python</option><option value="rust">Rust</option></select></label>
