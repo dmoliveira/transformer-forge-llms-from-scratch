@@ -4,6 +4,8 @@
 
 # Transformer Forge
 
+[🧭 Technique atlas](https://dmoliveira.github.io/transformer-forge-llms-from-scratch/techniques.html) · [🗂️ Data atlas](https://dmoliveira.github.io/transformer-forge-llms-from-scratch/corpora.html) · [Prioritized experiments](https://dmoliveira.github.io/transformer-forge-llms-from-scratch/techniques.html#queue) · [Research issues](https://github.com/dmoliveira/transformer-forge-llms-from-scratch/issues?q=is%3Aissue%20label%3Aresearch)
+
 **[▶ Try all 15 checkpoints in the browser](https://dmoliveira.github.io/transformer-forge-llms-from-scratch/playground.html)** · [🤗 GPT-1 weights](https://huggingface.co/dmztheone/transformer-forge-gpt1-2.7m) · [🤗 GPT-2 weights](https://huggingface.co/dmztheone/transformer-forge-gpt2-mini) · [GPT-1 card](MODEL_CARD.md) · [GPT-2 card](GPT2_MODEL_CARD.md)
 
 <p align="center">

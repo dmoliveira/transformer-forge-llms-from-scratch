@@ -1,5 +1,9 @@
 # Pretraining datasets
 
+[Compare the 13 streams](https://dmoliveira.github.io/transformer-forge-llms-from-scratch/corpora.html#inventory) · [Inspect changes in test loss](https://dmoliveira.github.io/transformer-forge-llms-from-scratch/corpora.html#impact) · [Review the 10B plan](https://dmoliveira.github.io/transformer-forge-llms-from-scratch/corpora.html#plan) · [Choose an external benchmark](https://dmoliveira.github.io/transformer-forge-llms-from-scratch/corpora.html#candidates)
+
+The [research catalog](../docs/research/sources.json) adds five upstream candidates for pretraining or supervised training and five evaluation-only sources with size units, revisions where available, caveats and experiment links. It is documentation only. Keep evaluation families and their variants out of training and source-weight selection. The [packed expansion snapshot](../docs/research/packed.json) is separate from the combined library. Read its timestamp and verification limits before using its counts.
+
 The [catalog](catalog.json) pins the source revisions and file prefixes. The [dataset guide](../docs/data.html) describes each corpus. Commit only manifests, audited counts and documentation. Keep linked volumes, raw text, token IDs, prompts and weights out of Git.
 
 | Source | Training shards | Upstream card | Terms per card |

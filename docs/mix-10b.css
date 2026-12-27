@@ -7,3 +7,6 @@
 .mix-meter { height:8px; background:#263b4b; border-radius:8px; margin:.5rem 0; }
 .mix-meter span { display:block; height:100%; border-radius:inherit; background:linear-gradient(90deg,#53c9be,var(--blue)); }
 #next-steps li { margin-bottom:.6rem; }
+.atlas-links { margin:2rem 0; padding:1.35rem; border:1px solid #355365; border-radius:16px; background:linear-gradient(115deg,#132b35,#0d1823); }
+.atlas-links .label { margin-top:0; }
+.atlas-links h2 { font-size:clamp(1.35rem,3vw,1.9rem); }
