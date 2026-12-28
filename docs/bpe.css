@@ -1,0 +1,10 @@
+.bpe-control{color:#7ad8ff}.bpe-dropout{color:#83e9bd}
+:is(#pieces-plot,#exposure-plot,#quality-plot,#source-plot,#loss-plot) svg{display:block;width:100%;font:12px system-ui,sans-serif;font-variant-numeric:tabular-nums}
+#loss-plot .domain,#loss-plot .tick line{stroke:#385167}#loss-plot .tick text{fill:#c1d3df}#loss-plot .train-line{fill:none;stroke-width:2.2;stroke-linecap:round;stroke-linejoin:round}
+:is(#encoding-table,#budget-table,#exposure-table,#quality-table,#training-table,#timing-table,#selection-table){margin:1rem 0}
+:is(#encoding-table,#budget-table,#exposure-table,#quality-table,#training-table,#timing-table,#selection-table) table{white-space:nowrap;font-size:.84rem}
+:is(#encoding-table,#budget-table,#exposure-table,#quality-table,#training-table,#timing-table,#selection-table) :is(th,td){text-align:right;padding:.65rem .8rem}
+:is(#encoding-table,#budget-table,#exposure-table,#quality-table,#training-table,#timing-table,#selection-table) :is(th,td):first-child{text-align:left;position:sticky;left:0;background:#101b27;z-index:1}
+#records pre{white-space:pre-wrap;overflow-wrap:anywhere;max-height:32rem}#ready details{border:1px solid #2b4056;border-radius:12px;padding:.95rem 1.2rem;margin:1.1rem 0}#ready summary{cursor:pointer;color:#98dfef;font-weight:630}
+.result-list li{margin:.65rem 0}.source-key{display:flex;gap:1rem;flex-wrap:wrap;margin:.5rem 0 1rem;color:#c8d8e5}
+@media(prefers-reduced-motion:no-preference){#quality-plot rect,#source-plot rect,#pieces-plot rect{transition:fill .22s ease,width .22s ease}}

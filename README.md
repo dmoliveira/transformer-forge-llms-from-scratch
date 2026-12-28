@@ -79,6 +79,24 @@ We tested the same 64 generated sums with an answer-only, worked or unrelated ex
 
 The early checkpoints had only 56 training updates. The 32-position models used a four-token output budget, which can cut off a derivation. These generated sums have not been individually screened against pretraining. [Inspect both tests and their raw numeric logs](https://dmoliveira.github.io/transformer-forge-llms-from-scratch/prompting.html) · [Read the failure notes](https://dmoliveira.github.io/transformer-forge-llms-from-scratch/lessons.html#note-prompt-collapse)
 
+### 🧩 What did BPE-dropout change?
+
+[Explore the BPE-dropout report](https://dmoliveira.github.io/transformer-forge-llms-from-scratch/bpe.html). At **25,600 targets**, dropout raised equal-source mean test loss versus ordinary BPE by **0.1000 nats for GPT-1** and **0.0802 for GPT-2**, while the equal-source mean loss on rare-word targets fell by **0.0458** and **0.0989**. Rare-token top-1 remained at one of 1,021 for GPT-1 dropout and zero for GPT-2; both controls scored zero. Both segmentation seeds share one pretrained parent per family. On the same selected source text, ordinary BPE took **222 updates** and dropout took **271–272**. A later audit found historical overlaps in ten of 128 test windows; the report retains the original sample and adds a separate 118-window sensitivity view. The paper's translation results do not establish the outcome for this small language-model pilot. [Watch a tokenizer lesson](https://dmoliveira.github.io/transformer-forge-llms-from-scratch/references.html#watch-tokenizer).
+
+To try the locally trained, validation-selected checkpoints in the streaming playground:
+
+```sh
+source .venv-gpt/bin/activate
+source rust/env.sh
+python -m gpt.playground \
+  runs/bpe-001/gpt1-137-equal_targets-dropout-python \
+  runs/bpe-001/gpt1-137-equal_targets-dropout-rust \
+  runs/bpe-001/gpt2-137-equal_targets-dropout-python \
+  runs/bpe-001/gpt2-137-equal_targets-dropout-rust
+```
+
+Open [the local playground](http://127.0.0.1:8787/) to choose a trained checkpoint and a Python or Rust inference runtime. These local paths require the retained run; the new weights are not yet on Hugging Face.
+
 ### 🪜 Did an automatic curriculum help?
 
 [Explore the automatic curriculum report](https://dmoliveira.github.io/transformer-forge-llms-from-scratch/curriculum.html). The validation gate **never advanced** in either model family or data-order seed, leaving the adaptive runs without hard arithmetic targets. Every tested checkpoint scored **0/64** on a new range-shift bank; prior pretraining exposure is unknown. On the same 96 language windows, mean adaptive loss increased by **0.0411 nats/token for GPT-1** and **0.0653 for GPT-2** versus the earlier mixed-replay run. That historical comparison also changes optimizer restarts and sampling. The report records per-question gains and losses, 800 updates per worker, and matched Python/Rust timing and memory.
@@ -344,7 +362,7 @@ Read [Attention Is All You Need](https://arxiv.org/abs/1706.03762), [Improving L
 
 Follow [rotary position embeddings](https://dmoliveira.github.io/transformer-forge-llms-from-scratch/techniques.html#position-check) from [RoFormer §3.2](https://arxiv.org/abs/2104.09864) to the [Python and Rust code](https://dmoliveira.github.io/transformer-forge-llms-from-scratch/techniques.html#t-B06). With 400 updates in each run, the switch raised test loss by 0.0154 nats/token in the GPT-1 continuation and lowered it by 0.0407 in GPT-2 training from scratch. Both runtimes agreed to four decimals. The two suites use the same test inputs, but their starting points and training pools differ. The result cannot establish which family benefits more.
 
-The [atlas](https://dmoliveira.github.io/transformer-forge-llms-from-scratch/techniques.html#catalog) separates 31 measured entries, 15 other components in code and 100 planned experiments, including 13 with pilots. Open any row for the source, control and limitations. The linked source snapshot documents the implementation at review time. Use the [revision audit](BENCHMARKS.md#study-source-revisions) for historical reruns. The [bibliography](https://dmoliveira.github.io/transformer-forge-llms-from-scratch/references.html#bibliography) distinguishes method papers, background readings and API guides. Download the filtered list in BibTeX or CSV.
+The [atlas](https://dmoliveira.github.io/transformer-forge-llms-from-scratch/techniques.html#catalog) separates 32 measured entries, 15 other components in code and 100 planned experiments, including 14 with pilots. Open any row for the source, control and limitations. The linked source snapshot documents the implementation at review time. Use the [revision audit](BENCHMARKS.md#study-source-revisions) for historical reruns. The [bibliography](https://dmoliveira.github.io/transformer-forge-llms-from-scratch/references.html#bibliography) distinguishes method papers, background readings and API guides. Download the filtered list in BibTeX or CSV.
 
 ### 🧭 Choose an experiment
 

@@ -1,5 +1,11 @@
 # Release notes
 
+## Unreleased · Seeded BPE-dropout pilot
+
+- [Compare equal-target and equal-text BPE runs](https://dmoliveira.github.io/transformer-forge-llms-from-scratch/bpe.html) across Python and Rust. At equal targets, total language loss rose while rare-word target loss fell for both families on the two-source sample.
+- Preserve the 222 versus 271–272 update cost, source-byte exposure, training and inference timings, item-level changes, and a separate 118-window sensitivity view after finding historical holdout overlap. Both trainers and inference runtimes matched generated output sequences.
+- Record the [loss/rare-word tradeoff](https://dmoliveira.github.io/transformer-forge-llms-from-scratch/lessons.html#note-bpe-loss-tradeoff) and the [historical overlap](https://dmoliveira.github.io/transformer-forge-llms-from-scratch/lessons.html#note-bpe-historical-overlap). The seeded tokenizer is implemented in Python and its fixed plans are shared with Rust.
+
 ## Unreleased · Automatic curriculum pilot
 
 - [Compare the adaptive, fixed and shuffled schedules](https://dmoliveira.github.io/transformer-forge-llms-from-scratch/curriculum.html) across two model families, two data-order seeds, and Python and Rust. All four adaptive schedules stalled before introducing hard arithmetic examples.

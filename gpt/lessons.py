@@ -40,6 +40,7 @@ REPORTS = {
     "practice-001": "practice.html#answers",
     "rehearsal-001": "rehearsal.html#answers",
     "curriculum-001": "curriculum.html#answers",
+    "bpe-001": "bpe.html#quality",
 }
 
 

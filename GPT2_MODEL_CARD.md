@@ -31,6 +31,12 @@ tags:
 
 Compare the first 400 steps with a 1,600-step continuation on books, mathematics, science and logic. The newer models use rotary positions. All checkpoints use a small custom decoder and a 32-token context. Expect repetition and unreliable answers.
 
+## 🧩 Seeded BPE-dropout pilot
+
+The [BPE-dropout comparison](https://dmoliveira.github.io/transformer-forge-llms-from-scratch/bpe.html) evaluates probability 0.1 with the existing vocabulary and deterministic test encoding. At equal targets, the equal-source mean test loss for GPT-2 rose by **0.0802 nats/token** versus ordinary BPE, while the equal-source mean loss on rare-word targets fell by **0.0989**. Averaged across both segmentation seeds and both trainers and inference runtimes, loss was **0.2713 nats lower** than the earlier mixed-replay checkpoint on the same two-source sample; the earlier checkpoint used different data and a different training objective. Ten of 128 test windows share exact spans with historical holdouts; the report includes a post-hoc 118-window sensitivity view. Pretraining exposure remains unknown.
+
+The selected seed-137 candidate trains for **100 updates / 25,600 supervised targets**. On the original two-source test, its equal-source mean loss is **5.9936 nats/token**, averaged across both trainers and inference runtimes; rare-token top-1 is **zero of 1,021**. Seed **137** was selected using language validation for the equal-target dropout candidate. These experimental weights are retained locally and are not yet released on the Hub. The seedable tokenizer is implemented in Python; Python and Rust trainers consume the same plans.
+
 ## 🪜 Automatic curriculum pilot
 
 The [automatic curriculum report](https://dmoliveira.github.io/transformer-forge-llms-from-scratch/curriculum.html) compares a validation-gated schedule with fixed and shuffled controls in Python and Rust. The gate never advanced in either model family or data-order seed, so the adaptive training plan contained no harder arithmetic targets. All tested checkpoints scored **0/64** on a new operand-range test; original pretraining exposure is unknown. The 95-window, equal-source language-validation rule selected data-order seed **73** for the GPT-2 adaptive candidate. Across both seeds and both trainers and runtimes, its mean language loss rose by **0.0653 nats/token** versus the earlier mixed-replay checkpoints on the same 96-window sample. The older runs used a continuous optimizer and different arithmetic sampling, so this comparison does not isolate the gate.

@@ -13,6 +13,24 @@
 <div class="report-notes">
   <div class="notes-nav"><strong>Lessons and failures</strong><a href="lessons.html">Browse the log →</a></div>
   <details>
+    <summary><span class="finding-kind f-trade">Tradeoff</span> Randomized pieces raised overall loss but helped rare-word targets</summary>
+    <p>At 25,600 targets, BPE-dropout increased the equal-source mean test loss versus ordinary BPE by 0.1000 nats for GPT-1 and 0.0802 for GPT-2, while mean rare-word target loss fell by 0.0458 and 0.0989. These are averages across two segmentation seeds and both trainers and inference runtimes.</p>
+    <p>Report the aggregate and rare-word metrics together. Among 1,021 rare target positions, GPT-1 dropout had one top-1 hit and GPT-2 had none; both controls had none. The positions are unevenly distributed between sources and both seeds share one parent per family.</p>
+    <p><strong>Next check</strong> · Repeat with independently initialized parents, more sources and an independently sourced test set before inferring general rare-word benefits. <a href="lessons.html#note-bpe-loss-tradeoff">Evidence ↗</a></p>
+  </details>
+  <details>
+    <summary><span class="finding-kind f-open">Open</span> Previously used holdouts overlap the new evaluation sample</summary>
+    <p>A post-hoc exact-span audit found historical 29-token overlaps in 3 of 64 validation windows and 10 of 128 test windows. Current validation and test share no such spans with each other, and all eight training plans have zero matches against current and historical heldouts.</p>
+    <p>Preserve the original 128-window test and the original validation selection. A separate sensitivity view excludes the 10 affected test windows, leaving 58 TinyStories and 60 Wikipedia windows; exact matching cannot rule out near duplicates or pretraining exposure.</p>
+    <p><strong>Next check</strong> · Choose independently sourced documents and run the historical overlap screen before validation selection or test evaluation. <a href="lessons.html#note-bpe-historical-overlap">Evidence ↗</a></p>
+  </details>
+  <details>
+    <summary><span class="finding-kind f-trade">Tradeoff</span> The previous replay checkpoint is a historical reference</summary>
+    <p>At equal targets, BPE-dropout reduced equal-source mean loss versus the earlier validation-selected replay checkpoints by 0.0651 nats for GPT-1 and 0.2713 for GPT-2 on this two-source test. Ordinary BPE performed better still under the matched comparison.</p>
+    <p>Do not attribute the historical difference to tokenization: the earlier models used different training data, single-answer targets and an optimizer schedule with a different objective.</p>
+    <p><strong>Next check</strong> · Compare both tokenizers from independent matched parents with the same full-sequence objective and a larger untouched test population. <a href="lessons.html#note-bpe-previous">Evidence ↗</a></p>
+  </details>
+  <details>
     <summary><span class="finding-kind f-open">Open</span> The adaptive curriculum never left its easy stage</summary>
     <p>Both model families and both data-order seeds remained in the easy stage for all 800 updates. The validation losses never crossed the predeclared ln(100) threshold, and Python and Rust agreed on every gate.</p>
     <p>Show the stalled schedule and the absence of hard arithmetic targets rather than describing the run as successful progression. The threshold was checked against balanced validation pairs while the easy stage trained on no-carry pairs.</p>

@@ -1,0 +1,67 @@
+"use strict";
+const arms=["control","dropout"],names={parent:"Original parent",previous:"Previous replay",control:"Ordinary BPE",dropout:"BPE-dropout"},palette={parent:"#b6c6d9",previous:"#bda9f7",control:"#7ad8ff",dropout:"#83e9bd"};
+let report,trainingRows;
+const value=id=>el(id).value;
+const key=(arm,trainer=value("trainer"))=>[value("model"),value("seed"),value("regime"),arm,trainer].join("-");
+const score=(arm,engine=value("engine"))=>report.scoring[(arm==="parent"?[value("model"),"parent"]:arm==="previous"?[value("model"),"previous",value("trainer")]:[key(arm)]).concat(["score",engine]).join("-")];
+const gen=(arm,engine=value("engine"))=>report.generation[(arm==="parent"?[value("model"),"parent"]:arm==="previous"?[value("model"),"previous",value("trainer")]:[key(arm)]).concat(["generate",engine]).join("-")];
+const population=item=>value("population")==="full"?item:item.historical_screened;
+const qualityGroup=(item,source)=>source==="aggregate"?item.aggregate:source==="equal_source"?item.equal_source:item.sources[source];
+const txt=(svg,x,y,text,anchor="start",fill="#dbe8f3")=>svg.append("text").attr("x",x).attr("y",y).attr("text-anchor",anchor).attr("fill",fill).text(text);
+const signed=d3.format("+.4f");
+function headline(){
+ const runs=Object.values(report.training),updates=d3.sum(runs,x=>x.steps),seconds=report.total_scoring_worker_s+report.total_generation_worker_s+report.total_validation_worker_s;
+ const cards=[["Optimizer updates",count(updates)],["Training worker time",time(report.total_training_worker_s)],["Evaluation worker time",time(seconds)],["Scoring / generation workers",`${Object.keys(report.scoring).length} / ${Object.keys(report.generation).length}`]];
+ el("totals").replaceChildren();for(const [label,n] of cards){const d=document.createElement("div"),strong=document.createElement("strong"),small=document.createElement("small");strong.textContent=n;small.textContent=label;d.append(strong,small);el("totals").append(d)}
+ const p=report.metadata.plans,steps=p['equal_bytes-73-control'].steps,extra=p['equal_bytes-73-dropout'].steps;
+ const deltas=["gpt1","gpt2"].map(family=>{const rows=[];for(const seed of [73,137])for(const trainer of engines)for(const runtime of engines)rows.push(report.scoring[[family,seed,"equal_targets","dropout",trainer,"score",runtime].join("-")].vs_control_loss);return family.toUpperCase()+" "+signed(d3.mean(rows))});
+ const rare=["gpt1","gpt2"].map(family=>{const changes=[];for(const seed of [73,137])for(const trainer of engines)for(const runtime of engines){const base=[family,seed,"equal_targets",null,trainer,"score",runtime],candidate=base.slice(),control=base.slice();candidate[3]="dropout";control[3]="control";changes.push(report.scoring[candidate.join("-")].equal_source.rare_loss-report.scoring[control.join("-")].equal_source.rare_loss)}return family.toUpperCase()+" "+signed(d3.mean(changes))});
+ const items=[`At seed 73, the same source excerpts required ${steps} updates with ordinary BPE and ${extra} with dropout; the other dropout seed used ${p['equal_bytes-137-dropout'].steps}.`,
+ `At equal targets, mean test-loss change versus ordinary BPE across two segmentation seeds and both trainers and runtimes: ${deltas.join(" · ")} nats per target.`,
+ `On the rare-word positions, the equal-source mean loss change at equal targets was ${rare.join(" · ")} nats. This is a small, uneven sample across sources.`,
+ `For the validation-selected seed, rare-word top-1 was ${["gpt1","gpt2"].map(f=>{const seed=report.selection.selected[f].seed,r=report.scoring[[f,seed,"equal_targets","dropout","python","score","python"].join("-")].aggregate;return f.toUpperCase()+" "+Math.round(r.rare_top1*r.rare_tokens/100)+" / "+count(r.rare_tokens)}).join(" · ")}.`,
+ `The held-out sample contains ${count(report.metadata.evaluation.test.rare_targets)} rare-word target positions. Original pretraining exposure and near-duplicates remain unknown.`];
+ el("highlights").replaceChildren(...items.map(x=>{const li=document.createElement("li");li.textContent=x;return li}));
+}
+function pieces(){
+ const sources=["tinystories","wiki"],items=sources.flatMap(source=>[0,73,137].map(seed=>report.encoding[source+"-"+seed]));
+ const {width,svg}=plot("pieces-plot",220,"Average subword pieces per word across sources and segmentation seeds"),left=width<550?100:160,right=width-45,max=d3.max(items,r=>r.pieces_per_word)*1.12,x=d3.scaleLinear().domain([0,max]).range([left,right]);
+ items.forEach((r,i)=>{const y=10+i*33,label=(r.source==="tinystories"?"Stories":"Wiki")+" · "+(width<550?(r.seed?String(r.seed):"off"):(r.seed?"drop "+r.seed:"ordinary"));txt(svg,0,y+16,label);svg.append("rect").attr("x",left).attr("y",y+4).attr("height",14).attr("rx",5).attr("width",Math.max(0,x(r.pieces_per_word)-left)).attr("fill",r.seed?palette.dropout:palette.control);txt(svg,width-2,y+16,f(r.pieces_per_word),"end")});
+ table("encoding-table",["Dataset","Method / seed","Documents","Bytes","Pieces","Pieces / word","Unknowns","Bytes/s","CPU s","p50 ms","p95 ms","p99 ms"],items.map(r=>[r.source,r.seed?"Dropout "+r.seed:"Ordinary",r.documents,count(r.raw_bytes),count(r.pieces),f(r.pieces_per_word),r.unknowns,count(Math.round(r.bytes_per_s)),f(r.cpu_ms/1000),f(r.latency.p50),f(r.latency.p95),f(r.latency.p99)]));
+}
+function budgets(){
+ const seed=value("seed"),regime=value("regime"),list=arms.map(arm=>({arm,...report.metadata.plans[[regime,seed,arm].join("-")]}));
+ const span=e=>e.raw_bytes_lower===e.raw_bytes_upper?count(e.raw_bytes_lower):`${count(e.raw_bytes_lower)}–${count(e.raw_bytes_upper)}`;
+ table("budget-table",["Method","Updates","Supervised targets","TinyStories raw bytes","Wikipedia raw bytes","Separators","Padding"],list.map(r=>[names[r.arm],r.steps,count(r.supervised_targets),span(r.exposure.tinystories),span(r.exposure.wiki),count(r.separator_targets),r.padding_targets]));
+ const selected=list[1],records=[{name:"TinyStories",n:selected.exposure.tinystories.targets,color:"#7ad8ff"},{name:"Wikipedia",n:selected.exposure.wiki.targets,color:"#83e9bd"},{name:"Padding",n:selected.padding_targets,color:"#ffbb7a"}];
+ const {width,svg}=plot("exposure-plot",220,"Dropout supervised targets by source"),radius=76,cx=width/2,cy=103,pie=d3.pie().sort(null).value(x=>x.n),arc=d3.arc().innerRadius(46).outerRadius(radius);
+ svg.append("g").attr("transform",`translate(${cx},${cy})`).selectAll("path").data(pie(records)).join("path").attr("d",arc).attr("fill",d=>d.data.color).append("title").text(d=>d.data.name+": "+count(d.data.n));txt(svg,cx,cy-2,count(selected.supervised_targets),"middle");txt(svg,cx,cy+17,"targets","middle");
+ table("exposure-table",["Dropout targets","Count","Share"],records.map(r=>[r.name,count(r.n),f(100*r.n/selected.supervised_targets)+"%"]));
+}
+function quality(){
+ const src=value("source"),metric=value("metric"),entries=["parent","previous",...arms].map(arm=>({arm,item:score(arm)}));
+ const metricFor=r=>qualityGroup(population(r),src)[metric];
+ const {width,svg}=plot("quality-plot",205,"Held-out quality for parent, previous and both tokenizer settings"),left=width<550?120:170,right=width-53,max=Math.max(.01,...entries.map(r=>metricFor(r.item)||0))*1.13,x=d3.scaleLinear().domain([0,max]).range([left,right]);
+ entries.forEach((r,i)=>{const y=10+i*46,v=metricFor(r.item);txt(svg,0,y+16,names[r.arm],"start",palette[r.arm]);svg.append("rect").attr("x",left).attr("y",y+3).attr("height",14).attr("rx",5).attr("width",Math.max(0,x(v)-left)).attr("fill",palette[r.arm]);txt(svg,width-2,y+16,v==null?"—":f(v),"end")});
+ const matched=report.comparisons[[key("dropout"),"score",value("engine"),"vs","control"].join("-")],comparison=value("population")==="full"?matched:matched.historical_screened;
+ el("comparison-note").textContent="Across both sources, dropout lost "+comparison.lost_top1+" formerly correct next-token predictions and gained "+comparison.gained_top1+" at the same "+count(comparison.tokens)+" target positions. Earlier replay is a historical reference with a different optimizer schedule and data.";
+ const tableRows=["parent","previous",...arms].flatMap(arm=>engines.map(engine=>{const item=population(score(arm,engine)),r=qualityGroup(item,src);return [names[arm],nameOf(engine),f(r.loss),f(r.bits_per_normalized_byte),f(r.top1)+"%",f(r.top5)+"%",count(r.rare_tokens),r.rare_loss==null?"—":f(r.rare_loss),r.rare_top1==null?"—":f(r.rare_top1)+"%"]}));
+ table("quality-table",["Checkpoint","Runtime","Loss","Bits / byte","Top-1","Top-5","Rare positions","Rare loss","Rare top-1"],tableRows);
+ const metrics=["loss","bits_per_normalized_byte","top1","rare_loss"],labels=["Loss","Bits/B","Top-1","Rare loss"],sources=["tinystories","wiki"],{width:w,svg:s}=plot("source-plot",132,"Change in quality by source and metric"),l=w<550?96:155,cell=(w-l-4)/4;
+ const diffs=sources.map(source=>metrics.map(metric=>population(score("dropout")).sources[source][metric]-population(score("control")).sources[source][metric]));const scales=metrics.map((_,j)=>Math.max(.01,...diffs.map(row=>Math.abs(row[j]))));
+ labels.forEach((x,i)=>txt(s,l+(i+.5)*cell,18,w<550&&i===3?"Rare":x,"middle"));sources.forEach((source,i)=>{const y=30+i*42;txt(s,0,y+19,source==="tinystories"?"Stories":"Wikipedia");metrics.forEach((metric,j)=>{const diff=diffs[i][j],bad=metric==="top1"?-diff:diff,scale=scales[j],color=d3.scaleLinear().domain([-scale,0,scale]).range(["#54cdbd","#223748","#f39680"]).clamp(true);s.append("rect").attr("x",l+j*cell+2).attr("y",y).attr("width",Math.max(2,cell-4)).attr("height",28).attr("rx",5).attr("fill",color(bad));txt(s,l+(j+.5)*cell,y+19,d3.format("+.2f")(diff),"middle",Math.abs(bad)>scale*.5?"#10232b":"#eff7ff")})});
+}
+function training(){
+ const series=arms.map(arm=>{const all=trainingRows.filter(r=>r.run===key(arm)),raw=all.filter(r=>Object.hasOwn(r,"train_loss"));return {arm,rolling:raw.filter((_,i)=>i%10===9||i===raw.length-1).map((v,i)=>({step:v.step,loss:d3.mean(raw.slice(i*10,Math.min(raw.length,i*10+10)),r=>r.train_loss)})),valid:all.filter(r=>Object.hasOwn(r,"val_loss"))}});
+ const {width,svg}=plot("loss-plot",310,"Training and deterministic validation loss by tokenizer"),left=48,right=width-12,top=20,bottom=270,all=series.flatMap(s=>[...s.rolling.map(r=>r.loss),...s.valid.map(r=>r.val_loss)]),x=d3.scaleLinear().domain([0,d3.max(series,s=>d3.max(s.rolling,r=>r.step))]).range([left,right]),y=d3.scaleLinear().domain([Math.max(0,d3.min(all)-.15),d3.max(all)+.15]).nice().range([bottom,top]);
+ svg.append("g").attr("transform",`translate(0,${bottom})`).call(d3.axisBottom(x).ticks(4));svg.append("g").attr("transform",`translate(${left},0)`).call(d3.axisLeft(y).ticks(5));series.forEach(s=>{svg.append("path").datum(s.rolling).attr("class","train-line").attr("stroke",palette[s.arm]).attr("d",d3.line().x(v=>x(v.step)).y(v=>y(v.loss)));svg.selectAll(".dot-"+s.arm).data(s.valid).join("circle").attr("cx",v=>x(v.step)).attr("cy",v=>y(v.val_loss)).attr("r",3).attr("fill",palette[s.arm])});
+ table("training-table",["Method","Updates","Targets","Final train loss","Final val loss","Update p50 ms","p95 ms","p99 ms","Targets/s","Worker s","RSS MiB"],arms.map(arm=>{const r=report.training[key(arm)];return [names[arm],r.steps,count(r.supervised_targets),f(r.final_train_loss),f(r.validation.at(-1).val_loss),f(r.update_latency.p50),f(r.update_latency.p95),f(r.update_latency.p99),count(Math.round(r.targets_per_s)),f(r.wall_s),f(r.peak_rss_mib)]}));
+}
+function timings(){
+ const rows=["parent","previous",...arms].flatMap(arm=>engines.map(engine=>{const s=score(arm,engine),g=gen(arm,engine);return [names[arm],nameOf(engine),f(s.latency.p50),f(s.latency.p95),f(s.latency.p99),count(Math.round(s.tokens_per_s)),f(s.peak_rss_mib),f(g.latency.p50),f(g.latency.p95),f(g.latency.p99),f(g.output_tokens_per_s),f(g.peak_rss_mib)]}));
+ table("timing-table",["Checkpoint","Runtime","Score p50 ms","p95 ms","p99 ms","Score tok/s","Score RSS MiB","Generate p50 ms","p95 ms","p99 ms","Output tok/s","Generate RSS MiB"],rows);
+ const name=[key("dropout"),"generate","python","to","rust"].join("-"),changed=report.generation_comparisons[name];el("parity-note").textContent="For this trained dropout checkpoint, Python versus Rust inference produced "+changed+" different output sequences out of 128. Compare other trainers and seeds with the controls above.";
+}
+function selection(){table("selection-table",["Family","Seed 73 loss","Seed 137 loss","Selected"],Object.entries(report.selection.selected).map(([family,r])=>[family.toUpperCase(),loss(r.candidate_loss['73']),loss(r.candidate_loss['137']),r.seed]));el("configuration").textContent=JSON.stringify(report.metadata,null,2)}
+function render(){budgets();quality();training();timings()}
+Promise.all([fetch("studies/bpe-001/report.json").then(r=>{if(!r.ok)throw Error("Report unavailable");return r.json()}),fetch("studies/bpe-001/training.jsonl").then(r=>{if(!r.ok)throw Error("Training trace unavailable");return r.text()})]).then(([data,raw])=>{report=data;trainingRows=raw.trim().split("\n").map(JSON.parse);el("ready").hidden=false;headline();pieces();selection();render();el("progress").textContent="";for(const id of ["model","seed","regime","trainer","engine","source","population","metric"])el(id).addEventListener("change",render);let timer;window.addEventListener("resize",()=>{clearTimeout(timer);timer=setTimeout(()=>{pieces();render()},150)})}).catch(e=>{el("progress").textContent="Unable to load the report: "+e.message+". Serve this folder over HTTP."});

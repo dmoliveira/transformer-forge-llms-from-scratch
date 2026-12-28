@@ -20,7 +20,7 @@ test("Every path exports four distinct proposals with sources and a real baselin
       const plan=entry(id);
       assert(!seen.has(id));
       seen.add(id);
-      assert.equal(plan.status,id==="97"?"pilot":"proposed");
+      assert.equal(plan.status,["81","97"].includes(id)?"pilot":"proposed");
       assert.equal(plan.study_url,"https://example.org/forge/strategies.html#plan-"+id);
       assert.match(plan.related_issue,/\/issues\/\d+$/);
       assert.match(plan.baseline_url,/techniques\.html#t-B\d+$/);

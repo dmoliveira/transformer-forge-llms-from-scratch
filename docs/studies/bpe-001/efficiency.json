@@ -1,0 +1,1494 @@
+{
+  "source_sha256": "e93ffd413291a92c60528c81f5a76af0a53bb1f484f97ddb48bda4ec0ca34d18",
+  "scope": "Last-token top-1 for 128 fixed 32-token contexts. One scoring pass per window, batched in groups of eight; the full report evaluates all 4,096 positions.",
+  "results": {
+    "gpt1-73-equal_targets-dropout-python-score-python-vs-control": {
+      "passed": false,
+      "flags": [
+        {
+          "code": "accuracy_regression",
+          "message": "Candidate accuracy lost baseline coverage.",
+          "lost_task_count": 1
+        }
+      ],
+      "lost": 1,
+      "gained": 0
+    },
+    "gpt1-73-equal_targets-dropout-python-score-python-vs-parent": {
+      "passed": false,
+      "flags": [
+        {
+          "code": "accuracy_regression",
+          "message": "Candidate accuracy lost baseline coverage.",
+          "lost_task_count": 2
+        }
+      ],
+      "lost": 2,
+      "gained": 1
+    },
+    "gpt1-73-equal_targets-dropout-python-score-python-vs-previous": {
+      "passed": false,
+      "flags": [
+        {
+          "code": "accuracy_regression",
+          "message": "Candidate accuracy lost baseline coverage.",
+          "lost_task_count": 1
+        }
+      ],
+      "lost": 1,
+      "gained": 3
+    },
+    "gpt1-73-equal_targets-dropout-python-score-rust-vs-control": {
+      "passed": false,
+      "flags": [
+        {
+          "code": "accuracy_regression",
+          "message": "Candidate accuracy lost baseline coverage.",
+          "lost_task_count": 1
+        }
+      ],
+      "lost": 1,
+      "gained": 0
+    },
+    "gpt1-73-equal_targets-dropout-python-score-rust-vs-parent": {
+      "passed": false,
+      "flags": [
+        {
+          "code": "accuracy_regression",
+          "message": "Candidate accuracy lost baseline coverage.",
+          "lost_task_count": 2
+        }
+      ],
+      "lost": 2,
+      "gained": 1
+    },
+    "gpt1-73-equal_targets-dropout-python-score-rust-vs-previous": {
+      "passed": false,
+      "flags": [
+        {
+          "code": "accuracy_regression",
+          "message": "Candidate accuracy lost baseline coverage.",
+          "lost_task_count": 1
+        }
+      ],
+      "lost": 1,
+      "gained": 3
+    },
+    "gpt1-73-equal_targets-control-python-score-python-to-rust": {
+      "passed": true,
+      "flags": [],
+      "lost": 0,
+      "gained": 0
+    },
+    "gpt1-73-equal_targets-dropout-python-score-python-to-rust": {
+      "passed": true,
+      "flags": [],
+      "lost": 0,
+      "gained": 0
+    },
+    "gpt1-73-equal_targets-dropout-rust-score-python-vs-control": {
+      "passed": false,
+      "flags": [
+        {
+          "code": "accuracy_regression",
+          "message": "Candidate accuracy lost baseline coverage.",
+          "lost_task_count": 1
+        }
+      ],
+      "lost": 1,
+      "gained": 0
+    },
+    "gpt1-73-equal_targets-dropout-rust-score-python-vs-parent": {
+      "passed": false,
+      "flags": [
+        {
+          "code": "accuracy_regression",
+          "message": "Candidate accuracy lost baseline coverage.",
+          "lost_task_count": 2
+        }
+      ],
+      "lost": 2,
+      "gained": 1
+    },
+    "gpt1-73-equal_targets-dropout-rust-score-python-vs-previous": {
+      "passed": false,
+      "flags": [
+        {
+          "code": "accuracy_regression",
+          "message": "Candidate accuracy lost baseline coverage.",
+          "lost_task_count": 1
+        }
+      ],
+      "lost": 1,
+      "gained": 3
+    },
+    "gpt1-73-equal_targets-dropout-rust-score-rust-vs-control": {
+      "passed": false,
+      "flags": [
+        {
+          "code": "accuracy_regression",
+          "message": "Candidate accuracy lost baseline coverage.",
+          "lost_task_count": 1
+        }
+      ],
+      "lost": 1,
+      "gained": 0
+    },
+    "gpt1-73-equal_targets-dropout-rust-score-rust-vs-parent": {
+      "passed": false,
+      "flags": [
+        {
+          "code": "accuracy_regression",
+          "message": "Candidate accuracy lost baseline coverage.",
+          "lost_task_count": 2
+        }
+      ],
+      "lost": 2,
+      "gained": 1
+    },
+    "gpt1-73-equal_targets-dropout-rust-score-rust-vs-previous": {
+      "passed": false,
+      "flags": [
+        {
+          "code": "accuracy_regression",
+          "message": "Candidate accuracy lost baseline coverage.",
+          "lost_task_count": 1
+        }
+      ],
+      "lost": 1,
+      "gained": 3
+    },
+    "gpt1-73-equal_targets-control-rust-score-python-to-rust": {
+      "passed": true,
+      "flags": [],
+      "lost": 0,
+      "gained": 0
+    },
+    "gpt1-73-equal_targets-dropout-rust-score-python-to-rust": {
+      "passed": true,
+      "flags": [],
+      "lost": 0,
+      "gained": 0
+    },
+    "gpt1-73-equal_targets-control-python-score-python-to-rust-trainer": {
+      "passed": true,
+      "flags": [],
+      "lost": 0,
+      "gained": 0
+    },
+    "gpt1-73-equal_targets-dropout-python-score-python-to-rust-trainer": {
+      "passed": true,
+      "flags": [],
+      "lost": 0,
+      "gained": 0
+    },
+    "gpt1-73-equal_targets-control-python-score-rust-to-rust-trainer": {
+      "passed": true,
+      "flags": [],
+      "lost": 0,
+      "gained": 0
+    },
+    "gpt1-73-equal_targets-dropout-python-score-rust-to-rust-trainer": {
+      "passed": true,
+      "flags": [],
+      "lost": 0,
+      "gained": 0
+    },
+    "gpt1-73-equal_bytes-dropout-python-score-python-vs-control": {
+      "passed": false,
+      "flags": [
+        {
+          "code": "accuracy_regression",
+          "message": "Candidate accuracy lost baseline coverage.",
+          "lost_task_count": 2
+        }
+      ],
+      "lost": 2,
+      "gained": 3
+    },
+    "gpt1-73-equal_bytes-dropout-python-score-python-vs-parent": {
+      "passed": false,
+      "flags": [
+        {
+          "code": "accuracy_regression",
+          "message": "Candidate accuracy lost baseline coverage.",
+          "lost_task_count": 3
+        }
+      ],
+      "lost": 3,
+      "gained": 4
+    },
+    "gpt1-73-equal_bytes-dropout-python-score-python-vs-previous": {
+      "passed": false,
+      "flags": [
+        {
+          "code": "accuracy_regression",
+          "message": "Candidate accuracy lost baseline coverage.",
+          "lost_task_count": 2
+        }
+      ],
+      "lost": 2,
+      "gained": 6
+    },
+    "gpt1-73-equal_bytes-dropout-python-score-rust-vs-control": {
+      "passed": false,
+      "flags": [
+        {
+          "code": "accuracy_regression",
+          "message": "Candidate accuracy lost baseline coverage.",
+          "lost_task_count": 2
+        }
+      ],
+      "lost": 2,
+      "gained": 3
+    },
+    "gpt1-73-equal_bytes-dropout-python-score-rust-vs-parent": {
+      "passed": false,
+      "flags": [
+        {
+          "code": "accuracy_regression",
+          "message": "Candidate accuracy lost baseline coverage.",
+          "lost_task_count": 3
+        }
+      ],
+      "lost": 3,
+      "gained": 4
+    },
+    "gpt1-73-equal_bytes-dropout-python-score-rust-vs-previous": {
+      "passed": false,
+      "flags": [
+        {
+          "code": "accuracy_regression",
+          "message": "Candidate accuracy lost baseline coverage.",
+          "lost_task_count": 2
+        }
+      ],
+      "lost": 2,
+      "gained": 6
+    },
+    "gpt1-73-equal_bytes-control-python-score-python-to-rust": {
+      "passed": true,
+      "flags": [],
+      "lost": 0,
+      "gained": 0
+    },
+    "gpt1-73-equal_bytes-dropout-python-score-python-to-rust": {
+      "passed": true,
+      "flags": [],
+      "lost": 0,
+      "gained": 0
+    },
+    "gpt1-73-equal_bytes-dropout-rust-score-python-vs-control": {
+      "passed": false,
+      "flags": [
+        {
+          "code": "accuracy_regression",
+          "message": "Candidate accuracy lost baseline coverage.",
+          "lost_task_count": 2
+        }
+      ],
+      "lost": 2,
+      "gained": 3
+    },
+    "gpt1-73-equal_bytes-dropout-rust-score-python-vs-parent": {
+      "passed": false,
+      "flags": [
+        {
+          "code": "accuracy_regression",
+          "message": "Candidate accuracy lost baseline coverage.",
+          "lost_task_count": 3
+        }
+      ],
+      "lost": 3,
+      "gained": 4
+    },
+    "gpt1-73-equal_bytes-dropout-rust-score-python-vs-previous": {
+      "passed": false,
+      "flags": [
+        {
+          "code": "accuracy_regression",
+          "message": "Candidate accuracy lost baseline coverage.",
+          "lost_task_count": 2
+        }
+      ],
+      "lost": 2,
+      "gained": 6
+    },
+    "gpt1-73-equal_bytes-dropout-rust-score-rust-vs-control": {
+      "passed": false,
+      "flags": [
+        {
+          "code": "accuracy_regression",
+          "message": "Candidate accuracy lost baseline coverage.",
+          "lost_task_count": 2
+        }
+      ],
+      "lost": 2,
+      "gained": 3
+    },
+    "gpt1-73-equal_bytes-dropout-rust-score-rust-vs-parent": {
+      "passed": false,
+      "flags": [
+        {
+          "code": "accuracy_regression",
+          "message": "Candidate accuracy lost baseline coverage.",
+          "lost_task_count": 3
+        }
+      ],
+      "lost": 3,
+      "gained": 4
+    },
+    "gpt1-73-equal_bytes-dropout-rust-score-rust-vs-previous": {
+      "passed": false,
+      "flags": [
+        {
+          "code": "accuracy_regression",
+          "message": "Candidate accuracy lost baseline coverage.",
+          "lost_task_count": 2
+        }
+      ],
+      "lost": 2,
+      "gained": 6
+    },
+    "gpt1-73-equal_bytes-control-rust-score-python-to-rust": {
+      "passed": true,
+      "flags": [],
+      "lost": 0,
+      "gained": 0
+    },
+    "gpt1-73-equal_bytes-dropout-rust-score-python-to-rust": {
+      "passed": true,
+      "flags": [],
+      "lost": 0,
+      "gained": 0
+    },
+    "gpt1-73-equal_bytes-control-python-score-python-to-rust-trainer": {
+      "passed": true,
+      "flags": [],
+      "lost": 0,
+      "gained": 0
+    },
+    "gpt1-73-equal_bytes-dropout-python-score-python-to-rust-trainer": {
+      "passed": true,
+      "flags": [],
+      "lost": 0,
+      "gained": 0
+    },
+    "gpt1-73-equal_bytes-control-python-score-rust-to-rust-trainer": {
+      "passed": true,
+      "flags": [],
+      "lost": 0,
+      "gained": 0
+    },
+    "gpt1-73-equal_bytes-dropout-python-score-rust-to-rust-trainer": {
+      "passed": true,
+      "flags": [],
+      "lost": 0,
+      "gained": 0
+    },
+    "gpt1-137-equal_targets-dropout-python-score-python-vs-control": {
+      "passed": false,
+      "flags": [
+        {
+          "code": "accuracy_regression",
+          "message": "Candidate accuracy lost baseline coverage.",
+          "lost_task_count": 1
+        }
+      ],
+      "lost": 1,
+      "gained": 1
+    },
+    "gpt1-137-equal_targets-dropout-python-score-python-vs-parent": {
+      "passed": false,
+      "flags": [
+        {
+          "code": "accuracy_regression",
+          "message": "Candidate accuracy lost baseline coverage.",
+          "lost_task_count": 2
+        }
+      ],
+      "lost": 2,
+      "gained": 2
+    },
+    "gpt1-137-equal_targets-dropout-python-score-python-vs-previous": {
+      "passed": false,
+      "flags": [
+        {
+          "code": "accuracy_regression",
+          "message": "Candidate accuracy lost baseline coverage.",
+          "lost_task_count": 1
+        }
+      ],
+      "lost": 1,
+      "gained": 4
+    },
+    "gpt1-137-equal_targets-dropout-python-score-rust-vs-control": {
+      "passed": false,
+      "flags": [
+        {
+          "code": "accuracy_regression",
+          "message": "Candidate accuracy lost baseline coverage.",
+          "lost_task_count": 1
+        }
+      ],
+      "lost": 1,
+      "gained": 1
+    },
+    "gpt1-137-equal_targets-dropout-python-score-rust-vs-parent": {
+      "passed": false,
+      "flags": [
+        {
+          "code": "accuracy_regression",
+          "message": "Candidate accuracy lost baseline coverage.",
+          "lost_task_count": 2
+        }
+      ],
+      "lost": 2,
+      "gained": 2
+    },
+    "gpt1-137-equal_targets-dropout-python-score-rust-vs-previous": {
+      "passed": false,
+      "flags": [
+        {
+          "code": "accuracy_regression",
+          "message": "Candidate accuracy lost baseline coverage.",
+          "lost_task_count": 1
+        }
+      ],
+      "lost": 1,
+      "gained": 4
+    },
+    "gpt1-137-equal_targets-control-python-score-python-to-rust": {
+      "passed": true,
+      "flags": [],
+      "lost": 0,
+      "gained": 0
+    },
+    "gpt1-137-equal_targets-dropout-python-score-python-to-rust": {
+      "passed": true,
+      "flags": [],
+      "lost": 0,
+      "gained": 0
+    },
+    "gpt1-137-equal_targets-dropout-rust-score-python-vs-control": {
+      "passed": false,
+      "flags": [
+        {
+          "code": "accuracy_regression",
+          "message": "Candidate accuracy lost baseline coverage.",
+          "lost_task_count": 1
+        }
+      ],
+      "lost": 1,
+      "gained": 1
+    },
+    "gpt1-137-equal_targets-dropout-rust-score-python-vs-parent": {
+      "passed": false,
+      "flags": [
+        {
+          "code": "accuracy_regression",
+          "message": "Candidate accuracy lost baseline coverage.",
+          "lost_task_count": 2
+        }
+      ],
+      "lost": 2,
+      "gained": 2
+    },
+    "gpt1-137-equal_targets-dropout-rust-score-python-vs-previous": {
+      "passed": false,
+      "flags": [
+        {
+          "code": "accuracy_regression",
+          "message": "Candidate accuracy lost baseline coverage.",
+          "lost_task_count": 1
+        }
+      ],
+      "lost": 1,
+      "gained": 4
+    },
+    "gpt1-137-equal_targets-dropout-rust-score-rust-vs-control": {
+      "passed": false,
+      "flags": [
+        {
+          "code": "accuracy_regression",
+          "message": "Candidate accuracy lost baseline coverage.",
+          "lost_task_count": 1
+        }
+      ],
+      "lost": 1,
+      "gained": 1
+    },
+    "gpt1-137-equal_targets-dropout-rust-score-rust-vs-parent": {
+      "passed": false,
+      "flags": [
+        {
+          "code": "accuracy_regression",
+          "message": "Candidate accuracy lost baseline coverage.",
+          "lost_task_count": 2
+        }
+      ],
+      "lost": 2,
+      "gained": 2
+    },
+    "gpt1-137-equal_targets-dropout-rust-score-rust-vs-previous": {
+      "passed": false,
+      "flags": [
+        {
+          "code": "accuracy_regression",
+          "message": "Candidate accuracy lost baseline coverage.",
+          "lost_task_count": 1
+        }
+      ],
+      "lost": 1,
+      "gained": 4
+    },
+    "gpt1-137-equal_targets-control-rust-score-python-to-rust": {
+      "passed": true,
+      "flags": [],
+      "lost": 0,
+      "gained": 0
+    },
+    "gpt1-137-equal_targets-dropout-rust-score-python-to-rust": {
+      "passed": true,
+      "flags": [],
+      "lost": 0,
+      "gained": 0
+    },
+    "gpt1-137-equal_targets-control-python-score-python-to-rust-trainer": {
+      "passed": true,
+      "flags": [],
+      "lost": 0,
+      "gained": 0
+    },
+    "gpt1-137-equal_targets-dropout-python-score-python-to-rust-trainer": {
+      "passed": true,
+      "flags": [],
+      "lost": 0,
+      "gained": 0
+    },
+    "gpt1-137-equal_targets-control-python-score-rust-to-rust-trainer": {
+      "passed": true,
+      "flags": [],
+      "lost": 0,
+      "gained": 0
+    },
+    "gpt1-137-equal_targets-dropout-python-score-rust-to-rust-trainer": {
+      "passed": true,
+      "flags": [],
+      "lost": 0,
+      "gained": 0
+    },
+    "gpt1-137-equal_bytes-dropout-python-score-python-vs-control": {
+      "passed": false,
+      "flags": [
+        {
+          "code": "accuracy_regression",
+          "message": "Candidate accuracy lost baseline coverage.",
+          "lost_task_count": 3
+        }
+      ],
+      "lost": 3,
+      "gained": 3
+    },
+    "gpt1-137-equal_bytes-dropout-python-score-python-vs-parent": {
+      "passed": false,
+      "flags": [
+        {
+          "code": "accuracy_regression",
+          "message": "Candidate accuracy lost baseline coverage.",
+          "lost_task_count": 4
+        }
+      ],
+      "lost": 4,
+      "gained": 4
+    },
+    "gpt1-137-equal_bytes-dropout-python-score-python-vs-previous": {
+      "passed": false,
+      "flags": [
+        {
+          "code": "accuracy_regression",
+          "message": "Candidate accuracy lost baseline coverage.",
+          "lost_task_count": 2
+        }
+      ],
+      "lost": 2,
+      "gained": 5
+    },
+    "gpt1-137-equal_bytes-dropout-python-score-rust-vs-control": {
+      "passed": false,
+      "flags": [
+        {
+          "code": "accuracy_regression",
+          "message": "Candidate accuracy lost baseline coverage.",
+          "lost_task_count": 3
+        }
+      ],
+      "lost": 3,
+      "gained": 3
+    },
+    "gpt1-137-equal_bytes-dropout-python-score-rust-vs-parent": {
+      "passed": false,
+      "flags": [
+        {
+          "code": "accuracy_regression",
+          "message": "Candidate accuracy lost baseline coverage.",
+          "lost_task_count": 4
+        }
+      ],
+      "lost": 4,
+      "gained": 4
+    },
+    "gpt1-137-equal_bytes-dropout-python-score-rust-vs-previous": {
+      "passed": false,
+      "flags": [
+        {
+          "code": "accuracy_regression",
+          "message": "Candidate accuracy lost baseline coverage.",
+          "lost_task_count": 2
+        }
+      ],
+      "lost": 2,
+      "gained": 5
+    },
+    "gpt1-137-equal_bytes-control-python-score-python-to-rust": {
+      "passed": true,
+      "flags": [],
+      "lost": 0,
+      "gained": 0
+    },
+    "gpt1-137-equal_bytes-dropout-python-score-python-to-rust": {
+      "passed": true,
+      "flags": [],
+      "lost": 0,
+      "gained": 0
+    },
+    "gpt1-137-equal_bytes-dropout-rust-score-python-vs-control": {
+      "passed": false,
+      "flags": [
+        {
+          "code": "accuracy_regression",
+          "message": "Candidate accuracy lost baseline coverage.",
+          "lost_task_count": 3
+        }
+      ],
+      "lost": 3,
+      "gained": 3
+    },
+    "gpt1-137-equal_bytes-dropout-rust-score-python-vs-parent": {
+      "passed": false,
+      "flags": [
+        {
+          "code": "accuracy_regression",
+          "message": "Candidate accuracy lost baseline coverage.",
+          "lost_task_count": 4
+        }
+      ],
+      "lost": 4,
+      "gained": 4
+    },
+    "gpt1-137-equal_bytes-dropout-rust-score-python-vs-previous": {
+      "passed": false,
+      "flags": [
+        {
+          "code": "accuracy_regression",
+          "message": "Candidate accuracy lost baseline coverage.",
+          "lost_task_count": 2
+        }
+      ],
+      "lost": 2,
+      "gained": 5
+    },
+    "gpt1-137-equal_bytes-dropout-rust-score-rust-vs-control": {
+      "passed": false,
+      "flags": [
+        {
+          "code": "accuracy_regression",
+          "message": "Candidate accuracy lost baseline coverage.",
+          "lost_task_count": 3
+        }
+      ],
+      "lost": 3,
+      "gained": 3
+    },
+    "gpt1-137-equal_bytes-dropout-rust-score-rust-vs-parent": {
+      "passed": false,
+      "flags": [
+        {
+          "code": "accuracy_regression",
+          "message": "Candidate accuracy lost baseline coverage.",
+          "lost_task_count": 4
+        }
+      ],
+      "lost": 4,
+      "gained": 4
+    },
+    "gpt1-137-equal_bytes-dropout-rust-score-rust-vs-previous": {
+      "passed": false,
+      "flags": [
+        {
+          "code": "accuracy_regression",
+          "message": "Candidate accuracy lost baseline coverage.",
+          "lost_task_count": 2
+        }
+      ],
+      "lost": 2,
+      "gained": 5
+    },
+    "gpt1-137-equal_bytes-control-rust-score-python-to-rust": {
+      "passed": true,
+      "flags": [],
+      "lost": 0,
+      "gained": 0
+    },
+    "gpt1-137-equal_bytes-dropout-rust-score-python-to-rust": {
+      "passed": true,
+      "flags": [],
+      "lost": 0,
+      "gained": 0
+    },
+    "gpt1-137-equal_bytes-control-python-score-python-to-rust-trainer": {
+      "passed": true,
+      "flags": [],
+      "lost": 0,
+      "gained": 0
+    },
+    "gpt1-137-equal_bytes-dropout-python-score-python-to-rust-trainer": {
+      "passed": true,
+      "flags": [],
+      "lost": 0,
+      "gained": 0
+    },
+    "gpt1-137-equal_bytes-control-python-score-rust-to-rust-trainer": {
+      "passed": true,
+      "flags": [],
+      "lost": 0,
+      "gained": 0
+    },
+    "gpt1-137-equal_bytes-dropout-python-score-rust-to-rust-trainer": {
+      "passed": true,
+      "flags": [],
+      "lost": 0,
+      "gained": 0
+    },
+    "gpt2-73-equal_targets-dropout-python-score-python-vs-control": {
+      "passed": true,
+      "flags": [],
+      "lost": 0,
+      "gained": 0
+    },
+    "gpt2-73-equal_targets-dropout-python-score-python-vs-parent": {
+      "passed": true,
+      "flags": [],
+      "lost": 0,
+      "gained": 2
+    },
+    "gpt2-73-equal_targets-dropout-python-score-python-vs-previous": {
+      "passed": false,
+      "flags": [
+        {
+          "code": "accuracy_regression",
+          "message": "Candidate accuracy lost baseline coverage.",
+          "lost_task_count": 5
+        }
+      ],
+      "lost": 5,
+      "gained": 7
+    },
+    "gpt2-73-equal_targets-dropout-python-score-rust-vs-control": {
+      "passed": true,
+      "flags": [],
+      "lost": 0,
+      "gained": 0
+    },
+    "gpt2-73-equal_targets-dropout-python-score-rust-vs-parent": {
+      "passed": true,
+      "flags": [],
+      "lost": 0,
+      "gained": 2
+    },
+    "gpt2-73-equal_targets-dropout-python-score-rust-vs-previous": {
+      "passed": false,
+      "flags": [
+        {
+          "code": "accuracy_regression",
+          "message": "Candidate accuracy lost baseline coverage.",
+          "lost_task_count": 5
+        }
+      ],
+      "lost": 5,
+      "gained": 7
+    },
+    "gpt2-73-equal_targets-control-python-score-python-to-rust": {
+      "passed": true,
+      "flags": [],
+      "lost": 0,
+      "gained": 0
+    },
+    "gpt2-73-equal_targets-dropout-python-score-python-to-rust": {
+      "passed": true,
+      "flags": [],
+      "lost": 0,
+      "gained": 0
+    },
+    "gpt2-73-equal_targets-dropout-rust-score-python-vs-control": {
+      "passed": true,
+      "flags": [],
+      "lost": 0,
+      "gained": 0
+    },
+    "gpt2-73-equal_targets-dropout-rust-score-python-vs-parent": {
+      "passed": true,
+      "flags": [],
+      "lost": 0,
+      "gained": 2
+    },
+    "gpt2-73-equal_targets-dropout-rust-score-python-vs-previous": {
+      "passed": false,
+      "flags": [
+        {
+          "code": "accuracy_regression",
+          "message": "Candidate accuracy lost baseline coverage.",
+          "lost_task_count": 5
+        }
+      ],
+      "lost": 5,
+      "gained": 7
+    },
+    "gpt2-73-equal_targets-dropout-rust-score-rust-vs-control": {
+      "passed": true,
+      "flags": [],
+      "lost": 0,
+      "gained": 0
+    },
+    "gpt2-73-equal_targets-dropout-rust-score-rust-vs-parent": {
+      "passed": true,
+      "flags": [],
+      "lost": 0,
+      "gained": 2
+    },
+    "gpt2-73-equal_targets-dropout-rust-score-rust-vs-previous": {
+      "passed": false,
+      "flags": [
+        {
+          "code": "accuracy_regression",
+          "message": "Candidate accuracy lost baseline coverage.",
+          "lost_task_count": 5
+        }
+      ],
+      "lost": 5,
+      "gained": 7
+    },
+    "gpt2-73-equal_targets-control-rust-score-python-to-rust": {
+      "passed": true,
+      "flags": [],
+      "lost": 0,
+      "gained": 0
+    },
+    "gpt2-73-equal_targets-dropout-rust-score-python-to-rust": {
+      "passed": true,
+      "flags": [],
+      "lost": 0,
+      "gained": 0
+    },
+    "gpt2-73-equal_targets-control-python-score-python-to-rust-trainer": {
+      "passed": true,
+      "flags": [],
+      "lost": 0,
+      "gained": 0
+    },
+    "gpt2-73-equal_targets-dropout-python-score-python-to-rust-trainer": {
+      "passed": true,
+      "flags": [],
+      "lost": 0,
+      "gained": 0
+    },
+    "gpt2-73-equal_targets-control-python-score-rust-to-rust-trainer": {
+      "passed": true,
+      "flags": [],
+      "lost": 0,
+      "gained": 0
+    },
+    "gpt2-73-equal_targets-dropout-python-score-rust-to-rust-trainer": {
+      "passed": true,
+      "flags": [],
+      "lost": 0,
+      "gained": 0
+    },
+    "gpt2-73-equal_bytes-dropout-python-score-python-vs-control": {
+      "passed": false,
+      "flags": [
+        {
+          "code": "accuracy_regression",
+          "message": "Candidate accuracy lost baseline coverage.",
+          "lost_task_count": 2
+        }
+      ],
+      "lost": 2,
+      "gained": 1
+    },
+    "gpt2-73-equal_bytes-dropout-python-score-python-vs-parent": {
+      "passed": false,
+      "flags": [
+        {
+          "code": "accuracy_regression",
+          "message": "Candidate accuracy lost baseline coverage.",
+          "lost_task_count": 2
+        }
+      ],
+      "lost": 2,
+      "gained": 1
+    },
+    "gpt2-73-equal_bytes-dropout-python-score-python-vs-previous": {
+      "passed": false,
+      "flags": [
+        {
+          "code": "accuracy_regression",
+          "message": "Candidate accuracy lost baseline coverage.",
+          "lost_task_count": 6
+        }
+      ],
+      "lost": 6,
+      "gained": 5
+    },
+    "gpt2-73-equal_bytes-dropout-python-score-rust-vs-control": {
+      "passed": false,
+      "flags": [
+        {
+          "code": "accuracy_regression",
+          "message": "Candidate accuracy lost baseline coverage.",
+          "lost_task_count": 2
+        }
+      ],
+      "lost": 2,
+      "gained": 1
+    },
+    "gpt2-73-equal_bytes-dropout-python-score-rust-vs-parent": {
+      "passed": false,
+      "flags": [
+        {
+          "code": "accuracy_regression",
+          "message": "Candidate accuracy lost baseline coverage.",
+          "lost_task_count": 2
+        }
+      ],
+      "lost": 2,
+      "gained": 1
+    },
+    "gpt2-73-equal_bytes-dropout-python-score-rust-vs-previous": {
+      "passed": false,
+      "flags": [
+        {
+          "code": "accuracy_regression",
+          "message": "Candidate accuracy lost baseline coverage.",
+          "lost_task_count": 6
+        }
+      ],
+      "lost": 6,
+      "gained": 5
+    },
+    "gpt2-73-equal_bytes-control-python-score-python-to-rust": {
+      "passed": true,
+      "flags": [],
+      "lost": 0,
+      "gained": 0
+    },
+    "gpt2-73-equal_bytes-dropout-python-score-python-to-rust": {
+      "passed": true,
+      "flags": [],
+      "lost": 0,
+      "gained": 0
+    },
+    "gpt2-73-equal_bytes-dropout-rust-score-python-vs-control": {
+      "passed": false,
+      "flags": [
+        {
+          "code": "accuracy_regression",
+          "message": "Candidate accuracy lost baseline coverage.",
+          "lost_task_count": 2
+        }
+      ],
+      "lost": 2,
+      "gained": 1
+    },
+    "gpt2-73-equal_bytes-dropout-rust-score-python-vs-parent": {
+      "passed": false,
+      "flags": [
+        {
+          "code": "accuracy_regression",
+          "message": "Candidate accuracy lost baseline coverage.",
+          "lost_task_count": 2
+        }
+      ],
+      "lost": 2,
+      "gained": 1
+    },
+    "gpt2-73-equal_bytes-dropout-rust-score-python-vs-previous": {
+      "passed": false,
+      "flags": [
+        {
+          "code": "accuracy_regression",
+          "message": "Candidate accuracy lost baseline coverage.",
+          "lost_task_count": 6
+        }
+      ],
+      "lost": 6,
+      "gained": 5
+    },
+    "gpt2-73-equal_bytes-dropout-rust-score-rust-vs-control": {
+      "passed": false,
+      "flags": [
+        {
+          "code": "accuracy_regression",
+          "message": "Candidate accuracy lost baseline coverage.",
+          "lost_task_count": 2
+        }
+      ],
+      "lost": 2,
+      "gained": 1
+    },
+    "gpt2-73-equal_bytes-dropout-rust-score-rust-vs-parent": {
+      "passed": false,
+      "flags": [
+        {
+          "code": "accuracy_regression",
+          "message": "Candidate accuracy lost baseline coverage.",
+          "lost_task_count": 2
+        }
+      ],
+      "lost": 2,
+      "gained": 1
+    },
+    "gpt2-73-equal_bytes-dropout-rust-score-rust-vs-previous": {
+      "passed": false,
+      "flags": [
+        {
+          "code": "accuracy_regression",
+          "message": "Candidate accuracy lost baseline coverage.",
+          "lost_task_count": 6
+        }
+      ],
+      "lost": 6,
+      "gained": 5
+    },
+    "gpt2-73-equal_bytes-control-rust-score-python-to-rust": {
+      "passed": true,
+      "flags": [],
+      "lost": 0,
+      "gained": 0
+    },
+    "gpt2-73-equal_bytes-dropout-rust-score-python-to-rust": {
+      "passed": true,
+      "flags": [],
+      "lost": 0,
+      "gained": 0
+    },
+    "gpt2-73-equal_bytes-control-python-score-python-to-rust-trainer": {
+      "passed": true,
+      "flags": [],
+      "lost": 0,
+      "gained": 0
+    },
+    "gpt2-73-equal_bytes-dropout-python-score-python-to-rust-trainer": {
+      "passed": true,
+      "flags": [],
+      "lost": 0,
+      "gained": 0
+    },
+    "gpt2-73-equal_bytes-control-python-score-rust-to-rust-trainer": {
+      "passed": true,
+      "flags": [],
+      "lost": 0,
+      "gained": 0
+    },
+    "gpt2-73-equal_bytes-dropout-python-score-rust-to-rust-trainer": {
+      "passed": true,
+      "flags": [],
+      "lost": 0,
+      "gained": 0
+    },
+    "gpt2-137-equal_targets-dropout-python-score-python-vs-control": {
+      "passed": false,
+      "flags": [
+        {
+          "code": "accuracy_regression",
+          "message": "Candidate accuracy lost baseline coverage.",
+          "lost_task_count": 1
+        }
+      ],
+      "lost": 1,
+      "gained": 0
+    },
+    "gpt2-137-equal_targets-dropout-python-score-python-vs-parent": {
+      "passed": false,
+      "flags": [
+        {
+          "code": "accuracy_regression",
+          "message": "Candidate accuracy lost baseline coverage.",
+          "lost_task_count": 1
+        }
+      ],
+      "lost": 1,
+      "gained": 2
+    },
+    "gpt2-137-equal_targets-dropout-python-score-python-vs-previous": {
+      "passed": false,
+      "flags": [
+        {
+          "code": "accuracy_regression",
+          "message": "Candidate accuracy lost baseline coverage.",
+          "lost_task_count": 5
+        }
+      ],
+      "lost": 5,
+      "gained": 6
+    },
+    "gpt2-137-equal_targets-dropout-python-score-rust-vs-control": {
+      "passed": false,
+      "flags": [
+        {
+          "code": "accuracy_regression",
+          "message": "Candidate accuracy lost baseline coverage.",
+          "lost_task_count": 1
+        }
+      ],
+      "lost": 1,
+      "gained": 0
+    },
+    "gpt2-137-equal_targets-dropout-python-score-rust-vs-parent": {
+      "passed": false,
+      "flags": [
+        {
+          "code": "accuracy_regression",
+          "message": "Candidate accuracy lost baseline coverage.",
+          "lost_task_count": 1
+        }
+      ],
+      "lost": 1,
+      "gained": 2
+    },
+    "gpt2-137-equal_targets-dropout-python-score-rust-vs-previous": {
+      "passed": false,
+      "flags": [
+        {
+          "code": "accuracy_regression",
+          "message": "Candidate accuracy lost baseline coverage.",
+          "lost_task_count": 5
+        }
+      ],
+      "lost": 5,
+      "gained": 6
+    },
+    "gpt2-137-equal_targets-control-python-score-python-to-rust": {
+      "passed": true,
+      "flags": [],
+      "lost": 0,
+      "gained": 0
+    },
+    "gpt2-137-equal_targets-dropout-python-score-python-to-rust": {
+      "passed": true,
+      "flags": [],
+      "lost": 0,
+      "gained": 0
+    },
+    "gpt2-137-equal_targets-dropout-rust-score-python-vs-control": {
+      "passed": false,
+      "flags": [
+        {
+          "code": "accuracy_regression",
+          "message": "Candidate accuracy lost baseline coverage.",
+          "lost_task_count": 1
+        }
+      ],
+      "lost": 1,
+      "gained": 0
+    },
+    "gpt2-137-equal_targets-dropout-rust-score-python-vs-parent": {
+      "passed": false,
+      "flags": [
+        {
+          "code": "accuracy_regression",
+          "message": "Candidate accuracy lost baseline coverage.",
+          "lost_task_count": 1
+        }
+      ],
+      "lost": 1,
+      "gained": 2
+    },
+    "gpt2-137-equal_targets-dropout-rust-score-python-vs-previous": {
+      "passed": false,
+      "flags": [
+        {
+          "code": "accuracy_regression",
+          "message": "Candidate accuracy lost baseline coverage.",
+          "lost_task_count": 5
+        }
+      ],
+      "lost": 5,
+      "gained": 6
+    },
+    "gpt2-137-equal_targets-dropout-rust-score-rust-vs-control": {
+      "passed": false,
+      "flags": [
+        {
+          "code": "accuracy_regression",
+          "message": "Candidate accuracy lost baseline coverage.",
+          "lost_task_count": 1
+        }
+      ],
+      "lost": 1,
+      "gained": 0
+    },
+    "gpt2-137-equal_targets-dropout-rust-score-rust-vs-parent": {
+      "passed": false,
+      "flags": [
+        {
+          "code": "accuracy_regression",
+          "message": "Candidate accuracy lost baseline coverage.",
+          "lost_task_count": 1
+        }
+      ],
+      "lost": 1,
+      "gained": 2
+    },
+    "gpt2-137-equal_targets-dropout-rust-score-rust-vs-previous": {
+      "passed": false,
+      "flags": [
+        {
+          "code": "accuracy_regression",
+          "message": "Candidate accuracy lost baseline coverage.",
+          "lost_task_count": 5
+        }
+      ],
+      "lost": 5,
+      "gained": 6
+    },
+    "gpt2-137-equal_targets-control-rust-score-python-to-rust": {
+      "passed": true,
+      "flags": [],
+      "lost": 0,
+      "gained": 0
+    },
+    "gpt2-137-equal_targets-dropout-rust-score-python-to-rust": {
+      "passed": true,
+      "flags": [],
+      "lost": 0,
+      "gained": 0
+    },
+    "gpt2-137-equal_targets-control-python-score-python-to-rust-trainer": {
+      "passed": true,
+      "flags": [],
+      "lost": 0,
+      "gained": 0
+    },
+    "gpt2-137-equal_targets-dropout-python-score-python-to-rust-trainer": {
+      "passed": true,
+      "flags": [],
+      "lost": 0,
+      "gained": 0
+    },
+    "gpt2-137-equal_targets-control-python-score-rust-to-rust-trainer": {
+      "passed": true,
+      "flags": [],
+      "lost": 0,
+      "gained": 0
+    },
+    "gpt2-137-equal_targets-dropout-python-score-rust-to-rust-trainer": {
+      "passed": true,
+      "flags": [],
+      "lost": 0,
+      "gained": 0
+    },
+    "gpt2-137-equal_bytes-dropout-python-score-python-vs-control": {
+      "passed": false,
+      "flags": [
+        {
+          "code": "accuracy_regression",
+          "message": "Candidate accuracy lost baseline coverage.",
+          "lost_task_count": 1
+        }
+      ],
+      "lost": 1,
+      "gained": 1
+    },
+    "gpt2-137-equal_bytes-dropout-python-score-python-vs-parent": {
+      "passed": false,
+      "flags": [
+        {
+          "code": "accuracy_regression",
+          "message": "Candidate accuracy lost baseline coverage.",
+          "lost_task_count": 1
+        }
+      ],
+      "lost": 1,
+      "gained": 1
+    },
+    "gpt2-137-equal_bytes-dropout-python-score-python-vs-previous": {
+      "passed": false,
+      "flags": [
+        {
+          "code": "accuracy_regression",
+          "message": "Candidate accuracy lost baseline coverage.",
+          "lost_task_count": 6
+        }
+      ],
+      "lost": 6,
+      "gained": 6
+    },
+    "gpt2-137-equal_bytes-dropout-python-score-rust-vs-control": {
+      "passed": false,
+      "flags": [
+        {
+          "code": "accuracy_regression",
+          "message": "Candidate accuracy lost baseline coverage.",
+          "lost_task_count": 1
+        }
+      ],
+      "lost": 1,
+      "gained": 1
+    },
+    "gpt2-137-equal_bytes-dropout-python-score-rust-vs-parent": {
+      "passed": false,
+      "flags": [
+        {
+          "code": "accuracy_regression",
+          "message": "Candidate accuracy lost baseline coverage.",
+          "lost_task_count": 1
+        }
+      ],
+      "lost": 1,
+      "gained": 1
+    },
+    "gpt2-137-equal_bytes-dropout-python-score-rust-vs-previous": {
+      "passed": false,
+      "flags": [
+        {
+          "code": "accuracy_regression",
+          "message": "Candidate accuracy lost baseline coverage.",
+          "lost_task_count": 6
+        }
+      ],
+      "lost": 6,
+      "gained": 6
+    },
+    "gpt2-137-equal_bytes-control-python-score-python-to-rust": {
+      "passed": true,
+      "flags": [],
+      "lost": 0,
+      "gained": 0
+    },
+    "gpt2-137-equal_bytes-dropout-python-score-python-to-rust": {
+      "passed": true,
+      "flags": [],
+      "lost": 0,
+      "gained": 0
+    },
+    "gpt2-137-equal_bytes-dropout-rust-score-python-vs-control": {
+      "passed": false,
+      "flags": [
+        {
+          "code": "accuracy_regression",
+          "message": "Candidate accuracy lost baseline coverage.",
+          "lost_task_count": 1
+        }
+      ],
+      "lost": 1,
+      "gained": 1
+    },
+    "gpt2-137-equal_bytes-dropout-rust-score-python-vs-parent": {
+      "passed": false,
+      "flags": [
+        {
+          "code": "accuracy_regression",
+          "message": "Candidate accuracy lost baseline coverage.",
+          "lost_task_count": 1
+        }
+      ],
+      "lost": 1,
+      "gained": 1
+    },
+    "gpt2-137-equal_bytes-dropout-rust-score-python-vs-previous": {
+      "passed": false,
+      "flags": [
+        {
+          "code": "accuracy_regression",
+          "message": "Candidate accuracy lost baseline coverage.",
+          "lost_task_count": 6
+        }
+      ],
+      "lost": 6,
+      "gained": 6
+    },
+    "gpt2-137-equal_bytes-dropout-rust-score-rust-vs-control": {
+      "passed": false,
+      "flags": [
+        {
+          "code": "accuracy_regression",
+          "message": "Candidate accuracy lost baseline coverage.",
+          "lost_task_count": 1
+        }
+      ],
+      "lost": 1,
+      "gained": 1
+    },
+    "gpt2-137-equal_bytes-dropout-rust-score-rust-vs-parent": {
+      "passed": false,
+      "flags": [
+        {
+          "code": "accuracy_regression",
+          "message": "Candidate accuracy lost baseline coverage.",
+          "lost_task_count": 1
+        }
+      ],
+      "lost": 1,
+      "gained": 1
+    },
+    "gpt2-137-equal_bytes-dropout-rust-score-rust-vs-previous": {
+      "passed": false,
+      "flags": [
+        {
+          "code": "accuracy_regression",
+          "message": "Candidate accuracy lost baseline coverage.",
+          "lost_task_count": 6
+        }
+      ],
+      "lost": 6,
+      "gained": 6
+    },
+    "gpt2-137-equal_bytes-control-rust-score-python-to-rust": {
+      "passed": true,
+      "flags": [],
+      "lost": 0,
+      "gained": 0
+    },
+    "gpt2-137-equal_bytes-dropout-rust-score-python-to-rust": {
+      "passed": true,
+      "flags": [],
+      "lost": 0,
+      "gained": 0
+    },
+    "gpt2-137-equal_bytes-control-python-score-python-to-rust-trainer": {
+      "passed": true,
+      "flags": [],
+      "lost": 0,
+      "gained": 0
+    },
+    "gpt2-137-equal_bytes-dropout-python-score-python-to-rust-trainer": {
+      "passed": true,
+      "flags": [],
+      "lost": 0,
+      "gained": 0
+    },
+    "gpt2-137-equal_bytes-control-python-score-rust-to-rust-trainer": {
+      "passed": true,
+      "flags": [],
+      "lost": 0,
+      "gained": 0
+    },
+    "gpt2-137-equal_bytes-dropout-python-score-rust-to-rust-trainer": {
+      "passed": true,
+      "flags": [],
+      "lost": 0,
+      "gained": 0
+    }
+  }
+}

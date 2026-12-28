@@ -3,15 +3,20 @@
 Segmentation follows Algorithm 1 of Provilkov et al. The tokenizer's original
 normalizer and pre-tokenizer are reused; no new vocabulary is trained.
 """
+import hashlib
 import json
 from collections import Counter
 from pathlib import Path
 
 from tokenizers import Tokenizer
 
+from .tokenizer import SHA256
+
 
 class SeededBPE:
     def __init__(self, path=Path('datasets/tokenizer.json')):
+        if hashlib.sha256(path.read_bytes()).hexdigest() != SHA256:
+            raise ValueError('Tokenizer does not match the pinned GPT-1 revision')
         self.tokenizer = Tokenizer.from_file(str(path))
         value = json.loads(path.read_text())
         model = value['model']

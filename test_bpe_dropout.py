@@ -1,4 +1,5 @@
 import random
+import tempfile
 import unittest
 from pathlib import Path
 
@@ -28,6 +29,13 @@ class SeededBpeTest(unittest.TestCase):
         self.assertNotEqual(a, c)
         self.assertNotEqual(a, control)
         self.assertTrue(all(0 <= value < len(self.bpe.vocab) for value in a))
+
+    def test_rejects_unpinned_tokenizer_bytes(self):
+        with tempfile.TemporaryDirectory() as directory:
+            path = Path(directory) / 'tokenizer.json'
+            path.write_text('{}')
+            with self.assertRaisesRegex(ValueError, 'pinned'):
+                SeededBPE(path)
 
     def test_probability_extremes_and_input_validation(self):
         word = 'uncharacteristically'

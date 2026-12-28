@@ -564,3 +564,28 @@ python -S -m gpt.curriculum_audit --site runs/curriculum-review-replay-001 --raw
 ```
 
 The data, training and validation code are pinned to revision `f10d523`; retain the original private data and prior checkpoints, and use a fresh run folder. The report exports no prompts, token IDs, model weights or corpus excerpts.
+
+## Seeded BPE-dropout
+
+[Compare the BPE-dropout pilot](https://dmoliveira.github.io/transformer-forge-llms-from-scratch/bpe.html). A seedable Python implementation applies probability 0.1 to eligible merge occurrences, using the original GPT-1 vocabulary and merges; both Python and Rust trainers read identical prepared plans. The normalizer and pre-tokenizer remain unchanged, network dropout is off, and every selected training excerpt is checked against the pinned tokenizer when BPE-dropout is zero. The Rust trainer does not implement a separate BPE-dropout sampler. The original preparation did not separately record the tokenizer-file hash; a post-run replay verified the pinned hash and reproduced every plan and held-out input. The current loader checks the hash at startup for future runs.
+
+TinyStories and Wikipedia each contribute at least 125,000 original UTF-8 bytes from clipped training excerpts. Equal-text runs tokenize the identical selected excerpts once, with different token counts, padding and possibly different numbers of optimizer updates. Equal-target runs train for 100 updates of eight 32-target sequences; the amount of represented text can differ. The reported byte range in the latter includes complete documents and bounds a partly consumed document. A synthetic separator joins records; padding is counted separately. More updates in the equal-text arm also change the length of its cosine schedule.
+
+Evaluation always uses deterministic BPE. The 64 validation and 128 test windows are selected from distinct held-out documents, with 32 and 64 windows per source. The training plans are screened against exact 29-token spans in the current and historical held-out material, including overlapping starts. Current validation and test share no such spans with each other. A post-hoc screen also reports overlap with previously used historical holdouts; these checks cannot rule out near duplicates or exposure during earlier pretraining. The byte-normalized score is negative log likelihood divided by normalized UTF-8 bytes; the normalizer is lossy and this is not a lossless compression rate. Rare-word metrics cover target positions belonging to normalized alphabetic words seen no more than five times in the full selected training pool, including unseen words. Equal-target runs consume only a prefix of that pool.
+
+The equal-target dropout seed is selected before test scoring by the lowest equal-source validation loss averaged across both trainers and both inference runtimes. Previous replay checkpoints are evaluated on the same test inputs as a historical reference, but their training data and optimizer schedules differ. Scoring and 16-token greedy generation use 128 fixed inputs in batches of eight. Percentiles use 16 timed batches; sampled RSS can miss peaks, GPU peak allocation and training process CPU time are unavailable, and the shared host does not support a runtime ranking.
+
+```sh
+source .venv-gpt/bin/activate
+source rust/env.sh
+python -m gpt.bpe_study --mode prepare --output runs/bpe-replay-001
+python -m gpt.bpe_study --mode train --output runs/bpe-replay-001
+python -m gpt.bpe_study --mode validation --output runs/bpe-replay-001
+python -m gpt.bpe_study --mode evaluate --output runs/bpe-replay-001
+python -m gpt.bpe_provenance --output runs/bpe-replay-001
+python -m gpt.bpe_report --input runs/bpe-replay-001 --output runs/bpe-review-replay-001
+python -m gpt.bpe_efficiency --site runs/bpe-review-replay-001 --tool /path/to/agents_md/scripts/evaluate_efficiency.py
+python -m gpt.bpe_audit --site runs/bpe-review-replay-001 --raw runs/bpe-replay-001
+```
+
+The prepared data and training runner are pinned to revision `38df778`. Retain the pinned raw shards, previous local checkpoints and tokenizer, and choose a fresh run directory. Private document positions, hashes, input token IDs, raw predictions and model weights stay under `runs/`.

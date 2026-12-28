@@ -3023,9 +3023,9 @@
       "1508.07909"
     ],
     "area": "architecture",
-    "status": "proposed",
+    "status": "pilot",
     "work": "vocab",
-    "basis": "B09",
+    "basis": "B47",
     "lesson": "tokenizer",
     "scope": "Longer segmentations can reduce the amount of text that fits. Never compare token perplexities across different test encodings or treat lost input bytes as compression.",
     "methodSources": [
@@ -3037,7 +3037,9 @@
       "control": "Use the original merge list with dropout off. Preserve the text split and its order. Run one comparison at equal raw bytes and a second at equal training targets.",
       "parity": "Generate a seeded training stream once. Both loaders must read identical token IDs, line breaks and window offsets. Compare file digests before the first update.",
       "metric": "Held-out bits per UTF-8 byte and training bytes per second"
-    }
+    },
+    "evidence": "bpe.html#quality",
+    "pilot_summary": "At equal targets, dropout raised equal-source test loss for both families while lowering mean rare-word target loss. Two data-order seeds share each parent; ten test windows overlap historical holdouts and a separate sensitivity view excludes them."
   },
   "82": {
     "name": "Importance resampling · DSIR",
@@ -3649,5 +3651,50 @@
     "scope": "This threshold pilot is not the referenced bandit algorithm. Adam restarts at stage boundaries; data-order seeds share pretrained parents, and pretraining exposure is unknown.",
     "revision": "f10d523b93f910654a588418ecde32eab7d415de",
     "methodSources": []
+  },
+  "B47": {
+    "name": "Seeded BPE-dropout pilot",
+    "explanation": "Use the original BPE vocabulary and ranks, randomly drop eligible merges during training and use ordinary deterministic BPE for evaluation.",
+    "check": "At equal targets, mean test loss rose by 0.1000 nats for GPT-1 and 0.0802 for GPT-2, while rare-word target loss fell by 0.0458 and 0.0989 on the same two-source sample.",
+    "papers": [
+      "bpe-dropout",
+      "1508.07909"
+    ],
+    "area": "architecture",
+    "status": "measured",
+    "evidence": "bpe.html#quality",
+    "code": [
+      "gpt/bpe_dropout.py",
+      "gpt/bpe_study.py",
+      "rust/src/main.rs"
+    ],
+    "lesson": "tokenizer",
+    "trace": [
+      {
+        "path": "gpt/bpe_dropout.py",
+        "first": 33,
+        "last": 75
+      },
+      {
+        "path": "gpt/bpe_study.py",
+        "first": 145,
+        "last": 171
+      },
+      {
+        "path": "rust/src/main.rs",
+        "first": 197,
+        "last": 222
+      }
+    ],
+    "records": [
+      "studies/bpe-001/report.json",
+      "studies/rehearsal-001/report.json"
+    ],
+    "implementation": "A seeded Python sampler follows the BPE-dropout merge rule and writes shared fixed plans consumed by the Python and Rust trainers; evaluation uses the original deterministic tokenizer.",
+    "scope": "Only probability 0.1, small two-source excerpts and two segmentation seeds sharing a pretrained parent were tested. The ten historical-overlap test windows are separately screened post hoc; no separate Rust tokenizer sampler is implemented. The tokenizer checksum was verified during post-run replay, not recorded separately by the original preparation.",
+    "revision": "38df7789e9fade2fcb5cdfbd9a29cedd70ac4859",
+    "methodSources": [
+      "bpe-dropout"
+    ]
   }
 }
