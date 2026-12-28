@@ -143,6 +143,8 @@ def collect(output, binary, config_path=CONFIG):
     output.mkdir(parents=True, mode=0o700)
     tok = load_tokenizer(Path("datasets"))
     rows, width, inputs = prepare(output, cfg, tok)
+    if any(width + cfg["generated_tokens"] > item["config"]["context"] for item in weights.values()):
+        raise ValueError("The common prompt and output budget exceed the model context")
     if len(rows) % cfg["batch"]:
         raise ValueError("Use complete batches")
     worker_order = []
