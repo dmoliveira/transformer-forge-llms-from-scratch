@@ -1,0 +1,20 @@
+{
+  "study": "rehearsal-001",
+  "families": ["gpt1", "gpt2"],
+  "plan_seeds": [73, 137],
+  "arithmetic_seeds": {"73": 977, "137": 1041},
+  "language_seeds": {"73": 7001, "137": 7002},
+  "fresh_question_seed": 1907,
+  "arms": ["arithmetic", "mixed", "language"],
+  "steps": 800,
+  "batch": 8,
+  "eval_every": 200,
+  "context": 32,
+  "target_position": 28,
+  "prompt_tokens": 28,
+  "generated_tokens": 4,
+  "warmup_batches": 3,
+  "threads": 1,
+  "device": "mps",
+  "dtype": "float32"
+}
