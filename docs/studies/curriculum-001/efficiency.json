@@ -1,0 +1,4854 @@
+{
+  "source_sha256": "e93ffd413291a92c60528c81f5a76af0a53bb1f484f97ddb48bda4ec0ca34d18",
+  "comparison": "One call, 28 input and four output tokens per question.",
+  "results": {
+    "gpt1-73-shuffled-python-direct-python-repeated-vs-parent": {
+      "passed": true,
+      "flags": [],
+      "lost": 0,
+      "gained": 1
+    },
+    "gpt1-73-shuffled-python-direct-python-repeated-vs-shuffled": {
+      "passed": true,
+      "flags": [],
+      "lost": 0,
+      "gained": 0
+    },
+    "gpt1-73-shuffled-python-direct-python-repeated-vs-fixed": {
+      "passed": false,
+      "flags": [
+        {
+          "code": "accuracy_regression",
+          "message": "Candidate accuracy lost baseline coverage.",
+          "lost_task_count": 1
+        }
+      ],
+      "lost": 1,
+      "gained": 0
+    },
+    "gpt1-73-shuffled-python-direct-python-repeated-vs-previous": {
+      "passed": false,
+      "flags": [
+        {
+          "code": "accuracy_regression",
+          "message": "Candidate accuracy lost baseline coverage.",
+          "lost_task_count": 2
+        }
+      ],
+      "lost": 2,
+      "gained": 1
+    },
+    "gpt1-73-shuffled-python-direct-python-fresh-vs-parent": {
+      "passed": true,
+      "flags": [],
+      "lost": 0,
+      "gained": 0
+    },
+    "gpt1-73-shuffled-python-direct-python-fresh-vs-shuffled": {
+      "passed": true,
+      "flags": [],
+      "lost": 0,
+      "gained": 0
+    },
+    "gpt1-73-shuffled-python-direct-python-fresh-vs-fixed": {
+      "passed": true,
+      "flags": [],
+      "lost": 0,
+      "gained": 0
+    },
+    "gpt1-73-shuffled-python-direct-python-fresh-vs-previous": {
+      "passed": true,
+      "flags": [],
+      "lost": 0,
+      "gained": 0
+    },
+    "gpt1-73-shuffled-python-direct-python-new_shift-vs-parent": {
+      "passed": true,
+      "flags": [],
+      "lost": 0,
+      "gained": 0
+    },
+    "gpt1-73-shuffled-python-direct-python-new_shift-vs-shuffled": {
+      "passed": true,
+      "flags": [],
+      "lost": 0,
+      "gained": 0
+    },
+    "gpt1-73-shuffled-python-direct-python-new_shift-vs-fixed": {
+      "passed": true,
+      "flags": [],
+      "lost": 0,
+      "gained": 0
+    },
+    "gpt1-73-shuffled-python-direct-python-new_shift-vs-previous": {
+      "passed": true,
+      "flags": [],
+      "lost": 0,
+      "gained": 0
+    },
+    "gpt1-73-fixed-python-direct-python-repeated-vs-parent": {
+      "passed": true,
+      "flags": [],
+      "lost": 0,
+      "gained": 2
+    },
+    "gpt1-73-fixed-python-direct-python-repeated-vs-shuffled": {
+      "passed": true,
+      "flags": [],
+      "lost": 0,
+      "gained": 1
+    },
+    "gpt1-73-fixed-python-direct-python-repeated-vs-fixed": {
+      "passed": true,
+      "flags": [],
+      "lost": 0,
+      "gained": 0
+    },
+    "gpt1-73-fixed-python-direct-python-repeated-vs-previous": {
+      "passed": false,
+      "flags": [
+        {
+          "code": "accuracy_regression",
+          "message": "Candidate accuracy lost baseline coverage.",
+          "lost_task_count": 2
+        }
+      ],
+      "lost": 2,
+      "gained": 2
+    },
+    "gpt1-73-fixed-python-direct-python-fresh-vs-parent": {
+      "passed": true,
+      "flags": [],
+      "lost": 0,
+      "gained": 0
+    },
+    "gpt1-73-fixed-python-direct-python-fresh-vs-shuffled": {
+      "passed": true,
+      "flags": [],
+      "lost": 0,
+      "gained": 0
+    },
+    "gpt1-73-fixed-python-direct-python-fresh-vs-fixed": {
+      "passed": true,
+      "flags": [],
+      "lost": 0,
+      "gained": 0
+    },
+    "gpt1-73-fixed-python-direct-python-fresh-vs-previous": {
+      "passed": true,
+      "flags": [],
+      "lost": 0,
+      "gained": 0
+    },
+    "gpt1-73-fixed-python-direct-python-new_shift-vs-parent": {
+      "passed": true,
+      "flags": [],
+      "lost": 0,
+      "gained": 0
+    },
+    "gpt1-73-fixed-python-direct-python-new_shift-vs-shuffled": {
+      "passed": true,
+      "flags": [],
+      "lost": 0,
+      "gained": 0
+    },
+    "gpt1-73-fixed-python-direct-python-new_shift-vs-fixed": {
+      "passed": true,
+      "flags": [],
+      "lost": 0,
+      "gained": 0
+    },
+    "gpt1-73-fixed-python-direct-python-new_shift-vs-previous": {
+      "passed": true,
+      "flags": [],
+      "lost": 0,
+      "gained": 0
+    },
+    "gpt1-73-adaptive-python-direct-python-repeated-vs-parent": {
+      "passed": true,
+      "flags": [],
+      "lost": 0,
+      "gained": 1
+    },
+    "gpt1-73-adaptive-python-direct-python-repeated-vs-shuffled": {
+      "passed": false,
+      "flags": [
+        {
+          "code": "accuracy_regression",
+          "message": "Candidate accuracy lost baseline coverage.",
+          "lost_task_count": 1
+        }
+      ],
+      "lost": 1,
+      "gained": 1
+    },
+    "gpt1-73-adaptive-python-direct-python-repeated-vs-fixed": {
+      "passed": false,
+      "flags": [
+        {
+          "code": "accuracy_regression",
+          "message": "Candidate accuracy lost baseline coverage.",
+          "lost_task_count": 2
+        }
+      ],
+      "lost": 2,
+      "gained": 1
+    },
+    "gpt1-73-adaptive-python-direct-python-repeated-vs-previous": {
+      "passed": false,
+      "flags": [
+        {
+          "code": "accuracy_regression",
+          "message": "Candidate accuracy lost baseline coverage.",
+          "lost_task_count": 2
+        }
+      ],
+      "lost": 2,
+      "gained": 1
+    },
+    "gpt1-73-adaptive-python-direct-python-fresh-vs-parent": {
+      "passed": true,
+      "flags": [],
+      "lost": 0,
+      "gained": 0
+    },
+    "gpt1-73-adaptive-python-direct-python-fresh-vs-shuffled": {
+      "passed": true,
+      "flags": [],
+      "lost": 0,
+      "gained": 0
+    },
+    "gpt1-73-adaptive-python-direct-python-fresh-vs-fixed": {
+      "passed": true,
+      "flags": [],
+      "lost": 0,
+      "gained": 0
+    },
+    "gpt1-73-adaptive-python-direct-python-fresh-vs-previous": {
+      "passed": true,
+      "flags": [],
+      "lost": 0,
+      "gained": 0
+    },
+    "gpt1-73-adaptive-python-direct-python-new_shift-vs-parent": {
+      "passed": true,
+      "flags": [],
+      "lost": 0,
+      "gained": 0
+    },
+    "gpt1-73-adaptive-python-direct-python-new_shift-vs-shuffled": {
+      "passed": true,
+      "flags": [],
+      "lost": 0,
+      "gained": 0
+    },
+    "gpt1-73-adaptive-python-direct-python-new_shift-vs-fixed": {
+      "passed": true,
+      "flags": [],
+      "lost": 0,
+      "gained": 0
+    },
+    "gpt1-73-adaptive-python-direct-python-new_shift-vs-previous": {
+      "passed": true,
+      "flags": [],
+      "lost": 0,
+      "gained": 0
+    },
+    "gpt1-73-shuffled-python-direct-rust-repeated-vs-parent": {
+      "passed": true,
+      "flags": [],
+      "lost": 0,
+      "gained": 1
+    },
+    "gpt1-73-shuffled-python-direct-rust-repeated-vs-shuffled": {
+      "passed": true,
+      "flags": [],
+      "lost": 0,
+      "gained": 0
+    },
+    "gpt1-73-shuffled-python-direct-rust-repeated-vs-fixed": {
+      "passed": false,
+      "flags": [
+        {
+          "code": "accuracy_regression",
+          "message": "Candidate accuracy lost baseline coverage.",
+          "lost_task_count": 1
+        }
+      ],
+      "lost": 1,
+      "gained": 0
+    },
+    "gpt1-73-shuffled-python-direct-rust-repeated-vs-previous": {
+      "passed": false,
+      "flags": [
+        {
+          "code": "accuracy_regression",
+          "message": "Candidate accuracy lost baseline coverage.",
+          "lost_task_count": 2
+        }
+      ],
+      "lost": 2,
+      "gained": 1
+    },
+    "gpt1-73-shuffled-python-direct-rust-fresh-vs-parent": {
+      "passed": true,
+      "flags": [],
+      "lost": 0,
+      "gained": 0
+    },
+    "gpt1-73-shuffled-python-direct-rust-fresh-vs-shuffled": {
+      "passed": true,
+      "flags": [],
+      "lost": 0,
+      "gained": 0
+    },
+    "gpt1-73-shuffled-python-direct-rust-fresh-vs-fixed": {
+      "passed": true,
+      "flags": [],
+      "lost": 0,
+      "gained": 0
+    },
+    "gpt1-73-shuffled-python-direct-rust-fresh-vs-previous": {
+      "passed": true,
+      "flags": [],
+      "lost": 0,
+      "gained": 0
+    },
+    "gpt1-73-shuffled-python-direct-rust-new_shift-vs-parent": {
+      "passed": true,
+      "flags": [],
+      "lost": 0,
+      "gained": 0
+    },
+    "gpt1-73-shuffled-python-direct-rust-new_shift-vs-shuffled": {
+      "passed": true,
+      "flags": [],
+      "lost": 0,
+      "gained": 0
+    },
+    "gpt1-73-shuffled-python-direct-rust-new_shift-vs-fixed": {
+      "passed": true,
+      "flags": [],
+      "lost": 0,
+      "gained": 0
+    },
+    "gpt1-73-shuffled-python-direct-rust-new_shift-vs-previous": {
+      "passed": true,
+      "flags": [],
+      "lost": 0,
+      "gained": 0
+    },
+    "gpt1-73-fixed-python-direct-rust-repeated-vs-parent": {
+      "passed": true,
+      "flags": [],
+      "lost": 0,
+      "gained": 2
+    },
+    "gpt1-73-fixed-python-direct-rust-repeated-vs-shuffled": {
+      "passed": true,
+      "flags": [],
+      "lost": 0,
+      "gained": 1
+    },
+    "gpt1-73-fixed-python-direct-rust-repeated-vs-fixed": {
+      "passed": true,
+      "flags": [],
+      "lost": 0,
+      "gained": 0
+    },
+    "gpt1-73-fixed-python-direct-rust-repeated-vs-previous": {
+      "passed": false,
+      "flags": [
+        {
+          "code": "accuracy_regression",
+          "message": "Candidate accuracy lost baseline coverage.",
+          "lost_task_count": 2
+        }
+      ],
+      "lost": 2,
+      "gained": 2
+    },
+    "gpt1-73-fixed-python-direct-rust-fresh-vs-parent": {
+      "passed": true,
+      "flags": [],
+      "lost": 0,
+      "gained": 0
+    },
+    "gpt1-73-fixed-python-direct-rust-fresh-vs-shuffled": {
+      "passed": true,
+      "flags": [],
+      "lost": 0,
+      "gained": 0
+    },
+    "gpt1-73-fixed-python-direct-rust-fresh-vs-fixed": {
+      "passed": true,
+      "flags": [],
+      "lost": 0,
+      "gained": 0
+    },
+    "gpt1-73-fixed-python-direct-rust-fresh-vs-previous": {
+      "passed": true,
+      "flags": [],
+      "lost": 0,
+      "gained": 0
+    },
+    "gpt1-73-fixed-python-direct-rust-new_shift-vs-parent": {
+      "passed": true,
+      "flags": [],
+      "lost": 0,
+      "gained": 0
+    },
+    "gpt1-73-fixed-python-direct-rust-new_shift-vs-shuffled": {
+      "passed": true,
+      "flags": [],
+      "lost": 0,
+      "gained": 0
+    },
+    "gpt1-73-fixed-python-direct-rust-new_shift-vs-fixed": {
+      "passed": true,
+      "flags": [],
+      "lost": 0,
+      "gained": 0
+    },
+    "gpt1-73-fixed-python-direct-rust-new_shift-vs-previous": {
+      "passed": true,
+      "flags": [],
+      "lost": 0,
+      "gained": 0
+    },
+    "gpt1-73-adaptive-python-direct-rust-repeated-vs-parent": {
+      "passed": true,
+      "flags": [],
+      "lost": 0,
+      "gained": 1
+    },
+    "gpt1-73-adaptive-python-direct-rust-repeated-vs-shuffled": {
+      "passed": false,
+      "flags": [
+        {
+          "code": "accuracy_regression",
+          "message": "Candidate accuracy lost baseline coverage.",
+          "lost_task_count": 1
+        }
+      ],
+      "lost": 1,
+      "gained": 1
+    },
+    "gpt1-73-adaptive-python-direct-rust-repeated-vs-fixed": {
+      "passed": false,
+      "flags": [
+        {
+          "code": "accuracy_regression",
+          "message": "Candidate accuracy lost baseline coverage.",
+          "lost_task_count": 2
+        }
+      ],
+      "lost": 2,
+      "gained": 1
+    },
+    "gpt1-73-adaptive-python-direct-rust-repeated-vs-previous": {
+      "passed": false,
+      "flags": [
+        {
+          "code": "accuracy_regression",
+          "message": "Candidate accuracy lost baseline coverage.",
+          "lost_task_count": 2
+        }
+      ],
+      "lost": 2,
+      "gained": 1
+    },
+    "gpt1-73-adaptive-python-direct-rust-fresh-vs-parent": {
+      "passed": true,
+      "flags": [],
+      "lost": 0,
+      "gained": 0
+    },
+    "gpt1-73-adaptive-python-direct-rust-fresh-vs-shuffled": {
+      "passed": true,
+      "flags": [],
+      "lost": 0,
+      "gained": 0
+    },
+    "gpt1-73-adaptive-python-direct-rust-fresh-vs-fixed": {
+      "passed": true,
+      "flags": [],
+      "lost": 0,
+      "gained": 0
+    },
+    "gpt1-73-adaptive-python-direct-rust-fresh-vs-previous": {
+      "passed": true,
+      "flags": [],
+      "lost": 0,
+      "gained": 0
+    },
+    "gpt1-73-adaptive-python-direct-rust-new_shift-vs-parent": {
+      "passed": true,
+      "flags": [],
+      "lost": 0,
+      "gained": 0
+    },
+    "gpt1-73-adaptive-python-direct-rust-new_shift-vs-shuffled": {
+      "passed": true,
+      "flags": [],
+      "lost": 0,
+      "gained": 0
+    },
+    "gpt1-73-adaptive-python-direct-rust-new_shift-vs-fixed": {
+      "passed": true,
+      "flags": [],
+      "lost": 0,
+      "gained": 0
+    },
+    "gpt1-73-adaptive-python-direct-rust-new_shift-vs-previous": {
+      "passed": true,
+      "flags": [],
+      "lost": 0,
+      "gained": 0
+    },
+    "gpt1-73-shuffled-rust-direct-python-repeated-vs-parent": {
+      "passed": true,
+      "flags": [],
+      "lost": 0,
+      "gained": 1
+    },
+    "gpt1-73-shuffled-rust-direct-python-repeated-vs-shuffled": {
+      "passed": true,
+      "flags": [],
+      "lost": 0,
+      "gained": 0
+    },
+    "gpt1-73-shuffled-rust-direct-python-repeated-vs-fixed": {
+      "passed": false,
+      "flags": [
+        {
+          "code": "accuracy_regression",
+          "message": "Candidate accuracy lost baseline coverage.",
+          "lost_task_count": 1
+        }
+      ],
+      "lost": 1,
+      "gained": 0
+    },
+    "gpt1-73-shuffled-rust-direct-python-repeated-vs-previous": {
+      "passed": false,
+      "flags": [
+        {
+          "code": "accuracy_regression",
+          "message": "Candidate accuracy lost baseline coverage.",
+          "lost_task_count": 2
+        }
+      ],
+      "lost": 2,
+      "gained": 1
+    },
+    "gpt1-73-shuffled-rust-direct-python-fresh-vs-parent": {
+      "passed": true,
+      "flags": [],
+      "lost": 0,
+      "gained": 0
+    },
+    "gpt1-73-shuffled-rust-direct-python-fresh-vs-shuffled": {
+      "passed": true,
+      "flags": [],
+      "lost": 0,
+      "gained": 0
+    },
+    "gpt1-73-shuffled-rust-direct-python-fresh-vs-fixed": {
+      "passed": true,
+      "flags": [],
+      "lost": 0,
+      "gained": 0
+    },
+    "gpt1-73-shuffled-rust-direct-python-fresh-vs-previous": {
+      "passed": true,
+      "flags": [],
+      "lost": 0,
+      "gained": 0
+    },
+    "gpt1-73-shuffled-rust-direct-python-new_shift-vs-parent": {
+      "passed": true,
+      "flags": [],
+      "lost": 0,
+      "gained": 0
+    },
+    "gpt1-73-shuffled-rust-direct-python-new_shift-vs-shuffled": {
+      "passed": true,
+      "flags": [],
+      "lost": 0,
+      "gained": 0
+    },
+    "gpt1-73-shuffled-rust-direct-python-new_shift-vs-fixed": {
+      "passed": true,
+      "flags": [],
+      "lost": 0,
+      "gained": 0
+    },
+    "gpt1-73-shuffled-rust-direct-python-new_shift-vs-previous": {
+      "passed": true,
+      "flags": [],
+      "lost": 0,
+      "gained": 0
+    },
+    "gpt1-73-fixed-rust-direct-python-repeated-vs-parent": {
+      "passed": true,
+      "flags": [],
+      "lost": 0,
+      "gained": 2
+    },
+    "gpt1-73-fixed-rust-direct-python-repeated-vs-shuffled": {
+      "passed": true,
+      "flags": [],
+      "lost": 0,
+      "gained": 1
+    },
+    "gpt1-73-fixed-rust-direct-python-repeated-vs-fixed": {
+      "passed": true,
+      "flags": [],
+      "lost": 0,
+      "gained": 0
+    },
+    "gpt1-73-fixed-rust-direct-python-repeated-vs-previous": {
+      "passed": false,
+      "flags": [
+        {
+          "code": "accuracy_regression",
+          "message": "Candidate accuracy lost baseline coverage.",
+          "lost_task_count": 2
+        }
+      ],
+      "lost": 2,
+      "gained": 2
+    },
+    "gpt1-73-fixed-rust-direct-python-fresh-vs-parent": {
+      "passed": true,
+      "flags": [],
+      "lost": 0,
+      "gained": 0
+    },
+    "gpt1-73-fixed-rust-direct-python-fresh-vs-shuffled": {
+      "passed": true,
+      "flags": [],
+      "lost": 0,
+      "gained": 0
+    },
+    "gpt1-73-fixed-rust-direct-python-fresh-vs-fixed": {
+      "passed": true,
+      "flags": [],
+      "lost": 0,
+      "gained": 0
+    },
+    "gpt1-73-fixed-rust-direct-python-fresh-vs-previous": {
+      "passed": true,
+      "flags": [],
+      "lost": 0,
+      "gained": 0
+    },
+    "gpt1-73-fixed-rust-direct-python-new_shift-vs-parent": {
+      "passed": true,
+      "flags": [],
+      "lost": 0,
+      "gained": 0
+    },
+    "gpt1-73-fixed-rust-direct-python-new_shift-vs-shuffled": {
+      "passed": true,
+      "flags": [],
+      "lost": 0,
+      "gained": 0
+    },
+    "gpt1-73-fixed-rust-direct-python-new_shift-vs-fixed": {
+      "passed": true,
+      "flags": [],
+      "lost": 0,
+      "gained": 0
+    },
+    "gpt1-73-fixed-rust-direct-python-new_shift-vs-previous": {
+      "passed": true,
+      "flags": [],
+      "lost": 0,
+      "gained": 0
+    },
+    "gpt1-73-adaptive-rust-direct-python-repeated-vs-parent": {
+      "passed": true,
+      "flags": [],
+      "lost": 0,
+      "gained": 1
+    },
+    "gpt1-73-adaptive-rust-direct-python-repeated-vs-shuffled": {
+      "passed": false,
+      "flags": [
+        {
+          "code": "accuracy_regression",
+          "message": "Candidate accuracy lost baseline coverage.",
+          "lost_task_count": 1
+        }
+      ],
+      "lost": 1,
+      "gained": 1
+    },
+    "gpt1-73-adaptive-rust-direct-python-repeated-vs-fixed": {
+      "passed": false,
+      "flags": [
+        {
+          "code": "accuracy_regression",
+          "message": "Candidate accuracy lost baseline coverage.",
+          "lost_task_count": 2
+        }
+      ],
+      "lost": 2,
+      "gained": 1
+    },
+    "gpt1-73-adaptive-rust-direct-python-repeated-vs-previous": {
+      "passed": false,
+      "flags": [
+        {
+          "code": "accuracy_regression",
+          "message": "Candidate accuracy lost baseline coverage.",
+          "lost_task_count": 2
+        }
+      ],
+      "lost": 2,
+      "gained": 1
+    },
+    "gpt1-73-adaptive-rust-direct-python-fresh-vs-parent": {
+      "passed": true,
+      "flags": [],
+      "lost": 0,
+      "gained": 0
+    },
+    "gpt1-73-adaptive-rust-direct-python-fresh-vs-shuffled": {
+      "passed": true,
+      "flags": [],
+      "lost": 0,
+      "gained": 0
+    },
+    "gpt1-73-adaptive-rust-direct-python-fresh-vs-fixed": {
+      "passed": true,
+      "flags": [],
+      "lost": 0,
+      "gained": 0
+    },
+    "gpt1-73-adaptive-rust-direct-python-fresh-vs-previous": {
+      "passed": true,
+      "flags": [],
+      "lost": 0,
+      "gained": 0
+    },
+    "gpt1-73-adaptive-rust-direct-python-new_shift-vs-parent": {
+      "passed": true,
+      "flags": [],
+      "lost": 0,
+      "gained": 0
+    },
+    "gpt1-73-adaptive-rust-direct-python-new_shift-vs-shuffled": {
+      "passed": true,
+      "flags": [],
+      "lost": 0,
+      "gained": 0
+    },
+    "gpt1-73-adaptive-rust-direct-python-new_shift-vs-fixed": {
+      "passed": true,
+      "flags": [],
+      "lost": 0,
+      "gained": 0
+    },
+    "gpt1-73-adaptive-rust-direct-python-new_shift-vs-previous": {
+      "passed": true,
+      "flags": [],
+      "lost": 0,
+      "gained": 0
+    },
+    "gpt1-73-shuffled-rust-direct-rust-repeated-vs-parent": {
+      "passed": true,
+      "flags": [],
+      "lost": 0,
+      "gained": 1
+    },
+    "gpt1-73-shuffled-rust-direct-rust-repeated-vs-shuffled": {
+      "passed": true,
+      "flags": [],
+      "lost": 0,
+      "gained": 0
+    },
+    "gpt1-73-shuffled-rust-direct-rust-repeated-vs-fixed": {
+      "passed": false,
+      "flags": [
+        {
+          "code": "accuracy_regression",
+          "message": "Candidate accuracy lost baseline coverage.",
+          "lost_task_count": 1
+        }
+      ],
+      "lost": 1,
+      "gained": 0
+    },
+    "gpt1-73-shuffled-rust-direct-rust-repeated-vs-previous": {
+      "passed": false,
+      "flags": [
+        {
+          "code": "accuracy_regression",
+          "message": "Candidate accuracy lost baseline coverage.",
+          "lost_task_count": 2
+        }
+      ],
+      "lost": 2,
+      "gained": 1
+    },
+    "gpt1-73-shuffled-rust-direct-rust-fresh-vs-parent": {
+      "passed": true,
+      "flags": [],
+      "lost": 0,
+      "gained": 0
+    },
+    "gpt1-73-shuffled-rust-direct-rust-fresh-vs-shuffled": {
+      "passed": true,
+      "flags": [],
+      "lost": 0,
+      "gained": 0
+    },
+    "gpt1-73-shuffled-rust-direct-rust-fresh-vs-fixed": {
+      "passed": true,
+      "flags": [],
+      "lost": 0,
+      "gained": 0
+    },
+    "gpt1-73-shuffled-rust-direct-rust-fresh-vs-previous": {
+      "passed": true,
+      "flags": [],
+      "lost": 0,
+      "gained": 0
+    },
+    "gpt1-73-shuffled-rust-direct-rust-new_shift-vs-parent": {
+      "passed": true,
+      "flags": [],
+      "lost": 0,
+      "gained": 0
+    },
+    "gpt1-73-shuffled-rust-direct-rust-new_shift-vs-shuffled": {
+      "passed": true,
+      "flags": [],
+      "lost": 0,
+      "gained": 0
+    },
+    "gpt1-73-shuffled-rust-direct-rust-new_shift-vs-fixed": {
+      "passed": true,
+      "flags": [],
+      "lost": 0,
+      "gained": 0
+    },
+    "gpt1-73-shuffled-rust-direct-rust-new_shift-vs-previous": {
+      "passed": true,
+      "flags": [],
+      "lost": 0,
+      "gained": 0
+    },
+    "gpt1-73-fixed-rust-direct-rust-repeated-vs-parent": {
+      "passed": true,
+      "flags": [],
+      "lost": 0,
+      "gained": 2
+    },
+    "gpt1-73-fixed-rust-direct-rust-repeated-vs-shuffled": {
+      "passed": true,
+      "flags": [],
+      "lost": 0,
+      "gained": 1
+    },
+    "gpt1-73-fixed-rust-direct-rust-repeated-vs-fixed": {
+      "passed": true,
+      "flags": [],
+      "lost": 0,
+      "gained": 0
+    },
+    "gpt1-73-fixed-rust-direct-rust-repeated-vs-previous": {
+      "passed": false,
+      "flags": [
+        {
+          "code": "accuracy_regression",
+          "message": "Candidate accuracy lost baseline coverage.",
+          "lost_task_count": 2
+        }
+      ],
+      "lost": 2,
+      "gained": 2
+    },
+    "gpt1-73-fixed-rust-direct-rust-fresh-vs-parent": {
+      "passed": true,
+      "flags": [],
+      "lost": 0,
+      "gained": 0
+    },
+    "gpt1-73-fixed-rust-direct-rust-fresh-vs-shuffled": {
+      "passed": true,
+      "flags": [],
+      "lost": 0,
+      "gained": 0
+    },
+    "gpt1-73-fixed-rust-direct-rust-fresh-vs-fixed": {
+      "passed": true,
+      "flags": [],
+      "lost": 0,
+      "gained": 0
+    },
+    "gpt1-73-fixed-rust-direct-rust-fresh-vs-previous": {
+      "passed": true,
+      "flags": [],
+      "lost": 0,
+      "gained": 0
+    },
+    "gpt1-73-fixed-rust-direct-rust-new_shift-vs-parent": {
+      "passed": true,
+      "flags": [],
+      "lost": 0,
+      "gained": 0
+    },
+    "gpt1-73-fixed-rust-direct-rust-new_shift-vs-shuffled": {
+      "passed": true,
+      "flags": [],
+      "lost": 0,
+      "gained": 0
+    },
+    "gpt1-73-fixed-rust-direct-rust-new_shift-vs-fixed": {
+      "passed": true,
+      "flags": [],
+      "lost": 0,
+      "gained": 0
+    },
+    "gpt1-73-fixed-rust-direct-rust-new_shift-vs-previous": {
+      "passed": true,
+      "flags": [],
+      "lost": 0,
+      "gained": 0
+    },
+    "gpt1-73-adaptive-rust-direct-rust-repeated-vs-parent": {
+      "passed": true,
+      "flags": [],
+      "lost": 0,
+      "gained": 1
+    },
+    "gpt1-73-adaptive-rust-direct-rust-repeated-vs-shuffled": {
+      "passed": false,
+      "flags": [
+        {
+          "code": "accuracy_regression",
+          "message": "Candidate accuracy lost baseline coverage.",
+          "lost_task_count": 1
+        }
+      ],
+      "lost": 1,
+      "gained": 1
+    },
+    "gpt1-73-adaptive-rust-direct-rust-repeated-vs-fixed": {
+      "passed": false,
+      "flags": [
+        {
+          "code": "accuracy_regression",
+          "message": "Candidate accuracy lost baseline coverage.",
+          "lost_task_count": 2
+        }
+      ],
+      "lost": 2,
+      "gained": 1
+    },
+    "gpt1-73-adaptive-rust-direct-rust-repeated-vs-previous": {
+      "passed": false,
+      "flags": [
+        {
+          "code": "accuracy_regression",
+          "message": "Candidate accuracy lost baseline coverage.",
+          "lost_task_count": 2
+        }
+      ],
+      "lost": 2,
+      "gained": 1
+    },
+    "gpt1-73-adaptive-rust-direct-rust-fresh-vs-parent": {
+      "passed": true,
+      "flags": [],
+      "lost": 0,
+      "gained": 0
+    },
+    "gpt1-73-adaptive-rust-direct-rust-fresh-vs-shuffled": {
+      "passed": true,
+      "flags": [],
+      "lost": 0,
+      "gained": 0
+    },
+    "gpt1-73-adaptive-rust-direct-rust-fresh-vs-fixed": {
+      "passed": true,
+      "flags": [],
+      "lost": 0,
+      "gained": 0
+    },
+    "gpt1-73-adaptive-rust-direct-rust-fresh-vs-previous": {
+      "passed": true,
+      "flags": [],
+      "lost": 0,
+      "gained": 0
+    },
+    "gpt1-73-adaptive-rust-direct-rust-new_shift-vs-parent": {
+      "passed": true,
+      "flags": [],
+      "lost": 0,
+      "gained": 0
+    },
+    "gpt1-73-adaptive-rust-direct-rust-new_shift-vs-shuffled": {
+      "passed": true,
+      "flags": [],
+      "lost": 0,
+      "gained": 0
+    },
+    "gpt1-73-adaptive-rust-direct-rust-new_shift-vs-fixed": {
+      "passed": true,
+      "flags": [],
+      "lost": 0,
+      "gained": 0
+    },
+    "gpt1-73-adaptive-rust-direct-rust-new_shift-vs-previous": {
+      "passed": true,
+      "flags": [],
+      "lost": 0,
+      "gained": 0
+    },
+    "gpt1-73-shuffled-python-direct-python-to-rust-repeated": {
+      "passed": true,
+      "flags": [],
+      "lost": 0,
+      "gained": 0
+    },
+    "gpt1-73-shuffled-python-direct-python-to-rust-fresh": {
+      "passed": true,
+      "flags": [],
+      "lost": 0,
+      "gained": 0
+    },
+    "gpt1-73-shuffled-python-direct-python-to-rust-new_shift": {
+      "passed": true,
+      "flags": [],
+      "lost": 0,
+      "gained": 0
+    },
+    "gpt1-73-shuffled-rust-direct-python-to-rust-repeated": {
+      "passed": true,
+      "flags": [],
+      "lost": 0,
+      "gained": 0
+    },
+    "gpt1-73-shuffled-rust-direct-python-to-rust-fresh": {
+      "passed": true,
+      "flags": [],
+      "lost": 0,
+      "gained": 0
+    },
+    "gpt1-73-shuffled-rust-direct-python-to-rust-new_shift": {
+      "passed": true,
+      "flags": [],
+      "lost": 0,
+      "gained": 0
+    },
+    "gpt1-73-shuffled-python-direct-python-to-rust-trainer-repeated": {
+      "passed": true,
+      "flags": [],
+      "lost": 0,
+      "gained": 0
+    },
+    "gpt1-73-shuffled-python-direct-python-to-rust-trainer-fresh": {
+      "passed": true,
+      "flags": [],
+      "lost": 0,
+      "gained": 0
+    },
+    "gpt1-73-shuffled-python-direct-python-to-rust-trainer-new_shift": {
+      "passed": true,
+      "flags": [],
+      "lost": 0,
+      "gained": 0
+    },
+    "gpt1-73-shuffled-python-direct-rust-to-rust-trainer-repeated": {
+      "passed": true,
+      "flags": [],
+      "lost": 0,
+      "gained": 0
+    },
+    "gpt1-73-shuffled-python-direct-rust-to-rust-trainer-fresh": {
+      "passed": true,
+      "flags": [],
+      "lost": 0,
+      "gained": 0
+    },
+    "gpt1-73-shuffled-python-direct-rust-to-rust-trainer-new_shift": {
+      "passed": true,
+      "flags": [],
+      "lost": 0,
+      "gained": 0
+    },
+    "gpt1-73-fixed-python-direct-python-to-rust-repeated": {
+      "passed": true,
+      "flags": [],
+      "lost": 0,
+      "gained": 0
+    },
+    "gpt1-73-fixed-python-direct-python-to-rust-fresh": {
+      "passed": true,
+      "flags": [],
+      "lost": 0,
+      "gained": 0
+    },
+    "gpt1-73-fixed-python-direct-python-to-rust-new_shift": {
+      "passed": true,
+      "flags": [],
+      "lost": 0,
+      "gained": 0
+    },
+    "gpt1-73-fixed-rust-direct-python-to-rust-repeated": {
+      "passed": true,
+      "flags": [],
+      "lost": 0,
+      "gained": 0
+    },
+    "gpt1-73-fixed-rust-direct-python-to-rust-fresh": {
+      "passed": true,
+      "flags": [],
+      "lost": 0,
+      "gained": 0
+    },
+    "gpt1-73-fixed-rust-direct-python-to-rust-new_shift": {
+      "passed": true,
+      "flags": [],
+      "lost": 0,
+      "gained": 0
+    },
+    "gpt1-73-fixed-python-direct-python-to-rust-trainer-repeated": {
+      "passed": true,
+      "flags": [],
+      "lost": 0,
+      "gained": 0
+    },
+    "gpt1-73-fixed-python-direct-python-to-rust-trainer-fresh": {
+      "passed": true,
+      "flags": [],
+      "lost": 0,
+      "gained": 0
+    },
+    "gpt1-73-fixed-python-direct-python-to-rust-trainer-new_shift": {
+      "passed": true,
+      "flags": [],
+      "lost": 0,
+      "gained": 0
+    },
+    "gpt1-73-fixed-python-direct-rust-to-rust-trainer-repeated": {
+      "passed": true,
+      "flags": [],
+      "lost": 0,
+      "gained": 0
+    },
+    "gpt1-73-fixed-python-direct-rust-to-rust-trainer-fresh": {
+      "passed": true,
+      "flags": [],
+      "lost": 0,
+      "gained": 0
+    },
+    "gpt1-73-fixed-python-direct-rust-to-rust-trainer-new_shift": {
+      "passed": true,
+      "flags": [],
+      "lost": 0,
+      "gained": 0
+    },
+    "gpt1-73-adaptive-python-direct-python-to-rust-repeated": {
+      "passed": true,
+      "flags": [],
+      "lost": 0,
+      "gained": 0
+    },
+    "gpt1-73-adaptive-python-direct-python-to-rust-fresh": {
+      "passed": true,
+      "flags": [],
+      "lost": 0,
+      "gained": 0
+    },
+    "gpt1-73-adaptive-python-direct-python-to-rust-new_shift": {
+      "passed": true,
+      "flags": [],
+      "lost": 0,
+      "gained": 0
+    },
+    "gpt1-73-adaptive-rust-direct-python-to-rust-repeated": {
+      "passed": true,
+      "flags": [],
+      "lost": 0,
+      "gained": 0
+    },
+    "gpt1-73-adaptive-rust-direct-python-to-rust-fresh": {
+      "passed": true,
+      "flags": [],
+      "lost": 0,
+      "gained": 0
+    },
+    "gpt1-73-adaptive-rust-direct-python-to-rust-new_shift": {
+      "passed": true,
+      "flags": [],
+      "lost": 0,
+      "gained": 0
+    },
+    "gpt1-73-adaptive-python-direct-python-to-rust-trainer-repeated": {
+      "passed": true,
+      "flags": [],
+      "lost": 0,
+      "gained": 0
+    },
+    "gpt1-73-adaptive-python-direct-python-to-rust-trainer-fresh": {
+      "passed": true,
+      "flags": [],
+      "lost": 0,
+      "gained": 0
+    },
+    "gpt1-73-adaptive-python-direct-python-to-rust-trainer-new_shift": {
+      "passed": true,
+      "flags": [],
+      "lost": 0,
+      "gained": 0
+    },
+    "gpt1-73-adaptive-python-direct-rust-to-rust-trainer-repeated": {
+      "passed": true,
+      "flags": [],
+      "lost": 0,
+      "gained": 0
+    },
+    "gpt1-73-adaptive-python-direct-rust-to-rust-trainer-fresh": {
+      "passed": true,
+      "flags": [],
+      "lost": 0,
+      "gained": 0
+    },
+    "gpt1-73-adaptive-python-direct-rust-to-rust-trainer-new_shift": {
+      "passed": true,
+      "flags": [],
+      "lost": 0,
+      "gained": 0
+    },
+    "gpt1-137-shuffled-python-direct-python-repeated-vs-parent": {
+      "passed": true,
+      "flags": [],
+      "lost": 0,
+      "gained": 0
+    },
+    "gpt1-137-shuffled-python-direct-python-repeated-vs-shuffled": {
+      "passed": true,
+      "flags": [],
+      "lost": 0,
+      "gained": 0
+    },
+    "gpt1-137-shuffled-python-direct-python-repeated-vs-fixed": {
+      "passed": true,
+      "flags": [],
+      "lost": 0,
+      "gained": 0
+    },
+    "gpt1-137-shuffled-python-direct-python-repeated-vs-previous": {
+      "passed": false,
+      "flags": [
+        {
+          "code": "accuracy_regression",
+          "message": "Candidate accuracy lost baseline coverage.",
+          "lost_task_count": 2
+        }
+      ],
+      "lost": 2,
+      "gained": 0
+    },
+    "gpt1-137-shuffled-python-direct-python-fresh-vs-parent": {
+      "passed": true,
+      "flags": [],
+      "lost": 0,
+      "gained": 2
+    },
+    "gpt1-137-shuffled-python-direct-python-fresh-vs-shuffled": {
+      "passed": true,
+      "flags": [],
+      "lost": 0,
+      "gained": 0
+    },
+    "gpt1-137-shuffled-python-direct-python-fresh-vs-fixed": {
+      "passed": true,
+      "flags": [],
+      "lost": 0,
+      "gained": 0
+    },
+    "gpt1-137-shuffled-python-direct-python-fresh-vs-previous": {
+      "passed": true,
+      "flags": [],
+      "lost": 0,
+      "gained": 2
+    },
+    "gpt1-137-shuffled-python-direct-python-new_shift-vs-parent": {
+      "passed": true,
+      "flags": [],
+      "lost": 0,
+      "gained": 0
+    },
+    "gpt1-137-shuffled-python-direct-python-new_shift-vs-shuffled": {
+      "passed": true,
+      "flags": [],
+      "lost": 0,
+      "gained": 0
+    },
+    "gpt1-137-shuffled-python-direct-python-new_shift-vs-fixed": {
+      "passed": true,
+      "flags": [],
+      "lost": 0,
+      "gained": 0
+    },
+    "gpt1-137-shuffled-python-direct-python-new_shift-vs-previous": {
+      "passed": true,
+      "flags": [],
+      "lost": 0,
+      "gained": 0
+    },
+    "gpt1-137-fixed-python-direct-python-repeated-vs-parent": {
+      "passed": true,
+      "flags": [],
+      "lost": 0,
+      "gained": 0
+    },
+    "gpt1-137-fixed-python-direct-python-repeated-vs-shuffled": {
+      "passed": true,
+      "flags": [],
+      "lost": 0,
+      "gained": 0
+    },
+    "gpt1-137-fixed-python-direct-python-repeated-vs-fixed": {
+      "passed": true,
+      "flags": [],
+      "lost": 0,
+      "gained": 0
+    },
+    "gpt1-137-fixed-python-direct-python-repeated-vs-previous": {
+      "passed": false,
+      "flags": [
+        {
+          "code": "accuracy_regression",
+          "message": "Candidate accuracy lost baseline coverage.",
+          "lost_task_count": 2
+        }
+      ],
+      "lost": 2,
+      "gained": 0
+    },
+    "gpt1-137-fixed-python-direct-python-fresh-vs-parent": {
+      "passed": true,
+      "flags": [],
+      "lost": 0,
+      "gained": 2
+    },
+    "gpt1-137-fixed-python-direct-python-fresh-vs-shuffled": {
+      "passed": true,
+      "flags": [],
+      "lost": 0,
+      "gained": 0
+    },
+    "gpt1-137-fixed-python-direct-python-fresh-vs-fixed": {
+      "passed": true,
+      "flags": [],
+      "lost": 0,
+      "gained": 0
+    },
+    "gpt1-137-fixed-python-direct-python-fresh-vs-previous": {
+      "passed": true,
+      "flags": [],
+      "lost": 0,
+      "gained": 2
+    },
+    "gpt1-137-fixed-python-direct-python-new_shift-vs-parent": {
+      "passed": true,
+      "flags": [],
+      "lost": 0,
+      "gained": 0
+    },
+    "gpt1-137-fixed-python-direct-python-new_shift-vs-shuffled": {
+      "passed": true,
+      "flags": [],
+      "lost": 0,
+      "gained": 0
+    },
+    "gpt1-137-fixed-python-direct-python-new_shift-vs-fixed": {
+      "passed": true,
+      "flags": [],
+      "lost": 0,
+      "gained": 0
+    },
+    "gpt1-137-fixed-python-direct-python-new_shift-vs-previous": {
+      "passed": true,
+      "flags": [],
+      "lost": 0,
+      "gained": 0
+    },
+    "gpt1-137-adaptive-python-direct-python-repeated-vs-parent": {
+      "passed": true,
+      "flags": [],
+      "lost": 0,
+      "gained": 2
+    },
+    "gpt1-137-adaptive-python-direct-python-repeated-vs-shuffled": {
+      "passed": true,
+      "flags": [],
+      "lost": 0,
+      "gained": 2
+    },
+    "gpt1-137-adaptive-python-direct-python-repeated-vs-fixed": {
+      "passed": true,
+      "flags": [],
+      "lost": 0,
+      "gained": 2
+    },
+    "gpt1-137-adaptive-python-direct-python-repeated-vs-previous": {
+      "passed": false,
+      "flags": [
+        {
+          "code": "accuracy_regression",
+          "message": "Candidate accuracy lost baseline coverage.",
+          "lost_task_count": 2
+        }
+      ],
+      "lost": 2,
+      "gained": 2
+    },
+    "gpt1-137-adaptive-python-direct-python-fresh-vs-parent": {
+      "passed": true,
+      "flags": [],
+      "lost": 0,
+      "gained": 0
+    },
+    "gpt1-137-adaptive-python-direct-python-fresh-vs-shuffled": {
+      "passed": false,
+      "flags": [
+        {
+          "code": "accuracy_regression",
+          "message": "Candidate accuracy lost baseline coverage.",
+          "lost_task_count": 2
+        }
+      ],
+      "lost": 2,
+      "gained": 0
+    },
+    "gpt1-137-adaptive-python-direct-python-fresh-vs-fixed": {
+      "passed": false,
+      "flags": [
+        {
+          "code": "accuracy_regression",
+          "message": "Candidate accuracy lost baseline coverage.",
+          "lost_task_count": 2
+        }
+      ],
+      "lost": 2,
+      "gained": 0
+    },
+    "gpt1-137-adaptive-python-direct-python-fresh-vs-previous": {
+      "passed": true,
+      "flags": [],
+      "lost": 0,
+      "gained": 0
+    },
+    "gpt1-137-adaptive-python-direct-python-new_shift-vs-parent": {
+      "passed": true,
+      "flags": [],
+      "lost": 0,
+      "gained": 0
+    },
+    "gpt1-137-adaptive-python-direct-python-new_shift-vs-shuffled": {
+      "passed": true,
+      "flags": [],
+      "lost": 0,
+      "gained": 0
+    },
+    "gpt1-137-adaptive-python-direct-python-new_shift-vs-fixed": {
+      "passed": true,
+      "flags": [],
+      "lost": 0,
+      "gained": 0
+    },
+    "gpt1-137-adaptive-python-direct-python-new_shift-vs-previous": {
+      "passed": true,
+      "flags": [],
+      "lost": 0,
+      "gained": 0
+    },
+    "gpt1-137-shuffled-python-direct-rust-repeated-vs-parent": {
+      "passed": true,
+      "flags": [],
+      "lost": 0,
+      "gained": 0
+    },
+    "gpt1-137-shuffled-python-direct-rust-repeated-vs-shuffled": {
+      "passed": true,
+      "flags": [],
+      "lost": 0,
+      "gained": 0
+    },
+    "gpt1-137-shuffled-python-direct-rust-repeated-vs-fixed": {
+      "passed": true,
+      "flags": [],
+      "lost": 0,
+      "gained": 0
+    },
+    "gpt1-137-shuffled-python-direct-rust-repeated-vs-previous": {
+      "passed": false,
+      "flags": [
+        {
+          "code": "accuracy_regression",
+          "message": "Candidate accuracy lost baseline coverage.",
+          "lost_task_count": 2
+        }
+      ],
+      "lost": 2,
+      "gained": 0
+    },
+    "gpt1-137-shuffled-python-direct-rust-fresh-vs-parent": {
+      "passed": true,
+      "flags": [],
+      "lost": 0,
+      "gained": 2
+    },
+    "gpt1-137-shuffled-python-direct-rust-fresh-vs-shuffled": {
+      "passed": true,
+      "flags": [],
+      "lost": 0,
+      "gained": 0
+    },
+    "gpt1-137-shuffled-python-direct-rust-fresh-vs-fixed": {
+      "passed": true,
+      "flags": [],
+      "lost": 0,
+      "gained": 0
+    },
+    "gpt1-137-shuffled-python-direct-rust-fresh-vs-previous": {
+      "passed": true,
+      "flags": [],
+      "lost": 0,
+      "gained": 2
+    },
+    "gpt1-137-shuffled-python-direct-rust-new_shift-vs-parent": {
+      "passed": true,
+      "flags": [],
+      "lost": 0,
+      "gained": 0
+    },
+    "gpt1-137-shuffled-python-direct-rust-new_shift-vs-shuffled": {
+      "passed": true,
+      "flags": [],
+      "lost": 0,
+      "gained": 0
+    },
+    "gpt1-137-shuffled-python-direct-rust-new_shift-vs-fixed": {
+      "passed": true,
+      "flags": [],
+      "lost": 0,
+      "gained": 0
+    },
+    "gpt1-137-shuffled-python-direct-rust-new_shift-vs-previous": {
+      "passed": true,
+      "flags": [],
+      "lost": 0,
+      "gained": 0
+    },
+    "gpt1-137-fixed-python-direct-rust-repeated-vs-parent": {
+      "passed": true,
+      "flags": [],
+      "lost": 0,
+      "gained": 0
+    },
+    "gpt1-137-fixed-python-direct-rust-repeated-vs-shuffled": {
+      "passed": true,
+      "flags": [],
+      "lost": 0,
+      "gained": 0
+    },
+    "gpt1-137-fixed-python-direct-rust-repeated-vs-fixed": {
+      "passed": true,
+      "flags": [],
+      "lost": 0,
+      "gained": 0
+    },
+    "gpt1-137-fixed-python-direct-rust-repeated-vs-previous": {
+      "passed": false,
+      "flags": [
+        {
+          "code": "accuracy_regression",
+          "message": "Candidate accuracy lost baseline coverage.",
+          "lost_task_count": 2
+        }
+      ],
+      "lost": 2,
+      "gained": 0
+    },
+    "gpt1-137-fixed-python-direct-rust-fresh-vs-parent": {
+      "passed": true,
+      "flags": [],
+      "lost": 0,
+      "gained": 2
+    },
+    "gpt1-137-fixed-python-direct-rust-fresh-vs-shuffled": {
+      "passed": true,
+      "flags": [],
+      "lost": 0,
+      "gained": 0
+    },
+    "gpt1-137-fixed-python-direct-rust-fresh-vs-fixed": {
+      "passed": true,
+      "flags": [],
+      "lost": 0,
+      "gained": 0
+    },
+    "gpt1-137-fixed-python-direct-rust-fresh-vs-previous": {
+      "passed": true,
+      "flags": [],
+      "lost": 0,
+      "gained": 2
+    },
+    "gpt1-137-fixed-python-direct-rust-new_shift-vs-parent": {
+      "passed": true,
+      "flags": [],
+      "lost": 0,
+      "gained": 0
+    },
+    "gpt1-137-fixed-python-direct-rust-new_shift-vs-shuffled": {
+      "passed": true,
+      "flags": [],
+      "lost": 0,
+      "gained": 0
+    },
+    "gpt1-137-fixed-python-direct-rust-new_shift-vs-fixed": {
+      "passed": true,
+      "flags": [],
+      "lost": 0,
+      "gained": 0
+    },
+    "gpt1-137-fixed-python-direct-rust-new_shift-vs-previous": {
+      "passed": true,
+      "flags": [],
+      "lost": 0,
+      "gained": 0
+    },
+    "gpt1-137-adaptive-python-direct-rust-repeated-vs-parent": {
+      "passed": true,
+      "flags": [],
+      "lost": 0,
+      "gained": 2
+    },
+    "gpt1-137-adaptive-python-direct-rust-repeated-vs-shuffled": {
+      "passed": true,
+      "flags": [],
+      "lost": 0,
+      "gained": 2
+    },
+    "gpt1-137-adaptive-python-direct-rust-repeated-vs-fixed": {
+      "passed": true,
+      "flags": [],
+      "lost": 0,
+      "gained": 2
+    },
+    "gpt1-137-adaptive-python-direct-rust-repeated-vs-previous": {
+      "passed": false,
+      "flags": [
+        {
+          "code": "accuracy_regression",
+          "message": "Candidate accuracy lost baseline coverage.",
+          "lost_task_count": 2
+        }
+      ],
+      "lost": 2,
+      "gained": 2
+    },
+    "gpt1-137-adaptive-python-direct-rust-fresh-vs-parent": {
+      "passed": true,
+      "flags": [],
+      "lost": 0,
+      "gained": 0
+    },
+    "gpt1-137-adaptive-python-direct-rust-fresh-vs-shuffled": {
+      "passed": false,
+      "flags": [
+        {
+          "code": "accuracy_regression",
+          "message": "Candidate accuracy lost baseline coverage.",
+          "lost_task_count": 2
+        }
+      ],
+      "lost": 2,
+      "gained": 0
+    },
+    "gpt1-137-adaptive-python-direct-rust-fresh-vs-fixed": {
+      "passed": false,
+      "flags": [
+        {
+          "code": "accuracy_regression",
+          "message": "Candidate accuracy lost baseline coverage.",
+          "lost_task_count": 2
+        }
+      ],
+      "lost": 2,
+      "gained": 0
+    },
+    "gpt1-137-adaptive-python-direct-rust-fresh-vs-previous": {
+      "passed": true,
+      "flags": [],
+      "lost": 0,
+      "gained": 0
+    },
+    "gpt1-137-adaptive-python-direct-rust-new_shift-vs-parent": {
+      "passed": true,
+      "flags": [],
+      "lost": 0,
+      "gained": 0
+    },
+    "gpt1-137-adaptive-python-direct-rust-new_shift-vs-shuffled": {
+      "passed": true,
+      "flags": [],
+      "lost": 0,
+      "gained": 0
+    },
+    "gpt1-137-adaptive-python-direct-rust-new_shift-vs-fixed": {
+      "passed": true,
+      "flags": [],
+      "lost": 0,
+      "gained": 0
+    },
+    "gpt1-137-adaptive-python-direct-rust-new_shift-vs-previous": {
+      "passed": true,
+      "flags": [],
+      "lost": 0,
+      "gained": 0
+    },
+    "gpt1-137-shuffled-rust-direct-python-repeated-vs-parent": {
+      "passed": true,
+      "flags": [],
+      "lost": 0,
+      "gained": 0
+    },
+    "gpt1-137-shuffled-rust-direct-python-repeated-vs-shuffled": {
+      "passed": true,
+      "flags": [],
+      "lost": 0,
+      "gained": 0
+    },
+    "gpt1-137-shuffled-rust-direct-python-repeated-vs-fixed": {
+      "passed": true,
+      "flags": [],
+      "lost": 0,
+      "gained": 0
+    },
+    "gpt1-137-shuffled-rust-direct-python-repeated-vs-previous": {
+      "passed": false,
+      "flags": [
+        {
+          "code": "accuracy_regression",
+          "message": "Candidate accuracy lost baseline coverage.",
+          "lost_task_count": 2
+        }
+      ],
+      "lost": 2,
+      "gained": 0
+    },
+    "gpt1-137-shuffled-rust-direct-python-fresh-vs-parent": {
+      "passed": true,
+      "flags": [],
+      "lost": 0,
+      "gained": 2
+    },
+    "gpt1-137-shuffled-rust-direct-python-fresh-vs-shuffled": {
+      "passed": true,
+      "flags": [],
+      "lost": 0,
+      "gained": 0
+    },
+    "gpt1-137-shuffled-rust-direct-python-fresh-vs-fixed": {
+      "passed": true,
+      "flags": [],
+      "lost": 0,
+      "gained": 0
+    },
+    "gpt1-137-shuffled-rust-direct-python-fresh-vs-previous": {
+      "passed": true,
+      "flags": [],
+      "lost": 0,
+      "gained": 2
+    },
+    "gpt1-137-shuffled-rust-direct-python-new_shift-vs-parent": {
+      "passed": true,
+      "flags": [],
+      "lost": 0,
+      "gained": 0
+    },
+    "gpt1-137-shuffled-rust-direct-python-new_shift-vs-shuffled": {
+      "passed": true,
+      "flags": [],
+      "lost": 0,
+      "gained": 0
+    },
+    "gpt1-137-shuffled-rust-direct-python-new_shift-vs-fixed": {
+      "passed": true,
+      "flags": [],
+      "lost": 0,
+      "gained": 0
+    },
+    "gpt1-137-shuffled-rust-direct-python-new_shift-vs-previous": {
+      "passed": true,
+      "flags": [],
+      "lost": 0,
+      "gained": 0
+    },
+    "gpt1-137-fixed-rust-direct-python-repeated-vs-parent": {
+      "passed": true,
+      "flags": [],
+      "lost": 0,
+      "gained": 0
+    },
+    "gpt1-137-fixed-rust-direct-python-repeated-vs-shuffled": {
+      "passed": true,
+      "flags": [],
+      "lost": 0,
+      "gained": 0
+    },
+    "gpt1-137-fixed-rust-direct-python-repeated-vs-fixed": {
+      "passed": true,
+      "flags": [],
+      "lost": 0,
+      "gained": 0
+    },
+    "gpt1-137-fixed-rust-direct-python-repeated-vs-previous": {
+      "passed": false,
+      "flags": [
+        {
+          "code": "accuracy_regression",
+          "message": "Candidate accuracy lost baseline coverage.",
+          "lost_task_count": 2
+        }
+      ],
+      "lost": 2,
+      "gained": 0
+    },
+    "gpt1-137-fixed-rust-direct-python-fresh-vs-parent": {
+      "passed": true,
+      "flags": [],
+      "lost": 0,
+      "gained": 2
+    },
+    "gpt1-137-fixed-rust-direct-python-fresh-vs-shuffled": {
+      "passed": true,
+      "flags": [],
+      "lost": 0,
+      "gained": 0
+    },
+    "gpt1-137-fixed-rust-direct-python-fresh-vs-fixed": {
+      "passed": true,
+      "flags": [],
+      "lost": 0,
+      "gained": 0
+    },
+    "gpt1-137-fixed-rust-direct-python-fresh-vs-previous": {
+      "passed": true,
+      "flags": [],
+      "lost": 0,
+      "gained": 2
+    },
+    "gpt1-137-fixed-rust-direct-python-new_shift-vs-parent": {
+      "passed": true,
+      "flags": [],
+      "lost": 0,
+      "gained": 0
+    },
+    "gpt1-137-fixed-rust-direct-python-new_shift-vs-shuffled": {
+      "passed": true,
+      "flags": [],
+      "lost": 0,
+      "gained": 0
+    },
+    "gpt1-137-fixed-rust-direct-python-new_shift-vs-fixed": {
+      "passed": true,
+      "flags": [],
+      "lost": 0,
+      "gained": 0
+    },
+    "gpt1-137-fixed-rust-direct-python-new_shift-vs-previous": {
+      "passed": true,
+      "flags": [],
+      "lost": 0,
+      "gained": 0
+    },
+    "gpt1-137-adaptive-rust-direct-python-repeated-vs-parent": {
+      "passed": true,
+      "flags": [],
+      "lost": 0,
+      "gained": 2
+    },
+    "gpt1-137-adaptive-rust-direct-python-repeated-vs-shuffled": {
+      "passed": true,
+      "flags": [],
+      "lost": 0,
+      "gained": 2
+    },
+    "gpt1-137-adaptive-rust-direct-python-repeated-vs-fixed": {
+      "passed": true,
+      "flags": [],
+      "lost": 0,
+      "gained": 2
+    },
+    "gpt1-137-adaptive-rust-direct-python-repeated-vs-previous": {
+      "passed": false,
+      "flags": [
+        {
+          "code": "accuracy_regression",
+          "message": "Candidate accuracy lost baseline coverage.",
+          "lost_task_count": 2
+        }
+      ],
+      "lost": 2,
+      "gained": 2
+    },
+    "gpt1-137-adaptive-rust-direct-python-fresh-vs-parent": {
+      "passed": true,
+      "flags": [],
+      "lost": 0,
+      "gained": 0
+    },
+    "gpt1-137-adaptive-rust-direct-python-fresh-vs-shuffled": {
+      "passed": false,
+      "flags": [
+        {
+          "code": "accuracy_regression",
+          "message": "Candidate accuracy lost baseline coverage.",
+          "lost_task_count": 2
+        }
+      ],
+      "lost": 2,
+      "gained": 0
+    },
+    "gpt1-137-adaptive-rust-direct-python-fresh-vs-fixed": {
+      "passed": false,
+      "flags": [
+        {
+          "code": "accuracy_regression",
+          "message": "Candidate accuracy lost baseline coverage.",
+          "lost_task_count": 2
+        }
+      ],
+      "lost": 2,
+      "gained": 0
+    },
+    "gpt1-137-adaptive-rust-direct-python-fresh-vs-previous": {
+      "passed": true,
+      "flags": [],
+      "lost": 0,
+      "gained": 0
+    },
+    "gpt1-137-adaptive-rust-direct-python-new_shift-vs-parent": {
+      "passed": true,
+      "flags": [],
+      "lost": 0,
+      "gained": 0
+    },
+    "gpt1-137-adaptive-rust-direct-python-new_shift-vs-shuffled": {
+      "passed": true,
+      "flags": [],
+      "lost": 0,
+      "gained": 0
+    },
+    "gpt1-137-adaptive-rust-direct-python-new_shift-vs-fixed": {
+      "passed": true,
+      "flags": [],
+      "lost": 0,
+      "gained": 0
+    },
+    "gpt1-137-adaptive-rust-direct-python-new_shift-vs-previous": {
+      "passed": true,
+      "flags": [],
+      "lost": 0,
+      "gained": 0
+    },
+    "gpt1-137-shuffled-rust-direct-rust-repeated-vs-parent": {
+      "passed": true,
+      "flags": [],
+      "lost": 0,
+      "gained": 0
+    },
+    "gpt1-137-shuffled-rust-direct-rust-repeated-vs-shuffled": {
+      "passed": true,
+      "flags": [],
+      "lost": 0,
+      "gained": 0
+    },
+    "gpt1-137-shuffled-rust-direct-rust-repeated-vs-fixed": {
+      "passed": true,
+      "flags": [],
+      "lost": 0,
+      "gained": 0
+    },
+    "gpt1-137-shuffled-rust-direct-rust-repeated-vs-previous": {
+      "passed": false,
+      "flags": [
+        {
+          "code": "accuracy_regression",
+          "message": "Candidate accuracy lost baseline coverage.",
+          "lost_task_count": 2
+        }
+      ],
+      "lost": 2,
+      "gained": 0
+    },
+    "gpt1-137-shuffled-rust-direct-rust-fresh-vs-parent": {
+      "passed": true,
+      "flags": [],
+      "lost": 0,
+      "gained": 2
+    },
+    "gpt1-137-shuffled-rust-direct-rust-fresh-vs-shuffled": {
+      "passed": true,
+      "flags": [],
+      "lost": 0,
+      "gained": 0
+    },
+    "gpt1-137-shuffled-rust-direct-rust-fresh-vs-fixed": {
+      "passed": true,
+      "flags": [],
+      "lost": 0,
+      "gained": 0
+    },
+    "gpt1-137-shuffled-rust-direct-rust-fresh-vs-previous": {
+      "passed": true,
+      "flags": [],
+      "lost": 0,
+      "gained": 2
+    },
+    "gpt1-137-shuffled-rust-direct-rust-new_shift-vs-parent": {
+      "passed": true,
+      "flags": [],
+      "lost": 0,
+      "gained": 0
+    },
+    "gpt1-137-shuffled-rust-direct-rust-new_shift-vs-shuffled": {
+      "passed": true,
+      "flags": [],
+      "lost": 0,
+      "gained": 0
+    },
+    "gpt1-137-shuffled-rust-direct-rust-new_shift-vs-fixed": {
+      "passed": true,
+      "flags": [],
+      "lost": 0,
+      "gained": 0
+    },
+    "gpt1-137-shuffled-rust-direct-rust-new_shift-vs-previous": {
+      "passed": true,
+      "flags": [],
+      "lost": 0,
+      "gained": 0
+    },
+    "gpt1-137-fixed-rust-direct-rust-repeated-vs-parent": {
+      "passed": true,
+      "flags": [],
+      "lost": 0,
+      "gained": 0
+    },
+    "gpt1-137-fixed-rust-direct-rust-repeated-vs-shuffled": {
+      "passed": true,
+      "flags": [],
+      "lost": 0,
+      "gained": 0
+    },
+    "gpt1-137-fixed-rust-direct-rust-repeated-vs-fixed": {
+      "passed": true,
+      "flags": [],
+      "lost": 0,
+      "gained": 0
+    },
+    "gpt1-137-fixed-rust-direct-rust-repeated-vs-previous": {
+      "passed": false,
+      "flags": [
+        {
+          "code": "accuracy_regression",
+          "message": "Candidate accuracy lost baseline coverage.",
+          "lost_task_count": 2
+        }
+      ],
+      "lost": 2,
+      "gained": 0
+    },
+    "gpt1-137-fixed-rust-direct-rust-fresh-vs-parent": {
+      "passed": true,
+      "flags": [],
+      "lost": 0,
+      "gained": 2
+    },
+    "gpt1-137-fixed-rust-direct-rust-fresh-vs-shuffled": {
+      "passed": true,
+      "flags": [],
+      "lost": 0,
+      "gained": 0
+    },
+    "gpt1-137-fixed-rust-direct-rust-fresh-vs-fixed": {
+      "passed": true,
+      "flags": [],
+      "lost": 0,
+      "gained": 0
+    },
+    "gpt1-137-fixed-rust-direct-rust-fresh-vs-previous": {
+      "passed": true,
+      "flags": [],
+      "lost": 0,
+      "gained": 2
+    },
+    "gpt1-137-fixed-rust-direct-rust-new_shift-vs-parent": {
+      "passed": true,
+      "flags": [],
+      "lost": 0,
+      "gained": 0
+    },
+    "gpt1-137-fixed-rust-direct-rust-new_shift-vs-shuffled": {
+      "passed": true,
+      "flags": [],
+      "lost": 0,
+      "gained": 0
+    },
+    "gpt1-137-fixed-rust-direct-rust-new_shift-vs-fixed": {
+      "passed": true,
+      "flags": [],
+      "lost": 0,
+      "gained": 0
+    },
+    "gpt1-137-fixed-rust-direct-rust-new_shift-vs-previous": {
+      "passed": true,
+      "flags": [],
+      "lost": 0,
+      "gained": 0
+    },
+    "gpt1-137-adaptive-rust-direct-rust-repeated-vs-parent": {
+      "passed": true,
+      "flags": [],
+      "lost": 0,
+      "gained": 2
+    },
+    "gpt1-137-adaptive-rust-direct-rust-repeated-vs-shuffled": {
+      "passed": true,
+      "flags": [],
+      "lost": 0,
+      "gained": 2
+    },
+    "gpt1-137-adaptive-rust-direct-rust-repeated-vs-fixed": {
+      "passed": true,
+      "flags": [],
+      "lost": 0,
+      "gained": 2
+    },
+    "gpt1-137-adaptive-rust-direct-rust-repeated-vs-previous": {
+      "passed": false,
+      "flags": [
+        {
+          "code": "accuracy_regression",
+          "message": "Candidate accuracy lost baseline coverage.",
+          "lost_task_count": 2
+        }
+      ],
+      "lost": 2,
+      "gained": 2
+    },
+    "gpt1-137-adaptive-rust-direct-rust-fresh-vs-parent": {
+      "passed": true,
+      "flags": [],
+      "lost": 0,
+      "gained": 0
+    },
+    "gpt1-137-adaptive-rust-direct-rust-fresh-vs-shuffled": {
+      "passed": false,
+      "flags": [
+        {
+          "code": "accuracy_regression",
+          "message": "Candidate accuracy lost baseline coverage.",
+          "lost_task_count": 2
+        }
+      ],
+      "lost": 2,
+      "gained": 0
+    },
+    "gpt1-137-adaptive-rust-direct-rust-fresh-vs-fixed": {
+      "passed": false,
+      "flags": [
+        {
+          "code": "accuracy_regression",
+          "message": "Candidate accuracy lost baseline coverage.",
+          "lost_task_count": 2
+        }
+      ],
+      "lost": 2,
+      "gained": 0
+    },
+    "gpt1-137-adaptive-rust-direct-rust-fresh-vs-previous": {
+      "passed": true,
+      "flags": [],
+      "lost": 0,
+      "gained": 0
+    },
+    "gpt1-137-adaptive-rust-direct-rust-new_shift-vs-parent": {
+      "passed": true,
+      "flags": [],
+      "lost": 0,
+      "gained": 0
+    },
+    "gpt1-137-adaptive-rust-direct-rust-new_shift-vs-shuffled": {
+      "passed": true,
+      "flags": [],
+      "lost": 0,
+      "gained": 0
+    },
+    "gpt1-137-adaptive-rust-direct-rust-new_shift-vs-fixed": {
+      "passed": true,
+      "flags": [],
+      "lost": 0,
+      "gained": 0
+    },
+    "gpt1-137-adaptive-rust-direct-rust-new_shift-vs-previous": {
+      "passed": true,
+      "flags": [],
+      "lost": 0,
+      "gained": 0
+    },
+    "gpt1-137-shuffled-python-direct-python-to-rust-repeated": {
+      "passed": true,
+      "flags": [],
+      "lost": 0,
+      "gained": 0
+    },
+    "gpt1-137-shuffled-python-direct-python-to-rust-fresh": {
+      "passed": true,
+      "flags": [],
+      "lost": 0,
+      "gained": 0
+    },
+    "gpt1-137-shuffled-python-direct-python-to-rust-new_shift": {
+      "passed": true,
+      "flags": [],
+      "lost": 0,
+      "gained": 0
+    },
+    "gpt1-137-shuffled-rust-direct-python-to-rust-repeated": {
+      "passed": true,
+      "flags": [],
+      "lost": 0,
+      "gained": 0
+    },
+    "gpt1-137-shuffled-rust-direct-python-to-rust-fresh": {
+      "passed": true,
+      "flags": [],
+      "lost": 0,
+      "gained": 0
+    },
+    "gpt1-137-shuffled-rust-direct-python-to-rust-new_shift": {
+      "passed": true,
+      "flags": [],
+      "lost": 0,
+      "gained": 0
+    },
+    "gpt1-137-shuffled-python-direct-python-to-rust-trainer-repeated": {
+      "passed": true,
+      "flags": [],
+      "lost": 0,
+      "gained": 0
+    },
+    "gpt1-137-shuffled-python-direct-python-to-rust-trainer-fresh": {
+      "passed": true,
+      "flags": [],
+      "lost": 0,
+      "gained": 0
+    },
+    "gpt1-137-shuffled-python-direct-python-to-rust-trainer-new_shift": {
+      "passed": true,
+      "flags": [],
+      "lost": 0,
+      "gained": 0
+    },
+    "gpt1-137-shuffled-python-direct-rust-to-rust-trainer-repeated": {
+      "passed": true,
+      "flags": [],
+      "lost": 0,
+      "gained": 0
+    },
+    "gpt1-137-shuffled-python-direct-rust-to-rust-trainer-fresh": {
+      "passed": true,
+      "flags": [],
+      "lost": 0,
+      "gained": 0
+    },
+    "gpt1-137-shuffled-python-direct-rust-to-rust-trainer-new_shift": {
+      "passed": true,
+      "flags": [],
+      "lost": 0,
+      "gained": 0
+    },
+    "gpt1-137-fixed-python-direct-python-to-rust-repeated": {
+      "passed": true,
+      "flags": [],
+      "lost": 0,
+      "gained": 0
+    },
+    "gpt1-137-fixed-python-direct-python-to-rust-fresh": {
+      "passed": true,
+      "flags": [],
+      "lost": 0,
+      "gained": 0
+    },
+    "gpt1-137-fixed-python-direct-python-to-rust-new_shift": {
+      "passed": true,
+      "flags": [],
+      "lost": 0,
+      "gained": 0
+    },
+    "gpt1-137-fixed-rust-direct-python-to-rust-repeated": {
+      "passed": true,
+      "flags": [],
+      "lost": 0,
+      "gained": 0
+    },
+    "gpt1-137-fixed-rust-direct-python-to-rust-fresh": {
+      "passed": true,
+      "flags": [],
+      "lost": 0,
+      "gained": 0
+    },
+    "gpt1-137-fixed-rust-direct-python-to-rust-new_shift": {
+      "passed": true,
+      "flags": [],
+      "lost": 0,
+      "gained": 0
+    },
+    "gpt1-137-fixed-python-direct-python-to-rust-trainer-repeated": {
+      "passed": true,
+      "flags": [],
+      "lost": 0,
+      "gained": 0
+    },
+    "gpt1-137-fixed-python-direct-python-to-rust-trainer-fresh": {
+      "passed": true,
+      "flags": [],
+      "lost": 0,
+      "gained": 0
+    },
+    "gpt1-137-fixed-python-direct-python-to-rust-trainer-new_shift": {
+      "passed": true,
+      "flags": [],
+      "lost": 0,
+      "gained": 0
+    },
+    "gpt1-137-fixed-python-direct-rust-to-rust-trainer-repeated": {
+      "passed": true,
+      "flags": [],
+      "lost": 0,
+      "gained": 0
+    },
+    "gpt1-137-fixed-python-direct-rust-to-rust-trainer-fresh": {
+      "passed": true,
+      "flags": [],
+      "lost": 0,
+      "gained": 0
+    },
+    "gpt1-137-fixed-python-direct-rust-to-rust-trainer-new_shift": {
+      "passed": true,
+      "flags": [],
+      "lost": 0,
+      "gained": 0
+    },
+    "gpt1-137-adaptive-python-direct-python-to-rust-repeated": {
+      "passed": true,
+      "flags": [],
+      "lost": 0,
+      "gained": 0
+    },
+    "gpt1-137-adaptive-python-direct-python-to-rust-fresh": {
+      "passed": true,
+      "flags": [],
+      "lost": 0,
+      "gained": 0
+    },
+    "gpt1-137-adaptive-python-direct-python-to-rust-new_shift": {
+      "passed": true,
+      "flags": [],
+      "lost": 0,
+      "gained": 0
+    },
+    "gpt1-137-adaptive-rust-direct-python-to-rust-repeated": {
+      "passed": true,
+      "flags": [],
+      "lost": 0,
+      "gained": 0
+    },
+    "gpt1-137-adaptive-rust-direct-python-to-rust-fresh": {
+      "passed": true,
+      "flags": [],
+      "lost": 0,
+      "gained": 0
+    },
+    "gpt1-137-adaptive-rust-direct-python-to-rust-new_shift": {
+      "passed": true,
+      "flags": [],
+      "lost": 0,
+      "gained": 0
+    },
+    "gpt1-137-adaptive-python-direct-python-to-rust-trainer-repeated": {
+      "passed": true,
+      "flags": [],
+      "lost": 0,
+      "gained": 0
+    },
+    "gpt1-137-adaptive-python-direct-python-to-rust-trainer-fresh": {
+      "passed": true,
+      "flags": [],
+      "lost": 0,
+      "gained": 0
+    },
+    "gpt1-137-adaptive-python-direct-python-to-rust-trainer-new_shift": {
+      "passed": true,
+      "flags": [],
+      "lost": 0,
+      "gained": 0
+    },
+    "gpt1-137-adaptive-python-direct-rust-to-rust-trainer-repeated": {
+      "passed": true,
+      "flags": [],
+      "lost": 0,
+      "gained": 0
+    },
+    "gpt1-137-adaptive-python-direct-rust-to-rust-trainer-fresh": {
+      "passed": true,
+      "flags": [],
+      "lost": 0,
+      "gained": 0
+    },
+    "gpt1-137-adaptive-python-direct-rust-to-rust-trainer-new_shift": {
+      "passed": true,
+      "flags": [],
+      "lost": 0,
+      "gained": 0
+    },
+    "gpt2-73-shuffled-python-direct-python-repeated-vs-parent": {
+      "passed": true,
+      "flags": [],
+      "lost": 0,
+      "gained": 2
+    },
+    "gpt2-73-shuffled-python-direct-python-repeated-vs-shuffled": {
+      "passed": true,
+      "flags": [],
+      "lost": 0,
+      "gained": 0
+    },
+    "gpt2-73-shuffled-python-direct-python-repeated-vs-fixed": {
+      "passed": false,
+      "flags": [
+        {
+          "code": "accuracy_regression",
+          "message": "Candidate accuracy lost baseline coverage.",
+          "lost_task_count": 2
+        }
+      ],
+      "lost": 2,
+      "gained": 2
+    },
+    "gpt2-73-shuffled-python-direct-python-repeated-vs-previous": {
+      "passed": false,
+      "flags": [
+        {
+          "code": "accuracy_regression",
+          "message": "Candidate accuracy lost baseline coverage.",
+          "lost_task_count": 2
+        }
+      ],
+      "lost": 2,
+      "gained": 2
+    },
+    "gpt2-73-shuffled-python-direct-python-fresh-vs-parent": {
+      "passed": true,
+      "flags": [],
+      "lost": 0,
+      "gained": 0
+    },
+    "gpt2-73-shuffled-python-direct-python-fresh-vs-shuffled": {
+      "passed": true,
+      "flags": [],
+      "lost": 0,
+      "gained": 0
+    },
+    "gpt2-73-shuffled-python-direct-python-fresh-vs-fixed": {
+      "passed": true,
+      "flags": [],
+      "lost": 0,
+      "gained": 0
+    },
+    "gpt2-73-shuffled-python-direct-python-fresh-vs-previous": {
+      "passed": true,
+      "flags": [],
+      "lost": 0,
+      "gained": 0
+    },
+    "gpt2-73-shuffled-python-direct-python-new_shift-vs-parent": {
+      "passed": true,
+      "flags": [],
+      "lost": 0,
+      "gained": 0
+    },
+    "gpt2-73-shuffled-python-direct-python-new_shift-vs-shuffled": {
+      "passed": true,
+      "flags": [],
+      "lost": 0,
+      "gained": 0
+    },
+    "gpt2-73-shuffled-python-direct-python-new_shift-vs-fixed": {
+      "passed": true,
+      "flags": [],
+      "lost": 0,
+      "gained": 0
+    },
+    "gpt2-73-shuffled-python-direct-python-new_shift-vs-previous": {
+      "passed": true,
+      "flags": [],
+      "lost": 0,
+      "gained": 0
+    },
+    "gpt2-73-fixed-python-direct-python-repeated-vs-parent": {
+      "passed": true,
+      "flags": [],
+      "lost": 0,
+      "gained": 2
+    },
+    "gpt2-73-fixed-python-direct-python-repeated-vs-shuffled": {
+      "passed": false,
+      "flags": [
+        {
+          "code": "accuracy_regression",
+          "message": "Candidate accuracy lost baseline coverage.",
+          "lost_task_count": 2
+        }
+      ],
+      "lost": 2,
+      "gained": 2
+    },
+    "gpt2-73-fixed-python-direct-python-repeated-vs-fixed": {
+      "passed": true,
+      "flags": [],
+      "lost": 0,
+      "gained": 0
+    },
+    "gpt2-73-fixed-python-direct-python-repeated-vs-previous": {
+      "passed": true,
+      "flags": [],
+      "lost": 0,
+      "gained": 0
+    },
+    "gpt2-73-fixed-python-direct-python-fresh-vs-parent": {
+      "passed": true,
+      "flags": [],
+      "lost": 0,
+      "gained": 0
+    },
+    "gpt2-73-fixed-python-direct-python-fresh-vs-shuffled": {
+      "passed": true,
+      "flags": [],
+      "lost": 0,
+      "gained": 0
+    },
+    "gpt2-73-fixed-python-direct-python-fresh-vs-fixed": {
+      "passed": true,
+      "flags": [],
+      "lost": 0,
+      "gained": 0
+    },
+    "gpt2-73-fixed-python-direct-python-fresh-vs-previous": {
+      "passed": true,
+      "flags": [],
+      "lost": 0,
+      "gained": 0
+    },
+    "gpt2-73-fixed-python-direct-python-new_shift-vs-parent": {
+      "passed": true,
+      "flags": [],
+      "lost": 0,
+      "gained": 0
+    },
+    "gpt2-73-fixed-python-direct-python-new_shift-vs-shuffled": {
+      "passed": true,
+      "flags": [],
+      "lost": 0,
+      "gained": 0
+    },
+    "gpt2-73-fixed-python-direct-python-new_shift-vs-fixed": {
+      "passed": true,
+      "flags": [],
+      "lost": 0,
+      "gained": 0
+    },
+    "gpt2-73-fixed-python-direct-python-new_shift-vs-previous": {
+      "passed": true,
+      "flags": [],
+      "lost": 0,
+      "gained": 0
+    },
+    "gpt2-73-adaptive-python-direct-python-repeated-vs-parent": {
+      "passed": true,
+      "flags": [],
+      "lost": 0,
+      "gained": 3
+    },
+    "gpt2-73-adaptive-python-direct-python-repeated-vs-shuffled": {
+      "passed": false,
+      "flags": [
+        {
+          "code": "accuracy_regression",
+          "message": "Candidate accuracy lost baseline coverage.",
+          "lost_task_count": 2
+        }
+      ],
+      "lost": 2,
+      "gained": 3
+    },
+    "gpt2-73-adaptive-python-direct-python-repeated-vs-fixed": {
+      "passed": true,
+      "flags": [],
+      "lost": 0,
+      "gained": 1
+    },
+    "gpt2-73-adaptive-python-direct-python-repeated-vs-previous": {
+      "passed": true,
+      "flags": [],
+      "lost": 0,
+      "gained": 1
+    },
+    "gpt2-73-adaptive-python-direct-python-fresh-vs-parent": {
+      "passed": true,
+      "flags": [],
+      "lost": 0,
+      "gained": 0
+    },
+    "gpt2-73-adaptive-python-direct-python-fresh-vs-shuffled": {
+      "passed": true,
+      "flags": [],
+      "lost": 0,
+      "gained": 0
+    },
+    "gpt2-73-adaptive-python-direct-python-fresh-vs-fixed": {
+      "passed": true,
+      "flags": [],
+      "lost": 0,
+      "gained": 0
+    },
+    "gpt2-73-adaptive-python-direct-python-fresh-vs-previous": {
+      "passed": true,
+      "flags": [],
+      "lost": 0,
+      "gained": 0
+    },
+    "gpt2-73-adaptive-python-direct-python-new_shift-vs-parent": {
+      "passed": true,
+      "flags": [],
+      "lost": 0,
+      "gained": 0
+    },
+    "gpt2-73-adaptive-python-direct-python-new_shift-vs-shuffled": {
+      "passed": true,
+      "flags": [],
+      "lost": 0,
+      "gained": 0
+    },
+    "gpt2-73-adaptive-python-direct-python-new_shift-vs-fixed": {
+      "passed": true,
+      "flags": [],
+      "lost": 0,
+      "gained": 0
+    },
+    "gpt2-73-adaptive-python-direct-python-new_shift-vs-previous": {
+      "passed": true,
+      "flags": [],
+      "lost": 0,
+      "gained": 0
+    },
+    "gpt2-73-shuffled-python-direct-rust-repeated-vs-parent": {
+      "passed": true,
+      "flags": [],
+      "lost": 0,
+      "gained": 2
+    },
+    "gpt2-73-shuffled-python-direct-rust-repeated-vs-shuffled": {
+      "passed": true,
+      "flags": [],
+      "lost": 0,
+      "gained": 0
+    },
+    "gpt2-73-shuffled-python-direct-rust-repeated-vs-fixed": {
+      "passed": false,
+      "flags": [
+        {
+          "code": "accuracy_regression",
+          "message": "Candidate accuracy lost baseline coverage.",
+          "lost_task_count": 2
+        }
+      ],
+      "lost": 2,
+      "gained": 2
+    },
+    "gpt2-73-shuffled-python-direct-rust-repeated-vs-previous": {
+      "passed": false,
+      "flags": [
+        {
+          "code": "accuracy_regression",
+          "message": "Candidate accuracy lost baseline coverage.",
+          "lost_task_count": 2
+        }
+      ],
+      "lost": 2,
+      "gained": 2
+    },
+    "gpt2-73-shuffled-python-direct-rust-fresh-vs-parent": {
+      "passed": true,
+      "flags": [],
+      "lost": 0,
+      "gained": 0
+    },
+    "gpt2-73-shuffled-python-direct-rust-fresh-vs-shuffled": {
+      "passed": true,
+      "flags": [],
+      "lost": 0,
+      "gained": 0
+    },
+    "gpt2-73-shuffled-python-direct-rust-fresh-vs-fixed": {
+      "passed": true,
+      "flags": [],
+      "lost": 0,
+      "gained": 0
+    },
+    "gpt2-73-shuffled-python-direct-rust-fresh-vs-previous": {
+      "passed": true,
+      "flags": [],
+      "lost": 0,
+      "gained": 0
+    },
+    "gpt2-73-shuffled-python-direct-rust-new_shift-vs-parent": {
+      "passed": true,
+      "flags": [],
+      "lost": 0,
+      "gained": 0
+    },
+    "gpt2-73-shuffled-python-direct-rust-new_shift-vs-shuffled": {
+      "passed": true,
+      "flags": [],
+      "lost": 0,
+      "gained": 0
+    },
+    "gpt2-73-shuffled-python-direct-rust-new_shift-vs-fixed": {
+      "passed": true,
+      "flags": [],
+      "lost": 0,
+      "gained": 0
+    },
+    "gpt2-73-shuffled-python-direct-rust-new_shift-vs-previous": {
+      "passed": true,
+      "flags": [],
+      "lost": 0,
+      "gained": 0
+    },
+    "gpt2-73-fixed-python-direct-rust-repeated-vs-parent": {
+      "passed": true,
+      "flags": [],
+      "lost": 0,
+      "gained": 2
+    },
+    "gpt2-73-fixed-python-direct-rust-repeated-vs-shuffled": {
+      "passed": false,
+      "flags": [
+        {
+          "code": "accuracy_regression",
+          "message": "Candidate accuracy lost baseline coverage.",
+          "lost_task_count": 2
+        }
+      ],
+      "lost": 2,
+      "gained": 2
+    },
+    "gpt2-73-fixed-python-direct-rust-repeated-vs-fixed": {
+      "passed": true,
+      "flags": [],
+      "lost": 0,
+      "gained": 0
+    },
+    "gpt2-73-fixed-python-direct-rust-repeated-vs-previous": {
+      "passed": true,
+      "flags": [],
+      "lost": 0,
+      "gained": 0
+    },
+    "gpt2-73-fixed-python-direct-rust-fresh-vs-parent": {
+      "passed": true,
+      "flags": [],
+      "lost": 0,
+      "gained": 0
+    },
+    "gpt2-73-fixed-python-direct-rust-fresh-vs-shuffled": {
+      "passed": true,
+      "flags": [],
+      "lost": 0,
+      "gained": 0
+    },
+    "gpt2-73-fixed-python-direct-rust-fresh-vs-fixed": {
+      "passed": true,
+      "flags": [],
+      "lost": 0,
+      "gained": 0
+    },
+    "gpt2-73-fixed-python-direct-rust-fresh-vs-previous": {
+      "passed": true,
+      "flags": [],
+      "lost": 0,
+      "gained": 0
+    },
+    "gpt2-73-fixed-python-direct-rust-new_shift-vs-parent": {
+      "passed": true,
+      "flags": [],
+      "lost": 0,
+      "gained": 0
+    },
+    "gpt2-73-fixed-python-direct-rust-new_shift-vs-shuffled": {
+      "passed": true,
+      "flags": [],
+      "lost": 0,
+      "gained": 0
+    },
+    "gpt2-73-fixed-python-direct-rust-new_shift-vs-fixed": {
+      "passed": true,
+      "flags": [],
+      "lost": 0,
+      "gained": 0
+    },
+    "gpt2-73-fixed-python-direct-rust-new_shift-vs-previous": {
+      "passed": true,
+      "flags": [],
+      "lost": 0,
+      "gained": 0
+    },
+    "gpt2-73-adaptive-python-direct-rust-repeated-vs-parent": {
+      "passed": true,
+      "flags": [],
+      "lost": 0,
+      "gained": 3
+    },
+    "gpt2-73-adaptive-python-direct-rust-repeated-vs-shuffled": {
+      "passed": false,
+      "flags": [
+        {
+          "code": "accuracy_regression",
+          "message": "Candidate accuracy lost baseline coverage.",
+          "lost_task_count": 2
+        }
+      ],
+      "lost": 2,
+      "gained": 3
+    },
+    "gpt2-73-adaptive-python-direct-rust-repeated-vs-fixed": {
+      "passed": true,
+      "flags": [],
+      "lost": 0,
+      "gained": 1
+    },
+    "gpt2-73-adaptive-python-direct-rust-repeated-vs-previous": {
+      "passed": true,
+      "flags": [],
+      "lost": 0,
+      "gained": 1
+    },
+    "gpt2-73-adaptive-python-direct-rust-fresh-vs-parent": {
+      "passed": true,
+      "flags": [],
+      "lost": 0,
+      "gained": 0
+    },
+    "gpt2-73-adaptive-python-direct-rust-fresh-vs-shuffled": {
+      "passed": true,
+      "flags": [],
+      "lost": 0,
+      "gained": 0
+    },
+    "gpt2-73-adaptive-python-direct-rust-fresh-vs-fixed": {
+      "passed": true,
+      "flags": [],
+      "lost": 0,
+      "gained": 0
+    },
+    "gpt2-73-adaptive-python-direct-rust-fresh-vs-previous": {
+      "passed": true,
+      "flags": [],
+      "lost": 0,
+      "gained": 0
+    },
+    "gpt2-73-adaptive-python-direct-rust-new_shift-vs-parent": {
+      "passed": true,
+      "flags": [],
+      "lost": 0,
+      "gained": 0
+    },
+    "gpt2-73-adaptive-python-direct-rust-new_shift-vs-shuffled": {
+      "passed": true,
+      "flags": [],
+      "lost": 0,
+      "gained": 0
+    },
+    "gpt2-73-adaptive-python-direct-rust-new_shift-vs-fixed": {
+      "passed": true,
+      "flags": [],
+      "lost": 0,
+      "gained": 0
+    },
+    "gpt2-73-adaptive-python-direct-rust-new_shift-vs-previous": {
+      "passed": true,
+      "flags": [],
+      "lost": 0,
+      "gained": 0
+    },
+    "gpt2-73-shuffled-rust-direct-python-repeated-vs-parent": {
+      "passed": true,
+      "flags": [],
+      "lost": 0,
+      "gained": 2
+    },
+    "gpt2-73-shuffled-rust-direct-python-repeated-vs-shuffled": {
+      "passed": true,
+      "flags": [],
+      "lost": 0,
+      "gained": 0
+    },
+    "gpt2-73-shuffled-rust-direct-python-repeated-vs-fixed": {
+      "passed": false,
+      "flags": [
+        {
+          "code": "accuracy_regression",
+          "message": "Candidate accuracy lost baseline coverage.",
+          "lost_task_count": 2
+        }
+      ],
+      "lost": 2,
+      "gained": 2
+    },
+    "gpt2-73-shuffled-rust-direct-python-repeated-vs-previous": {
+      "passed": false,
+      "flags": [
+        {
+          "code": "accuracy_regression",
+          "message": "Candidate accuracy lost baseline coverage.",
+          "lost_task_count": 2
+        }
+      ],
+      "lost": 2,
+      "gained": 2
+    },
+    "gpt2-73-shuffled-rust-direct-python-fresh-vs-parent": {
+      "passed": true,
+      "flags": [],
+      "lost": 0,
+      "gained": 0
+    },
+    "gpt2-73-shuffled-rust-direct-python-fresh-vs-shuffled": {
+      "passed": true,
+      "flags": [],
+      "lost": 0,
+      "gained": 0
+    },
+    "gpt2-73-shuffled-rust-direct-python-fresh-vs-fixed": {
+      "passed": true,
+      "flags": [],
+      "lost": 0,
+      "gained": 0
+    },
+    "gpt2-73-shuffled-rust-direct-python-fresh-vs-previous": {
+      "passed": true,
+      "flags": [],
+      "lost": 0,
+      "gained": 0
+    },
+    "gpt2-73-shuffled-rust-direct-python-new_shift-vs-parent": {
+      "passed": true,
+      "flags": [],
+      "lost": 0,
+      "gained": 0
+    },
+    "gpt2-73-shuffled-rust-direct-python-new_shift-vs-shuffled": {
+      "passed": true,
+      "flags": [],
+      "lost": 0,
+      "gained": 0
+    },
+    "gpt2-73-shuffled-rust-direct-python-new_shift-vs-fixed": {
+      "passed": true,
+      "flags": [],
+      "lost": 0,
+      "gained": 0
+    },
+    "gpt2-73-shuffled-rust-direct-python-new_shift-vs-previous": {
+      "passed": true,
+      "flags": [],
+      "lost": 0,
+      "gained": 0
+    },
+    "gpt2-73-fixed-rust-direct-python-repeated-vs-parent": {
+      "passed": true,
+      "flags": [],
+      "lost": 0,
+      "gained": 2
+    },
+    "gpt2-73-fixed-rust-direct-python-repeated-vs-shuffled": {
+      "passed": false,
+      "flags": [
+        {
+          "code": "accuracy_regression",
+          "message": "Candidate accuracy lost baseline coverage.",
+          "lost_task_count": 2
+        }
+      ],
+      "lost": 2,
+      "gained": 2
+    },
+    "gpt2-73-fixed-rust-direct-python-repeated-vs-fixed": {
+      "passed": true,
+      "flags": [],
+      "lost": 0,
+      "gained": 0
+    },
+    "gpt2-73-fixed-rust-direct-python-repeated-vs-previous": {
+      "passed": true,
+      "flags": [],
+      "lost": 0,
+      "gained": 0
+    },
+    "gpt2-73-fixed-rust-direct-python-fresh-vs-parent": {
+      "passed": true,
+      "flags": [],
+      "lost": 0,
+      "gained": 0
+    },
+    "gpt2-73-fixed-rust-direct-python-fresh-vs-shuffled": {
+      "passed": true,
+      "flags": [],
+      "lost": 0,
+      "gained": 0
+    },
+    "gpt2-73-fixed-rust-direct-python-fresh-vs-fixed": {
+      "passed": true,
+      "flags": [],
+      "lost": 0,
+      "gained": 0
+    },
+    "gpt2-73-fixed-rust-direct-python-fresh-vs-previous": {
+      "passed": true,
+      "flags": [],
+      "lost": 0,
+      "gained": 0
+    },
+    "gpt2-73-fixed-rust-direct-python-new_shift-vs-parent": {
+      "passed": true,
+      "flags": [],
+      "lost": 0,
+      "gained": 0
+    },
+    "gpt2-73-fixed-rust-direct-python-new_shift-vs-shuffled": {
+      "passed": true,
+      "flags": [],
+      "lost": 0,
+      "gained": 0
+    },
+    "gpt2-73-fixed-rust-direct-python-new_shift-vs-fixed": {
+      "passed": true,
+      "flags": [],
+      "lost": 0,
+      "gained": 0
+    },
+    "gpt2-73-fixed-rust-direct-python-new_shift-vs-previous": {
+      "passed": true,
+      "flags": [],
+      "lost": 0,
+      "gained": 0
+    },
+    "gpt2-73-adaptive-rust-direct-python-repeated-vs-parent": {
+      "passed": true,
+      "flags": [],
+      "lost": 0,
+      "gained": 3
+    },
+    "gpt2-73-adaptive-rust-direct-python-repeated-vs-shuffled": {
+      "passed": false,
+      "flags": [
+        {
+          "code": "accuracy_regression",
+          "message": "Candidate accuracy lost baseline coverage.",
+          "lost_task_count": 2
+        }
+      ],
+      "lost": 2,
+      "gained": 3
+    },
+    "gpt2-73-adaptive-rust-direct-python-repeated-vs-fixed": {
+      "passed": true,
+      "flags": [],
+      "lost": 0,
+      "gained": 1
+    },
+    "gpt2-73-adaptive-rust-direct-python-repeated-vs-previous": {
+      "passed": true,
+      "flags": [],
+      "lost": 0,
+      "gained": 1
+    },
+    "gpt2-73-adaptive-rust-direct-python-fresh-vs-parent": {
+      "passed": true,
+      "flags": [],
+      "lost": 0,
+      "gained": 0
+    },
+    "gpt2-73-adaptive-rust-direct-python-fresh-vs-shuffled": {
+      "passed": true,
+      "flags": [],
+      "lost": 0,
+      "gained": 0
+    },
+    "gpt2-73-adaptive-rust-direct-python-fresh-vs-fixed": {
+      "passed": true,
+      "flags": [],
+      "lost": 0,
+      "gained": 0
+    },
+    "gpt2-73-adaptive-rust-direct-python-fresh-vs-previous": {
+      "passed": true,
+      "flags": [],
+      "lost": 0,
+      "gained": 0
+    },
+    "gpt2-73-adaptive-rust-direct-python-new_shift-vs-parent": {
+      "passed": true,
+      "flags": [],
+      "lost": 0,
+      "gained": 0
+    },
+    "gpt2-73-adaptive-rust-direct-python-new_shift-vs-shuffled": {
+      "passed": true,
+      "flags": [],
+      "lost": 0,
+      "gained": 0
+    },
+    "gpt2-73-adaptive-rust-direct-python-new_shift-vs-fixed": {
+      "passed": true,
+      "flags": [],
+      "lost": 0,
+      "gained": 0
+    },
+    "gpt2-73-adaptive-rust-direct-python-new_shift-vs-previous": {
+      "passed": true,
+      "flags": [],
+      "lost": 0,
+      "gained": 0
+    },
+    "gpt2-73-shuffled-rust-direct-rust-repeated-vs-parent": {
+      "passed": true,
+      "flags": [],
+      "lost": 0,
+      "gained": 2
+    },
+    "gpt2-73-shuffled-rust-direct-rust-repeated-vs-shuffled": {
+      "passed": true,
+      "flags": [],
+      "lost": 0,
+      "gained": 0
+    },
+    "gpt2-73-shuffled-rust-direct-rust-repeated-vs-fixed": {
+      "passed": false,
+      "flags": [
+        {
+          "code": "accuracy_regression",
+          "message": "Candidate accuracy lost baseline coverage.",
+          "lost_task_count": 2
+        }
+      ],
+      "lost": 2,
+      "gained": 2
+    },
+    "gpt2-73-shuffled-rust-direct-rust-repeated-vs-previous": {
+      "passed": false,
+      "flags": [
+        {
+          "code": "accuracy_regression",
+          "message": "Candidate accuracy lost baseline coverage.",
+          "lost_task_count": 2
+        }
+      ],
+      "lost": 2,
+      "gained": 2
+    },
+    "gpt2-73-shuffled-rust-direct-rust-fresh-vs-parent": {
+      "passed": true,
+      "flags": [],
+      "lost": 0,
+      "gained": 0
+    },
+    "gpt2-73-shuffled-rust-direct-rust-fresh-vs-shuffled": {
+      "passed": true,
+      "flags": [],
+      "lost": 0,
+      "gained": 0
+    },
+    "gpt2-73-shuffled-rust-direct-rust-fresh-vs-fixed": {
+      "passed": true,
+      "flags": [],
+      "lost": 0,
+      "gained": 0
+    },
+    "gpt2-73-shuffled-rust-direct-rust-fresh-vs-previous": {
+      "passed": true,
+      "flags": [],
+      "lost": 0,
+      "gained": 0
+    },
+    "gpt2-73-shuffled-rust-direct-rust-new_shift-vs-parent": {
+      "passed": true,
+      "flags": [],
+      "lost": 0,
+      "gained": 0
+    },
+    "gpt2-73-shuffled-rust-direct-rust-new_shift-vs-shuffled": {
+      "passed": true,
+      "flags": [],
+      "lost": 0,
+      "gained": 0
+    },
+    "gpt2-73-shuffled-rust-direct-rust-new_shift-vs-fixed": {
+      "passed": true,
+      "flags": [],
+      "lost": 0,
+      "gained": 0
+    },
+    "gpt2-73-shuffled-rust-direct-rust-new_shift-vs-previous": {
+      "passed": true,
+      "flags": [],
+      "lost": 0,
+      "gained": 0
+    },
+    "gpt2-73-fixed-rust-direct-rust-repeated-vs-parent": {
+      "passed": true,
+      "flags": [],
+      "lost": 0,
+      "gained": 2
+    },
+    "gpt2-73-fixed-rust-direct-rust-repeated-vs-shuffled": {
+      "passed": false,
+      "flags": [
+        {
+          "code": "accuracy_regression",
+          "message": "Candidate accuracy lost baseline coverage.",
+          "lost_task_count": 2
+        }
+      ],
+      "lost": 2,
+      "gained": 2
+    },
+    "gpt2-73-fixed-rust-direct-rust-repeated-vs-fixed": {
+      "passed": true,
+      "flags": [],
+      "lost": 0,
+      "gained": 0
+    },
+    "gpt2-73-fixed-rust-direct-rust-repeated-vs-previous": {
+      "passed": true,
+      "flags": [],
+      "lost": 0,
+      "gained": 0
+    },
+    "gpt2-73-fixed-rust-direct-rust-fresh-vs-parent": {
+      "passed": true,
+      "flags": [],
+      "lost": 0,
+      "gained": 0
+    },
+    "gpt2-73-fixed-rust-direct-rust-fresh-vs-shuffled": {
+      "passed": true,
+      "flags": [],
+      "lost": 0,
+      "gained": 0
+    },
+    "gpt2-73-fixed-rust-direct-rust-fresh-vs-fixed": {
+      "passed": true,
+      "flags": [],
+      "lost": 0,
+      "gained": 0
+    },
+    "gpt2-73-fixed-rust-direct-rust-fresh-vs-previous": {
+      "passed": true,
+      "flags": [],
+      "lost": 0,
+      "gained": 0
+    },
+    "gpt2-73-fixed-rust-direct-rust-new_shift-vs-parent": {
+      "passed": true,
+      "flags": [],
+      "lost": 0,
+      "gained": 0
+    },
+    "gpt2-73-fixed-rust-direct-rust-new_shift-vs-shuffled": {
+      "passed": true,
+      "flags": [],
+      "lost": 0,
+      "gained": 0
+    },
+    "gpt2-73-fixed-rust-direct-rust-new_shift-vs-fixed": {
+      "passed": true,
+      "flags": [],
+      "lost": 0,
+      "gained": 0
+    },
+    "gpt2-73-fixed-rust-direct-rust-new_shift-vs-previous": {
+      "passed": true,
+      "flags": [],
+      "lost": 0,
+      "gained": 0
+    },
+    "gpt2-73-adaptive-rust-direct-rust-repeated-vs-parent": {
+      "passed": true,
+      "flags": [],
+      "lost": 0,
+      "gained": 3
+    },
+    "gpt2-73-adaptive-rust-direct-rust-repeated-vs-shuffled": {
+      "passed": false,
+      "flags": [
+        {
+          "code": "accuracy_regression",
+          "message": "Candidate accuracy lost baseline coverage.",
+          "lost_task_count": 2
+        }
+      ],
+      "lost": 2,
+      "gained": 3
+    },
+    "gpt2-73-adaptive-rust-direct-rust-repeated-vs-fixed": {
+      "passed": true,
+      "flags": [],
+      "lost": 0,
+      "gained": 1
+    },
+    "gpt2-73-adaptive-rust-direct-rust-repeated-vs-previous": {
+      "passed": true,
+      "flags": [],
+      "lost": 0,
+      "gained": 1
+    },
+    "gpt2-73-adaptive-rust-direct-rust-fresh-vs-parent": {
+      "passed": true,
+      "flags": [],
+      "lost": 0,
+      "gained": 0
+    },
+    "gpt2-73-adaptive-rust-direct-rust-fresh-vs-shuffled": {
+      "passed": true,
+      "flags": [],
+      "lost": 0,
+      "gained": 0
+    },
+    "gpt2-73-adaptive-rust-direct-rust-fresh-vs-fixed": {
+      "passed": true,
+      "flags": [],
+      "lost": 0,
+      "gained": 0
+    },
+    "gpt2-73-adaptive-rust-direct-rust-fresh-vs-previous": {
+      "passed": true,
+      "flags": [],
+      "lost": 0,
+      "gained": 0
+    },
+    "gpt2-73-adaptive-rust-direct-rust-new_shift-vs-parent": {
+      "passed": true,
+      "flags": [],
+      "lost": 0,
+      "gained": 0
+    },
+    "gpt2-73-adaptive-rust-direct-rust-new_shift-vs-shuffled": {
+      "passed": true,
+      "flags": [],
+      "lost": 0,
+      "gained": 0
+    },
+    "gpt2-73-adaptive-rust-direct-rust-new_shift-vs-fixed": {
+      "passed": true,
+      "flags": [],
+      "lost": 0,
+      "gained": 0
+    },
+    "gpt2-73-adaptive-rust-direct-rust-new_shift-vs-previous": {
+      "passed": true,
+      "flags": [],
+      "lost": 0,
+      "gained": 0
+    },
+    "gpt2-73-shuffled-python-direct-python-to-rust-repeated": {
+      "passed": true,
+      "flags": [],
+      "lost": 0,
+      "gained": 0
+    },
+    "gpt2-73-shuffled-python-direct-python-to-rust-fresh": {
+      "passed": true,
+      "flags": [],
+      "lost": 0,
+      "gained": 0
+    },
+    "gpt2-73-shuffled-python-direct-python-to-rust-new_shift": {
+      "passed": true,
+      "flags": [],
+      "lost": 0,
+      "gained": 0
+    },
+    "gpt2-73-shuffled-rust-direct-python-to-rust-repeated": {
+      "passed": true,
+      "flags": [],
+      "lost": 0,
+      "gained": 0
+    },
+    "gpt2-73-shuffled-rust-direct-python-to-rust-fresh": {
+      "passed": true,
+      "flags": [],
+      "lost": 0,
+      "gained": 0
+    },
+    "gpt2-73-shuffled-rust-direct-python-to-rust-new_shift": {
+      "passed": true,
+      "flags": [],
+      "lost": 0,
+      "gained": 0
+    },
+    "gpt2-73-shuffled-python-direct-python-to-rust-trainer-repeated": {
+      "passed": true,
+      "flags": [],
+      "lost": 0,
+      "gained": 0
+    },
+    "gpt2-73-shuffled-python-direct-python-to-rust-trainer-fresh": {
+      "passed": true,
+      "flags": [],
+      "lost": 0,
+      "gained": 0
+    },
+    "gpt2-73-shuffled-python-direct-python-to-rust-trainer-new_shift": {
+      "passed": true,
+      "flags": [],
+      "lost": 0,
+      "gained": 0
+    },
+    "gpt2-73-shuffled-python-direct-rust-to-rust-trainer-repeated": {
+      "passed": true,
+      "flags": [],
+      "lost": 0,
+      "gained": 0
+    },
+    "gpt2-73-shuffled-python-direct-rust-to-rust-trainer-fresh": {
+      "passed": true,
+      "flags": [],
+      "lost": 0,
+      "gained": 0
+    },
+    "gpt2-73-shuffled-python-direct-rust-to-rust-trainer-new_shift": {
+      "passed": true,
+      "flags": [],
+      "lost": 0,
+      "gained": 0
+    },
+    "gpt2-73-fixed-python-direct-python-to-rust-repeated": {
+      "passed": true,
+      "flags": [],
+      "lost": 0,
+      "gained": 0
+    },
+    "gpt2-73-fixed-python-direct-python-to-rust-fresh": {
+      "passed": true,
+      "flags": [],
+      "lost": 0,
+      "gained": 0
+    },
+    "gpt2-73-fixed-python-direct-python-to-rust-new_shift": {
+      "passed": true,
+      "flags": [],
+      "lost": 0,
+      "gained": 0
+    },
+    "gpt2-73-fixed-rust-direct-python-to-rust-repeated": {
+      "passed": true,
+      "flags": [],
+      "lost": 0,
+      "gained": 0
+    },
+    "gpt2-73-fixed-rust-direct-python-to-rust-fresh": {
+      "passed": true,
+      "flags": [],
+      "lost": 0,
+      "gained": 0
+    },
+    "gpt2-73-fixed-rust-direct-python-to-rust-new_shift": {
+      "passed": true,
+      "flags": [],
+      "lost": 0,
+      "gained": 0
+    },
+    "gpt2-73-fixed-python-direct-python-to-rust-trainer-repeated": {
+      "passed": true,
+      "flags": [],
+      "lost": 0,
+      "gained": 0
+    },
+    "gpt2-73-fixed-python-direct-python-to-rust-trainer-fresh": {
+      "passed": true,
+      "flags": [],
+      "lost": 0,
+      "gained": 0
+    },
+    "gpt2-73-fixed-python-direct-python-to-rust-trainer-new_shift": {
+      "passed": true,
+      "flags": [],
+      "lost": 0,
+      "gained": 0
+    },
+    "gpt2-73-fixed-python-direct-rust-to-rust-trainer-repeated": {
+      "passed": true,
+      "flags": [],
+      "lost": 0,
+      "gained": 0
+    },
+    "gpt2-73-fixed-python-direct-rust-to-rust-trainer-fresh": {
+      "passed": true,
+      "flags": [],
+      "lost": 0,
+      "gained": 0
+    },
+    "gpt2-73-fixed-python-direct-rust-to-rust-trainer-new_shift": {
+      "passed": true,
+      "flags": [],
+      "lost": 0,
+      "gained": 0
+    },
+    "gpt2-73-adaptive-python-direct-python-to-rust-repeated": {
+      "passed": true,
+      "flags": [],
+      "lost": 0,
+      "gained": 0
+    },
+    "gpt2-73-adaptive-python-direct-python-to-rust-fresh": {
+      "passed": true,
+      "flags": [],
+      "lost": 0,
+      "gained": 0
+    },
+    "gpt2-73-adaptive-python-direct-python-to-rust-new_shift": {
+      "passed": true,
+      "flags": [],
+      "lost": 0,
+      "gained": 0
+    },
+    "gpt2-73-adaptive-rust-direct-python-to-rust-repeated": {
+      "passed": true,
+      "flags": [],
+      "lost": 0,
+      "gained": 0
+    },
+    "gpt2-73-adaptive-rust-direct-python-to-rust-fresh": {
+      "passed": true,
+      "flags": [],
+      "lost": 0,
+      "gained": 0
+    },
+    "gpt2-73-adaptive-rust-direct-python-to-rust-new_shift": {
+      "passed": true,
+      "flags": [],
+      "lost": 0,
+      "gained": 0
+    },
+    "gpt2-73-adaptive-python-direct-python-to-rust-trainer-repeated": {
+      "passed": true,
+      "flags": [],
+      "lost": 0,
+      "gained": 0
+    },
+    "gpt2-73-adaptive-python-direct-python-to-rust-trainer-fresh": {
+      "passed": true,
+      "flags": [],
+      "lost": 0,
+      "gained": 0
+    },
+    "gpt2-73-adaptive-python-direct-python-to-rust-trainer-new_shift": {
+      "passed": true,
+      "flags": [],
+      "lost": 0,
+      "gained": 0
+    },
+    "gpt2-73-adaptive-python-direct-rust-to-rust-trainer-repeated": {
+      "passed": true,
+      "flags": [],
+      "lost": 0,
+      "gained": 0
+    },
+    "gpt2-73-adaptive-python-direct-rust-to-rust-trainer-fresh": {
+      "passed": true,
+      "flags": [],
+      "lost": 0,
+      "gained": 0
+    },
+    "gpt2-73-adaptive-python-direct-rust-to-rust-trainer-new_shift": {
+      "passed": true,
+      "flags": [],
+      "lost": 0,
+      "gained": 0
+    },
+    "gpt2-137-shuffled-python-direct-python-repeated-vs-parent": {
+      "passed": true,
+      "flags": [],
+      "lost": 0,
+      "gained": 4
+    },
+    "gpt2-137-shuffled-python-direct-python-repeated-vs-shuffled": {
+      "passed": true,
+      "flags": [],
+      "lost": 0,
+      "gained": 0
+    },
+    "gpt2-137-shuffled-python-direct-python-repeated-vs-fixed": {
+      "passed": false,
+      "flags": [
+        {
+          "code": "accuracy_regression",
+          "message": "Candidate accuracy lost baseline coverage.",
+          "lost_task_count": 1
+        }
+      ],
+      "lost": 1,
+      "gained": 2
+    },
+    "gpt2-137-shuffled-python-direct-python-repeated-vs-previous": {
+      "passed": false,
+      "flags": [
+        {
+          "code": "accuracy_regression",
+          "message": "Candidate accuracy lost baseline coverage.",
+          "lost_task_count": 3
+        }
+      ],
+      "lost": 3,
+      "gained": 2
+    },
+    "gpt2-137-shuffled-python-direct-python-fresh-vs-parent": {
+      "passed": true,
+      "flags": [],
+      "lost": 0,
+      "gained": 0
+    },
+    "gpt2-137-shuffled-python-direct-python-fresh-vs-shuffled": {
+      "passed": true,
+      "flags": [],
+      "lost": 0,
+      "gained": 0
+    },
+    "gpt2-137-shuffled-python-direct-python-fresh-vs-fixed": {
+      "passed": true,
+      "flags": [],
+      "lost": 0,
+      "gained": 0
+    },
+    "gpt2-137-shuffled-python-direct-python-fresh-vs-previous": {
+      "passed": true,
+      "flags": [],
+      "lost": 0,
+      "gained": 0
+    },
+    "gpt2-137-shuffled-python-direct-python-new_shift-vs-parent": {
+      "passed": true,
+      "flags": [],
+      "lost": 0,
+      "gained": 0
+    },
+    "gpt2-137-shuffled-python-direct-python-new_shift-vs-shuffled": {
+      "passed": true,
+      "flags": [],
+      "lost": 0,
+      "gained": 0
+    },
+    "gpt2-137-shuffled-python-direct-python-new_shift-vs-fixed": {
+      "passed": true,
+      "flags": [],
+      "lost": 0,
+      "gained": 0
+    },
+    "gpt2-137-shuffled-python-direct-python-new_shift-vs-previous": {
+      "passed": true,
+      "flags": [],
+      "lost": 0,
+      "gained": 0
+    },
+    "gpt2-137-fixed-python-direct-python-repeated-vs-parent": {
+      "passed": true,
+      "flags": [],
+      "lost": 0,
+      "gained": 3
+    },
+    "gpt2-137-fixed-python-direct-python-repeated-vs-shuffled": {
+      "passed": false,
+      "flags": [
+        {
+          "code": "accuracy_regression",
+          "message": "Candidate accuracy lost baseline coverage.",
+          "lost_task_count": 2
+        }
+      ],
+      "lost": 2,
+      "gained": 1
+    },
+    "gpt2-137-fixed-python-direct-python-repeated-vs-fixed": {
+      "passed": true,
+      "flags": [],
+      "lost": 0,
+      "gained": 0
+    },
+    "gpt2-137-fixed-python-direct-python-repeated-vs-previous": {
+      "passed": false,
+      "flags": [
+        {
+          "code": "accuracy_regression",
+          "message": "Candidate accuracy lost baseline coverage.",
+          "lost_task_count": 3
+        }
+      ],
+      "lost": 3,
+      "gained": 1
+    },
+    "gpt2-137-fixed-python-direct-python-fresh-vs-parent": {
+      "passed": true,
+      "flags": [],
+      "lost": 0,
+      "gained": 0
+    },
+    "gpt2-137-fixed-python-direct-python-fresh-vs-shuffled": {
+      "passed": true,
+      "flags": [],
+      "lost": 0,
+      "gained": 0
+    },
+    "gpt2-137-fixed-python-direct-python-fresh-vs-fixed": {
+      "passed": true,
+      "flags": [],
+      "lost": 0,
+      "gained": 0
+    },
+    "gpt2-137-fixed-python-direct-python-fresh-vs-previous": {
+      "passed": true,
+      "flags": [],
+      "lost": 0,
+      "gained": 0
+    },
+    "gpt2-137-fixed-python-direct-python-new_shift-vs-parent": {
+      "passed": true,
+      "flags": [],
+      "lost": 0,
+      "gained": 0
+    },
+    "gpt2-137-fixed-python-direct-python-new_shift-vs-shuffled": {
+      "passed": true,
+      "flags": [],
+      "lost": 0,
+      "gained": 0
+    },
+    "gpt2-137-fixed-python-direct-python-new_shift-vs-fixed": {
+      "passed": true,
+      "flags": [],
+      "lost": 0,
+      "gained": 0
+    },
+    "gpt2-137-fixed-python-direct-python-new_shift-vs-previous": {
+      "passed": true,
+      "flags": [],
+      "lost": 0,
+      "gained": 0
+    },
+    "gpt2-137-adaptive-python-direct-python-repeated-vs-parent": {
+      "passed": true,
+      "flags": [],
+      "lost": 0,
+      "gained": 2
+    },
+    "gpt2-137-adaptive-python-direct-python-repeated-vs-shuffled": {
+      "passed": false,
+      "flags": [
+        {
+          "code": "accuracy_regression",
+          "message": "Candidate accuracy lost baseline coverage.",
+          "lost_task_count": 2
+        }
+      ],
+      "lost": 2,
+      "gained": 0
+    },
+    "gpt2-137-adaptive-python-direct-python-repeated-vs-fixed": {
+      "passed": false,
+      "flags": [
+        {
+          "code": "accuracy_regression",
+          "message": "Candidate accuracy lost baseline coverage.",
+          "lost_task_count": 1
+        }
+      ],
+      "lost": 1,
+      "gained": 0
+    },
+    "gpt2-137-adaptive-python-direct-python-repeated-vs-previous": {
+      "passed": false,
+      "flags": [
+        {
+          "code": "accuracy_regression",
+          "message": "Candidate accuracy lost baseline coverage.",
+          "lost_task_count": 3
+        }
+      ],
+      "lost": 3,
+      "gained": 0
+    },
+    "gpt2-137-adaptive-python-direct-python-fresh-vs-parent": {
+      "passed": true,
+      "flags": [],
+      "lost": 0,
+      "gained": 0
+    },
+    "gpt2-137-adaptive-python-direct-python-fresh-vs-shuffled": {
+      "passed": true,
+      "flags": [],
+      "lost": 0,
+      "gained": 0
+    },
+    "gpt2-137-adaptive-python-direct-python-fresh-vs-fixed": {
+      "passed": true,
+      "flags": [],
+      "lost": 0,
+      "gained": 0
+    },
+    "gpt2-137-adaptive-python-direct-python-fresh-vs-previous": {
+      "passed": true,
+      "flags": [],
+      "lost": 0,
+      "gained": 0
+    },
+    "gpt2-137-adaptive-python-direct-python-new_shift-vs-parent": {
+      "passed": true,
+      "flags": [],
+      "lost": 0,
+      "gained": 0
+    },
+    "gpt2-137-adaptive-python-direct-python-new_shift-vs-shuffled": {
+      "passed": true,
+      "flags": [],
+      "lost": 0,
+      "gained": 0
+    },
+    "gpt2-137-adaptive-python-direct-python-new_shift-vs-fixed": {
+      "passed": true,
+      "flags": [],
+      "lost": 0,
+      "gained": 0
+    },
+    "gpt2-137-adaptive-python-direct-python-new_shift-vs-previous": {
+      "passed": true,
+      "flags": [],
+      "lost": 0,
+      "gained": 0
+    },
+    "gpt2-137-shuffled-python-direct-rust-repeated-vs-parent": {
+      "passed": true,
+      "flags": [],
+      "lost": 0,
+      "gained": 4
+    },
+    "gpt2-137-shuffled-python-direct-rust-repeated-vs-shuffled": {
+      "passed": true,
+      "flags": [],
+      "lost": 0,
+      "gained": 0
+    },
+    "gpt2-137-shuffled-python-direct-rust-repeated-vs-fixed": {
+      "passed": false,
+      "flags": [
+        {
+          "code": "accuracy_regression",
+          "message": "Candidate accuracy lost baseline coverage.",
+          "lost_task_count": 1
+        }
+      ],
+      "lost": 1,
+      "gained": 2
+    },
+    "gpt2-137-shuffled-python-direct-rust-repeated-vs-previous": {
+      "passed": false,
+      "flags": [
+        {
+          "code": "accuracy_regression",
+          "message": "Candidate accuracy lost baseline coverage.",
+          "lost_task_count": 3
+        }
+      ],
+      "lost": 3,
+      "gained": 2
+    },
+    "gpt2-137-shuffled-python-direct-rust-fresh-vs-parent": {
+      "passed": true,
+      "flags": [],
+      "lost": 0,
+      "gained": 0
+    },
+    "gpt2-137-shuffled-python-direct-rust-fresh-vs-shuffled": {
+      "passed": true,
+      "flags": [],
+      "lost": 0,
+      "gained": 0
+    },
+    "gpt2-137-shuffled-python-direct-rust-fresh-vs-fixed": {
+      "passed": true,
+      "flags": [],
+      "lost": 0,
+      "gained": 0
+    },
+    "gpt2-137-shuffled-python-direct-rust-fresh-vs-previous": {
+      "passed": true,
+      "flags": [],
+      "lost": 0,
+      "gained": 0
+    },
+    "gpt2-137-shuffled-python-direct-rust-new_shift-vs-parent": {
+      "passed": true,
+      "flags": [],
+      "lost": 0,
+      "gained": 0
+    },
+    "gpt2-137-shuffled-python-direct-rust-new_shift-vs-shuffled": {
+      "passed": true,
+      "flags": [],
+      "lost": 0,
+      "gained": 0
+    },
+    "gpt2-137-shuffled-python-direct-rust-new_shift-vs-fixed": {
+      "passed": true,
+      "flags": [],
+      "lost": 0,
+      "gained": 0
+    },
+    "gpt2-137-shuffled-python-direct-rust-new_shift-vs-previous": {
+      "passed": true,
+      "flags": [],
+      "lost": 0,
+      "gained": 0
+    },
+    "gpt2-137-fixed-python-direct-rust-repeated-vs-parent": {
+      "passed": true,
+      "flags": [],
+      "lost": 0,
+      "gained": 3
+    },
+    "gpt2-137-fixed-python-direct-rust-repeated-vs-shuffled": {
+      "passed": false,
+      "flags": [
+        {
+          "code": "accuracy_regression",
+          "message": "Candidate accuracy lost baseline coverage.",
+          "lost_task_count": 2
+        }
+      ],
+      "lost": 2,
+      "gained": 1
+    },
+    "gpt2-137-fixed-python-direct-rust-repeated-vs-fixed": {
+      "passed": true,
+      "flags": [],
+      "lost": 0,
+      "gained": 0
+    },
+    "gpt2-137-fixed-python-direct-rust-repeated-vs-previous": {
+      "passed": false,
+      "flags": [
+        {
+          "code": "accuracy_regression",
+          "message": "Candidate accuracy lost baseline coverage.",
+          "lost_task_count": 3
+        }
+      ],
+      "lost": 3,
+      "gained": 1
+    },
+    "gpt2-137-fixed-python-direct-rust-fresh-vs-parent": {
+      "passed": true,
+      "flags": [],
+      "lost": 0,
+      "gained": 0
+    },
+    "gpt2-137-fixed-python-direct-rust-fresh-vs-shuffled": {
+      "passed": true,
+      "flags": [],
+      "lost": 0,
+      "gained": 0
+    },
+    "gpt2-137-fixed-python-direct-rust-fresh-vs-fixed": {
+      "passed": true,
+      "flags": [],
+      "lost": 0,
+      "gained": 0
+    },
+    "gpt2-137-fixed-python-direct-rust-fresh-vs-previous": {
+      "passed": true,
+      "flags": [],
+      "lost": 0,
+      "gained": 0
+    },
+    "gpt2-137-fixed-python-direct-rust-new_shift-vs-parent": {
+      "passed": true,
+      "flags": [],
+      "lost": 0,
+      "gained": 0
+    },
+    "gpt2-137-fixed-python-direct-rust-new_shift-vs-shuffled": {
+      "passed": true,
+      "flags": [],
+      "lost": 0,
+      "gained": 0
+    },
+    "gpt2-137-fixed-python-direct-rust-new_shift-vs-fixed": {
+      "passed": true,
+      "flags": [],
+      "lost": 0,
+      "gained": 0
+    },
+    "gpt2-137-fixed-python-direct-rust-new_shift-vs-previous": {
+      "passed": true,
+      "flags": [],
+      "lost": 0,
+      "gained": 0
+    },
+    "gpt2-137-adaptive-python-direct-rust-repeated-vs-parent": {
+      "passed": true,
+      "flags": [],
+      "lost": 0,
+      "gained": 2
+    },
+    "gpt2-137-adaptive-python-direct-rust-repeated-vs-shuffled": {
+      "passed": false,
+      "flags": [
+        {
+          "code": "accuracy_regression",
+          "message": "Candidate accuracy lost baseline coverage.",
+          "lost_task_count": 2
+        }
+      ],
+      "lost": 2,
+      "gained": 0
+    },
+    "gpt2-137-adaptive-python-direct-rust-repeated-vs-fixed": {
+      "passed": false,
+      "flags": [
+        {
+          "code": "accuracy_regression",
+          "message": "Candidate accuracy lost baseline coverage.",
+          "lost_task_count": 1
+        }
+      ],
+      "lost": 1,
+      "gained": 0
+    },
+    "gpt2-137-adaptive-python-direct-rust-repeated-vs-previous": {
+      "passed": false,
+      "flags": [
+        {
+          "code": "accuracy_regression",
+          "message": "Candidate accuracy lost baseline coverage.",
+          "lost_task_count": 3
+        }
+      ],
+      "lost": 3,
+      "gained": 0
+    },
+    "gpt2-137-adaptive-python-direct-rust-fresh-vs-parent": {
+      "passed": true,
+      "flags": [],
+      "lost": 0,
+      "gained": 0
+    },
+    "gpt2-137-adaptive-python-direct-rust-fresh-vs-shuffled": {
+      "passed": true,
+      "flags": [],
+      "lost": 0,
+      "gained": 0
+    },
+    "gpt2-137-adaptive-python-direct-rust-fresh-vs-fixed": {
+      "passed": true,
+      "flags": [],
+      "lost": 0,
+      "gained": 0
+    },
+    "gpt2-137-adaptive-python-direct-rust-fresh-vs-previous": {
+      "passed": true,
+      "flags": [],
+      "lost": 0,
+      "gained": 0
+    },
+    "gpt2-137-adaptive-python-direct-rust-new_shift-vs-parent": {
+      "passed": true,
+      "flags": [],
+      "lost": 0,
+      "gained": 0
+    },
+    "gpt2-137-adaptive-python-direct-rust-new_shift-vs-shuffled": {
+      "passed": true,
+      "flags": [],
+      "lost": 0,
+      "gained": 0
+    },
+    "gpt2-137-adaptive-python-direct-rust-new_shift-vs-fixed": {
+      "passed": true,
+      "flags": [],
+      "lost": 0,
+      "gained": 0
+    },
+    "gpt2-137-adaptive-python-direct-rust-new_shift-vs-previous": {
+      "passed": true,
+      "flags": [],
+      "lost": 0,
+      "gained": 0
+    },
+    "gpt2-137-shuffled-rust-direct-python-repeated-vs-parent": {
+      "passed": true,
+      "flags": [],
+      "lost": 0,
+      "gained": 4
+    },
+    "gpt2-137-shuffled-rust-direct-python-repeated-vs-shuffled": {
+      "passed": true,
+      "flags": [],
+      "lost": 0,
+      "gained": 0
+    },
+    "gpt2-137-shuffled-rust-direct-python-repeated-vs-fixed": {
+      "passed": false,
+      "flags": [
+        {
+          "code": "accuracy_regression",
+          "message": "Candidate accuracy lost baseline coverage.",
+          "lost_task_count": 1
+        }
+      ],
+      "lost": 1,
+      "gained": 2
+    },
+    "gpt2-137-shuffled-rust-direct-python-repeated-vs-previous": {
+      "passed": false,
+      "flags": [
+        {
+          "code": "accuracy_regression",
+          "message": "Candidate accuracy lost baseline coverage.",
+          "lost_task_count": 3
+        }
+      ],
+      "lost": 3,
+      "gained": 2
+    },
+    "gpt2-137-shuffled-rust-direct-python-fresh-vs-parent": {
+      "passed": true,
+      "flags": [],
+      "lost": 0,
+      "gained": 0
+    },
+    "gpt2-137-shuffled-rust-direct-python-fresh-vs-shuffled": {
+      "passed": true,
+      "flags": [],
+      "lost": 0,
+      "gained": 0
+    },
+    "gpt2-137-shuffled-rust-direct-python-fresh-vs-fixed": {
+      "passed": true,
+      "flags": [],
+      "lost": 0,
+      "gained": 0
+    },
+    "gpt2-137-shuffled-rust-direct-python-fresh-vs-previous": {
+      "passed": true,
+      "flags": [],
+      "lost": 0,
+      "gained": 0
+    },
+    "gpt2-137-shuffled-rust-direct-python-new_shift-vs-parent": {
+      "passed": true,
+      "flags": [],
+      "lost": 0,
+      "gained": 0
+    },
+    "gpt2-137-shuffled-rust-direct-python-new_shift-vs-shuffled": {
+      "passed": true,
+      "flags": [],
+      "lost": 0,
+      "gained": 0
+    },
+    "gpt2-137-shuffled-rust-direct-python-new_shift-vs-fixed": {
+      "passed": true,
+      "flags": [],
+      "lost": 0,
+      "gained": 0
+    },
+    "gpt2-137-shuffled-rust-direct-python-new_shift-vs-previous": {
+      "passed": true,
+      "flags": [],
+      "lost": 0,
+      "gained": 0
+    },
+    "gpt2-137-fixed-rust-direct-python-repeated-vs-parent": {
+      "passed": true,
+      "flags": [],
+      "lost": 0,
+      "gained": 3
+    },
+    "gpt2-137-fixed-rust-direct-python-repeated-vs-shuffled": {
+      "passed": false,
+      "flags": [
+        {
+          "code": "accuracy_regression",
+          "message": "Candidate accuracy lost baseline coverage.",
+          "lost_task_count": 2
+        }
+      ],
+      "lost": 2,
+      "gained": 1
+    },
+    "gpt2-137-fixed-rust-direct-python-repeated-vs-fixed": {
+      "passed": true,
+      "flags": [],
+      "lost": 0,
+      "gained": 0
+    },
+    "gpt2-137-fixed-rust-direct-python-repeated-vs-previous": {
+      "passed": false,
+      "flags": [
+        {
+          "code": "accuracy_regression",
+          "message": "Candidate accuracy lost baseline coverage.",
+          "lost_task_count": 3
+        }
+      ],
+      "lost": 3,
+      "gained": 1
+    },
+    "gpt2-137-fixed-rust-direct-python-fresh-vs-parent": {
+      "passed": true,
+      "flags": [],
+      "lost": 0,
+      "gained": 0
+    },
+    "gpt2-137-fixed-rust-direct-python-fresh-vs-shuffled": {
+      "passed": true,
+      "flags": [],
+      "lost": 0,
+      "gained": 0
+    },
+    "gpt2-137-fixed-rust-direct-python-fresh-vs-fixed": {
+      "passed": true,
+      "flags": [],
+      "lost": 0,
+      "gained": 0
+    },
+    "gpt2-137-fixed-rust-direct-python-fresh-vs-previous": {
+      "passed": true,
+      "flags": [],
+      "lost": 0,
+      "gained": 0
+    },
+    "gpt2-137-fixed-rust-direct-python-new_shift-vs-parent": {
+      "passed": true,
+      "flags": [],
+      "lost": 0,
+      "gained": 0
+    },
+    "gpt2-137-fixed-rust-direct-python-new_shift-vs-shuffled": {
+      "passed": true,
+      "flags": [],
+      "lost": 0,
+      "gained": 0
+    },
+    "gpt2-137-fixed-rust-direct-python-new_shift-vs-fixed": {
+      "passed": true,
+      "flags": [],
+      "lost": 0,
+      "gained": 0
+    },
+    "gpt2-137-fixed-rust-direct-python-new_shift-vs-previous": {
+      "passed": true,
+      "flags": [],
+      "lost": 0,
+      "gained": 0
+    },
+    "gpt2-137-adaptive-rust-direct-python-repeated-vs-parent": {
+      "passed": true,
+      "flags": [],
+      "lost": 0,
+      "gained": 2
+    },
+    "gpt2-137-adaptive-rust-direct-python-repeated-vs-shuffled": {
+      "passed": false,
+      "flags": [
+        {
+          "code": "accuracy_regression",
+          "message": "Candidate accuracy lost baseline coverage.",
+          "lost_task_count": 2
+        }
+      ],
+      "lost": 2,
+      "gained": 0
+    },
+    "gpt2-137-adaptive-rust-direct-python-repeated-vs-fixed": {
+      "passed": false,
+      "flags": [
+        {
+          "code": "accuracy_regression",
+          "message": "Candidate accuracy lost baseline coverage.",
+          "lost_task_count": 1
+        }
+      ],
+      "lost": 1,
+      "gained": 0
+    },
+    "gpt2-137-adaptive-rust-direct-python-repeated-vs-previous": {
+      "passed": false,
+      "flags": [
+        {
+          "code": "accuracy_regression",
+          "message": "Candidate accuracy lost baseline coverage.",
+          "lost_task_count": 3
+        }
+      ],
+      "lost": 3,
+      "gained": 0
+    },
+    "gpt2-137-adaptive-rust-direct-python-fresh-vs-parent": {
+      "passed": true,
+      "flags": [],
+      "lost": 0,
+      "gained": 0
+    },
+    "gpt2-137-adaptive-rust-direct-python-fresh-vs-shuffled": {
+      "passed": true,
+      "flags": [],
+      "lost": 0,
+      "gained": 0
+    },
+    "gpt2-137-adaptive-rust-direct-python-fresh-vs-fixed": {
+      "passed": true,
+      "flags": [],
+      "lost": 0,
+      "gained": 0
+    },
+    "gpt2-137-adaptive-rust-direct-python-fresh-vs-previous": {
+      "passed": true,
+      "flags": [],
+      "lost": 0,
+      "gained": 0
+    },
+    "gpt2-137-adaptive-rust-direct-python-new_shift-vs-parent": {
+      "passed": true,
+      "flags": [],
+      "lost": 0,
+      "gained": 0
+    },
+    "gpt2-137-adaptive-rust-direct-python-new_shift-vs-shuffled": {
+      "passed": true,
+      "flags": [],
+      "lost": 0,
+      "gained": 0
+    },
+    "gpt2-137-adaptive-rust-direct-python-new_shift-vs-fixed": {
+      "passed": true,
+      "flags": [],
+      "lost": 0,
+      "gained": 0
+    },
+    "gpt2-137-adaptive-rust-direct-python-new_shift-vs-previous": {
+      "passed": true,
+      "flags": [],
+      "lost": 0,
+      "gained": 0
+    },
+    "gpt2-137-shuffled-rust-direct-rust-repeated-vs-parent": {
+      "passed": true,
+      "flags": [],
+      "lost": 0,
+      "gained": 4
+    },
+    "gpt2-137-shuffled-rust-direct-rust-repeated-vs-shuffled": {
+      "passed": true,
+      "flags": [],
+      "lost": 0,
+      "gained": 0
+    },
+    "gpt2-137-shuffled-rust-direct-rust-repeated-vs-fixed": {
+      "passed": false,
+      "flags": [
+        {
+          "code": "accuracy_regression",
+          "message": "Candidate accuracy lost baseline coverage.",
+          "lost_task_count": 1
+        }
+      ],
+      "lost": 1,
+      "gained": 2
+    },
+    "gpt2-137-shuffled-rust-direct-rust-repeated-vs-previous": {
+      "passed": false,
+      "flags": [
+        {
+          "code": "accuracy_regression",
+          "message": "Candidate accuracy lost baseline coverage.",
+          "lost_task_count": 3
+        }
+      ],
+      "lost": 3,
+      "gained": 2
+    },
+    "gpt2-137-shuffled-rust-direct-rust-fresh-vs-parent": {
+      "passed": true,
+      "flags": [],
+      "lost": 0,
+      "gained": 0
+    },
+    "gpt2-137-shuffled-rust-direct-rust-fresh-vs-shuffled": {
+      "passed": true,
+      "flags": [],
+      "lost": 0,
+      "gained": 0
+    },
+    "gpt2-137-shuffled-rust-direct-rust-fresh-vs-fixed": {
+      "passed": true,
+      "flags": [],
+      "lost": 0,
+      "gained": 0
+    },
+    "gpt2-137-shuffled-rust-direct-rust-fresh-vs-previous": {
+      "passed": true,
+      "flags": [],
+      "lost": 0,
+      "gained": 0
+    },
+    "gpt2-137-shuffled-rust-direct-rust-new_shift-vs-parent": {
+      "passed": true,
+      "flags": [],
+      "lost": 0,
+      "gained": 0
+    },
+    "gpt2-137-shuffled-rust-direct-rust-new_shift-vs-shuffled": {
+      "passed": true,
+      "flags": [],
+      "lost": 0,
+      "gained": 0
+    },
+    "gpt2-137-shuffled-rust-direct-rust-new_shift-vs-fixed": {
+      "passed": true,
+      "flags": [],
+      "lost": 0,
+      "gained": 0
+    },
+    "gpt2-137-shuffled-rust-direct-rust-new_shift-vs-previous": {
+      "passed": true,
+      "flags": [],
+      "lost": 0,
+      "gained": 0
+    },
+    "gpt2-137-fixed-rust-direct-rust-repeated-vs-parent": {
+      "passed": true,
+      "flags": [],
+      "lost": 0,
+      "gained": 3
+    },
+    "gpt2-137-fixed-rust-direct-rust-repeated-vs-shuffled": {
+      "passed": false,
+      "flags": [
+        {
+          "code": "accuracy_regression",
+          "message": "Candidate accuracy lost baseline coverage.",
+          "lost_task_count": 2
+        }
+      ],
+      "lost": 2,
+      "gained": 1
+    },
+    "gpt2-137-fixed-rust-direct-rust-repeated-vs-fixed": {
+      "passed": true,
+      "flags": [],
+      "lost": 0,
+      "gained": 0
+    },
+    "gpt2-137-fixed-rust-direct-rust-repeated-vs-previous": {
+      "passed": false,
+      "flags": [
+        {
+          "code": "accuracy_regression",
+          "message": "Candidate accuracy lost baseline coverage.",
+          "lost_task_count": 3
+        }
+      ],
+      "lost": 3,
+      "gained": 1
+    },
+    "gpt2-137-fixed-rust-direct-rust-fresh-vs-parent": {
+      "passed": true,
+      "flags": [],
+      "lost": 0,
+      "gained": 0
+    },
+    "gpt2-137-fixed-rust-direct-rust-fresh-vs-shuffled": {
+      "passed": true,
+      "flags": [],
+      "lost": 0,
+      "gained": 0
+    },
+    "gpt2-137-fixed-rust-direct-rust-fresh-vs-fixed": {
+      "passed": true,
+      "flags": [],
+      "lost": 0,
+      "gained": 0
+    },
+    "gpt2-137-fixed-rust-direct-rust-fresh-vs-previous": {
+      "passed": true,
+      "flags": [],
+      "lost": 0,
+      "gained": 0
+    },
+    "gpt2-137-fixed-rust-direct-rust-new_shift-vs-parent": {
+      "passed": true,
+      "flags": [],
+      "lost": 0,
+      "gained": 0
+    },
+    "gpt2-137-fixed-rust-direct-rust-new_shift-vs-shuffled": {
+      "passed": true,
+      "flags": [],
+      "lost": 0,
+      "gained": 0
+    },
+    "gpt2-137-fixed-rust-direct-rust-new_shift-vs-fixed": {
+      "passed": true,
+      "flags": [],
+      "lost": 0,
+      "gained": 0
+    },
+    "gpt2-137-fixed-rust-direct-rust-new_shift-vs-previous": {
+      "passed": true,
+      "flags": [],
+      "lost": 0,
+      "gained": 0
+    },
+    "gpt2-137-adaptive-rust-direct-rust-repeated-vs-parent": {
+      "passed": true,
+      "flags": [],
+      "lost": 0,
+      "gained": 2
+    },
+    "gpt2-137-adaptive-rust-direct-rust-repeated-vs-shuffled": {
+      "passed": false,
+      "flags": [
+        {
+          "code": "accuracy_regression",
+          "message": "Candidate accuracy lost baseline coverage.",
+          "lost_task_count": 2
+        }
+      ],
+      "lost": 2,
+      "gained": 0
+    },
+    "gpt2-137-adaptive-rust-direct-rust-repeated-vs-fixed": {
+      "passed": false,
+      "flags": [
+        {
+          "code": "accuracy_regression",
+          "message": "Candidate accuracy lost baseline coverage.",
+          "lost_task_count": 1
+        }
+      ],
+      "lost": 1,
+      "gained": 0
+    },
+    "gpt2-137-adaptive-rust-direct-rust-repeated-vs-previous": {
+      "passed": false,
+      "flags": [
+        {
+          "code": "accuracy_regression",
+          "message": "Candidate accuracy lost baseline coverage.",
+          "lost_task_count": 3
+        }
+      ],
+      "lost": 3,
+      "gained": 0
+    },
+    "gpt2-137-adaptive-rust-direct-rust-fresh-vs-parent": {
+      "passed": true,
+      "flags": [],
+      "lost": 0,
+      "gained": 0
+    },
+    "gpt2-137-adaptive-rust-direct-rust-fresh-vs-shuffled": {
+      "passed": true,
+      "flags": [],
+      "lost": 0,
+      "gained": 0
+    },
+    "gpt2-137-adaptive-rust-direct-rust-fresh-vs-fixed": {
+      "passed": true,
+      "flags": [],
+      "lost": 0,
+      "gained": 0
+    },
+    "gpt2-137-adaptive-rust-direct-rust-fresh-vs-previous": {
+      "passed": true,
+      "flags": [],
+      "lost": 0,
+      "gained": 0
+    },
+    "gpt2-137-adaptive-rust-direct-rust-new_shift-vs-parent": {
+      "passed": true,
+      "flags": [],
+      "lost": 0,
+      "gained": 0
+    },
+    "gpt2-137-adaptive-rust-direct-rust-new_shift-vs-shuffled": {
+      "passed": true,
+      "flags": [],
+      "lost": 0,
+      "gained": 0
+    },
+    "gpt2-137-adaptive-rust-direct-rust-new_shift-vs-fixed": {
+      "passed": true,
+      "flags": [],
+      "lost": 0,
+      "gained": 0
+    },
+    "gpt2-137-adaptive-rust-direct-rust-new_shift-vs-previous": {
+      "passed": true,
+      "flags": [],
+      "lost": 0,
+      "gained": 0
+    },
+    "gpt2-137-shuffled-python-direct-python-to-rust-repeated": {
+      "passed": true,
+      "flags": [],
+      "lost": 0,
+      "gained": 0
+    },
+    "gpt2-137-shuffled-python-direct-python-to-rust-fresh": {
+      "passed": true,
+      "flags": [],
+      "lost": 0,
+      "gained": 0
+    },
+    "gpt2-137-shuffled-python-direct-python-to-rust-new_shift": {
+      "passed": true,
+      "flags": [],
+      "lost": 0,
+      "gained": 0
+    },
+    "gpt2-137-shuffled-rust-direct-python-to-rust-repeated": {
+      "passed": true,
+      "flags": [],
+      "lost": 0,
+      "gained": 0
+    },
+    "gpt2-137-shuffled-rust-direct-python-to-rust-fresh": {
+      "passed": true,
+      "flags": [],
+      "lost": 0,
+      "gained": 0
+    },
+    "gpt2-137-shuffled-rust-direct-python-to-rust-new_shift": {
+      "passed": true,
+      "flags": [],
+      "lost": 0,
+      "gained": 0
+    },
+    "gpt2-137-shuffled-python-direct-python-to-rust-trainer-repeated": {
+      "passed": true,
+      "flags": [],
+      "lost": 0,
+      "gained": 0
+    },
+    "gpt2-137-shuffled-python-direct-python-to-rust-trainer-fresh": {
+      "passed": true,
+      "flags": [],
+      "lost": 0,
+      "gained": 0
+    },
+    "gpt2-137-shuffled-python-direct-python-to-rust-trainer-new_shift": {
+      "passed": true,
+      "flags": [],
+      "lost": 0,
+      "gained": 0
+    },
+    "gpt2-137-shuffled-python-direct-rust-to-rust-trainer-repeated": {
+      "passed": true,
+      "flags": [],
+      "lost": 0,
+      "gained": 0
+    },
+    "gpt2-137-shuffled-python-direct-rust-to-rust-trainer-fresh": {
+      "passed": true,
+      "flags": [],
+      "lost": 0,
+      "gained": 0
+    },
+    "gpt2-137-shuffled-python-direct-rust-to-rust-trainer-new_shift": {
+      "passed": true,
+      "flags": [],
+      "lost": 0,
+      "gained": 0
+    },
+    "gpt2-137-fixed-python-direct-python-to-rust-repeated": {
+      "passed": true,
+      "flags": [],
+      "lost": 0,
+      "gained": 0
+    },
+    "gpt2-137-fixed-python-direct-python-to-rust-fresh": {
+      "passed": true,
+      "flags": [],
+      "lost": 0,
+      "gained": 0
+    },
+    "gpt2-137-fixed-python-direct-python-to-rust-new_shift": {
+      "passed": true,
+      "flags": [],
+      "lost": 0,
+      "gained": 0
+    },
+    "gpt2-137-fixed-rust-direct-python-to-rust-repeated": {
+      "passed": true,
+      "flags": [],
+      "lost": 0,
+      "gained": 0
+    },
+    "gpt2-137-fixed-rust-direct-python-to-rust-fresh": {
+      "passed": true,
+      "flags": [],
+      "lost": 0,
+      "gained": 0
+    },
+    "gpt2-137-fixed-rust-direct-python-to-rust-new_shift": {
+      "passed": true,
+      "flags": [],
+      "lost": 0,
+      "gained": 0
+    },
+    "gpt2-137-fixed-python-direct-python-to-rust-trainer-repeated": {
+      "passed": true,
+      "flags": [],
+      "lost": 0,
+      "gained": 0
+    },
+    "gpt2-137-fixed-python-direct-python-to-rust-trainer-fresh": {
+      "passed": true,
+      "flags": [],
+      "lost": 0,
+      "gained": 0
+    },
+    "gpt2-137-fixed-python-direct-python-to-rust-trainer-new_shift": {
+      "passed": true,
+      "flags": [],
+      "lost": 0,
+      "gained": 0
+    },
+    "gpt2-137-fixed-python-direct-rust-to-rust-trainer-repeated": {
+      "passed": true,
+      "flags": [],
+      "lost": 0,
+      "gained": 0
+    },
+    "gpt2-137-fixed-python-direct-rust-to-rust-trainer-fresh": {
+      "passed": true,
+      "flags": [],
+      "lost": 0,
+      "gained": 0
+    },
+    "gpt2-137-fixed-python-direct-rust-to-rust-trainer-new_shift": {
+      "passed": true,
+      "flags": [],
+      "lost": 0,
+      "gained": 0
+    },
+    "gpt2-137-adaptive-python-direct-python-to-rust-repeated": {
+      "passed": true,
+      "flags": [],
+      "lost": 0,
+      "gained": 0
+    },
+    "gpt2-137-adaptive-python-direct-python-to-rust-fresh": {
+      "passed": true,
+      "flags": [],
+      "lost": 0,
+      "gained": 0
+    },
+    "gpt2-137-adaptive-python-direct-python-to-rust-new_shift": {
+      "passed": true,
+      "flags": [],
+      "lost": 0,
+      "gained": 0
+    },
+    "gpt2-137-adaptive-rust-direct-python-to-rust-repeated": {
+      "passed": true,
+      "flags": [],
+      "lost": 0,
+      "gained": 0
+    },
+    "gpt2-137-adaptive-rust-direct-python-to-rust-fresh": {
+      "passed": true,
+      "flags": [],
+      "lost": 0,
+      "gained": 0
+    },
+    "gpt2-137-adaptive-rust-direct-python-to-rust-new_shift": {
+      "passed": true,
+      "flags": [],
+      "lost": 0,
+      "gained": 0
+    },
+    "gpt2-137-adaptive-python-direct-python-to-rust-trainer-repeated": {
+      "passed": true,
+      "flags": [],
+      "lost": 0,
+      "gained": 0
+    },
+    "gpt2-137-adaptive-python-direct-python-to-rust-trainer-fresh": {
+      "passed": true,
+      "flags": [],
+      "lost": 0,
+      "gained": 0
+    },
+    "gpt2-137-adaptive-python-direct-python-to-rust-trainer-new_shift": {
+      "passed": true,
+      "flags": [],
+      "lost": 0,
+      "gained": 0
+    },
+    "gpt2-137-adaptive-python-direct-rust-to-rust-trainer-repeated": {
+      "passed": true,
+      "flags": [],
+      "lost": 0,
+      "gained": 0
+    },
+    "gpt2-137-adaptive-python-direct-rust-to-rust-trainer-fresh": {
+      "passed": true,
+      "flags": [],
+      "lost": 0,
+      "gained": 0
+    },
+    "gpt2-137-adaptive-python-direct-rust-to-rust-trainer-new_shift": {
+      "passed": true,
+      "flags": [],
+      "lost": 0,
+      "gained": 0
+    }
+  }
+}

@@ -13,6 +13,30 @@
 <div class="report-notes">
   <div class="notes-nav"><strong>Lessons and failures</strong><a href="lessons.html">Browse the log →</a></div>
   <details>
+    <summary><span class="finding-kind f-open">Open</span> The adaptive curriculum never left its easy stage</summary>
+    <p>Both model families and both data-order seeds remained in the easy stage for all 800 updates. The validation losses never crossed the predeclared ln(100) threshold, and Python and Rust agreed on every gate.</p>
+    <p>Show the stalled schedule and the absence of hard arithmetic targets rather than describing the run as successful progression. The threshold was checked against balanced validation pairs while the easy stage trained on no-carry pairs.</p>
+    <p><strong>Next check</strong> · Test a separately calibrated validation threshold or a preregistered maximum dwell time, with new validation and held-out banks. Preserve the stalled run as the control. <a href="lessons.html#note-curriculum-stall">Evidence ↗</a></p>
+  </details>
+  <details>
+    <summary><span class="finding-kind f-open">Open</span> No tested checkpoint solved the new range-shift bank</summary>
+    <p>All parent, prior replay, shuffled, fixed and adaptive checkpoints scored zero of 64 on the new operand-range bank in both inference runtimes. The new pairs are distinct from the earlier question banks and the practice splits.</p>
+    <p>Treat the bank as a narrow held-out diagnostic with unknown original pretraining exposure, not as proof of general reasoning ability or complete data independence.</p>
+    <p><strong>Next check</strong> · Test independently initialized and larger models, longer answer budgets and additional unseen tasks without selecting on this bank. <a href="lessons.html#note-curriculum-new-shift">Evidence ↗</a></p>
+  </details>
+  <details>
+    <summary><span class="finding-kind f-trade">Tradeoff</span> The new adaptive runs lost language quality versus replay</summary>
+    <p>Across the two data-order seeds and both trainers and inference runtimes, the adaptive checkpoints increased mean language loss versus the earlier mixed-replay checkpoints by 0.0411 nats for GPT-1 and 0.0653 for GPT-2 on the same 96 language windows.</p>
+    <p>The previous run used a continuous optimizer and different arithmetic sampling; this historical comparison does not isolate the gate or identify why language loss changed.</p>
+    <p><strong>Next check</strong> · Repeat a matched continuous-optimizer curriculum, with separate validation gates and independently initialized parents. <a href="lessons.html#note-curriculum-history">Evidence ↗</a></p>
+  </details>
+  <details>
+    <summary><span class="finding-kind f-trade">Tradeoff</span> The same repeated-bank score hid different correct answers</summary>
+    <p>For GPT-1 at data-order seed 73, both adaptive and shuffled schedules answered one repeated question correctly, but the adaptive schedule lost one shuffled success and gained another. For GPT-2 at seed 137 it lost two and gained none.</p>
+    <p>Keep question-level changes and output hashes even when aggregate scores match. Each question used one model call with the same input and output budget.</p>
+    <p><strong>Next check</strong> · Repeat on independent tasks and examine error categories before tuning a curriculum. <a href="lessons.html#note-curriculum-switch">Evidence ↗</a></p>
+  </details>
+  <details>
     <summary><span class="finding-kind f-gain">Measured gain</span> A half-language mix reduced the sampled loss regression</summary>
     <p>Across two adaptation data-order seeds, mean language-loss increases relative to the original parent fell from 0.996 to 0.076 nats for GPT-1 and from 1.166 to 0.141 for GPT-2 when half the arithmetic examples were replaced by language windows. The same 96 screened test windows and 800 updates were used throughout.</p>
     <p>Treat this as lower loss than arithmetic-only adaptation on this sample, not an improvement over the parent. The two seeds share the same pretrained checkpoint.</p>

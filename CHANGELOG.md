@@ -1,5 +1,11 @@
 # Release notes
 
+## Unreleased · Automatic curriculum pilot
+
+- [Compare the adaptive, fixed and shuffled schedules](https://dmoliveira.github.io/transformer-forge-llms-from-scratch/curriculum.html) across two model families, two data-order seeds, and Python and Rust. All four adaptive schedules stalled before introducing hard arithmetic examples.
+- All tested checkpoints scored 0/64 on a newly sampled operand-range bank. Record the language-loss regression versus the previous replay experiment, item-level changes, stage-level timings and sampled memory; optimizer restarts and sampling also changed in the historical comparison.
+- Preserve the declared rule, failures and the next check in the [experiment log](https://dmoliveira.github.io/transformer-forge-llms-from-scratch/lessons.html#note-curriculum-stall). The threshold pilot is inspired by automatic curricula; it is not a reproduction of the cited bandit method.
+
 ## Unreleased · Language rehearsal
 
 - [Compare arithmetic-only, 50/50 and language-only adaptation](https://dmoliveira.github.io/transformer-forge-llms-from-scratch/rehearsal.html) across two model families, two data-order seeds, and Python and Rust. The report includes source heatmaps, answer changes, training curves and target exposure.

@@ -540,3 +540,27 @@ python -m gpt.rehearsal_audit --site runs/rehearsal-review-replay-001 --raw runs
 ```
 
 The data and training runner are pinned to revision f35a9ed. The validation-selection rule is pinned separately to eeb9fd2. Full Git history is required for source verification. The public report excludes prompts, corpus excerpts, token IDs, model weights and local paths.
+
+## Automatic curriculum progression
+
+[Inspect the staged pilot](https://dmoliveira.github.io/transformer-forge-llms-from-scratch/curriculum.html). Four 200-update stages use the same parents, paired training plans and validation inputs in Python and Rust. The shuffled control interleaves easy and harder examples throughout; the fixed schedule changes after 400 updates; the adaptive schedule checks a predeclared threshold on 64 arithmetic-validation pairs after each easy stage. Every schedule restarts Adam and its learning-rate schedule at each stage. The adaptive gate stalled in both families and both data-order seeds. Repeated validation can overfit the schedule; the 64-pair validation set includes harder examples while the initial easy training stage excludes them.
+
+Half the training targets are screened language windows. Each run therefore uses 3,200 language targets and 3,200 arithmetic targets, with different easy/hard arithmetic exposure by schedule. The report logs source counts and stage transitions. The new 64-question bank is disjoint by unordered pair from the previous two banks and the practice splits. Earlier pretraining exposure remains unknown; the 96-window language test and earlier two question banks are reused. No tested checkpoint solved the new bank. The previous mixed-replay checkpoints were evaluated on the same banks, but optimizer restarts and sampling differ, so that historical comparison does not isolate the gate.
+
+The adaptive seed for each family is chosen by equal-source loss on the 95 language-validation windows, averaged over both trainers and inference runtimes, with the smaller seed breaking ties. Test results do not choose the checkpoint. Generation uses one call per question, 28 padded input tokens and four greedy output tokens. Process RSS is sampled, training process CPU and GPU peak memory were not recorded, and shared-host timing does not rank implementations.
+
+```sh
+source .venv-gpt/bin/activate
+source rust/env.sh
+python -m gpt.curriculum_study --mode prepare --output runs/curriculum-replay-001
+python -m gpt.curriculum_validation --mode prepare --output runs/curriculum-replay-001
+python -m gpt.curriculum_study --mode train --output runs/curriculum-replay-001
+python -m gpt.curriculum_validation --mode collect --output runs/curriculum-replay-001
+python -m gpt.curriculum_validation --mode summarize --output runs/curriculum-replay-001
+python -m gpt.curriculum_study --mode evaluate --output runs/curriculum-replay-001
+python -m gpt.curriculum_report --input runs/curriculum-replay-001 --output runs/curriculum-review-replay-001
+python -m gpt.curriculum_efficiency --site runs/curriculum-review-replay-001 --tool /path/to/agents_md/scripts/evaluate_efficiency.py
+python -S -m gpt.curriculum_audit --site runs/curriculum-review-replay-001 --raw runs/curriculum-replay-001
+```
+
+The data, training and validation code are pinned to revision `f10d523`; retain the original private data and prior checkpoints, and use a fresh run folder. The report exports no prompts, token IDs, model weights or corpus excerpts.

@@ -2567,13 +2567,14 @@
       "1704.03003"
     ],
     "area": "data",
-    "status": "proposed",
+    "status": "pilot",
     "work": "curriculum",
     "lesson": "data",
     "scope": "Repeatedly advancing on one noisy validation score can overfit the schedule. Predeclare thresholds and compare with a fixed schedule at equal total work.",
-    "methodSources": [
-      "1704.03003"
-    ]
+    "methodSources": [],
+    "basis": "B46",
+    "evidence": "curriculum.html#transitions",
+    "pilot_summary": "A predeclared validation gate stalled in both families and both data-order seeds. No tested checkpoint solved the new 64-question range-shift bank. A separately calibrated gate and independent parents remain open."
   },
   "B33": {
     "name": "Byte-level TinyGPT",
@@ -3606,5 +3607,47 @@
     "methodSources": [
       "1811.11682"
     ]
+  },
+  "B46": {
+    "name": "Validation-gated curriculum pilot",
+    "explanation": "Advance from no-carry examples to a balanced mixture only after held-out arithmetic loss passes a fixed threshold. Compare fixed and shuffled controls at equal targets.",
+    "check": "The gate never opened across two families and two data-order seeds. Every tested checkpoint scored zero of 64 on a new range-shift bank.",
+    "papers": [
+      "1704.03003"
+    ],
+    "area": "data",
+    "status": "measured",
+    "evidence": "curriculum.html#transitions",
+    "code": [
+      "gpt/curriculum_study.py",
+      "gpt/train.py",
+      "rust/src/main.rs"
+    ],
+    "lesson": "data",
+    "trace": [
+      {
+        "path": "gpt/curriculum_study.py",
+        "first": 50,
+        "last": 65
+      },
+      {
+        "path": "gpt/curriculum_study.py",
+        "first": 158,
+        "last": 214
+      },
+      {
+        "path": "rust/src/main.rs",
+        "first": 197,
+        "last": 222
+      }
+    ],
+    "records": [
+      "studies/curriculum-001/report.json",
+      "studies/rehearsal-001/report.json"
+    ],
+    "implementation": "Generate matched easy and balanced plans, evaluate a declared validation gate in both trainers, and record staged decisions and exposures.",
+    "scope": "This threshold pilot is not the referenced bandit algorithm. Adam restarts at stage boundaries; data-order seeds share pretrained parents, and pretraining exposure is unknown.",
+    "revision": "f10d523b93f910654a588418ecde32eab7d415de",
+    "methodSources": []
   }
 }

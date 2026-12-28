@@ -51,6 +51,11 @@
       "sha256": "dc15bd0dd2b615233070729fd683a78b4a377c9c83787c171d303446e86bb27a",
       "page": "records.html"
     },
+    "curriculum-001": {
+      "report": "studies/curriculum-001/report.json",
+      "sha256": "07da29642b3f0ea4588eb3a4de25f7cfdc30e7216bd9c378ea83a756626997e8",
+      "page": "curriculum.html#answers"
+    },
     "decisions-001": {
       "report": "studies/decisions-001/report.json",
       "sha256": "5fffab07ee58c6c2eb0b9e6dcf81b4ed8f93ec81852fecf40f446b55ec188312",
@@ -143,6 +148,58 @@
     }
   },
   "entries": [
+    {
+      "id": "curriculum-stall",
+      "topic": "Training",
+      "status": "Open",
+      "title": "The adaptive curriculum never left its easy stage",
+      "observed": "Both model families and both data-order seeds remained in the easy stage for all 800 updates. The validation losses never crossed the predeclared ln(100) threshold, and Python and Rust agreed on every gate.",
+      "response": "Show the stalled schedule and the absence of hard arithmetic targets rather than describing the run as successful progression. The threshold was checked against balanced validation pairs while the easy stage trained on no-carry pairs.",
+      "next": "Test a separately calibrated validation threshold or a preregistered maximum dwell time, with new validation and held-out banks. Preserve the stalled run as the control.",
+      "studies": [
+        "curriculum-001",
+        "rehearsal-001"
+      ]
+    },
+    {
+      "id": "curriculum-new-shift",
+      "topic": "Reasoning",
+      "status": "Open",
+      "title": "No tested checkpoint solved the new range-shift bank",
+      "observed": "All parent, prior replay, shuffled, fixed and adaptive checkpoints scored zero of 64 on the new operand-range bank in both inference runtimes. The new pairs are distinct from the earlier question banks and the practice splits.",
+      "response": "Treat the bank as a narrow held-out diagnostic with unknown original pretraining exposure, not as proof of general reasoning ability or complete data independence.",
+      "next": "Test independently initialized and larger models, longer answer budgets and additional unseen tasks without selecting on this bank.",
+      "studies": [
+        "curriculum-001",
+        "rehearsal-001"
+      ]
+    },
+    {
+      "id": "curriculum-history",
+      "topic": "Training",
+      "status": "Tradeoff",
+      "title": "The new adaptive runs lost language quality versus replay",
+      "observed": "Across the two data-order seeds and both trainers and inference runtimes, the adaptive checkpoints increased mean language loss versus the earlier mixed-replay checkpoints by 0.0411 nats for GPT-1 and 0.0653 for GPT-2 on the same 96 language windows.",
+      "response": "The previous run used a continuous optimizer and different arithmetic sampling; this historical comparison does not isolate the gate or identify why language loss changed.",
+      "next": "Repeat a matched continuous-optimizer curriculum, with separate validation gates and independently initialized parents.",
+      "studies": [
+        "curriculum-001",
+        "rehearsal-001"
+      ]
+    },
+    {
+      "id": "curriculum-switch",
+      "topic": "Reasoning",
+      "status": "Tradeoff",
+      "title": "The same repeated-bank score hid different correct answers",
+      "observed": "For GPT-1 at data-order seed 73, both adaptive and shuffled schedules answered one repeated question correctly, but the adaptive schedule lost one shuffled success and gained another. For GPT-2 at seed 137 it lost two and gained none.",
+      "response": "Keep question-level changes and output hashes even when aggregate scores match. Each question used one model call with the same input and output budget.",
+      "next": "Repeat on independent tasks and examine error categories before tuning a curriculum.",
+      "studies": [
+        "curriculum-001",
+        "rehearsal-001"
+      ]
+    },
     {
       "id": "rehearsal-retention",
       "topic": "Training",

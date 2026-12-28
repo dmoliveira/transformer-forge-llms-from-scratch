@@ -32,6 +32,12 @@ Start with **stories-10k** for a story, or try **blend12** to explore what chang
 
 [⬇ Download](https://github.com/dmoliveira/transformer-forge-llms-from-scratch/blob/main/gpt/download.py) · [🐍 Python inference](https://github.com/dmoliveira/transformer-forge-llms-from-scratch/blob/main/gpt/generate.py) · [🦀 Rust inference](https://github.com/dmoliveira/transformer-forge-llms-from-scratch/blob/main/rust/src/main.rs) · [Streaming server](https://github.com/dmoliveira/transformer-forge-llms-from-scratch/blob/main/gpt/playground.py)
 
+## 🪜 Automatic curriculum pilot
+
+The [automatic curriculum report](https://dmoliveira.github.io/transformer-forge-llms-from-scratch/curriculum.html) compares a validation-gated schedule with fixed and shuffled controls in Python and Rust. The gate never advanced in either model family or data-order seed, so the adaptive training plan contained no harder arithmetic targets. All tested checkpoints scored **0/64** on a new operand-range test; original pretraining exposure is unknown. The 95-window, equal-source language-validation rule selected data-order seed **137** for the GPT-1 adaptive candidate. Across both seeds and both trainers and runtimes, its mean language loss rose by **0.0411 nats/token** versus the earlier mixed-replay checkpoints on the same 96-window sample. The older runs used a continuous optimizer and different arithmetic sampling, so this comparison does not isolate the gate.
+
+The adaptive checkpoints are locally retained experimental artifacts and are not yet released on the Hub. See the [lessons and failures](https://dmoliveira.github.io/transformer-forge-llms-from-scratch/lessons.html#note-curriculum-stall) for the stalled rule and next check.
+
 ## 🔁 Experimental mixed-rehearsal checkpoints
 
 These checkpoints continue the twelve-source GPT-1 parent for **800 updates** with 3,200 arithmetic targets and 3,200 language targets. The selected data-order seed is **73**, chosen before reviewing test results by the lowest equal-source language-validation loss averaged across both trainers and inference runtimes (5.6522 nats/token on 95 validation windows).

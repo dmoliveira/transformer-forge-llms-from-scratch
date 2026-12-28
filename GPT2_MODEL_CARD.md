@@ -31,6 +31,12 @@ tags:
 
 Compare the first 400 steps with a 1,600-step continuation on books, mathematics, science and logic. The newer models use rotary positions. All checkpoints use a small custom decoder and a 32-token context. Expect repetition and unreliable answers.
 
+## 🪜 Automatic curriculum pilot
+
+The [automatic curriculum report](https://dmoliveira.github.io/transformer-forge-llms-from-scratch/curriculum.html) compares a validation-gated schedule with fixed and shuffled controls in Python and Rust. The gate never advanced in either model family or data-order seed, so the adaptive training plan contained no harder arithmetic targets. All tested checkpoints scored **0/64** on a new operand-range test; original pretraining exposure is unknown. The 95-window, equal-source language-validation rule selected data-order seed **73** for the GPT-2 adaptive candidate. Across both seeds and both trainers and runtimes, its mean language loss rose by **0.0653 nats/token** versus the earlier mixed-replay checkpoints on the same 96-window sample. The older runs used a continuous optimizer and different arithmetic sampling, so this comparison does not isolate the gate.
+
+The adaptive checkpoints are locally retained experimental artifacts and are not yet released on the Hub. See the [lessons and failures](https://dmoliveira.github.io/transformer-forge-llms-from-scratch/lessons.html#note-curriculum-stall) for the stalled rule and next check.
+
 ## 🔁 Experimental mixed-rehearsal checkpoints
 
 These checkpoints continue the twelve-source GPT-2 parent for **800 updates** with 3,200 arithmetic targets and 3,200 language targets. The selected data-order seed is **73**, chosen before reviewing test results by the lowest equal-source language-validation loss averaged across both trainers and inference runtimes (6.1870 nats/token on 95 validation windows).
