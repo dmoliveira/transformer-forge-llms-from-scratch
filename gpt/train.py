@@ -4,15 +4,16 @@ import argparse
 import json
 import math
 import os
-from pathlib import Path
 import time
+from pathlib import Path
 
 import torch
 from safetensors.torch import load_file, save_file
+from torch.nn import functional as F
 
 from .data import Windows
-from .plan import load_plan
 from .model import Config, build_model
+from .plan import load_plan
 
 
 def rate(config, step, total):
@@ -23,8 +24,20 @@ def rate(config, step, total):
     return config.peak_lr * (1 + math.cos(math.pi * fraction)) / 2
 
 
+def loss_on_batch(model, batch, target_position=None):
+    """Optionally train only the next token after a fixed-length prompt."""
+    if target_position is None:
+        return model.loss(batch)
+    if not 1 <= target_position < batch.size(1):
+        raise ValueError("The target position must follow a nonempty prompt")
+    logits = model(batch[:, :target_position], last_only=True)[:, 0]
+    return F.cross_entropy(logits, batch[:, target_position])
+
+
 def train(args):
     config = Config.load(args.config)
+    if args.target_position is not None and not 1 <= args.target_position <= config.context:
+        raise ValueError("The target position must fit within the model context")
     torch.manual_seed(args.seed)
     torch.set_num_threads(args.threads)
     device = torch.device(args.device)
@@ -68,7 +81,7 @@ def train(args):
             for part in range(accumulation):
                 batch = (train_data.batch(micro, device) if plan is None
                          else plan[step-1, part*micro:(part+1)*micro].to(device))
-                loss = model.loss(batch)
+                loss = loss_on_batch(model, batch, args.target_position)
                 (loss / accumulation).backward()
                 if trace:
                     losses.append(loss.detach())
@@ -86,7 +99,7 @@ def train(args):
             tick = time.perf_counter()
             model.eval()
             with torch.inference_mode():
-                losses = [model.loss(batch) * batch.size(0) for batch in held_out.split(micro)]
+                losses = [loss_on_batch(model, batch, args.target_position) * batch.size(0) for batch in held_out.split(micro)]
                 value = torch.stack(losses).sum().item() / len(held_out)
             if trace:
                 print(json.dumps(dict(step=step, val_loss=value, validation_ms=(time.perf_counter()-tick)*1000)),
@@ -115,6 +128,7 @@ def main():
     parser.add_argument("--step-seed", type=int)
     parser.add_argument("--steps", type=int)
     parser.add_argument("--metrics", action="store_true", help="record CPU or synchronized MPS step timings and losses")
+    parser.add_argument("--target-position", type=int, help="train only the token at this zero-based window position")
     parser.add_argument("--micro-batch", type=int)
     parser.add_argument("--eval-every", type=int, default=100)
     parser.add_argument("--eval-windows", type=int, default=32)

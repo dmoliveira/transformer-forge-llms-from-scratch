@@ -86,6 +86,9 @@ struct Train {
     step_seed: Option<i64>,
     #[arg(long)]
     metrics: bool,
+    /// Train only the token at this zero-based window position.
+    #[arg(long)]
+    target_position: Option<usize>,
     #[arg(long, default_value = "datasets")]
     root: PathBuf,
     #[arg(long, num_args = 1.., default_value = "tinystories")]
@@ -113,6 +116,16 @@ fn rate(config: &Config, step: usize, total: usize) -> f64 {
     config.peak_lr * (1. + (std::f64::consts::PI * fraction).cos()) / 2.
 }
 
+fn loss_on_batch(model: &Decoder, window: &Tensor, train: bool, position: Option<usize>) -> Tensor {
+    match position {
+        None => model.loss(window, train),
+        Some(position) => model
+            .forward(&window.narrow(1, 0, position as i64), train, true)
+            .squeeze_dim(1)
+            .cross_entropy_for_logits(&window.select(1, position as i64)),
+    }
+}
+
 fn train(
     args: Train,
     model: &Decoder,
@@ -122,6 +135,12 @@ fn train(
 ) -> Result<()> {
     let device = store.device();
     let context = config.context as usize;
+    if let Some(position) = args.target_position {
+        ensure!(
+            position > 0 && position <= context,
+            "Target position must fit the model context"
+        );
+    }
     let micro = args.micro_batch.unwrap_or(config.batch_size.min(4));
     ensure!(
         micro > 0 && config.batch_size.is_multiple_of(micro),
@@ -188,7 +207,7 @@ fn train(
                         .narrow(0, (part * micro) as i64, micro as i64)
                         .to_device(device),
                 };
-                let loss = model.loss(&window, true);
+                let loss = loss_on_batch(model, &window, true, args.target_position);
                 (&loss / accumulation as f64).backward();
                 if trace.is_some() {
                     losses.push(loss.detach());
@@ -220,7 +239,8 @@ fn train(
                     .split(micro as i64, 0)
                     .iter()
                     .map(|batch| {
-                        model.loss(batch, false).double_value(&[]) * batch.size()[0] as f64
+                        loss_on_batch(model, batch, false, args.target_position).double_value(&[])
+                            * batch.size()[0] as f64
                     })
                     .sum::<f64>()
                     / args.eval_windows as f64
