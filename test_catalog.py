@@ -19,7 +19,11 @@ class Checkpoints(unittest.TestCase):
             self.assertTrue(re.fullmatch("[a-z0-9-]+", entry["name"]))
             self.assertEqual(entry["rotary"], "rotary" in entry["name"])
             self.assertIn(entry["config"], HASHES)
-            self.assertTrue((Path("docs/experiments") / entry["experiment"] / "report.json").is_file())
+            section = "studies" if entry["experiment"] == "practice-001" else "experiments"
+            self.assertTrue((Path("docs") / section / entry["experiment"] / "report.json").is_file())
+            if section == "studies":
+                self.assertIn("Experimental", entry["description"])
+                self.assertIn("language loss increased", entry["description"])
             self.assertTrue(entry["hub"].startswith("https://huggingface.co/"))
 
     @patch("gpt.download.requests.get")

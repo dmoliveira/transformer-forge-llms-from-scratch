@@ -1,0 +1,11 @@
+.before{color:#a9bbd3}.after{color:#67e2cf}#answer-plot svg,#training-plot svg,#language-plot svg{display:block;width:100%;font:12px system-ui,sans-serif;font-variant-numeric:tabular-nums}
+#answer-plot .axis,#training-plot .axis,#language-plot .axis{stroke:#2d4355;stroke-dasharray:2 4}
+#answer-plot .caption,#language-plot .caption{font-weight:650;fill:#deebf5}
+#training-plot .domain,#training-plot .tick line{stroke:#385167}#training-plot .tick text{fill:#c1d3df}#training-plot .train-line{fill:none;stroke-width:2.2;stroke-linejoin:round;stroke-linecap:round}
+#answer-table,#prompt-switch-table,#training-table,#language-table{margin:1rem 0}#answer-table table,#prompt-switch-table table,#training-table table,#language-table table{white-space:nowrap;font-size:.84rem}
+#answer-table :is(th,td),#prompt-switch-table :is(th,td),#training-table :is(th,td),#language-table :is(th,td){text-align:right;padding:.65rem .8rem}#answer-table :is(th,td):first-child,#prompt-switch-table :is(th,td):first-child,#training-table :is(th,td):first-child,#language-table :is(th,td):first-child{text-align:left;position:sticky;left:0;background:#101b27;z-index:1}
+#records pre{white-space:pre-wrap;overflow-wrap:anywhere;max-height:32rem}#ready details{border:1px solid #2b4056;border-radius:12px;padding:.95rem 1.2rem;margin:1.1rem 0}#ready summary{cursor:pointer;color:#98dfef;font-weight:630}
+@media(max-width:550px){#answer-plot svg,#training-plot svg,#language-plot svg{font-size:11px}}
+@media(prefers-reduced-motion:no-preference){#answer-plot rect,#language-plot rect{transition:width .25s ease-out}}
+
+.constant-note{padding:1rem 1.2rem;border-left:3px solid #ffd17e;background:#182533;border-radius:0 10px 10px 0;color:#edf4fa}

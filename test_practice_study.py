@@ -28,5 +28,28 @@ class Practice(unittest.TestCase):
         self.assertFalse(validation_pairs & test_pairs)
 
 
+    def test_public_report_and_baselines(self):
+        from gpt.practice_audit import audit
+
+        site = Path("docs/studies/practice-001")
+        audit(site)
+        checks = json.loads((site / "audit.json").read_text())
+        self.assertEqual(checks["training_updates"], 3200)
+        self.assertEqual(checks["generation_outcomes"], 1536)
+        self.assertEqual(checks["runtime_sequence_changes"], 0)
+        report = json.loads((site / "report.json").read_text())
+        self.assertEqual(report["constant_baseline"]["correct"], 2)
+        self.assertEqual(report["constant_baseline"]["model_calls"], 0)
+        for model, expected, loss in (("gpt1", 2, 1.0527), ("gpt2", 3, 1.1508)):
+            for trainer in ("python", "rust"):
+                for engine in ("python", "rust"):
+                    row = report["generation"][f"{model}-{trainer}-direct-{engine}"]
+                    self.assertEqual((row["baseline_correct"], row["correct"], row["parsed"]), (0, expected, 64))
+                    self.assertAlmostEqual(report["language"][f"{model}-{trainer}-language-{engine}"]["delta"], loss, places=3)
+        efficiency = json.loads((site / "efficiency.json").read_text())
+        self.assertEqual(len(efficiency["results"]), 56)
+        self.assertEqual(sum(not item["passed"] for item in efficiency["results"].values()), 8)
+
+
 if __name__ == "__main__":
     unittest.main()

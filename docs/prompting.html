@@ -9,7 +9,7 @@
 </head>
 <body>
   <a class="skip-reading" href="#main">Skip to main content</a>
-  <nav aria-label="Main"><a href="index.html">Transformer Forge</a><a href="strategies.html#plan-97">Experiment plan</a><a href="prompting.html" aria-current="page">Worked examples</a><a href="lessons.html">Lessons and failures</a></nav>
+  <nav aria-label="Main"><a href="index.html">Transformer Forge</a><a href="strategies.html#plan-97">Experiment plan</a><a href="prompting.html" aria-current="page">Worked examples</a><a href="practice.html">Arithmetic practice</a><a href="lessons.html">Lessons and failures</a></nav>
   <main id="main">
     <header class="lab-hero"><div><p class="label">Reasoning lab / Python × Rust</p><h1>Does a worked example help?</h1>
       <p>Two small models answer the same addition questions after an answer-only example, a worked example or an unrelated example. Check correct answers and arithmetic steps separately.</p>
@@ -24,6 +24,18 @@
     <!-- BEGIN REVIEWED LESSONS -->
 <div class="report-notes">
   <div class="notes-nav"><strong>Lessons and failures</strong><a href="lessons.html">Browse the log →</a></div>
+  <details>
+    <summary><span class="finding-kind f-trade">Tradeoff</span> Arithmetic practice improved coverage but increased language loss</summary>
+    <p>On 64 held-out addition pairs, direct-answer accuracy rose from 0 to 2 for GPT-1 and 0 to 3 for GPT-2; all answers became parseable. A post-hoc constant chosen from training pairs also scored 2 of 64. Mean language loss rose by 1.0527 and 1.1508 nats per target on a 96-window, twelve-source sample.</p>
+    <p>Treat this as a narrow adaptation with a clear language-quality regression, not a demonstrated general reasoning improvement. Keep the parent checkpoints available.</p>
+    <p><strong>Next check</strong> · Compare mixed language rehearsal and arithmetic practice under a matched budget and repeat with independent seeds and a fresh test. <a href="lessons.html#note-practice-forgetting">Evidence ↗</a></p>
+  </details>
+  <details>
+    <summary><span class="finding-kind f-trade">Tradeoff</span> An unchanged total concealed different correct answers</summary>
+    <p>After practice, changing from a direct to a worked example lost two correct GPT-1 answers and gained two. GPT-2 lost three and gained three. These changes match across training and inference implementations.</p>
+    <p>Compare individual answers as well as aggregate accuracy; all conditions used one call and the same input and output token budgets.</p>
+    <p><strong>Next check</strong> · Repeat on fresh tasks, and study whether left-padding changes sensitivity to demonstrations. <a href="lessons.html#note-practice-switch">Evidence ↗</a></p>
+  </details>
   <details>
     <summary><span class="finding-kind f-open">Open</span> A worked example could not rescue an untrained continuation</summary>
     <p>Across 2,304 continuations, the six 256-position checkpoints produced no decimal digits or complete derivations. Each checkpoint generated one identical 12-token sequence for all 64 sums and all three examples. Both runtimes agreed on every sequence.</p>

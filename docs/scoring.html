@@ -46,6 +46,12 @@
 <div class="report-notes">
   <div class="notes-nav"><strong>Lessons and failures</strong><a href="lessons.html">Browse the log →</a></div>
   <details>
+    <summary><span class="finding-kind f-trade">Tradeoff</span> Arithmetic practice improved coverage but increased language loss</summary>
+    <p>On 64 held-out addition pairs, direct-answer accuracy rose from 0 to 2 for GPT-1 and 0 to 3 for GPT-2; all answers became parseable. A post-hoc constant chosen from training pairs also scored 2 of 64. Mean language loss rose by 1.0527 and 1.1508 nats per target on a 96-window, twelve-source sample.</p>
+    <p>Treat this as a narrow adaptation with a clear language-quality regression, not a demonstrated general reasoning improvement. Keep the parent checkpoints available.</p>
+    <p><strong>Next check</strong> · Compare mixed language rehearsal and arithmetic practice under a matched budget and repeat with independent seeds and a fresh test. <a href="lessons.html#note-practice-forgetting">Evidence ↗</a></p>
+  </details>
+  <details>
     <summary><span class="finding-kind f-trade">Tradeoff</span> Faster scoring still made the short GPT-2 job slower</summary>
     <p>For 96 windows, the GPU scored batches of eight 3.30× faster in Python and 3.35× faster in Rust than a single CPU thread at the same batch size. The whole-worker ratios fell to 0.92× and 0.89×. Both jobs took longer at the median.</p>
     <p>On all 1,421 windows, the same whole-worker comparison favored the GPU by 2.64× in Python and 3.64× in Rust. Count loading, warmup, waiting, output and shutdown. The shared host prevents us from isolating the effect of test length.</p>

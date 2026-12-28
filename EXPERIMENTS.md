@@ -180,3 +180,16 @@ The first study tested three prompt conditions on 64 synthetic sums with 256-pos
 | GPT-2 · 32 positions | One seed | 0/64 | 0/64 | 0/64 |
 
 The 256-position models emitted no decimal digits in 2,304 continuations. For each checkpoint the full 12-token output was identical across all questions and conditions. On 32-position GPT-2, 29/64 answer-only continuations began with a parseable number, none correct. Switching to a worked example changed all 64 outputs and left none parseable. Every Python output matched its Rust counterpart. The models made one call per question, with identical budgets across the three conditions. No conclusion about general arithmetic ability follows from these short prompts and early models.
+
+## Arithmetic practice after the prompting pilots
+
+[Interactive report](https://dmoliveira.github.io/transformer-forge-llms-from-scratch/practice.html) · [Protocol](EXPERIMENT_PLAN.md) · [Measurement details](BENCHMARKS.md#arithmetic-practice)
+
+A fixed 800-update, one-answer-token objective starts each Python and Rust run from the same family-specific twelve-source parent. The same 6,400 training examples are drawn from 692 unique pairs; 64 validation and 64 test pairs are disjoint from training, including reversed operands. All conditions use one call, 28 input tokens and four generated tokens. The test pairs were not screened against pretraining.
+
+| Family | Direct correct, parent → practice | Training-pair constant (post hoc) | Mean twelve-source language loss change |
+|---|---:|---:|---:|
+| GPT-1 Mini | 0 → 2 / 64 | 2 / 64 | +1.0527 nats per target |
+| GPT-2 Mini | 0 → 3 / 64 | 2 / 64 | +1.1508 nats per target |
+
+All direct answers became parseable. Python and Rust produced identical continuations on all 1,536 matched outputs. Switching the practiced GPT-1 from a direct to a worked example lost two correct answers and gained two; GPT-2 lost three and gained three. Equal totals do not imply the answers were the same. These are single-seed results, and the language check samples 96 screened windows rather than the full held-out set. Mean language loss increased on all twelve sampled sources. Retain the original parent models, and test mixed language rehearsal plus new seeds and held-out questions before claiming an improvement.

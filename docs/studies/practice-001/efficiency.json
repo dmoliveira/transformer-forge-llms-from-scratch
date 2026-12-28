@@ -1,0 +1,390 @@
+{
+  "source_sha256": "e93ffd413291a92c60528c81f5a76af0a53bb1f484f97ddb48bda4ec0ca34d18",
+  "comparison": "One call per question with equal 28-input and four-output token budgets",
+  "results": {
+    "parent-to-gpt1-python-direct-python": {
+      "passed": true,
+      "flags": [],
+      "lost": 0,
+      "gained": 2
+    },
+    "parent-to-gpt1-python-direct-rust": {
+      "passed": true,
+      "flags": [],
+      "lost": 0,
+      "gained": 2
+    },
+    "gpt1-python-direct-python-to-rust-inference": {
+      "passed": true,
+      "flags": [],
+      "lost": 0,
+      "gained": 0
+    },
+    "parent-to-gpt1-python-worked-python": {
+      "passed": true,
+      "flags": [],
+      "lost": 0,
+      "gained": 2
+    },
+    "parent-to-gpt1-python-worked-rust": {
+      "passed": true,
+      "flags": [],
+      "lost": 0,
+      "gained": 2
+    },
+    "gpt1-python-worked-python-to-rust-inference": {
+      "passed": true,
+      "flags": [],
+      "lost": 0,
+      "gained": 0
+    },
+    "parent-to-gpt1-python-irrelevant-python": {
+      "passed": true,
+      "flags": [],
+      "lost": 0,
+      "gained": 3
+    },
+    "parent-to-gpt1-python-irrelevant-rust": {
+      "passed": true,
+      "flags": [],
+      "lost": 0,
+      "gained": 3
+    },
+    "gpt1-python-irrelevant-python-to-rust-inference": {
+      "passed": true,
+      "flags": [],
+      "lost": 0,
+      "gained": 0
+    },
+    "parent-to-gpt1-rust-direct-python": {
+      "passed": true,
+      "flags": [],
+      "lost": 0,
+      "gained": 2
+    },
+    "parent-to-gpt1-rust-direct-rust": {
+      "passed": true,
+      "flags": [],
+      "lost": 0,
+      "gained": 2
+    },
+    "gpt1-rust-direct-python-to-rust-inference": {
+      "passed": true,
+      "flags": [],
+      "lost": 0,
+      "gained": 0
+    },
+    "parent-to-gpt1-rust-worked-python": {
+      "passed": true,
+      "flags": [],
+      "lost": 0,
+      "gained": 2
+    },
+    "parent-to-gpt1-rust-worked-rust": {
+      "passed": true,
+      "flags": [],
+      "lost": 0,
+      "gained": 2
+    },
+    "gpt1-rust-worked-python-to-rust-inference": {
+      "passed": true,
+      "flags": [],
+      "lost": 0,
+      "gained": 0
+    },
+    "parent-to-gpt1-rust-irrelevant-python": {
+      "passed": true,
+      "flags": [],
+      "lost": 0,
+      "gained": 3
+    },
+    "parent-to-gpt1-rust-irrelevant-rust": {
+      "passed": true,
+      "flags": [],
+      "lost": 0,
+      "gained": 3
+    },
+    "gpt1-rust-irrelevant-python-to-rust-inference": {
+      "passed": true,
+      "flags": [],
+      "lost": 0,
+      "gained": 0
+    },
+    "gpt1-python-direct-python-to-rust-training": {
+      "passed": true,
+      "flags": [],
+      "lost": 0,
+      "gained": 0
+    },
+    "gpt1-python-direct-rust-to-rust-training": {
+      "passed": true,
+      "flags": [],
+      "lost": 0,
+      "gained": 0
+    },
+    "gpt1-python-worked-python-to-rust-training": {
+      "passed": true,
+      "flags": [],
+      "lost": 0,
+      "gained": 0
+    },
+    "gpt1-python-worked-rust-to-rust-training": {
+      "passed": true,
+      "flags": [],
+      "lost": 0,
+      "gained": 0
+    },
+    "gpt1-python-irrelevant-python-to-rust-training": {
+      "passed": true,
+      "flags": [],
+      "lost": 0,
+      "gained": 0
+    },
+    "gpt1-python-irrelevant-rust-to-rust-training": {
+      "passed": true,
+      "flags": [],
+      "lost": 0,
+      "gained": 0
+    },
+    "gpt1-python-direct-python-to-worked": {
+      "passed": false,
+      "flags": [
+        {
+          "code": "accuracy_regression",
+          "message": "Candidate accuracy lost baseline coverage.",
+          "lost_task_count": 2
+        }
+      ],
+      "lost": 2,
+      "gained": 2
+    },
+    "gpt1-python-direct-rust-to-worked": {
+      "passed": false,
+      "flags": [
+        {
+          "code": "accuracy_regression",
+          "message": "Candidate accuracy lost baseline coverage.",
+          "lost_task_count": 2
+        }
+      ],
+      "lost": 2,
+      "gained": 2
+    },
+    "gpt1-rust-direct-python-to-worked": {
+      "passed": false,
+      "flags": [
+        {
+          "code": "accuracy_regression",
+          "message": "Candidate accuracy lost baseline coverage.",
+          "lost_task_count": 2
+        }
+      ],
+      "lost": 2,
+      "gained": 2
+    },
+    "gpt1-rust-direct-rust-to-worked": {
+      "passed": false,
+      "flags": [
+        {
+          "code": "accuracy_regression",
+          "message": "Candidate accuracy lost baseline coverage.",
+          "lost_task_count": 2
+        }
+      ],
+      "lost": 2,
+      "gained": 2
+    },
+    "parent-to-gpt2-python-direct-python": {
+      "passed": true,
+      "flags": [],
+      "lost": 0,
+      "gained": 3
+    },
+    "parent-to-gpt2-python-direct-rust": {
+      "passed": true,
+      "flags": [],
+      "lost": 0,
+      "gained": 3
+    },
+    "gpt2-python-direct-python-to-rust-inference": {
+      "passed": true,
+      "flags": [],
+      "lost": 0,
+      "gained": 0
+    },
+    "parent-to-gpt2-python-worked-python": {
+      "passed": true,
+      "flags": [],
+      "lost": 0,
+      "gained": 3
+    },
+    "parent-to-gpt2-python-worked-rust": {
+      "passed": true,
+      "flags": [],
+      "lost": 0,
+      "gained": 3
+    },
+    "gpt2-python-worked-python-to-rust-inference": {
+      "passed": true,
+      "flags": [],
+      "lost": 0,
+      "gained": 0
+    },
+    "parent-to-gpt2-python-irrelevant-python": {
+      "passed": true,
+      "flags": [],
+      "lost": 0,
+      "gained": 3
+    },
+    "parent-to-gpt2-python-irrelevant-rust": {
+      "passed": true,
+      "flags": [],
+      "lost": 0,
+      "gained": 3
+    },
+    "gpt2-python-irrelevant-python-to-rust-inference": {
+      "passed": true,
+      "flags": [],
+      "lost": 0,
+      "gained": 0
+    },
+    "parent-to-gpt2-rust-direct-python": {
+      "passed": true,
+      "flags": [],
+      "lost": 0,
+      "gained": 3
+    },
+    "parent-to-gpt2-rust-direct-rust": {
+      "passed": true,
+      "flags": [],
+      "lost": 0,
+      "gained": 3
+    },
+    "gpt2-rust-direct-python-to-rust-inference": {
+      "passed": true,
+      "flags": [],
+      "lost": 0,
+      "gained": 0
+    },
+    "parent-to-gpt2-rust-worked-python": {
+      "passed": true,
+      "flags": [],
+      "lost": 0,
+      "gained": 3
+    },
+    "parent-to-gpt2-rust-worked-rust": {
+      "passed": true,
+      "flags": [],
+      "lost": 0,
+      "gained": 3
+    },
+    "gpt2-rust-worked-python-to-rust-inference": {
+      "passed": true,
+      "flags": [],
+      "lost": 0,
+      "gained": 0
+    },
+    "parent-to-gpt2-rust-irrelevant-python": {
+      "passed": true,
+      "flags": [],
+      "lost": 0,
+      "gained": 3
+    },
+    "parent-to-gpt2-rust-irrelevant-rust": {
+      "passed": true,
+      "flags": [],
+      "lost": 0,
+      "gained": 3
+    },
+    "gpt2-rust-irrelevant-python-to-rust-inference": {
+      "passed": true,
+      "flags": [],
+      "lost": 0,
+      "gained": 0
+    },
+    "gpt2-python-direct-python-to-rust-training": {
+      "passed": true,
+      "flags": [],
+      "lost": 0,
+      "gained": 0
+    },
+    "gpt2-python-direct-rust-to-rust-training": {
+      "passed": true,
+      "flags": [],
+      "lost": 0,
+      "gained": 0
+    },
+    "gpt2-python-worked-python-to-rust-training": {
+      "passed": true,
+      "flags": [],
+      "lost": 0,
+      "gained": 0
+    },
+    "gpt2-python-worked-rust-to-rust-training": {
+      "passed": true,
+      "flags": [],
+      "lost": 0,
+      "gained": 0
+    },
+    "gpt2-python-irrelevant-python-to-rust-training": {
+      "passed": true,
+      "flags": [],
+      "lost": 0,
+      "gained": 0
+    },
+    "gpt2-python-irrelevant-rust-to-rust-training": {
+      "passed": true,
+      "flags": [],
+      "lost": 0,
+      "gained": 0
+    },
+    "gpt2-python-direct-python-to-worked": {
+      "passed": false,
+      "flags": [
+        {
+          "code": "accuracy_regression",
+          "message": "Candidate accuracy lost baseline coverage.",
+          "lost_task_count": 3
+        }
+      ],
+      "lost": 3,
+      "gained": 3
+    },
+    "gpt2-python-direct-rust-to-worked": {
+      "passed": false,
+      "flags": [
+        {
+          "code": "accuracy_regression",
+          "message": "Candidate accuracy lost baseline coverage.",
+          "lost_task_count": 3
+        }
+      ],
+      "lost": 3,
+      "gained": 3
+    },
+    "gpt2-rust-direct-python-to-worked": {
+      "passed": false,
+      "flags": [
+        {
+          "code": "accuracy_regression",
+          "message": "Candidate accuracy lost baseline coverage.",
+          "lost_task_count": 3
+        }
+      ],
+      "lost": 3,
+      "gained": 3
+    },
+    "gpt2-rust-direct-rust-to-worked": {
+      "passed": false,
+      "flags": [
+        {
+          "code": "accuracy_regression",
+          "message": "Candidate accuracy lost baseline coverage.",
+          "lost_task_count": 3
+        }
+      ],
+      "lost": 3,
+      "gained": 3
+    }
+  }
+}

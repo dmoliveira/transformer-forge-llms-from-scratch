@@ -81,6 +81,11 @@
       "sha256": "d3a0206c313cec3d42c69a4eaa75376187405e9a438563493db02fa3064d42ca",
       "page": "sampling.html#efficiency"
     },
+    "practice-001": {
+      "report": "studies/practice-001/report.json",
+      "sha256": "1f84d924aae2a7cd33220f005c4c2f09c62da13cce4891d187a26695393eb2d5",
+      "page": "practice.html#answers"
+    },
     "prompt-001": {
       "report": "studies/prompt-001/report.json",
       "sha256": "7dc46f375f716bc61b976745e24f1fc67f643d4c6864b7c09600392185d42c2f",
@@ -133,6 +138,45 @@
     }
   },
   "entries": [
+    {
+      "id": "practice-forgetting",
+      "topic": "Training",
+      "status": "Tradeoff",
+      "title": "Arithmetic practice improved coverage but increased language loss",
+      "observed": "On 64 held-out addition pairs, direct-answer accuracy rose from 0 to 2 for GPT-1 and 0 to 3 for GPT-2; all answers became parseable. A post-hoc constant chosen from training pairs also scored 2 of 64. Mean language loss rose by 1.0527 and 1.1508 nats per target on a 96-window, twelve-source sample.",
+      "response": "Treat this as a narrow adaptation with a clear language-quality regression, not a demonstrated general reasoning improvement. Keep the parent checkpoints available.",
+      "next": "Compare mixed language rehearsal and arithmetic practice under a matched budget and repeat with independent seeds and a fresh test.",
+      "studies": [
+        "practice-001",
+        "prompt-002",
+        "scoring-001"
+      ]
+    },
+    {
+      "id": "practice-switch",
+      "topic": "Reasoning",
+      "status": "Tradeoff",
+      "title": "An unchanged total concealed different correct answers",
+      "observed": "After practice, changing from a direct to a worked example lost two correct GPT-1 answers and gained two. GPT-2 lost three and gained three. These changes match across training and inference implementations.",
+      "response": "Compare individual answers as well as aggregate accuracy; all conditions used one call and the same input and output token budgets.",
+      "next": "Repeat on fresh tasks, and study whether left-padding changes sensitivity to demonstrations.",
+      "studies": [
+        "practice-001",
+        "prompt-002"
+      ]
+    },
+    {
+      "id": "target-count",
+      "topic": "Engineering",
+      "status": "Corrected",
+      "title": "Console throughput counted context instead of supervised targets",
+      "observed": "The original practice training logs displayed 256 tokens per update, but the single-target objective supervised eight answer tokens per update. The original timing data and logs remain unchanged.",
+      "response": "The report calculates supervised-target throughput from eight targets and measured update times. Both trainers now display the correct target count; matched CPU checks validate the change.",
+      "next": "Check target counts and throughput when introducing a new training objective.",
+      "studies": [
+        "practice-001"
+      ]
+    },
     {
       "id": "answer-switch",
       "topic": "Reasoning",

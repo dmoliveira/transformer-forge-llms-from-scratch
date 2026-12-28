@@ -13,6 +13,8 @@ SITE = Path("docs/checkpoints.json")
 SERIES = (
     ("stories-10k", "TinyStories · Python · 10k", "10,000 updates on TinyStories", 2),
     ("blend12", "GPT-1 · 12 sources", "12,000 earlier updates + 1,600 on the 12-source mix", 5),
+    ("practice-arithmetic", "GPT-1 · arithmetic practice", "Experimental: 800 answer-token updates · language loss increased", "practice-001"),
+    ("gpt2-rotary-practice-arithmetic", "GPT-2 · arithmetic practice", "Experimental: 800 answer-token updates · language loss increased", "practice-001"),
     ("gpt2-rotary-blend12", "GPT-2 · 12 sources", "400 rotary updates + 1,600 on the 12-source mix", 6),
     ("gpt2-rotary", "GPT-2 RoPE", "400 updates from scratch · four sources · rotary positions", 4),
     ("gpt2", "GPT-2 Mini", "400 updates from scratch · four sources · pre-norm and scaled residuals", 4),
@@ -50,7 +52,7 @@ def catalog():
                 "sha256": HASHES[filename],
                 "config": config,
                 "config_sha256": HASHES[config],
-                "experiment": f"paired-{suite:03d}",
+                "experiment": f"paired-{suite:03d}" if isinstance(suite, int) else suite,
             }
             if not re.fullmatch(
                 r"https://huggingface[.]co/[-\w.]+/[-\w.]+/resolve/[0-9a-f]{40}/", entry["hub"]

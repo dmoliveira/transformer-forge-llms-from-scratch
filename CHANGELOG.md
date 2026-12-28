@@ -1,5 +1,10 @@
 # Release notes
 
+## Unreleased · Arithmetic practice
+
+- [Compare arithmetic practice](https://dmoliveira.github.io/transformer-forge-llms-from-scratch/practice.html) with the same parent weights, 800 updates, held-out pairs and twelve-source language check in Python and Rust. Download the training trace, answer results, latency and memory records.
+- Preserve the limited accuracy gain, post-hoc constant baseline and language loss regression in [lessons and failures](https://dmoliveira.github.io/transformer-forge-llms-from-scratch/lessons.html#note-practice-forgetting). Correct both trainers’ progress display to count supervised targets.
+
 ## Unreleased · Worked-example pilots
 
 - [Compare three prompting conditions](https://dmoliveira.github.io/transformer-forge-llms-from-scratch/prompting.html) on 64 arithmetic questions, with Python and Rust, two model families and both 32- and 256-position checkpoints.

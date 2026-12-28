@@ -478,3 +478,30 @@ Run `python -m gpt.audit_sources` from a full Git clone. It reads file contents 
 All 166 source entries across sixteen studies and the two scripts for screening and coverage match the recorded revisions. For paired-005, all 30 files match `831765b`. For paired-006, 31 of 39 match `68b879f`, including the Python and Rust model, trainer, measurement code and benchmark runner. Eight reporting, diagnostic and other experiment modules were in progress outside that base revision. The audit lists each one. The original hashes remain in the report. Reproduce the language model with the recorded settings and use this release for the additional reports. Do not assume that a checkout of the paired-006 base reproduces the entire analysis directory.
 
 When comparing methods, count each model query, including the second question in joint scoring. The matched efficiency check flagged examples where individual successes regressed despite higher aggregate accuracy in the arithmetic and ordering studies. Optimizer alignment is a numerical reproducibility result. A two-question score can consume two calls for one decision. The active-table change kept the call count and all outputs fixed.
+
+## Arithmetic practice
+
+[Inspect the study](https://dmoliveira.github.io/transformer-forge-llms-from-scratch/practice.html). Four fixed-budget runs start from the original twelve-source parents. Each trains for 800 updates on an identical plan of 6,400 answer targets sampled from 692 disjoint training pairs. The 64 validation pairs control no checkpoint selection; the final checkpoint is evaluated on 64 test pairs. Pair reversals remain in the same split. The synthetic questions were not screened against the original pretraining corpus.
+
+Each of 24 generation workers scores three equal-length conditions with both training implementations and inference runtimes. Eight additional workers score 96 screened language windows, eight per source; the equal-source mean is not the complete test-set loss. Reported p50, p95 and p99 are batch-level measurements. Worker wall times include setup, while generation throughput excludes setup; sampling overhead and contention on the shared host limit runtime comparisons. Training process CPU time was not recorded. The original progress display printed 256 context tokens instead of eight supervised targets per update. Those logs remain intact; both trainers now display the latter, and the report computes target throughput from measured update times.
+
+A post-hoc diagnostic chooses the most common sum in the unique training-pair pool, breaking ties toward the smaller sum; no test answer is used to choose it. Its 2/64 test score is a check made after seeing the main outcomes, not a preregistered comparison. One seed and a short output budget limit conclusions.
+
+```sh
+python -S -m gpt.practice_audit --site docs/studies/practice-001
+python -m unittest -v test_practice_study test_target_position
+```
+
+To repeat with the original local parent checkpoints, tokenizer, prompt-study questions and Rust binary, use a fresh directory. The result depends on the recorded seeds, configuration, device and training plan; do not overwrite the historical runs.
+
+```sh
+source .venv-gpt/bin/activate
+source rust/env.sh
+python -m gpt.practice_study --output runs/practice-replay-001 --mode prepare
+python -m gpt.practice_study --output runs/practice-replay-001 --mode train
+python -m gpt.practice_study --output runs/practice-replay-001 --mode evaluate
+python -m gpt.practice_report --input runs/practice-replay-001 --output runs/practice-review-replay-001
+python -m gpt.practice_audit --site runs/practice-review-replay-001 --raw runs/practice-replay-001
+```
+
+The recorded source revision for this run is 13c3ed7. The progress-label correction was made afterward, without changing the saved weights or original measurements.

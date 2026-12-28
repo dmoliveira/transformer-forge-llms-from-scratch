@@ -31,7 +31,32 @@ tags:
 
 Compare the first 400 steps with a 1,600-step continuation on books, mathematics, science and logic. The newer models use rotary positions. All checkpoints use a small custom decoder and a 32-token context. Expect repetition and unreliable answers.
 
-## 🔎 Screened results for the downloadable weights
+## 🧮 Experimental arithmetic-practice checkpoints
+
+Two new checkpoints continue the twelve-source GPT-2 parent for **800 updates** on a single-answer-token objective. Python and Rust used the same starting weights and 6,400 sampled examples. On 64 held-out addition pairs, direct-answer accuracy changed from **0 to 3**; a constant chosen post hoc from the training-pair pool scored **2 of 64**. All direct answers became parseable.
+
+The same adaptation increased equal-source mean language loss by **1.1508 nats per target** on 96 screened windows from twelve sources. All twelve sampled sources worsened. This is one seed and a short four-token output budget; it does not establish general arithmetic or reasoning ability. The generated questions were not screened against the original pretraining corpus. Keep the twelve-source parent for ordinary text.
+
+[Interactive report](https://dmoliveira.github.io/transformer-forge-llms-from-scratch/practice.html) · [Training and evaluation JSON](https://huggingface.co/dmztheone/transformer-forge-gpt2-mini/resolve/main/practice-001.json?download=true) · [Answer timings CSV](https://huggingface.co/dmztheone/transformer-forge-gpt2-mini/resolve/main/practice-001.csv?download=true) · [Language-source CSV](https://huggingface.co/dmztheone/transformer-forge-gpt2-mini/resolve/main/practice-datasets.csv?download=true) · [Lessons and failures](https://dmoliveira.github.io/transformer-forge-llms-from-scratch/lessons.html#note-practice-forgetting)
+
+| Training implementation | Weights | Config | Browser |
+|---|---|---|---|
+| Python | [Download](https://huggingface.co/dmztheone/transformer-forge-gpt2-mini/resolve/main/gpt2-rotary-practice-arithmetic-python.safetensors?download=true) | [JSON](https://huggingface.co/dmztheone/transformer-forge-gpt2-mini/resolve/main/gpt2-rotary-practice-arithmetic-python.json) | [Try](https://dmoliveira.github.io/transformer-forge-llms-from-scratch/playground.html?model=gpt2-rotary-practice-arithmetic-python) |
+| Rust | [Download](https://huggingface.co/dmztheone/transformer-forge-gpt2-mini/resolve/main/gpt2-rotary-practice-arithmetic-rust.safetensors?download=true) | [JSON](https://huggingface.co/dmztheone/transformer-forge-gpt2-mini/resolve/main/gpt2-rotary-practice-arithmetic-rust.json) | [Try](https://dmoliveira.github.io/transformer-forge-llms-from-scratch/playground.html?model=gpt2-rotary-practice-arithmetic-rust) |
+
+Each checkpoint can run in either inference implementation after installing this repository:
+
+```sh
+python -m gpt.download gpt2-rotary-practice-arithmetic-python
+python -m gpt.generate hf:gpt2-rotary-practice-arithmetic-python "Q: 8+7? A: 15. Q: 12+13? A:" --length 4 --kv-cache
+source rust/env.sh
+cargo build --locked --manifest-path rust/Cargo.toml
+python -m gpt.generate hf:gpt2-rotary-practice-arithmetic-rust "Q: 8+7? A: 15. Q: 12+13? A:" --length 4 --kv-cache --rust rust/target/debug/transformer-forge
+```
+
+The study uses equal-length left-padded prompts. Normal interactive inference does not add that experimental padding, so its output may differ from the reported benchmark.
+
+## 🔎 Screened results for the twelve-source checkpoints
 
 [Inspect the exclusions](https://dmoliveira.github.io/transformer-forge-llms-from-scratch/holdouts.html#inspect) · [Recomputed scores](https://huggingface.co/dmztheone/transformer-forge-gpt2-mini/resolve/main/rescore-001.json?download=true) · [Row selection](https://huggingface.co/dmztheone/transformer-forge-gpt2-mini/resolve/main/window-audit-001.json?download=true)
 

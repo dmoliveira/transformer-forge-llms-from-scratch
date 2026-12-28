@@ -79,6 +79,10 @@ We tested the same 64 generated sums with an answer-only, worked or unrelated ex
 
 The early checkpoints had only 56 training updates. The 32-position models used a four-token output budget, which can cut off a derivation. These generated sums have not been individually screened against pretraining. [Inspect both tests and their raw numeric logs](https://dmoliveira.github.io/transformer-forge-llms-from-scratch/prompting.html) · [Read the failure notes](https://dmoliveira.github.io/transformer-forge-llms-from-scratch/lessons.html#note-prompt-collapse)
 
+### 🧮 What did arithmetic practice change?
+
+[Explore the matched training report](https://dmoliveira.github.io/transformer-forge-llms-from-scratch/practice.html): on 64 held-out addition pairs, GPT-1 improved from **0 to 2 correct** and GPT-2 from **0 to 3**. A post-hoc constant selected from training pairs scored **2 of 64**. On a small 96-window sample, mean language loss rose by **1.0527** and **1.1508 nats per target**, respectively. Both trainers and inference runtimes agreed on generated answers. This one-seed test shows a tradeoff, not a demonstrated general reasoning gain.
+
 ### 📓 When the same score hides a failure
 
 At seed 137, GPT-2 answered yes to every ordering question, then no to every question, then yes to every question again. Each change lost 128 previously correct answers and gained 128 others in both Python and Rust. Accuracy stayed at 50%. No run solved even one of the 128 pairs in both directions.
