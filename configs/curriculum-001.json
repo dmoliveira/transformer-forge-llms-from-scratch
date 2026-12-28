@@ -1,0 +1,18 @@
+{
+  "study": "curriculum-001",
+  "families": ["gpt1", "gpt2"],
+  "plan_seeds": [73, 137],
+  "arms": ["shuffled", "fixed", "adaptive"],
+  "stages": 4,
+  "stage_steps": 200,
+  "batch": 8,
+  "validation_threshold": 4.605170185988092,
+  "new_question_seed": 2907,
+  "context": 32,
+  "target_position": 28,
+  "prompt_tokens": 28,
+  "generated_tokens": 4,
+  "threads": 1,
+  "device": "mps",
+  "dtype": "float32"
+}
