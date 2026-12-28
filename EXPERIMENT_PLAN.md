@@ -17,3 +17,9 @@ Can one worked arithmetic example help these models answer addition questions? C
 - The three seeds are different trained models. They share the same 64 questions, so questions are not independent across seeds. Do not tune prompts or select checkpoints using these test results.
 
 The intervention tests prompting at a fixed token budget. Different numbers of left-padding tokens can themselves affect predictions. The models' 32-token counterparts may not fit the longest condition with the same output budget. Report excluded counts rather than silently truncating. [Wei et al.](https://arxiv.org/abs/2201.11903) studied much larger language models and more complex tasks.
+
+## Follow-up · 32-position released checkpoints
+
+The first run found identical digit-free completions for every question and prompt condition. Repeat the same 64 questions and three examples with the selected twelve-source GPT-1 and GPT-2 checkpoints from `paired-005` and `paired-006`. These have 32 positions and one available training seed. Keep their Python-trained weights identical between runtimes. Reduce the output budget from twelve to four tokens so all 28 input tokens and the output fit without a sliding window.
+
+Compare prompt conditions within this second study. The checkpoint, context, training history and generation budget differ from the first study, so differences across the two studies do not isolate any single factor. Four generated tokens can be too short for a derivation. Count that limitation, unparseable outputs, answer changes, timings and memory.

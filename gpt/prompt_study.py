@@ -109,26 +109,37 @@ def prepare(root, cfg, tokenizer):
     return rows, width, counts
 
 
-def collect(output, binary):
-    cfg = json.loads(CONFIG.read_text())
+def collect(output, binary, config_path=CONFIG):
+    cfg = json.loads(config_path.read_text())
     if output.exists() or output.is_symlink():
         raise FileExistsError("Choose a fresh output folder")
     if not output.resolve().is_relative_to(Path("runs").resolve()):
         raise ValueError("Keep raw model outputs under runs/")
     if cfg["example"] != [8, 7] or cfg["conditions"] != ["direct", "worked", "irrelevant"]:
         raise ValueError("Unexpected prompt configuration")
-    source = json.loads(Path("docs/studies/whole-001/report.json").read_text())
+    source_name = cfg["checkpoint_source"]
+    if source_name == "whole-001":
+        sources = {family: Path("docs/studies/whole-001/report.json") for family in cfg["models"]}
+    elif source_name == "paired-mixtures" and cfg["training_seeds"] == [73]:
+        sources = {"gpt1": Path("docs/experiments/paired-005/report.json"),
+                   "gpt2": Path("docs/experiments/paired-006/report.json")}
+    else:
+        raise ValueError("Unexpected checkpoint selection")
+    reports = {family: json.loads(path.read_text()) for family, path in sources.items()}
     weights = {}
     for family in cfg["models"]:
         for seed in cfg["training_seeds"]:
-            key = f"{family}-{seed}-whole-python"
-            folder = Path("runs/whole-001") / key
+            if source_name == "whole-001":
+                key, rel, context = f"{family}-{seed}-whole-python", f"whole-001/{family}-{seed}-whole-python", 256
+            else:
+                key, rel, context = "logic-python", f"paired-{'005' if family == 'gpt1' else '006'}/logic-python", 32
+            folder = Path("runs") / rel
             config, weight = folder / "config.json", folder / "weights.safetensors"
             spec = Config.load(config)
-            if spec.context != 256 or spec.architecture != family or digest(weight) != source["runs"][key]["weights_sha256"]:
+            if spec.context != context or spec.architecture != family or digest(weight) != reports[family]["runs"][key]["weights_sha256"]:
                 raise ValueError("Checkpoint differs from the recorded training study")
             weights[family + "-" + str(seed)] = dict(sha256=digest(weight), config_sha256=digest(config),
-                                                     config=vars(spec), parent=key)
+                                                     config=vars(spec), parent=rel)
     output.mkdir(parents=True, mode=0o700)
     tok = load_tokenizer(Path("datasets"))
     rows, width, inputs = prepare(output, cfg, tok)
@@ -141,7 +152,7 @@ def collect(output, binary):
             for pos, condition in enumerate(conditions):
                 for engine in ENGINES if (seed_index + pos) % 2 == 0 else ENGINES[::-1]:
                     worker_order.append(f"{model}-{seed}-{condition}-{engine}")
-    metadata = dict(settings=cfg, model_source_sha256=digest(Path("docs/studies/whole-001/report.json")),
+    metadata = dict(settings=cfg, model_source_sha256={k: digest(v) for k, v in sources.items()},
                     models=weights, tokenizer_sha256=SHA256, question_sha256=digest(output / "questions.json"),
                     inputs=inputs, input_tokens=width, output_tokens=cfg["generated_tokens"],
                     fit_32_matched=len(rows) if width + cfg["generated_tokens"] <= 32 else 0,
@@ -153,7 +164,7 @@ def collect(output, binary):
     write(output / "metadata.json", metadata)
     for i, key in enumerate(worker_order, 1):
         family, seed, condition, engine = key.split("-")
-        parent = Path("runs/whole-001") / weights[family + "-" + seed]["parent"]
+        parent = Path("runs") / weights[family + "-" + seed]["parent"]
         config, weight = parent / "config.json", parent / "weights.safetensors"
         if digest(weight) != weights[family + "-" + seed]["sha256"] or digest(binary) != metadata["rust_binary"]:
             raise ValueError("Worker or checkpoint changed")
@@ -175,10 +186,10 @@ def collect(output, binary):
     print("All prompt workers complete", flush=True)
 
 
-def analyze(root, output):
+def analyze(root, output, config_path=CONFIG):
     meta = json.loads((root / "metadata.json").read_text())
     cfg = meta["settings"]
-    if cfg != json.loads(CONFIG.read_text()) or digest(root / "questions.json") != meta["question_sha256"]:
+    if cfg != json.loads(config_path.read_text()) or digest(root / "questions.json") != meta["question_sha256"]:
         raise ValueError("Study settings or questions changed")
     q = json.loads((root / "questions.json").read_text())
     if q != questions(cfg):
@@ -262,12 +273,13 @@ def main():
     p = argparse.ArgumentParser(description=__doc__)
     p.add_argument("--output", type=Path, default=Path("runs/prompt-001"))
     p.add_argument("--binary", type=Path, default=Path("rust/target/debug/transformer-forge"))
+    p.add_argument("--config", type=Path, default=CONFIG)
     p.add_argument("--report", type=Path, help="Export safe measurements into a fresh staging folder")
     args = p.parse_args()
     if args.report:
-        analyze(args.output, args.report)
+        analyze(args.output, args.report, args.config)
     else:
-        collect(args.output, args.binary)
+        collect(args.output, args.binary, args.config)
 
 
 if __name__ == "__main__":
