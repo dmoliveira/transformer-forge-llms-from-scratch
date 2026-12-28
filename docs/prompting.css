@@ -1,0 +1,16 @@
+.prompt-exhibit {background:#0d1a27;border:1px solid #344d5d;border-radius:16px;padding:1.2rem}
+.prompt-exhibit .label {margin:.1rem 0 .6rem}
+.prompt-exhibit>div {display:flex;gap:.9rem;padding:.65rem 0;border-top:1px solid #294153;align-items:baseline}
+.prompt-exhibit b {color:#72e4d3;font:700 .9rem ui-monospace,monospace}.prompt-exhibit strong,.prompt-exhibit small {display:block}.prompt-exhibit small {color:#b9cfdd;line-height:1.4}.prompt-exhibit .fine {margin-top:.6rem}
+.prompt-python,.gained {color:#67e2cf}.prompt-rust {color:#ffb47c}.lost {color:#ff9a8b}
+#quality-plot svg,#switch-plot svg {display:block;width:100%;font:12px system-ui,sans-serif;font-variant-numeric:tabular-nums}
+#quality-plot .axis,#switch-plot .axis {stroke:#2c4354;stroke-dasharray:2 4}
+#quality-plot .caption,#switch-plot .caption {font-weight:650;fill:#deebf5}
+#data pre {white-space:pre-wrap;overflow-wrap:anywhere;max-height:32rem}
+#run-table,#compare-table {margin:1rem 0} #run-table table,#compare-table table {white-space:nowrap;font-size:.84rem}
+#run-table th,#run-table td,#compare-table th,#compare-table td {text-align:right;padding:.65rem .8rem}
+#run-table :is(th,td):first-child,#compare-table :is(th,td):first-child {text-align:left;position:sticky;left:0;background:#101b27;z-index:1}
+#ready details {border:1px solid #2b4056;border-radius:12px;padding:.95rem 1.2rem;margin:1.1rem 0}
+#ready summary {cursor:pointer;color:#98dfef;font-weight:630}
+@media(max-width:550px){.prompt-exhibit {padding:1rem}.prompt-exhibit>div {padding:.55rem 0}#quality-plot svg,#switch-plot svg {font-size:11px}}
+@media(prefers-reduced-motion:no-preference){#quality-plot rect,#switch-plot rect {transition:width .25s ease-out}}

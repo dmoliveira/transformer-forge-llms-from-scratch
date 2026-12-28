@@ -1,0 +1,90 @@
+{
+  "source_sha256": "e93ffd413291a92c60528c81f5a76af0a53bb1f484f97ddb48bda4ec0ca34d18",
+  "comparison": "One call per question with identical input and output token budgets",
+  "results": {
+    "gpt1-73-direct-python-to-worked": {
+      "passed": true,
+      "flags": [],
+      "lost": 0,
+      "gained": 0
+    },
+    "gpt1-73-irrelevant-python-to-worked": {
+      "passed": true,
+      "flags": [],
+      "lost": 0,
+      "gained": 0
+    },
+    "gpt1-73-direct-rust-to-worked": {
+      "passed": true,
+      "flags": [],
+      "lost": 0,
+      "gained": 0
+    },
+    "gpt1-73-irrelevant-rust-to-worked": {
+      "passed": true,
+      "flags": [],
+      "lost": 0,
+      "gained": 0
+    },
+    "gpt1-73-direct-python-to-rust": {
+      "passed": true,
+      "flags": [],
+      "lost": 0,
+      "gained": 0
+    },
+    "gpt1-73-worked-python-to-rust": {
+      "passed": true,
+      "flags": [],
+      "lost": 0,
+      "gained": 0
+    },
+    "gpt1-73-irrelevant-python-to-rust": {
+      "passed": true,
+      "flags": [],
+      "lost": 0,
+      "gained": 0
+    },
+    "gpt2-73-direct-python-to-worked": {
+      "passed": true,
+      "flags": [],
+      "lost": 0,
+      "gained": 0
+    },
+    "gpt2-73-irrelevant-python-to-worked": {
+      "passed": true,
+      "flags": [],
+      "lost": 0,
+      "gained": 0
+    },
+    "gpt2-73-direct-rust-to-worked": {
+      "passed": true,
+      "flags": [],
+      "lost": 0,
+      "gained": 0
+    },
+    "gpt2-73-irrelevant-rust-to-worked": {
+      "passed": true,
+      "flags": [],
+      "lost": 0,
+      "gained": 0
+    },
+    "gpt2-73-direct-python-to-rust": {
+      "passed": true,
+      "flags": [],
+      "lost": 0,
+      "gained": 0
+    },
+    "gpt2-73-worked-python-to-rust": {
+      "passed": true,
+      "flags": [],
+      "lost": 0,
+      "gained": 0
+    },
+    "gpt2-73-irrelevant-python-to-rust": {
+      "passed": true,
+      "flags": [],
+      "lost": 0,
+      "gained": 0
+    }
+  }
+}

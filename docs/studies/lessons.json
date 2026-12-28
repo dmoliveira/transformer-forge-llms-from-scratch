@@ -81,6 +81,16 @@
       "sha256": "d3a0206c313cec3d42c69a4eaa75376187405e9a438563493db02fa3064d42ca",
       "page": "sampling.html#efficiency"
     },
+    "prompt-001": {
+      "report": "studies/prompt-001/report.json",
+      "sha256": "7dc46f375f716bc61b976745e24f1fc67f643d4c6864b7c09600392185d42c2f",
+      "page": "prompting.html?study=prompt-001#quality"
+    },
+    "prompt-002": {
+      "report": "studies/prompt-002/report.json",
+      "sha256": "8177dacc840618ef30201872c6d34432c6d0b3f998fc9b0d5bed60a5cd2826f6",
+      "page": "prompting.html?study=prompt-002#quality"
+    },
     "rescore-001": {
       "report": "studies/rescore-001/report.json",
       "sha256": "ea1094fd3ccee76f67d005229435ac000a18329e135a625e6adfd86fa1a448b9",
@@ -134,6 +144,32 @@
       "studies": [
         "sampling-001",
         "whole-001"
+      ]
+    },
+    {
+      "id": "prompt-collapse",
+      "topic": "Reasoning",
+      "status": "Open",
+      "title": "A worked example could not rescue an untrained continuation",
+      "observed": "Across 2,304 continuations, the six 256-position checkpoints produced no decimal digits or complete derivations. Each checkpoint generated one identical 12-token sequence for all 64 sums and all three examples. Both runtimes agreed on every sequence.",
+      "response": "A zero score here shows no usable arithmetic answer under this decoding setup. These checkpoints had only 56 updates. The questions were generated separately but have not been checked against the original training corpus.",
+      "next": "Continue training and test the same held-out operand pairs with unpadded prompts. Keep the demonstration and output budget fixed before comparing.",
+      "studies": [
+        "prompt-001",
+        "whole-001"
+      ]
+    },
+    {
+      "id": "prompt-format",
+      "topic": "Reasoning",
+      "status": "Tradeoff",
+      "title": "Different continuations still produced no correct sums",
+      "observed": "On the 32-position GPT-2 checkpoint, 29 of 64 answer-only outputs contained a parseable number. None was correct. The worked example changed all 64 output sequences in both runtimes and produced no parseable answers.",
+      "response": "Prompt changes can alter all continuations while leaving the correct-answer count unchanged. Four output tokens fit the short context but can truncate a derivation. Only one training seed was available for each released checkpoint.",
+      "next": "Train a model on disjoint arithmetic examples and recheck the same questions. Report original language loss, parse coverage and the questions gained or lost.",
+      "studies": [
+        "prompt-001",
+        "prompt-002"
       ]
     },
     {

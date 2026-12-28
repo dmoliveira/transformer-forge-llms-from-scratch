@@ -1,5 +1,11 @@
 # Release notes
 
+## Unreleased · Worked-example pilots
+
+- [Compare three prompting conditions](https://dmoliveira.github.io/transformer-forge-llms-from-scratch/prompting.html) on 64 arithmetic questions, with Python and Rust, two model families and both 32- and 256-position checkpoints.
+- Preserve the collapsed outputs, zero correct answers and 32-position generation limit in the [lessons log](https://dmoliveira.github.io/transformer-forge-llms-from-scratch/lessons.html). The trained checkpoints and output budgets differ across the two studies.
+- Publish complete settings, source and weight hashes, per-batch latencies, memory, answer outcomes, CSV and independent audit results. Raw prompts and completions stay in the local run folders.
+
 ## Unreleased · Test speed and numerical agreement
 
 - [Compare 96 fresh workers](https://dmoliveira.github.io/transformer-forge-llms-from-scratch/scoring.html) across two models, Python and Rust, two test sizes, three settings and four trials. The two test sizes took 1h 1m 59s in total. Each run records its setup, batch latencies, process CPU time, peak RSS and output digests.

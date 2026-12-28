@@ -1,0 +1,789 @@
+{
+  "metadata": {
+    "settings": {
+      "study": "prompt-002",
+      "models": [
+        "gpt1",
+        "gpt2"
+      ],
+      "checkpoint_source": "paired-mixtures",
+      "checkpoint_policy": "whole",
+      "checkpoint_backend": "python",
+      "training_seeds": [
+        73
+      ],
+      "questions_per_group": 32,
+      "question_seed": 907,
+      "minimum_operand": 10,
+      "maximum_operand": 49,
+      "example": [
+        8,
+        7
+      ],
+      "conditions": [
+        "direct",
+        "worked",
+        "irrelevant"
+      ],
+      "batch": 8,
+      "generated_tokens": 4,
+      "warmup_batches": 3,
+      "threads": 1,
+      "device": "cpu",
+      "precision": "float32",
+      "decoder": "greedy",
+      "kv_cache": true
+    },
+    "model_source_sha256": {
+      "gpt1": "275263df4300848628099c6bbc21fba5ee7976951c5990966ca3144968a489d0",
+      "gpt2": "980f9a2ea53a70d9ade5d6cb51f2d5dcd70d2b5bdf30b11cd8242de21f20785e"
+    },
+    "models": {
+      "gpt1-73": {
+        "sha256": "ccda122471ef6f96c7308f18f0d9b2b48f99e1eb8d8391779c8c7cbb21d051ae",
+        "config_sha256": "f5448bef3c34fa4f224f82a651d3c8a6a99179e6e115932c0374ce7034d05902",
+        "config": {
+          "architecture": "gpt1",
+          "vocab_size": 40478,
+          "context": 32,
+          "layers": 2,
+          "width": 64,
+          "heads": 4,
+          "dropout": 0.1,
+          "peak_lr": 0.001,
+          "warmup": 5,
+          "batch_size": 4,
+          "epochs": 1,
+          "rotary": false,
+          "passes": 1,
+          "scale_residual": false
+        },
+        "parent": "paired-005/logic-python"
+      },
+      "gpt2-73": {
+        "sha256": "f4448a7e45e948d5887cdab65461718ae16552ea41b3d53e1b051bc6c953d024",
+        "config_sha256": "c2704c39d140535362f5852d771009d49beb3c3adb661c667d7d63b9ed35593a",
+        "config": {
+          "architecture": "gpt2",
+          "vocab_size": 40478,
+          "context": 32,
+          "layers": 2,
+          "width": 64,
+          "heads": 4,
+          "dropout": 0.1,
+          "peak_lr": 0.001,
+          "warmup": 5,
+          "batch_size": 4,
+          "epochs": 1,
+          "rotary": true,
+          "passes": 1,
+          "scale_residual": true
+        },
+        "parent": "paired-006/logic-python"
+      }
+    },
+    "tokenizer_sha256": "ad8b2a00566d1cce8f64b3bb73243c716ddb130ef09ae073cecf217c84cc42d3",
+    "question_sha256": "1d9ef176ad2d7af89afb4f14d5e309d4a7231e764c4444daeecf4a387379f05a",
+    "inputs": {
+      "direct": {
+        "sha256": "862d812b33fde37c28d3b4a985e0c36979fb30898eb9ad06f8e11f778b27323d",
+        "min_tokens": 18,
+        "max_tokens": 18,
+        "padding_tokens": 640,
+        "fit_32_unpadded": 64
+      },
+      "worked": {
+        "sha256": "6429fb62999ae11bb02526574e9c91bb43c4cd028053df52e9bf6b9b0e1ebe2f",
+        "min_tokens": 28,
+        "max_tokens": 28,
+        "padding_tokens": 0,
+        "fit_32_unpadded": 64
+      },
+      "irrelevant": {
+        "sha256": "67b14f8a7f21dc134eefbf27bd279756870ba294e77a03d0c7638d458d2159a8",
+        "min_tokens": 22,
+        "max_tokens": 22,
+        "padding_tokens": 384,
+        "fit_32_unpadded": 64
+      }
+    },
+    "input_tokens": 28,
+    "output_tokens": 4,
+    "fit_32_matched": 64,
+    "fit_256_matched": 64,
+    "order": [
+      "gpt1-73-direct-python",
+      "gpt1-73-direct-rust",
+      "gpt1-73-worked-rust",
+      "gpt1-73-worked-python",
+      "gpt1-73-irrelevant-python",
+      "gpt1-73-irrelevant-rust",
+      "gpt2-73-direct-python",
+      "gpt2-73-direct-rust",
+      "gpt2-73-worked-rust",
+      "gpt2-73-worked-python",
+      "gpt2-73-irrelevant-python",
+      "gpt2-73-irrelevant-rust"
+    ],
+    "system": "Darwin",
+    "machine": "arm64",
+    "python": "3.12.16",
+    "torch": "2.15.0",
+    "rust": "rustc 1.100.1 (20ddd0171 2026-11-25) (Homebrew)",
+    "rust_binary": "dba9ebda2fac2fb9291d8b94112dc6c1d08682a6e8e94a7081508293fea89604",
+    "git_revision": "69f726464e6da7595cbb5ae1112cb062c2093e29",
+    "sources": {
+      "gpt/prompt_study.py": "90121b682ca56973df916919f184094a7c52e8adefc74730ba371a94494d7e79",
+      "gpt/measure.py": "205c3ebab466d05d04b703269d8d706875037430197f9da78d95026d03a50577",
+      "gpt/model.py": "10d5b0e4eed3fd863e45eb74242510745c4dd972ee18ad8f0784bc519532988c",
+      "gpt/benchmark.py": "fe068a62be272a3fe54448dd6da47f4aa30654baafd2c3441e73e3cb312bf274",
+      "gpt/tokenizer.py": "0ad4d59eb9e1ac44d29f0b800721dd217ec28a224efb0e90755d7c2d1ccf524d",
+      "rust/src/bench.rs": "09777fe7199148a8007bc8d37e9f639c6e1f8cc9c42a323156bc400e897a0fe7",
+      "rust/src/model.rs": "5654df2b2ff46f99c512a333567c1edf39e39676e2789872ba0c0fe6976e621a",
+      "rust/src/main.rs": "eec9b93f101730710655e15931f70dfc815304c1d703dd81d2ecc6a2ecd5c155",
+      "rust/Cargo.lock": "e3fe788b9bbdd6bc3c4e1088bd458086b8ae1185c45b662d625576f7381011c2"
+    },
+    "reference": "arXiv:2201.11903"
+  },
+  "runs": {
+    "gpt1-73-direct-python": {
+      "n": 64,
+      "parsed": 0,
+      "correct": 0,
+      "steps_present": 0,
+      "valid_steps": 0,
+      "complete_proof": 0,
+      "groups": {
+        "no_carry": {
+          "parsed": 0,
+          "correct": 0,
+          "valid_steps": 0,
+          "complete_proof": 0
+        },
+        "carry": {
+          "parsed": 0,
+          "correct": 0,
+          "valid_steps": 0,
+          "complete_proof": 0
+        }
+      },
+      "batch_latency": {
+        "n": 8,
+        "mean_ms": 29.196437491918914,
+        "total_ms": 233.5714999353513,
+        "p50": 22.346584009937942,
+        "p95": 51.437499991152436,
+        "p99": 51.437499991152436
+      },
+      "first_token": {
+        "n": 8,
+        "mean_ms": 8.043270878260955,
+        "total_ms": 64.34616702608764,
+        "p50": 6.274041021242738,
+        "p95": 12.961750035174191,
+        "p99": 12.961750035174191
+      },
+      "cpu_ms": 126.121,
+      "wall_s": 5.538635625038296,
+      "peak_rss_mib": 226.296875,
+      "rss_samples": 387,
+      "output_tokens": 256,
+      "input_tokens": 1792,
+      "calls": 64
+    },
+    "gpt1-73-direct-rust": {
+      "n": 64,
+      "parsed": 0,
+      "correct": 0,
+      "steps_present": 0,
+      "valid_steps": 0,
+      "complete_proof": 0,
+      "groups": {
+        "no_carry": {
+          "parsed": 0,
+          "correct": 0,
+          "valid_steps": 0,
+          "complete_proof": 0
+        },
+        "carry": {
+          "parsed": 0,
+          "correct": 0,
+          "valid_steps": 0,
+          "complete_proof": 0
+        }
+      },
+      "batch_latency": {
+        "n": 8,
+        "mean_ms": 30.868041375,
+        "total_ms": 246.944331,
+        "p50": 28.927958,
+        "p95": 45.412416,
+        "p99": 45.412416
+      },
+      "first_token": {
+        "n": 8,
+        "mean_ms": 11.130702875,
+        "total_ms": 89.045623,
+        "p50": 8.875541,
+        "p95": 18.344083,
+        "p99": 18.344083
+      },
+      "cpu_ms": 126.09499999999991,
+      "wall_s": 1.2754519159789197,
+      "peak_rss_mib": 141.03125,
+      "rss_samples": 86,
+      "output_tokens": 256,
+      "input_tokens": 1792,
+      "calls": 64
+    },
+    "gpt1-73-worked-rust": {
+      "n": 64,
+      "parsed": 0,
+      "correct": 0,
+      "steps_present": 0,
+      "valid_steps": 0,
+      "complete_proof": 0,
+      "groups": {
+        "no_carry": {
+          "parsed": 0,
+          "correct": 0,
+          "valid_steps": 0,
+          "complete_proof": 0
+        },
+        "carry": {
+          "parsed": 0,
+          "correct": 0,
+          "valid_steps": 0,
+          "complete_proof": 0
+        }
+      },
+      "batch_latency": {
+        "n": 8,
+        "mean_ms": 14.95931225,
+        "total_ms": 119.674498,
+        "p50": 13.731125,
+        "p95": 23.745958,
+        "p99": 23.745958
+      },
+      "first_token": {
+        "n": 8,
+        "mean_ms": 5.6087028750000005,
+        "total_ms": 44.869623000000004,
+        "p50": 4.538291,
+        "p95": 11.766,
+        "p99": 11.766
+      },
+      "cpu_ms": 97.3839999999999,
+      "wall_s": 1.1303368750377558,
+      "peak_rss_mib": 140.96875,
+      "rss_samples": 78,
+      "output_tokens": 256,
+      "input_tokens": 1792,
+      "calls": 64
+    },
+    "gpt1-73-worked-python": {
+      "n": 64,
+      "parsed": 0,
+      "correct": 0,
+      "steps_present": 0,
+      "valid_steps": 0,
+      "complete_proof": 0,
+      "groups": {
+        "no_carry": {
+          "parsed": 0,
+          "correct": 0,
+          "valid_steps": 0,
+          "complete_proof": 0
+        },
+        "carry": {
+          "parsed": 0,
+          "correct": 0,
+          "valid_steps": 0,
+          "complete_proof": 0
+        }
+      },
+      "batch_latency": {
+        "n": 8,
+        "mean_ms": 18.146942515159026,
+        "total_ms": 145.1755401212722,
+        "p50": 17.046250053681433,
+        "p95": 24.517125042621046,
+        "p99": 24.517125042621046
+      },
+      "first_token": {
+        "n": 8,
+        "mean_ms": 6.387349007127341,
+        "total_ms": 51.09879205701873,
+        "p50": 5.392500024754554,
+        "p95": 11.197707965038717,
+        "p99": 11.197707965038717
+      },
+      "cpu_ms": 116.872,
+      "wall_s": 5.3498971670051105,
+      "peak_rss_mib": 226.375,
+      "rss_samples": 386,
+      "output_tokens": 256,
+      "input_tokens": 1792,
+      "calls": 64
+    },
+    "gpt1-73-irrelevant-python": {
+      "n": 64,
+      "parsed": 0,
+      "correct": 0,
+      "steps_present": 0,
+      "valid_steps": 0,
+      "complete_proof": 0,
+      "groups": {
+        "no_carry": {
+          "parsed": 0,
+          "correct": 0,
+          "valid_steps": 0,
+          "complete_proof": 0
+        },
+        "carry": {
+          "parsed": 0,
+          "correct": 0,
+          "valid_steps": 0,
+          "complete_proof": 0
+        }
+      },
+      "batch_latency": {
+        "n": 8,
+        "mean_ms": 25.30679175106343,
+        "total_ms": 202.45433400850743,
+        "p50": 23.598541971296072,
+        "p95": 37.59308299049735,
+        "p99": 37.59308299049735
+      },
+      "first_token": {
+        "n": 8,
+        "mean_ms": 11.148593745019753,
+        "total_ms": 89.18874996015802,
+        "p50": 8.79141699988395,
+        "p95": 21.263291011564434,
+        "p99": 21.263291011564434
+      },
+      "cpu_ms": 129.22,
+      "wall_s": 8.222882041009143,
+      "peak_rss_mib": 225.890625,
+      "rss_samples": 536,
+      "output_tokens": 256,
+      "input_tokens": 1792,
+      "calls": 64
+    },
+    "gpt1-73-irrelevant-rust": {
+      "n": 64,
+      "parsed": 0,
+      "correct": 0,
+      "steps_present": 0,
+      "valid_steps": 0,
+      "complete_proof": 0,
+      "groups": {
+        "no_carry": {
+          "parsed": 0,
+          "correct": 0,
+          "valid_steps": 0,
+          "complete_proof": 0
+        },
+        "carry": {
+          "parsed": 0,
+          "correct": 0,
+          "valid_steps": 0,
+          "complete_proof": 0
+        }
+      },
+      "batch_latency": {
+        "n": 8,
+        "mean_ms": 49.839135375,
+        "total_ms": 398.713083,
+        "p50": 31.76575,
+        "p95": 176.19975,
+        "p99": 176.19975
+      },
+      "first_token": {
+        "n": 8,
+        "mean_ms": 11.802302125,
+        "total_ms": 94.418417,
+        "p50": 12.628290999999999,
+        "p95": 17.008375,
+        "p99": 17.008375
+      },
+      "cpu_ms": 108.83300000000014,
+      "wall_s": 2.20020945899887,
+      "peak_rss_mib": 141.15625,
+      "rss_samples": 138,
+      "output_tokens": 256,
+      "input_tokens": 1792,
+      "calls": 64
+    },
+    "gpt2-73-direct-python": {
+      "n": 64,
+      "parsed": 29,
+      "correct": 0,
+      "steps_present": 0,
+      "valid_steps": 0,
+      "complete_proof": 0,
+      "groups": {
+        "no_carry": {
+          "parsed": 15,
+          "correct": 0,
+          "valid_steps": 0,
+          "complete_proof": 0
+        },
+        "carry": {
+          "parsed": 14,
+          "correct": 0,
+          "valid_steps": 0,
+          "complete_proof": 0
+        }
+      },
+      "batch_latency": {
+        "n": 8,
+        "mean_ms": 62.9480417483137,
+        "total_ms": 503.5843339865096,
+        "p50": 40.31299997586757,
+        "p95": 147.65462500508875,
+        "p99": 147.65462500508875
+      },
+      "first_token": {
+        "n": 8,
+        "mean_ms": 17.482208386354614,
+        "total_ms": 139.8576670908369,
+        "p50": 13.543834036681801,
+        "p95": 45.742625021375716,
+        "p99": 45.742625021375716
+      },
+      "cpu_ms": 121.68599999999999,
+      "wall_s": 15.855865582998376,
+      "peak_rss_mib": 228.171875,
+      "rss_samples": 969,
+      "output_tokens": 256,
+      "input_tokens": 1792,
+      "calls": 64
+    },
+    "gpt2-73-direct-rust": {
+      "n": 64,
+      "parsed": 29,
+      "correct": 0,
+      "steps_present": 0,
+      "valid_steps": 0,
+      "complete_proof": 0,
+      "groups": {
+        "no_carry": {
+          "parsed": 15,
+          "correct": 0,
+          "valid_steps": 0,
+          "complete_proof": 0
+        },
+        "carry": {
+          "parsed": 14,
+          "correct": 0,
+          "valid_steps": 0,
+          "complete_proof": 0
+        }
+      },
+      "batch_latency": {
+        "n": 8,
+        "mean_ms": 17.24755225,
+        "total_ms": 137.980418,
+        "p50": 15.789667,
+        "p95": 24.632749999999998,
+        "p99": 24.632749999999998
+      },
+      "first_token": {
+        "n": 8,
+        "mean_ms": 5.95071375,
+        "total_ms": 47.60571,
+        "p50": 5.275167,
+        "p95": 8.268834,
+        "p99": 8.268834
+      },
+      "cpu_ms": 100.36599999999993,
+      "wall_s": 0.6912703330162913,
+      "peak_rss_mib": 141.1875,
+      "rss_samples": 49,
+      "output_tokens": 256,
+      "input_tokens": 1792,
+      "calls": 64
+    },
+    "gpt2-73-worked-rust": {
+      "n": 64,
+      "parsed": 0,
+      "correct": 0,
+      "steps_present": 0,
+      "valid_steps": 0,
+      "complete_proof": 0,
+      "groups": {
+        "no_carry": {
+          "parsed": 0,
+          "correct": 0,
+          "valid_steps": 0,
+          "complete_proof": 0
+        },
+        "carry": {
+          "parsed": 0,
+          "correct": 0,
+          "valid_steps": 0,
+          "complete_proof": 0
+        }
+      },
+      "batch_latency": {
+        "n": 8,
+        "mean_ms": 63.516739625,
+        "total_ms": 508.133917,
+        "p50": 50.720709,
+        "p95": 131.238792,
+        "p99": 131.238792
+      },
+      "first_token": {
+        "n": 8,
+        "mean_ms": 20.911901125,
+        "total_ms": 167.295209,
+        "p50": 16.364959,
+        "p95": 51.778541,
+        "p99": 51.778541
+      },
+      "cpu_ms": 144.21499999999997,
+      "wall_s": 1.989131250011269,
+      "peak_rss_mib": 141.140625,
+      "rss_samples": 120,
+      "output_tokens": 256,
+      "input_tokens": 1792,
+      "calls": 64
+    },
+    "gpt2-73-worked-python": {
+      "n": 64,
+      "parsed": 0,
+      "correct": 0,
+      "steps_present": 0,
+      "valid_steps": 0,
+      "complete_proof": 0,
+      "groups": {
+        "no_carry": {
+          "parsed": 0,
+          "correct": 0,
+          "valid_steps": 0,
+          "complete_proof": 0
+        },
+        "carry": {
+          "parsed": 0,
+          "correct": 0,
+          "valid_steps": 0,
+          "complete_proof": 0
+        }
+      },
+      "batch_latency": {
+        "n": 8,
+        "mean_ms": 22.202015614311676,
+        "total_ms": 177.6161249144934,
+        "p50": 20.018666982650757,
+        "p95": 31.41579095972702,
+        "p99": 31.41579095972702
+      },
+      "first_token": {
+        "n": 8,
+        "mean_ms": 7.67595850629732,
+        "total_ms": 61.40766805037856,
+        "p50": 7.03229196369648,
+        "p95": 10.309332981705666,
+        "p99": 10.309332981705666
+      },
+      "cpu_ms": 129.697,
+      "wall_s": 5.645018958020955,
+      "peak_rss_mib": 226.953125,
+      "rss_samples": 397,
+      "output_tokens": 256,
+      "input_tokens": 1792,
+      "calls": 64
+    },
+    "gpt2-73-irrelevant-python": {
+      "n": 64,
+      "parsed": 0,
+      "correct": 0,
+      "steps_present": 0,
+      "valid_steps": 0,
+      "complete_proof": 0,
+      "groups": {
+        "no_carry": {
+          "parsed": 0,
+          "correct": 0,
+          "valid_steps": 0,
+          "complete_proof": 0
+        },
+        "carry": {
+          "parsed": 0,
+          "correct": 0,
+          "valid_steps": 0,
+          "complete_proof": 0
+        }
+      },
+      "batch_latency": {
+        "n": 8,
+        "mean_ms": 34.32827049982734,
+        "total_ms": 274.6261639986187,
+        "p50": 24.396291002631187,
+        "p95": 114.22783305170015,
+        "p99": 114.22783305170015
+      },
+      "first_token": {
+        "n": 8,
+        "mean_ms": 8.644942514365539,
+        "total_ms": 69.15954011492431,
+        "p50": 6.914000026881695,
+        "p95": 13.415292021818459,
+        "p99": 13.415292021818459
+      },
+      "cpu_ms": 121.766,
+      "wall_s": 6.162143541965634,
+      "peak_rss_mib": 228.203125,
+      "rss_samples": 426,
+      "output_tokens": 256,
+      "input_tokens": 1792,
+      "calls": 64
+    },
+    "gpt2-73-irrelevant-rust": {
+      "n": 64,
+      "parsed": 0,
+      "correct": 0,
+      "steps_present": 0,
+      "valid_steps": 0,
+      "complete_proof": 0,
+      "groups": {
+        "no_carry": {
+          "parsed": 0,
+          "correct": 0,
+          "valid_steps": 0,
+          "complete_proof": 0
+        },
+        "carry": {
+          "parsed": 0,
+          "correct": 0,
+          "valid_steps": 0,
+          "complete_proof": 0
+        }
+      },
+      "batch_latency": {
+        "n": 8,
+        "mean_ms": 32.3912395,
+        "total_ms": 259.129916,
+        "p50": 21.355666,
+        "p95": 112.12433300000001,
+        "p99": 112.12433300000001
+      },
+      "first_token": {
+        "n": 8,
+        "mean_ms": 12.23178125,
+        "total_ms": 97.85425,
+        "p50": 6.028791,
+        "p95": 53.384625,
+        "p99": 53.384625
+      },
+      "cpu_ms": 98.27199999999993,
+      "wall_s": 1.7093313329969533,
+      "peak_rss_mib": 141.140625,
+      "rss_samples": 102,
+      "output_tokens": 256,
+      "input_tokens": 1792,
+      "calls": 64
+    }
+  },
+  "comparisons": {
+    "gpt1-73-direct-to-worked-python": {
+      "lost": 0,
+      "gained": 0,
+      "changed_outputs": 64,
+      "extra_calls": 0,
+      "extra_input_tokens": 0,
+      "extra_output_tokens": 0
+    },
+    "gpt1-73-irrelevant-to-worked-python": {
+      "lost": 0,
+      "gained": 0,
+      "changed_outputs": 64,
+      "extra_calls": 0,
+      "extra_input_tokens": 0,
+      "extra_output_tokens": 0
+    },
+    "gpt1-73-direct-to-worked-rust": {
+      "lost": 0,
+      "gained": 0,
+      "changed_outputs": 64,
+      "extra_calls": 0,
+      "extra_input_tokens": 0,
+      "extra_output_tokens": 0
+    },
+    "gpt1-73-irrelevant-to-worked-rust": {
+      "lost": 0,
+      "gained": 0,
+      "changed_outputs": 64,
+      "extra_calls": 0,
+      "extra_input_tokens": 0,
+      "extra_output_tokens": 0
+    },
+    "gpt2-73-direct-to-worked-python": {
+      "lost": 0,
+      "gained": 0,
+      "changed_outputs": 64,
+      "extra_calls": 0,
+      "extra_input_tokens": 0,
+      "extra_output_tokens": 0
+    },
+    "gpt2-73-irrelevant-to-worked-python": {
+      "lost": 0,
+      "gained": 0,
+      "changed_outputs": 64,
+      "extra_calls": 0,
+      "extra_input_tokens": 0,
+      "extra_output_tokens": 0
+    },
+    "gpt2-73-direct-to-worked-rust": {
+      "lost": 0,
+      "gained": 0,
+      "changed_outputs": 64,
+      "extra_calls": 0,
+      "extra_input_tokens": 0,
+      "extra_output_tokens": 0
+    },
+    "gpt2-73-irrelevant-to-worked-rust": {
+      "lost": 0,
+      "gained": 0,
+      "changed_outputs": 64,
+      "extra_calls": 0,
+      "extra_input_tokens": 0,
+      "extra_output_tokens": 0
+    }
+  },
+  "parity": {
+    "gpt1-73-direct": {
+      "changed_outputs": 0,
+      "lost": 0,
+      "gained": 0
+    },
+    "gpt1-73-worked": {
+      "changed_outputs": 0,
+      "lost": 0,
+      "gained": 0
+    },
+    "gpt1-73-irrelevant": {
+      "changed_outputs": 0,
+      "lost": 0,
+      "gained": 0
+    },
+    "gpt2-73-direct": {
+      "changed_outputs": 0,
+      "lost": 0,
+      "gained": 0
+    },
+    "gpt2-73-worked": {
+      "changed_outputs": 0,
+      "lost": 0,
+      "gained": 0
+    },
+    "gpt2-73-irrelevant": {
+      "changed_outputs": 0,
+      "lost": 0,
+      "gained": 0
+    }
+  },
+  "total_worker_s": 55.770174082077574
+}

@@ -155,6 +155,8 @@ function studyText(id) {
     tag("div","links",link(ref.fullText,"Read the paper ↗"),link("references.html#ref-"+main,authorYear(ref)+" →")));
   get("limit").replaceChildren(tag("h3","","What could mislead you?"),tag("p","",item.scope),
     tag("div","links",link("#selection","Other approaches ↑"),link("techniques.html#work-"+item.work,"Related issue #"+group.issue+" →")));
+  if(item.evidence) get("limit").append(tag("p","",item.pilot_summary||""),
+    tag("div","links",link(item.evidence,"Inspect the pilot →")));
   get("challenge").textContent=bundle.challenge;
   const companion=atlas.references[bundle.counterpoint];
   get("followup").replaceChildren(link(companion.url,companion.name+" ↗"),

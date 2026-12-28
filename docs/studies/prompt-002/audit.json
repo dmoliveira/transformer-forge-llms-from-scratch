@@ -1,0 +1,15 @@
+{
+  "workers": 12,
+  "outcomes": 768,
+  "timed_batches": 96,
+  "independent_questions": 64,
+  "models": 2,
+  "distinct_outputs_per_model_seed_runtime": {
+    "gpt1-73-python": 3,
+    "gpt1-73-rust": 3,
+    "gpt2-73-python": 5,
+    "gpt2-73-rust": 5
+  },
+  "outputs_with_decimal_digits": 444,
+  "raw_verified": true
+}

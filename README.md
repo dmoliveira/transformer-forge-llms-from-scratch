@@ -73,6 +73,12 @@ Moving 39 starts raised complete task coverage from 45/84 to 84/84. With the sam
 
 [Compare all 36 runs](https://dmoliveira.github.io/transformer-forge-llms-from-scratch/sampling.html) · [Where the time went](https://dmoliveira.github.io/transformer-forge-llms-from-scratch/sampling.html#clocks) · [See complete records](https://dmoliveira.github.io/transformer-forge-llms-from-scratch/records.html) · [Download the CSV](docs/studies/sampling.csv) · [Repeat the study](BENCHMARKS.md#three-ways-to-spend-56-updates)
 
+### 🧩 Can a worked example help?
+
+We tested the same 64 generated sums with an answer-only, worked or unrelated example. The six early 256-position checkpoints produced no digits in 2,304 continuations. On the more extensively trained 32-position GPT-2 checkpoint, the answer-only prompt produced 29 parseable numbers out of 64 and none was correct. The worked example changed all 64 continuations but produced no parseable answers. Python and Rust matched on all 1,536 paired sequences across both studies.
+
+The early checkpoints had only 56 training updates. The 32-position models used a four-token output budget, which can cut off a derivation. These generated sums have not been individually screened against pretraining. [Inspect both tests and their raw numeric logs](https://dmoliveira.github.io/transformer-forge-llms-from-scratch/prompting.html) · [Read the failure notes](https://dmoliveira.github.io/transformer-forge-llms-from-scratch/lessons.html#note-prompt-collapse)
+
 ### 📓 When the same score hides a failure
 
 At seed 137, GPT-2 answered yes to every ordering question, then no to every question, then yes to every question again. Each change lost 128 previously correct answers and gained 128 others in both Python and Rust. Accuracy stayed at 50%. No run solved even one of the 128 pairs in both directions.

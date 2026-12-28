@@ -165,3 +165,18 @@ For the cross-runtime comparison, divide warmed Python time by Rust time in each
 - **What failed.** On short GPT-2 jobs, the warmed GPU ratios were 3.30× / 3.35× in Python / Rust, and the complete workers returned 0.92× / 0.89×. The short run had only twelve timed batches at batch eight. The full GPT-2 worker ratios were 2.64× / 3.64×. [See how much time fell outside them](https://dmoliveira.github.io/transformer-forge-llms-from-scratch/scoring.html?family=gpt2&study=scoring-001#worker-stages).
 - **Single batch spikes.** In the fourth GPT-2 trial, [batch 58](https://dmoliveira.github.io/transformer-forge-llms-from-scratch/scoring.html?family=gpt2&trace-policy=single&trace-trial=4&batch=58#trace) took 233.61 ms in Rust but consumed 6.13 ms of CPU work. Both figures are retained. Measure on an idle machine before attributing the delay to an implementation.
 - **Precision.** CPU batching preserved every per-position loss at FP32 resolution. Across devices, 1,984 GPT-1 and 673 GPT-2 losses moved more than 0.0001 nats in the full evaluation. The largest single-position gaps were 0.0001968 and 0.0001853 nats. No window average crossed that marker. Both runtimes matched the ordered top five for each target, with no lost or gained hits, retries or extra predictions. This test measures agreement on frozen inputs. It cannot establish better language quality or reasoning.
+
+## 9 · Worked examples and short contexts
+
+[Explore the paired prompting report](https://dmoliveira.github.io/transformer-forge-llms-from-scratch/prompting.html) · [Protocol and controls](EXPERIMENT_PLAN.md) · [256-position CSV](docs/studies/prompt-001/runs.csv) · [32-position CSV](docs/studies/prompt-002/runs.csv)
+
+The first study tested three prompt conditions on 64 synthetic sums with 256-position models from three training seeds. Each had completed 56 updates. The second used the 32-position twelve-source models and one training seed. All prompts were padded to 28 tokens. Output budgets were 12 and four tokens respectively. A four-token continuation can miss an otherwise valid multi-step answer. The different checkpoint sets and output budgets prevent a causal comparison between studies.
+
+| Checkpoint set | Python and Rust | Answer-only | Worked example | Unrelated example |
+|---|---|---:|---:|---:|
+| GPT-1 · 256 positions | Three seeds | 0/64 each | 0/64 each | 0/64 each |
+| GPT-2 · 256 positions | Three seeds | 0/64 each | 0/64 each | 0/64 each |
+| GPT-1 · 32 positions | One seed | 0/64 | 0/64 | 0/64 |
+| GPT-2 · 32 positions | One seed | 0/64 | 0/64 | 0/64 |
+
+The 256-position models emitted no decimal digits in 2,304 continuations. For each checkpoint the full 12-token output was identical across all questions and conditions. On 32-position GPT-2, 29/64 answer-only continuations began with a parseable number, none correct. Switching to a worked example changed all 64 outputs and left none parseable. Every Python output matched its Rust counterpart. The models made one call per question, with identical budgets across the three conditions. No conclusion about general arithmetic ability follows from these short prompts and early models.

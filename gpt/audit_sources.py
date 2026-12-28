@@ -26,6 +26,8 @@ STUDIES = {
     "whole-001": "4081292",
     "scoring-001": "45eb589",
     "scoring-002": "a89d6b5",
+    "prompt-001": "6b8c51d",
+    "prompt-002": "69f7264",
 }
 # paired-006 recorded the entire source tree. These edits were present during
 # collection, outside the model/training/runtime modules.

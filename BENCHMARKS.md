@@ -412,6 +412,33 @@ python -m gpt.scoring_report --site runs/timing-review --export runs/full-replay
 
 On hosts without Apple GPU support, pass `--cpu-only` to both collection commands. That produces only the CPU comparison. Use fresh folders for every repeat. Keep raw predictions and token tensors under `runs/`. Export and review metrics in a staging directory, then assign a new ID for any public rerun. The historical folders must remain unchanged.
 
+## Prompting with a worked example
+
+[View the results](https://dmoliveira.github.io/transformer-forge-llms-from-scratch/prompting.html) · [Predeclared plan](EXPERIMENT_PLAN.md)
+
+The `prompt-001` study loads each of six 56-update, 256-position checkpoints in both inference runtimes. `prompt-002` loads one twelve-source checkpoint per family in both runtimes. The same 64 synthetic additions, balanced by carry, are used throughout. Each pair of operands appears once. The demonstration uses different operands. These questions were not screened against the original pretraining corpus.
+
+Within each study, direct, worked and unrelated examples have exactly 28 input tokens after left-padding with period tokens. The budgets are 12 output tokens for `prompt-001` and four for `prompt-002`. All generation is greedy on CPU, with a batch of eight, three warmup batches and a KV cache. Each question receives one call with no retry. The short output budget limits the derivation check. Evaluate the studies separately because the checkpoints, training history, context and output limits differ.
+
+The parser accepts an explicit numeric answer or a leading standalone integer. It verifies generated equations independently. A complete derivation must solve the original sum. Unparseable and truncated continuations remain in the denominator. Numeric outcomes and SHA-256 output fingerprints are public. Prompt IDs, answer keys and decoded outputs remain in the ignored run folder.
+
+```sh
+python -m gpt.prompt_audit --site docs/studies/prompt-001
+python -m gpt.prompt_audit --site docs/studies/prompt-002
+python -m unittest -v test_prompt_study
+```
+
+To repeat, use fresh folders and the original checkpoints. The private input generator and scoring code are in `gpt/prompt_study.py`. These commands need the matching local checkpoints, tokenizer and Rust binary. Record a new ID for a published rerun.
+
+```sh
+source .venv-gpt/bin/activate
+source rust/env.sh
+python -m gpt.prompt_study --config configs/prompt-001.json --output runs/prompt-replay-001
+python -m gpt.prompt_study --config configs/prompt-001.json --output runs/prompt-replay-001 --report runs/prompt-review-replay-001
+python -m gpt.prompt_study --config configs/prompt-002.json --output runs/prompt-replay-002
+python -m gpt.prompt_study --config configs/prompt-002.json --output runs/prompt-replay-002 --report runs/prompt-review-replay-002
+```
+
 ## Interpreting evidence in the atlas
 
 The [experiment planner](https://dmoliveira.github.io/transformer-forge-llms-from-scratch/strategies.html) exports a proposal as JSON. Record an actual run with its own ID and effective configuration. Preserve the proposal, source selection, tokenizer, seeds, update budget and both execution paths. The planner’s calculations explain a cost or probability under stated assumptions. They supply no performance estimates for these checkpoints.

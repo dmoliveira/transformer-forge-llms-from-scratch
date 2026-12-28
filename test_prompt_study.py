@@ -1,5 +1,7 @@
 """Check arithmetic evaluation and fixed-budget prompts before a measured run."""
 
+import contextlib
+import io
 import json
 import tempfile
 import unittest
@@ -47,6 +49,21 @@ class PromptStudy(unittest.TestCase):
         self.assertFalse(judge("28.5", self.row)["parsed"])
         self.assertFalse(judge("28,000", self.row)["parsed"])
         self.assertFalse(judge("13+7=21", self.row)["valid_steps"])
+
+    def test_published_outcomes_and_backend_agreement(self):
+        from gpt.prompt_audit import audit
+
+        for study in ("prompt-001", "prompt-002"):
+            folder = Path("docs/studies") / study
+            with contextlib.redirect_stdout(io.StringIO()):
+                audit(folder)
+            report = json.loads((folder / "report.json").read_text())
+            self.assertTrue(all(v["changed_outputs"] == 0 for v in report["parity"].values()))
+            self.assertTrue(all(v["correct"] == 0 for v in report["runs"].values()))
+        later = json.loads(Path("docs/studies/prompt-002/report.json").read_text())
+        self.assertEqual(later["runs"]["gpt2-73-direct-python"]["parsed"], 29)
+        self.assertEqual(later["runs"]["gpt2-73-worked-python"]["parsed"], 0)
+        self.assertEqual(later["comparisons"]["gpt2-73-direct-to-worked-python"]["changed_outputs"], 64)
 
     def test_equal_tokens_without_truncation(self):
         tok = load_tokenizer(Path("datasets"))

@@ -35,6 +35,8 @@ REPORTS = {
     "whole-001": "sampling.html?comparison=whole#quality",
     "scoring-001": "scoring.html?study=scoring-001#trial",
     "scoring-002": "scoring.html?study=scoring-002#trial",
+    "prompt-001": "prompting.html?study=prompt-001#quality",
+    "prompt-002": "prompting.html?study=prompt-002#quality",
 }
 
 

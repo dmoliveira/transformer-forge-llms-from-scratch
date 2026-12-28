@@ -136,6 +136,8 @@ function method([key,v]) {
     const links=tag("div","links",tracker,link("#work-"+v.work,"Plan & prerequisites"));
     if (v.plan) links.prepend(link("strategies.html#plan-"+key,"Open the Python and Rust plan →","watch-lesson"));
     if (v.basis) links.append(link("#t-"+v.basis,"Starting point · "+atlas.techniques[v.basis].name));
+    if (v.evidence) links.append(link(v.evidence,"Inspect the pilot →"));
+    if (v.pilot_summary) plan.append(tag("p","",v.pilot_summary));
     plan.append(links);
     notes.append(plan,note("Watch for",v.scope,"caution"));
   } else {

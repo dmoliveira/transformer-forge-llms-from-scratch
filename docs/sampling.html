@@ -47,6 +47,12 @@
     <p><strong>Next check</strong> · Test new relation words and longer chains. Count previously correct items lost as well as gains. <a href="lessons.html#note-answer-switch">Evidence ↗</a></p>
   </details>
   <details>
+    <summary><span class="finding-kind f-open">Open</span> A worked example could not rescue an untrained continuation</summary>
+    <p>Across 2,304 continuations, the six 256-position checkpoints produced no decimal digits or complete derivations. Each checkpoint generated one identical 12-token sequence for all 64 sums and all three examples. Both runtimes agreed on every sequence.</p>
+    <p>A zero score here shows no usable arithmetic answer under this decoding setup. These checkpoints had only 56 updates. The questions were generated separately but have not been checked against the original training corpus.</p>
+    <p><strong>Next check</strong> · Continue training and test the same held-out operand pairs with unpadded prompts. Keep the demonstration and output budget fixed before comparing. <a href="lessons.html#note-prompt-collapse">Evidence ↗</a></p>
+  </details>
+  <details>
     <summary><span class="finding-kind f-trade">Tradeoff</span> Fitting a whole problem helped only one model on average</summary>
     <p>Moving 39 starts raised complete task coverage from 45/84 to 84/84. With the same source allocation, mean test loss fell by 0.0064 nats on GPT-1 and rose by 0.0084 on GPT-2. Both runtimes agreed on the direction at every seed.</p>
     <p>The shifted windows lowered loss on three of three seeds for GPT-1 and one of three for GPT-2. In all 36 runs, the models scored zero complete ordering pairs. Keep task success separate from language loss.</p>

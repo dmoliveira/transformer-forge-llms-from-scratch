@@ -1,0 +1,23 @@
+{
+  "workers": 36,
+  "outcomes": 2304,
+  "timed_batches": 288,
+  "independent_questions": 64,
+  "models": 6,
+  "distinct_outputs_per_model_seed_runtime": {
+    "gpt1-73-python": 1,
+    "gpt1-73-rust": 1,
+    "gpt1-137-python": 1,
+    "gpt1-137-rust": 1,
+    "gpt1-211-python": 1,
+    "gpt1-211-rust": 1,
+    "gpt2-73-python": 1,
+    "gpt2-73-rust": 1,
+    "gpt2-137-python": 1,
+    "gpt2-137-rust": 1,
+    "gpt2-211-python": 1,
+    "gpt2-211-rust": 1
+  },
+  "outputs_with_decimal_digits": 0,
+  "raw_verified": true
+}
