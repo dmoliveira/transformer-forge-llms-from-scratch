@@ -180,7 +180,12 @@ fn train(
     fs::create_dir(&args.output)?;
     fs::write(args.output.join("config.json"), json)?;
     let parameters: usize = store.trainable_variables().iter().map(Tensor::numel).sum();
-    println!("parameters={parameters} steps={total} tokens/update={tokens}");
+    let measured_targets = if args.target_position.is_some() {
+        config.batch_size
+    } else {
+        tokens
+    };
+    println!("parameters={parameters} steps={total} targets/update={measured_targets}");
     let mut trace = if args.metrics {
         Some(BufWriter::new(fs::File::create(
             args.output.join("metrics.jsonl"),
@@ -255,9 +260,9 @@ fn train(
                 )?;
                 log.flush()?;
             }
-            let speed = (step * tokens) as f64 / start.elapsed().as_secs_f64();
+            let speed = (step * measured_targets) as f64 / start.elapsed().as_secs_f64();
             println!(
-                "step={step} val_loss={value:.6} ppl={:.2} tokens/s={speed:.0}",
+                "step={step} val_loss={value:.6} ppl={:.2} targets/s={speed:.0}",
                 value.exp()
             );
         }

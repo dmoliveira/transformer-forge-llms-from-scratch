@@ -65,8 +65,9 @@ def train(args):
     args.output.mkdir(parents=True, exist_ok=False)
     (args.output / "config.json").write_text(args.config.read_text())
     (args.output / "run.json").write_text(json.dumps(vars(args), default=str, indent=2))
+    measured_targets = config.batch_size if args.target_position is not None else tokens
     print(f"parameters={sum(p.numel() for p in model.parameters()):,} steps={total} "
-          f"tokens/update={tokens}", flush=True)
+          f"targets/update={measured_targets}", flush=True)
     start = time.perf_counter()
     trace = (args.output / "metrics.jsonl").open("w") if args.metrics else None
     for step in range(total + 1):
@@ -106,7 +107,7 @@ def train(args):
                       file=trace, flush=True)
             elapsed = time.perf_counter() - start
             print(f"step={step} val_loss={value:.6f} ppl={math.exp(value):.2f} "
-                  f"tokens/s={step * tokens / elapsed:.0f}", flush=True)
+                  f"targets/s={step * measured_targets / elapsed:.0f}", flush=True)
         if step and (step == total or step % args.save_every == 0):
             path = args.output / "weights.safetensors"
             temporary = path.with_suffix(".tmp")
