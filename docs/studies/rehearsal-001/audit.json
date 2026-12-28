@@ -1,0 +1,11 @@
+{
+  "training_workers": 24,
+  "training_updates": 19200,
+  "generation_workers": 52,
+  "generation_outcomes": 6656,
+  "language_workers": 48,
+  "validation_workers": 20,
+  "language_sources": 12,
+  "validation_windows": 95,
+  "raw_verified": true
+}

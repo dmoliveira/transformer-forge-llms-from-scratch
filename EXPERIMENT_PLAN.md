@@ -32,9 +32,9 @@ Train Python and Rust separately from the same parent tensors for 800 updates, e
 
 Evaluate the final fixed-budget checkpoint with all three original prompt conditions and four generated tokens. Run Python and Rust inference on each trained checkpoint. Compare correct and parseable answers against the frozen `prompt-002` parent and count individual gains and losses. Separately rescore the same 96 screened language windows across 12 sources, and record any change in loss. Measure training loss, validation loss, wall time, memory, batch latency, model and data hashes. No checkpoint will be selected on the test answers.
 
-## Next experiment · language rehearsal
+## Language rehearsal · completed batch
 
-The arithmetic-only run increased answer coverage but also increased sampled language loss. Test whether mixing ordinary language windows into arithmetic practice reduces that regression. This proposal follows the observed result; it has not been run.
+The arithmetic-only run increased answer coverage but also increased sampled language loss. Test whether mixing ordinary language windows into arithmetic practice reduces that regression. This plan followed the observed result. The matched batch and its limitations are recorded in [the report](https://dmoliveira.github.io/transformer-forge-llms-from-scratch/rehearsal.html).
 
 Start each arm from the same twelve-source parent. At the same 800-update, eight-window batch budget, compare arithmetic-only, a fixed 50/50 mix, and language-only. Use the same single-target position and optimizer settings in both trainers so each arm supervises eight targets per update. Track actual arithmetic exposures, context positions, wall time and peak memory: equal updates do not imply equal arithmetic practice. Record the training source and screen exact language-window overlap with validation and test before running. Use the same precomputed windows and order in Python and Rust.
 

@@ -96,6 +96,11 @@
       "sha256": "8177dacc840618ef30201872c6d34432c6d0b3f998fc9b0d5bed60a5cd2826f6",
       "page": "prompting.html?study=prompt-002#quality"
     },
+    "rehearsal-001": {
+      "report": "studies/rehearsal-001/report.json",
+      "sha256": "0a318d313ebb0131894a0621b9173844d1bed98f4255fd060f656530d7fdd187",
+      "page": "rehearsal.html#answers"
+    },
     "rescore-001": {
       "report": "studies/rescore-001/report.json",
       "sha256": "ea1094fd3ccee76f67d005229435ac000a18329e135a625e6adfd86fa1a448b9",
@@ -139,17 +144,84 @@
   },
   "entries": [
     {
+      "id": "rehearsal-retention",
+      "topic": "Training",
+      "status": "Measured gain",
+      "title": "A half-language mix reduced the sampled loss regression",
+      "observed": "Across two adaptation data-order seeds, mean language-loss increases relative to the original parent fell from 0.996 to 0.076 nats for GPT-1 and from 1.166 to 0.141 for GPT-2 when half the arithmetic examples were replaced by language windows. The same 96 screened test windows and 800 updates were used throughout.",
+      "response": "Treat this as lower loss than arithmetic-only adaptation on this sample, not an improvement over the parent. The two seeds share the same pretrained checkpoint.",
+      "next": "Measure additional replay shares and independently initialized parents on the complete screened language test.",
+      "studies": [
+        "rehearsal-001",
+        "practice-001",
+        "scoring-001"
+      ]
+    },
+    {
+      "id": "rehearsal-shift",
+      "topic": "Reasoning",
+      "status": "Open",
+      "title": "Every arm failed the fresh operand-range test",
+      "observed": "Across both model families, both adaptation seeds and both training and inference runtimes, arithmetic-only, 50/50 and language-only arms each scored zero of 64 fresh range-shift questions. A constant chosen from the training-pair pool also scored zero. Original pretraining exposure is unknown.",
+      "response": "Do not present the retained repeated-bank score or higher parse coverage as general arithmetic ability.",
+      "next": "Reserve new task families and larger independently initialized models; inspect answer distributions and data leakage before tuning.",
+      "studies": [
+        "rehearsal-001",
+        "practice-001"
+      ]
+    },
+    {
+      "id": "rehearsal-switch",
+      "topic": "Reasoning",
+      "status": "Tradeoff",
+      "title": "Replay changed which repeated questions were correct",
+      "observed": "GPT-1 stayed at two of 64 in both seeds while losing and gaining one correct answer at seed 73 and two at seed 137. GPT-2 lost two correct answers and gained one at seed 73, but gained three and lost none at seed 137. Python and Rust agreed on the tested outputs.",
+      "response": "Compare matched question outcomes, not only aggregate accuracy. All three arms use the same input and output budgets.",
+      "next": "Repeat on new question distributions and record which prior successes disappear.",
+      "studies": [
+        "rehearsal-001",
+        "practice-001"
+      ]
+    },
+    {
+      "id": "rehearsal-overlap",
+      "topic": "Data",
+      "status": "Corrected",
+      "title": "One validation window shared a 29-token test span",
+      "observed": "An exact-span audit found one of 96 language-validation windows overlapped a selected test window. It was excluded before the validation-only seed-selection rule was applied. Candidate training windows were also screened against test and validation spans.",
+      "response": "Keep the original pools and record the removal. The remaining 95 validation windows cover all twelve sources, with seven for SynLogic and eight for each other source.",
+      "next": "Add document-level provenance and near-duplicate screening; exact token matches cannot establish independence from pretraining.",
+      "studies": [
+        "rehearsal-001",
+        "window-audit-001"
+      ]
+    },
+    {
+      "id": "rehearsal-source-tradeoff",
+      "topic": "Data",
+      "status": "Tradeoff",
+      "title": "Replay did not improve every individual language source",
+      "observed": "For GPT-1 with seed 73, mixed replay raised TinyStories loss by about 0.0405 nats per target compared with arithmetic-only adaptation, even while lowering the equal-source mean. The other eleven sampled sources improved in that comparison.",
+      "response": "Inspect every source and retain negative transfer even when the average improves.",
+      "next": "Compare fixed source allocations and independently initialized seeds on larger held-out samples.",
+      "studies": [
+        "rehearsal-001",
+        "practice-001"
+      ]
+    },
+    {
       "id": "practice-forgetting",
       "topic": "Training",
       "status": "Tradeoff",
       "title": "Arithmetic practice improved coverage but increased language loss",
       "observed": "On 64 held-out addition pairs, direct-answer accuracy rose from 0 to 2 for GPT-1 and 0 to 3 for GPT-2; all answers became parseable. A post-hoc constant chosen from training pairs also scored 2 of 64. Mean language loss rose by 1.0527 and 1.1508 nats per target on a 96-window, twelve-source sample.",
       "response": "Treat this as a narrow adaptation with a clear language-quality regression, not a demonstrated general reasoning improvement. Keep the parent checkpoints available.",
-      "next": "Compare mixed language rehearsal and arithmetic practice under a matched budget and repeat with independent seeds and a fresh test.",
+      "next": "Test additional replay shares and independently initialized parents on a larger untouched language set and fresh arithmetic tasks.",
       "studies": [
         "practice-001",
         "prompt-002",
-        "scoring-001"
+        "scoring-001",
+        "rehearsal-001"
       ]
     },
     {

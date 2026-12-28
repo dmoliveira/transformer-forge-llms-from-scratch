@@ -14,6 +14,8 @@ SERIES = (
     ("stories-10k", "TinyStories · Python · 10k", "10,000 updates on TinyStories", 2),
     ("blend12", "GPT-1 · 12 sources", "12,000 earlier updates + 1,600 on the 12-source mix", 5),
     ("practice-arithmetic", "GPT-1 · arithmetic practice", "Experimental: 800 answer-token updates · language loss increased", "practice-001"),
+    ("rehearsal-mixed", "GPT-1 · 50/50 rehearsal", "Experimental: mixed arithmetic and language · language loss increased versus parent", "rehearsal-001"),
+    ("gpt2-rotary-rehearsal-mixed", "GPT-2 · 50/50 rehearsal", "Experimental: mixed arithmetic and language · language loss increased versus parent", "rehearsal-001"),
     ("gpt2-rotary-practice-arithmetic", "GPT-2 · arithmetic practice", "Experimental: 800 answer-token updates · language loss increased", "practice-001"),
     ("gpt2-rotary-blend12", "GPT-2 · 12 sources", "400 rotary updates + 1,600 on the 12-source mix", 6),
     ("gpt2-rotary", "GPT-2 RoPE", "400 updates from scratch · four sources · rotary positions", 4),

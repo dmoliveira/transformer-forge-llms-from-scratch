@@ -46,10 +46,16 @@
 <div class="report-notes">
   <div class="notes-nav"><strong>Lessons and failures</strong><a href="lessons.html">Browse the log →</a></div>
   <details>
+    <summary><span class="finding-kind f-gain">Measured gain</span> A half-language mix reduced the sampled loss regression</summary>
+    <p>Across two adaptation data-order seeds, mean language-loss increases relative to the original parent fell from 0.996 to 0.076 nats for GPT-1 and from 1.166 to 0.141 for GPT-2 when half the arithmetic examples were replaced by language windows. The same 96 screened test windows and 800 updates were used throughout.</p>
+    <p>Treat this as lower loss than arithmetic-only adaptation on this sample, not an improvement over the parent. The two seeds share the same pretrained checkpoint.</p>
+    <p><strong>Next check</strong> · Measure additional replay shares and independently initialized parents on the complete screened language test. <a href="lessons.html#note-rehearsal-retention">Evidence ↗</a></p>
+  </details>
+  <details>
     <summary><span class="finding-kind f-trade">Tradeoff</span> Arithmetic practice improved coverage but increased language loss</summary>
     <p>On 64 held-out addition pairs, direct-answer accuracy rose from 0 to 2 for GPT-1 and 0 to 3 for GPT-2; all answers became parseable. A post-hoc constant chosen from training pairs also scored 2 of 64. Mean language loss rose by 1.0527 and 1.1508 nats per target on a 96-window, twelve-source sample.</p>
     <p>Treat this as a narrow adaptation with a clear language-quality regression, not a demonstrated general reasoning improvement. Keep the parent checkpoints available.</p>
-    <p><strong>Next check</strong> · Compare mixed language rehearsal and arithmetic practice under a matched budget and repeat with independent seeds and a fresh test. <a href="lessons.html#note-practice-forgetting">Evidence ↗</a></p>
+    <p><strong>Next check</strong> · Test additional replay shares and independently initialized parents on a larger untouched language set and fresh arithmetic tasks. <a href="lessons.html#note-practice-forgetting">Evidence ↗</a></p>
   </details>
   <details>
     <summary><span class="finding-kind f-trade">Tradeoff</span> Faster scoring still made the short GPT-2 job slower</summary>

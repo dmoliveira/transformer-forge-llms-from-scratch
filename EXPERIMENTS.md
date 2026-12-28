@@ -193,3 +193,20 @@ A fixed 800-update, one-answer-token objective starts each Python and Rust run f
 | GPT-2 Mini | 0 → 3 / 64 | 2 / 64 | +1.1508 nats per target |
 
 All direct answers became parseable. Python and Rust produced identical continuations on all 1,536 matched outputs. Switching the practiced GPT-1 from a direct to a worked example lost two correct answers and gained two; GPT-2 lost three and gained three. Equal totals do not imply the answers were the same. These are single-seed results, and the language check samples 96 screened windows rather than the full held-out set. Mean language loss increased on all twelve sampled sources. Retain the original parent models, and test mixed language rehearsal plus new seeds and held-out questions before claiming an improvement.
+
+## Language rehearsal at a fixed budget
+
+[Interactive report](https://dmoliveira.github.io/transformer-forge-llms-from-scratch/rehearsal.html) · [Protocol](EXPERIMENT_PLAN.md#language-rehearsal--completed-batch) · [Measurement details](BENCHMARKS.md#language-rehearsal)
+
+Each of 24 Python and Rust workers begins from the same family-specific twelve-source parent and performs 800 updates with eight single-target windows per update. The three arms use arithmetic only, half arithmetic and half language, or language only. Two adaptation data-order seeds share each pretrained parent; they are not independently pretrained models. The repeated 64-pair bank was used previously. A separate 64-pair bank shifts one operand outside the original training range.
+
+| Family | Seed | Repeated correct: arithmetic → mixed | Fresh correct: arithmetic → mixed | Language loss increase: arithmetic → mixed |
+|---|---:|---:|---:|---:|
+| GPT-1 | 73 | 2 → 2 / 64 | 0 → 0 / 64 | +1.0527 → +0.0618 |
+| GPT-1 | 137 | 2 → 2 / 64 | 0 → 0 / 64 | +0.9401 → +0.0905 |
+| GPT-2 | 73 | 3 → 2 / 64 | 0 → 0 / 64 | +1.1508 → +0.1240 |
+| GPT-2 | 137 | 2 → 5 / 64 | 0 → 0 / 64 | +1.1815 → +0.1570 |
+
+The language figures are equal-source mean loss changes in nats per target on 96 screened windows, using the Python-trained checkpoint and Python inference; matched Rust results are recorded separately. The 50/50 mix improved that mean against arithmetic-only practice for both seeds and families, although GPT-1 TinyStories loss rose by 0.0405 nats at seed 73. On the repeated bank, unchanged GPT-1 totals hid one correct answer lost and one gained at seed 73, and two lost and two gained at seed 137. A training-pool constant scored 2/64 repeated and 0/64 fresh as a post-hoc diagnostic. Neither synthetic bank was screened against pretraining.
+
+One of 96 language-validation windows shared an exact 29-token span with the selected language test and was removed. Before reviewing test results, the lower equal-source validation-loss rule selected seed 73 for both mixed checkpoints. Exact-span checks do not guarantee document-level independence.

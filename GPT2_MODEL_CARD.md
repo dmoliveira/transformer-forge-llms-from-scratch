@@ -31,6 +31,33 @@ tags:
 
 Compare the first 400 steps with a 1,600-step continuation on books, mathematics, science and logic. The newer models use rotary positions. All checkpoints use a small custom decoder and a 32-token context. Expect repetition and unreliable answers.
 
+## 🔁 Experimental mixed-rehearsal checkpoints
+
+These checkpoints continue the twelve-source GPT-2 parent for **800 updates** with 3,200 arithmetic targets and 3,200 language targets. The selected data-order seed is **73**, chosen before reviewing test results by the lowest equal-source language-validation loss averaged across both trainers and inference runtimes (6.1870 nats/token on 95 validation windows).
+
+On a separate 96-window language sample, mean loss increased from **6.2909 to 6.4149 nats/token** (+0.1240) relative to the parent. This regression is smaller than under arithmetic-only practice, but the parent still scores better on the equal-source mean. On the repeated bank, the mixed checkpoint lost two correct answers and gained one relative to arithmetic-only adaptation.
+
+Both checkpoints answer **2 of 64** repeated arithmetic questions correctly and **0 of 64** fresh range-shift questions. The two adaptation seeds share the same pretrained parent. Prior pretraining exposure for the generated sums is unknown; these small tests do not establish general arithmetic ability.
+
+[Interactive comparison](https://dmoliveira.github.io/transformer-forge-llms-from-scratch/rehearsal.html) · [Report JSON](https://huggingface.co/dmztheone/transformer-forge-gpt2-mini/resolve/main/rehearsal-001.json?download=true) · [Answer timings](https://huggingface.co/dmztheone/transformer-forge-gpt2-mini/resolve/main/rehearsal-001.csv?download=true) · [Source metrics](https://huggingface.co/dmztheone/transformer-forge-gpt2-mini/resolve/main/rehearsal-datasets.csv?download=true) · [Lessons and failures](https://dmoliveira.github.io/transformer-forge-llms-from-scratch/lessons.html#note-rehearsal-shift)
+
+| Training implementation | Weights | Config | Browser |
+|---|---|---|---|
+| Python | [Download](https://huggingface.co/dmztheone/transformer-forge-gpt2-mini/resolve/main/gpt2-rotary-rehearsal-mixed-python.safetensors?download=true) | [JSON](https://huggingface.co/dmztheone/transformer-forge-gpt2-mini/resolve/main/gpt2-rotary-rehearsal-mixed-python.json) | [Try](https://dmoliveira.github.io/transformer-forge-llms-from-scratch/playground.html?model=gpt2-rotary-rehearsal-mixed-python) |
+| Rust | [Download](https://huggingface.co/dmztheone/transformer-forge-gpt2-mini/resolve/main/gpt2-rotary-rehearsal-mixed-rust.safetensors?download=true) | [JSON](https://huggingface.co/dmztheone/transformer-forge-gpt2-mini/resolve/main/gpt2-rotary-rehearsal-mixed-rust.json) | [Try](https://dmoliveira.github.io/transformer-forge-llms-from-scratch/playground.html?model=gpt2-rotary-rehearsal-mixed-rust) |
+
+After installing the project, either checkpoint can run in either runtime:
+
+```sh
+python -m gpt.download gpt2-rotary-rehearsal-mixed-python
+python -m gpt.generate hf:gpt2-rotary-rehearsal-mixed-python "Q: 8+7? A: 15. Q: 12+13? A:" --length 4 --kv-cache
+source rust/env.sh
+cargo build --locked --manifest-path rust/Cargo.toml
+python -m gpt.generate hf:gpt2-rotary-rehearsal-mixed-rust "Q: 8+7? A: 15. Q: 12+13? A:" --length 4 --kv-cache --rust rust/target/debug/transformer-forge
+```
+
+The experiment uses equal-length left-padded prompts; interactive prompts do not automatically reproduce that padding.
+
 ## 🧮 Experimental arithmetic-practice checkpoints
 
 Two new checkpoints continue the twelve-source GPT-2 parent for **800 updates** on a single-answer-token objective. Python and Rust used the same starting weights and 6,400 sampled examples. On 64 held-out addition pairs, direct-answer accuracy changed from **0 to 3**; a constant chosen post hoc from the training-pair pool scored **2 of 64**. All direct answers became parseable.

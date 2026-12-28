@@ -505,3 +505,38 @@ python -m gpt.practice_audit --site runs/practice-review-replay-001 --raw runs/p
 ```
 
 The recorded source revision for this run is 13c3ed7. The progress-label correction was made afterward, without changing the saved weights or original measurements.
+
+## Language rehearsal
+
+[Inspect the study](https://dmoliveira.github.io/transformer-forge-llms-from-scratch/rehearsal.html). Two data-order seeds share one pretrained parent per family. Twenty-four matched workers each run 800 FP32 Apple GPU updates on eight supervised targets, with identical initialization, optimizer schedule, arithmetic-validation rows and saved plans in Python and Rust. Arithmetic-only consumes 6,400 arithmetic targets; mixed consumes 3,200 arithmetic and 3,200 language targets; language-only consumes 6,400 language targets. The mix changes both composition and arithmetic exposure at a fixed update budget.
+
+Language examples are drawn from the recorded 4M-token twelve-source parent mixture. Source-boundary crossings are rejected. Each candidate is screened against every 29-token span of all 1,536 historical test rows and the original language-validation stream. Six and five candidates respectively matched held-out spans for the two seeds. A separate exact-span screen removed one of 96 language-validation windows that overlapped the selected test sample. These checks do not establish document-level independence or remove pretraining exposure.
+
+One hundred evaluation workers score the same two 64-question banks and the 96-window language sample in both inference runtimes. The fresh bank uses one operand outside the arithmetic training range. Inputs are 28 padded tokens and generation is greedy for four tokens. Both banks remain potentially exposed during earlier pretraining. A post-hoc constant is chosen solely from unique practice-training pairs; it consumes no model calls. Report exact answers, parse coverage, per-question gains and losses, and per-source language loss separately.
+
+Twenty additional validation workers score the 95 remaining language-validation windows. A rule committed before test review picks the mixed-arm seed with the lowest equal-source mean averaged over both trainers and inference runtimes; it selected seed 73 in each family. Validation and test each weight the twelve sources equally, despite the validation set containing seven SynLogic windows and eight for every other source. The original test sample has eight per source.
+
+Worker times include startup and shutdown. Batch p50/p95/p99 exclude setup; generation throughput uses generated tokens only. Process CPU is available for generation but was not recorded for training or language scoring. Sampled RSS is process memory and can miss peaks; it is not GPU peak allocation. Timing was collected on a shared computer and does not rank the implementations.
+
+```sh
+python -S -m gpt.rehearsal_audit --site docs/studies/rehearsal-001
+python -m unittest -v test_rehearsal_study test_practice_study
+```
+
+To replay, retain the original local parent weights, practice split, prompt questions, screened language windows, 4M-token pool and their checksums. Use a new run folder and do not overwrite historical artifacts.
+
+```sh
+source .venv-gpt/bin/activate
+source rust/env.sh
+python -m gpt.rehearsal_study --mode prepare --output runs/rehearsal-replay-001
+python -m gpt.rehearsal_study --mode train --output runs/rehearsal-replay-001
+python -m gpt.rehearsal_study --mode evaluate --output runs/rehearsal-replay-001
+python -m gpt.rehearsal_validation --mode prepare --output runs/rehearsal-replay-001
+python -m gpt.rehearsal_validation --mode collect --output runs/rehearsal-replay-001
+python -m gpt.rehearsal_validation --mode summarize --output runs/rehearsal-replay-001
+python -m gpt.rehearsal_report --input runs/rehearsal-replay-001 --output runs/rehearsal-review-replay-001
+python -m gpt.rehearsal_efficiency --site runs/rehearsal-review-replay-001 --tool /path/to/agents_md/scripts/evaluate_efficiency.py
+python -m gpt.rehearsal_audit --site runs/rehearsal-review-replay-001 --raw runs/rehearsal-replay-001
+```
+
+The data and training runner are pinned to revision f35a9ed. The validation-selection rule is pinned separately to eeb9fd2. Full Git history is required for source verification. The public report excludes prompts, corpus excerpts, token IDs, model weights and local paths.

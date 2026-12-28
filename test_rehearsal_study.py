@@ -51,11 +51,40 @@ class Rehearsal(unittest.TestCase):
         self.assertGreater(sum(rejected.values()), 0)
 
     def test_source_reconstruction_matches_manifest(self):
-        manifest = json.loads(Path("runs/paired-006/pools/logic/packed/blend/v1/manifest.json").read_text())
+        prior = json.loads(Path("docs/experiments/paired-006/report.json").read_text())
+        manifest = prior["metadata"]["pools"]["logic"]
         names, sources = source_map(manifest)
         self.assertEqual(len(sources), POOL)
         self.assertEqual(dict(zip(names, np.bincount(sources, minlength=len(names)).tolist(), strict=True)),
                          manifest["tokens"])
+
+
+    def test_public_results_and_selection(self):
+        from gpt.rehearsal_audit import audit
+
+        site = Path("docs/studies/rehearsal-001")
+        audit(site)
+        report = json.loads((site / "report.json").read_text())
+        self.assertEqual(report["selection"]["retained"], 95)
+        self.assertEqual(report["selection"]["excluded_exact_29_overlap"], 1)
+        self.assertEqual(report["constant_baseline"]["splits"]["repeated"]["correct"], 2)
+        self.assertEqual(report["constant_baseline"]["splits"]["fresh"]["correct"], 0)
+        for family in ("gpt1", "gpt2"):
+            self.assertEqual(report["selection"]["selected"][family]["seed"], 73)
+            for seed in (73, 137):
+                for arm in ("arithmetic", "mixed", "language"):
+                    for trainer in ("python", "rust"):
+                        for engine in ("python", "rust"):
+                            key = f"{family}-{seed}-{arm}-{trainer}-direct-{engine}"
+                            self.assertEqual(report["generation"][key]["splits"]["fresh"]["correct"], 0)
+                math = report["language"][f"{family}-{seed}-arithmetic-python-language-python"]
+                mixed = report["language"][f"{family}-{seed}-mixed-python-language-python"]
+                self.assertLess(mixed["loss"], math["loss"])
+        efficiency = json.loads((site / "efficiency.json").read_text())
+        self.assertEqual(len(efficiency["results"]), 264)
+        flagged = [item for item in efficiency["results"].values() if item["flags"]]
+        self.assertEqual(len(flagged), 28)
+        self.assertTrue(all(item["lost"] > 0 for item in flagged))
 
 
 if __name__ == "__main__":

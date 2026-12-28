@@ -4,7 +4,7 @@
 <title>Arithmetic practice · Transformer Forge</title><link rel="icon" href="assets/mini.png">
 <link rel="stylesheet" href="style.css"><link rel="stylesheet" href="studies.css"><link rel="stylesheet" href="evidence.css"><link rel="stylesheet" href="lessons.css"><link rel="stylesheet" href="prompting.css"><link rel="stylesheet" href="practice.css">
 <script defer src="assets/d3.v7.min.js"></script><script defer src="study-tools.js"></script><script defer src="evidence.js"></script><script defer src="practice.js"></script></head>
-<body><a class="skip-reading" href="#main">Skip to main content</a><nav aria-label="Main"><a href="index.html">Transformer Forge</a><a href="prompting.html">Worked examples</a><a href="practice.html" aria-current="page">Arithmetic practice</a><a href="lessons.html">Lessons and failures</a></nav>
+<body><a class="skip-reading" href="#main">Skip to main content</a><nav aria-label="Main"><a href="index.html">Transformer Forge</a><a href="prompting.html">Worked examples</a><a href="practice.html" aria-current="page">Arithmetic practice</a><a href="rehearsal.html">Language rehearsal</a><a href="lessons.html">Lessons and failures</a></nav>
 <main id="main"><header class="lab-hero"><div><p class="label">Training lab / Python × Rust</p><h1>What did arithmetic practice change?</h1>
 <p>Start with the twelve-source models. Teach each to predict a numeric answer from the full vocabulary, then test new operand pairs and revisit twelve language sources.</p>
 <div class="jump-links"><a href="#answers">See the answers ↓</a><a href="#training">Training curves ↓</a><a href="#language">Language loss ↓</a></div></div>
@@ -13,10 +13,34 @@
 <div class="report-notes">
   <div class="notes-nav"><strong>Lessons and failures</strong><a href="lessons.html">Browse the log →</a></div>
   <details>
+    <summary><span class="finding-kind f-gain">Measured gain</span> A half-language mix reduced the sampled loss regression</summary>
+    <p>Across two adaptation data-order seeds, mean language-loss increases relative to the original parent fell from 0.996 to 0.076 nats for GPT-1 and from 1.166 to 0.141 for GPT-2 when half the arithmetic examples were replaced by language windows. The same 96 screened test windows and 800 updates were used throughout.</p>
+    <p>Treat this as lower loss than arithmetic-only adaptation on this sample, not an improvement over the parent. The two seeds share the same pretrained checkpoint.</p>
+    <p><strong>Next check</strong> · Measure additional replay shares and independently initialized parents on the complete screened language test. <a href="lessons.html#note-rehearsal-retention">Evidence ↗</a></p>
+  </details>
+  <details>
+    <summary><span class="finding-kind f-open">Open</span> Every arm failed the fresh operand-range test</summary>
+    <p>Across both model families, both adaptation seeds and both training and inference runtimes, arithmetic-only, 50/50 and language-only arms each scored zero of 64 fresh range-shift questions. A constant chosen from the training-pair pool also scored zero. Original pretraining exposure is unknown.</p>
+    <p>Do not present the retained repeated-bank score or higher parse coverage as general arithmetic ability.</p>
+    <p><strong>Next check</strong> · Reserve new task families and larger independently initialized models; inspect answer distributions and data leakage before tuning. <a href="lessons.html#note-rehearsal-shift">Evidence ↗</a></p>
+  </details>
+  <details>
+    <summary><span class="finding-kind f-trade">Tradeoff</span> Replay changed which repeated questions were correct</summary>
+    <p>GPT-1 stayed at two of 64 in both seeds while losing and gaining one correct answer at seed 73 and two at seed 137. GPT-2 lost two correct answers and gained one at seed 73, but gained three and lost none at seed 137. Python and Rust agreed on the tested outputs.</p>
+    <p>Compare matched question outcomes, not only aggregate accuracy. All three arms use the same input and output budgets.</p>
+    <p><strong>Next check</strong> · Repeat on new question distributions and record which prior successes disappear. <a href="lessons.html#note-rehearsal-switch">Evidence ↗</a></p>
+  </details>
+  <details>
+    <summary><span class="finding-kind f-trade">Tradeoff</span> Replay did not improve every individual language source</summary>
+    <p>For GPT-1 with seed 73, mixed replay raised TinyStories loss by about 0.0405 nats per target compared with arithmetic-only adaptation, even while lowering the equal-source mean. The other eleven sampled sources improved in that comparison.</p>
+    <p>Inspect every source and retain negative transfer even when the average improves.</p>
+    <p><strong>Next check</strong> · Compare fixed source allocations and independently initialized seeds on larger held-out samples. <a href="lessons.html#note-rehearsal-source-tradeoff">Evidence ↗</a></p>
+  </details>
+  <details>
     <summary><span class="finding-kind f-trade">Tradeoff</span> Arithmetic practice improved coverage but increased language loss</summary>
     <p>On 64 held-out addition pairs, direct-answer accuracy rose from 0 to 2 for GPT-1 and 0 to 3 for GPT-2; all answers became parseable. A post-hoc constant chosen from training pairs also scored 2 of 64. Mean language loss rose by 1.0527 and 1.1508 nats per target on a 96-window, twelve-source sample.</p>
     <p>Treat this as a narrow adaptation with a clear language-quality regression, not a demonstrated general reasoning improvement. Keep the parent checkpoints available.</p>
-    <p><strong>Next check</strong> · Compare mixed language rehearsal and arithmetic practice under a matched budget and repeat with independent seeds and a fresh test. <a href="lessons.html#note-practice-forgetting">Evidence ↗</a></p>
+    <p><strong>Next check</strong> · Test additional replay shares and independently initialized parents on a larger untouched language set and fresh arithmetic tasks. <a href="lessons.html#note-practice-forgetting">Evidence ↗</a></p>
   </details>
   <details>
     <summary><span class="finding-kind f-trade">Tradeoff</span> An unchanged total concealed different correct answers</summary>
@@ -53,4 +77,4 @@
 <section id="records"><p class="label">04 / Audit and reproduce</p><h2>Follow every run</h2><p>The final fixed-budget checkpoints are evaluated directly. No test answer selected a checkpoint. The two training implementations start from identical weights and windows. Timing was collected on a shared computer.</p>
 <details><summary>Full settings, data counts and hashes</summary><pre id="configuration" tabindex="0"></pre></details>
 <div class="jump-links"><a href="studies/practice-001/report.json" download>Summary JSON ↓</a><a href="studies/practice-001/runs.csv" download>Answer CSV ↓</a><a href="studies/practice-001/datasets.csv" download>Language CSV ↓</a><a href="studies/practice-001/training.jsonl" download>Training trace ↓</a><a href="studies/practice-001/outcomes.jsonl" download>Answer outcomes ↓</a><a href="studies/practice-001/observations.jsonl" download>Batch timings ↓</a><a href="https://github.com/dmoliveira/transformer-forge-llms-from-scratch/blob/main/EXPERIMENT_PLAN.md">Protocol ↗</a></div></section>
-</div></main><footer><a href="prompting.html">Prompting</a><a href="lessons.html">Lessons and failures</a><a href="index.html">Transformer Forge</a></footer></body></html>
+</div></main><footer><a href="prompting.html">Prompting</a><a href="rehearsal.html">Language rehearsal</a><a href="lessons.html">Lessons and failures</a><a href="index.html">Transformer Forge</a></footer></body></html>

@@ -18,7 +18,7 @@ function selectModel() {
   document.querySelector('a[href$="/tree/main"]').href = card + "/tree/main";
   el("study").hidden=!experiment;
   if (experiment) el("study").href=(local?"https://dmoliveira.github.io/transformer-forge-llms-from-scratch/":"")+
-    (experiment==="practice-001"?"practice.html#answers":"benchmarks.html?experiment="+experiment);
+    (experiment==="practice-001"?"practice.html#answers":experiment==="rehearsal-001"?"rehearsal.html#answers":"benchmarks.html?experiment="+experiment);
   el("parameters").textContent=parameters?parameters.toLocaleString("en-US")+" parameters":"";
   el("work").hidden=true;
   document.querySelectorAll("dd").forEach(n=>n.textContent="—");

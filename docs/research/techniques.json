@@ -2548,13 +2548,16 @@
       "1811.11682"
     ],
     "area": "data",
-    "status": "proposed",
+    "status": "pilot",
     "work": "curriculum",
     "lesson": "data",
     "scope": "A replay buffer can repeat a narrow slice of the old corpus. Track retention on untouched old examples and count replay tokens against the same budget.",
     "methodSources": [
       "1811.11682"
-    ]
+    ],
+    "basis": "B45",
+    "evidence": "rehearsal.html#sources",
+    "pilot_summary": "A matched 50/50 replay pilot reduced the sampled language-loss regression in both families, while the fresh range-shift arithmetic bank remained unsolved. More replay shares and independent parents remain to be tested."
   },
   "80": {
     "name": "Automatic curriculum progression",
@@ -3518,5 +3521,90 @@
       "parity": "Generate a shared accepted corpus for both students, with deterministic splits by theory. Validate the checker on deliberately wrong steps. Reset to the declared parent before each training round.",
       "metric": "Valid complete proofs on unseen theories and total compute time, including generation"
     }
+  },
+  "B44": {
+    "name": "Single-answer-token arithmetic adaptation",
+    "explanation": "Continue a decoder by predicting one numeric answer token after a fixed prompt. Split operand pairs and their reversals before training.",
+    "check": "On 64 repeated held-out pairs, GPT-1 moved from zero to two correct and GPT-2 from zero to three. Mean sampled language loss rose by 1.0527 and 1.1508 nats per token respectively.",
+    "papers": [
+      "gpt1"
+    ],
+    "area": "training",
+    "status": "measured",
+    "evidence": "practice.html#answers",
+    "code": [
+      "gpt/practice_study.py",
+      "gpt/train.py",
+      "rust/src/main.rs"
+    ],
+    "lesson": "evaluation",
+    "trace": [
+      {
+        "path": "gpt/practice_study.py",
+        "first": 27,
+        "last": 60
+      },
+      {
+        "path": "gpt/train.py",
+        "first": 27,
+        "last": 34
+      },
+      {
+        "path": "rust/src/main.rs",
+        "first": 197,
+        "last": 222
+      }
+    ],
+    "records": [
+      "studies/practice-001/report.json"
+    ],
+    "implementation": "Generate disjoint operand-pair splits and a shared fixed training plan. Both trainers optimize full-vocabulary cross-entropy at one target position.",
+    "scope": "One adaptation seed and a short output budget support only a narrow diagnostic. Pretraining exposure is unknown, and language loss increased.",
+    "revision": "13c3ed7763f0244917e6acf48fe0ecf1f2f36181",
+    "methodSources": []
+  },
+  "B45": {
+    "name": "Fifty-percent language rehearsal",
+    "explanation": "Interleave equal numbers of arithmetic and language targets while retaining the original parent, optimizer and total update budget.",
+    "check": "Across two data-order seeds, the mean language-loss increase versus the parent fell from 0.996 to 0.076 nats for GPT-1 and 1.166 to 0.141 for GPT-2 versus arithmetic-only adaptation. All arms scored zero of 64 on the fresh range-shift bank.",
+    "papers": [
+      "1811.11682"
+    ],
+    "area": "data",
+    "status": "measured",
+    "evidence": "rehearsal.html#sources",
+    "code": [
+      "gpt/rehearsal_study.py",
+      "gpt/train.py",
+      "rust/src/main.rs"
+    ],
+    "lesson": "data",
+    "trace": [
+      {
+        "path": "gpt/rehearsal_study.py",
+        "first": 35,
+        "last": 100
+      },
+      {
+        "path": "gpt/train.py",
+        "first": 27,
+        "last": 34
+      },
+      {
+        "path": "rust/src/main.rs",
+        "first": 197,
+        "last": 222
+      }
+    ],
+    "records": [
+      "studies/rehearsal-001/report.json",
+      "studies/practice-001/report.json"
+    ],
+    "implementation": "Generate source-labelled language windows, screen exact held-out spans and combine paired arithmetic and language draws in shared Python and Rust training plans.",
+    "scope": "Only the 50% replay share was tested between the two endpoints. Two adaptation seeds share one pretrained parent; the 96-window test is small and fresh arithmetic remains unsolved.",
+    "revision": "f35a9ed67d3b2398efaaf042202abdf0984dbb9c",
+    "methodSources": [
+      "1811.11682"
+    ]
   }
 }

@@ -1,0 +1,19 @@
+.replay-arithmetic{color:#ffb47c}.replay-mixed{color:#65e1ce}.replay-language{color:#bba7ff}.replay-parent{color:#b6c6d9}
+#quality-plot svg,#loss-plot svg,#source-plot svg,#exposure-plot svg{display:block;width:100%;font:12px system-ui,sans-serif;font-variant-numeric:tabular-nums}
+#quality-plot .axis,#source-plot .axis{stroke:#32495b;stroke-dasharray:2 4}
+#quality-plot .caption,#source-plot .caption{font-weight:650;fill:#e1edf6}
+#loss-plot .domain,#loss-plot .tick line{stroke:#385167}#loss-plot .tick text{fill:#c1d3df}
+#loss-plot .train-line{fill:none;stroke-width:2.1;stroke-linejoin:round;stroke-linecap:round}
+#quality-table,#training-table,#source-table,#selection-table,#exposure-table{margin:1rem 0}
+:is(#quality-table,#training-table,#source-table,#selection-table,#exposure-table) table{white-space:nowrap;font-size:.84rem}
+:is(#quality-table,#training-table,#source-table,#selection-table,#exposure-table) :is(th,td){text-align:right;padding:.65rem .8rem}
+:is(#quality-table,#training-table,#source-table,#selection-table,#exposure-table) :is(th,td):first-child{text-align:left;position:sticky;left:0;background:#101b27;z-index:1}
+.exposure-grid{display:grid;grid-template-columns:minmax(240px,1fr) minmax(240px,1fr);gap:1rem;align-items:center}
+.exposure-grid .scroll{max-height:19rem}#records pre{white-space:pre-wrap;overflow-wrap:anywhere;max-height:32rem}
+#ready details{border:1px solid #2b4056;border-radius:12px;padding:.95rem 1.2rem;margin:1.1rem 0}
+#ready summary{cursor:pointer;color:#98dfef;font-weight:630}
+.result-list li{margin:.65rem 0}.source-key{display:flex;gap:1rem;flex-wrap:wrap;margin:.5rem 0 1rem;color:#c8d8e5}
+@media(max-width:640px){.exposure-grid{grid-template-columns:1fr}#quality-plot svg,#loss-plot svg,#source-plot svg{font-size:11px}}
+@media(prefers-reduced-motion:no-preference){#quality-plot rect,#source-plot rect{transition:fill .22s ease,width .22s ease}}
+.constant-note{padding:1rem 1.2rem;border-left:3px solid #ffd17e;background:#182533;border-radius:0 10px 10px 0;color:#edf4fa}
+.swatch{display:inline-block;width:.85em;height:.85em;border-radius:3px;margin-right:.3em}.swatch.lower{background:#54cdbd}.swatch.neutral{background:#223748}.swatch.higher{background:#f39680}

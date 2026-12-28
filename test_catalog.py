@@ -19,7 +19,7 @@ class Checkpoints(unittest.TestCase):
             self.assertTrue(re.fullmatch("[a-z0-9-]+", entry["name"]))
             self.assertEqual(entry["rotary"], "rotary" in entry["name"])
             self.assertIn(entry["config"], HASHES)
-            section = "studies" if entry["experiment"] == "practice-001" else "experiments"
+            section = "studies" if entry["experiment"] in {"practice-001", "rehearsal-001"} else "experiments"
             self.assertTrue((Path("docs") / section / entry["experiment"] / "report.json").is_file())
             if section == "studies":
                 self.assertIn("Experimental", entry["description"])

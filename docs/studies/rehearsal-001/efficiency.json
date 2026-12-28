@@ -1,0 +1,1758 @@
+{
+  "source_sha256": "e93ffd413291a92c60528c81f5a76af0a53bb1f484f97ddb48bda4ec0ca34d18",
+  "comparison": "One model call, 28 input and four output tokens per question.",
+  "results": {
+    "gpt1-73-arithmetic-python-direct-python-repeated-parent": {
+      "passed": true,
+      "flags": [],
+      "lost": 0,
+      "gained": 2
+    },
+    "gpt1-73-arithmetic-python-direct-python-fresh-parent": {
+      "passed": true,
+      "flags": [],
+      "lost": 0,
+      "gained": 0
+    },
+    "gpt1-73-arithmetic-python-direct-python-previous-practice": {
+      "passed": true,
+      "flags": [],
+      "lost": 0,
+      "gained": 0
+    },
+    "gpt1-73-mixed-python-direct-python-repeated-parent": {
+      "passed": true,
+      "flags": [],
+      "lost": 0,
+      "gained": 2
+    },
+    "gpt1-73-mixed-python-direct-python-repeated-arithmetic": {
+      "passed": false,
+      "flags": [
+        {
+          "code": "accuracy_regression",
+          "message": "Candidate accuracy lost baseline coverage.",
+          "lost_task_count": 1
+        }
+      ],
+      "lost": 1,
+      "gained": 1
+    },
+    "gpt1-73-mixed-python-direct-python-fresh-parent": {
+      "passed": true,
+      "flags": [],
+      "lost": 0,
+      "gained": 0
+    },
+    "gpt1-73-mixed-python-direct-python-fresh-arithmetic": {
+      "passed": true,
+      "flags": [],
+      "lost": 0,
+      "gained": 0
+    },
+    "gpt1-73-language-python-direct-python-repeated-parent": {
+      "passed": true,
+      "flags": [],
+      "lost": 0,
+      "gained": 0
+    },
+    "gpt1-73-language-python-direct-python-repeated-arithmetic": {
+      "passed": false,
+      "flags": [
+        {
+          "code": "accuracy_regression",
+          "message": "Candidate accuracy lost baseline coverage.",
+          "lost_task_count": 2
+        }
+      ],
+      "lost": 2,
+      "gained": 0
+    },
+    "gpt1-73-language-python-direct-python-fresh-parent": {
+      "passed": true,
+      "flags": [],
+      "lost": 0,
+      "gained": 0
+    },
+    "gpt1-73-language-python-direct-python-fresh-arithmetic": {
+      "passed": true,
+      "flags": [],
+      "lost": 0,
+      "gained": 0
+    },
+    "gpt1-73-arithmetic-python-direct-rust-repeated-parent": {
+      "passed": true,
+      "flags": [],
+      "lost": 0,
+      "gained": 2
+    },
+    "gpt1-73-arithmetic-python-direct-rust-fresh-parent": {
+      "passed": true,
+      "flags": [],
+      "lost": 0,
+      "gained": 0
+    },
+    "gpt1-73-arithmetic-python-direct-rust-previous-practice": {
+      "passed": true,
+      "flags": [],
+      "lost": 0,
+      "gained": 0
+    },
+    "gpt1-73-mixed-python-direct-rust-repeated-parent": {
+      "passed": true,
+      "flags": [],
+      "lost": 0,
+      "gained": 2
+    },
+    "gpt1-73-mixed-python-direct-rust-repeated-arithmetic": {
+      "passed": false,
+      "flags": [
+        {
+          "code": "accuracy_regression",
+          "message": "Candidate accuracy lost baseline coverage.",
+          "lost_task_count": 1
+        }
+      ],
+      "lost": 1,
+      "gained": 1
+    },
+    "gpt1-73-mixed-python-direct-rust-fresh-parent": {
+      "passed": true,
+      "flags": [],
+      "lost": 0,
+      "gained": 0
+    },
+    "gpt1-73-mixed-python-direct-rust-fresh-arithmetic": {
+      "passed": true,
+      "flags": [],
+      "lost": 0,
+      "gained": 0
+    },
+    "gpt1-73-language-python-direct-rust-repeated-parent": {
+      "passed": true,
+      "flags": [],
+      "lost": 0,
+      "gained": 0
+    },
+    "gpt1-73-language-python-direct-rust-repeated-arithmetic": {
+      "passed": false,
+      "flags": [
+        {
+          "code": "accuracy_regression",
+          "message": "Candidate accuracy lost baseline coverage.",
+          "lost_task_count": 2
+        }
+      ],
+      "lost": 2,
+      "gained": 0
+    },
+    "gpt1-73-language-python-direct-rust-fresh-parent": {
+      "passed": true,
+      "flags": [],
+      "lost": 0,
+      "gained": 0
+    },
+    "gpt1-73-language-python-direct-rust-fresh-arithmetic": {
+      "passed": true,
+      "flags": [],
+      "lost": 0,
+      "gained": 0
+    },
+    "gpt1-73-arithmetic-rust-direct-python-repeated-parent": {
+      "passed": true,
+      "flags": [],
+      "lost": 0,
+      "gained": 2
+    },
+    "gpt1-73-arithmetic-rust-direct-python-fresh-parent": {
+      "passed": true,
+      "flags": [],
+      "lost": 0,
+      "gained": 0
+    },
+    "gpt1-73-arithmetic-rust-direct-python-previous-practice": {
+      "passed": true,
+      "flags": [],
+      "lost": 0,
+      "gained": 0
+    },
+    "gpt1-73-mixed-rust-direct-python-repeated-parent": {
+      "passed": true,
+      "flags": [],
+      "lost": 0,
+      "gained": 2
+    },
+    "gpt1-73-mixed-rust-direct-python-repeated-arithmetic": {
+      "passed": false,
+      "flags": [
+        {
+          "code": "accuracy_regression",
+          "message": "Candidate accuracy lost baseline coverage.",
+          "lost_task_count": 1
+        }
+      ],
+      "lost": 1,
+      "gained": 1
+    },
+    "gpt1-73-mixed-rust-direct-python-fresh-parent": {
+      "passed": true,
+      "flags": [],
+      "lost": 0,
+      "gained": 0
+    },
+    "gpt1-73-mixed-rust-direct-python-fresh-arithmetic": {
+      "passed": true,
+      "flags": [],
+      "lost": 0,
+      "gained": 0
+    },
+    "gpt1-73-language-rust-direct-python-repeated-parent": {
+      "passed": true,
+      "flags": [],
+      "lost": 0,
+      "gained": 0
+    },
+    "gpt1-73-language-rust-direct-python-repeated-arithmetic": {
+      "passed": false,
+      "flags": [
+        {
+          "code": "accuracy_regression",
+          "message": "Candidate accuracy lost baseline coverage.",
+          "lost_task_count": 2
+        }
+      ],
+      "lost": 2,
+      "gained": 0
+    },
+    "gpt1-73-language-rust-direct-python-fresh-parent": {
+      "passed": true,
+      "flags": [],
+      "lost": 0,
+      "gained": 0
+    },
+    "gpt1-73-language-rust-direct-python-fresh-arithmetic": {
+      "passed": true,
+      "flags": [],
+      "lost": 0,
+      "gained": 0
+    },
+    "gpt1-73-arithmetic-rust-direct-rust-repeated-parent": {
+      "passed": true,
+      "flags": [],
+      "lost": 0,
+      "gained": 2
+    },
+    "gpt1-73-arithmetic-rust-direct-rust-fresh-parent": {
+      "passed": true,
+      "flags": [],
+      "lost": 0,
+      "gained": 0
+    },
+    "gpt1-73-arithmetic-rust-direct-rust-previous-practice": {
+      "passed": true,
+      "flags": [],
+      "lost": 0,
+      "gained": 0
+    },
+    "gpt1-73-mixed-rust-direct-rust-repeated-parent": {
+      "passed": true,
+      "flags": [],
+      "lost": 0,
+      "gained": 2
+    },
+    "gpt1-73-mixed-rust-direct-rust-repeated-arithmetic": {
+      "passed": false,
+      "flags": [
+        {
+          "code": "accuracy_regression",
+          "message": "Candidate accuracy lost baseline coverage.",
+          "lost_task_count": 1
+        }
+      ],
+      "lost": 1,
+      "gained": 1
+    },
+    "gpt1-73-mixed-rust-direct-rust-fresh-parent": {
+      "passed": true,
+      "flags": [],
+      "lost": 0,
+      "gained": 0
+    },
+    "gpt1-73-mixed-rust-direct-rust-fresh-arithmetic": {
+      "passed": true,
+      "flags": [],
+      "lost": 0,
+      "gained": 0
+    },
+    "gpt1-73-language-rust-direct-rust-repeated-parent": {
+      "passed": true,
+      "flags": [],
+      "lost": 0,
+      "gained": 0
+    },
+    "gpt1-73-language-rust-direct-rust-repeated-arithmetic": {
+      "passed": false,
+      "flags": [
+        {
+          "code": "accuracy_regression",
+          "message": "Candidate accuracy lost baseline coverage.",
+          "lost_task_count": 2
+        }
+      ],
+      "lost": 2,
+      "gained": 0
+    },
+    "gpt1-73-language-rust-direct-rust-fresh-parent": {
+      "passed": true,
+      "flags": [],
+      "lost": 0,
+      "gained": 0
+    },
+    "gpt1-73-language-rust-direct-rust-fresh-arithmetic": {
+      "passed": true,
+      "flags": [],
+      "lost": 0,
+      "gained": 0
+    },
+    "gpt1-73-arithmetic-python-direct-python-to-rust-repeated": {
+      "passed": true,
+      "flags": [],
+      "lost": 0,
+      "gained": 0
+    },
+    "gpt1-73-arithmetic-python-direct-python-to-rust-fresh": {
+      "passed": true,
+      "flags": [],
+      "lost": 0,
+      "gained": 0
+    },
+    "gpt1-73-arithmetic-rust-direct-python-to-rust-repeated": {
+      "passed": true,
+      "flags": [],
+      "lost": 0,
+      "gained": 0
+    },
+    "gpt1-73-arithmetic-rust-direct-python-to-rust-fresh": {
+      "passed": true,
+      "flags": [],
+      "lost": 0,
+      "gained": 0
+    },
+    "gpt1-73-arithmetic-python-direct-python-to-rust-trainer-repeated": {
+      "passed": true,
+      "flags": [],
+      "lost": 0,
+      "gained": 0
+    },
+    "gpt1-73-arithmetic-python-direct-python-to-rust-trainer-fresh": {
+      "passed": true,
+      "flags": [],
+      "lost": 0,
+      "gained": 0
+    },
+    "gpt1-73-arithmetic-python-direct-rust-to-rust-trainer-repeated": {
+      "passed": true,
+      "flags": [],
+      "lost": 0,
+      "gained": 0
+    },
+    "gpt1-73-arithmetic-python-direct-rust-to-rust-trainer-fresh": {
+      "passed": true,
+      "flags": [],
+      "lost": 0,
+      "gained": 0
+    },
+    "gpt1-73-mixed-python-direct-python-to-rust-repeated": {
+      "passed": true,
+      "flags": [],
+      "lost": 0,
+      "gained": 0
+    },
+    "gpt1-73-mixed-python-direct-python-to-rust-fresh": {
+      "passed": true,
+      "flags": [],
+      "lost": 0,
+      "gained": 0
+    },
+    "gpt1-73-mixed-rust-direct-python-to-rust-repeated": {
+      "passed": true,
+      "flags": [],
+      "lost": 0,
+      "gained": 0
+    },
+    "gpt1-73-mixed-rust-direct-python-to-rust-fresh": {
+      "passed": true,
+      "flags": [],
+      "lost": 0,
+      "gained": 0
+    },
+    "gpt1-73-mixed-python-direct-python-to-rust-trainer-repeated": {
+      "passed": true,
+      "flags": [],
+      "lost": 0,
+      "gained": 0
+    },
+    "gpt1-73-mixed-python-direct-python-to-rust-trainer-fresh": {
+      "passed": true,
+      "flags": [],
+      "lost": 0,
+      "gained": 0
+    },
+    "gpt1-73-mixed-python-direct-rust-to-rust-trainer-repeated": {
+      "passed": true,
+      "flags": [],
+      "lost": 0,
+      "gained": 0
+    },
+    "gpt1-73-mixed-python-direct-rust-to-rust-trainer-fresh": {
+      "passed": true,
+      "flags": [],
+      "lost": 0,
+      "gained": 0
+    },
+    "gpt1-73-language-python-direct-python-to-rust-repeated": {
+      "passed": true,
+      "flags": [],
+      "lost": 0,
+      "gained": 0
+    },
+    "gpt1-73-language-python-direct-python-to-rust-fresh": {
+      "passed": true,
+      "flags": [],
+      "lost": 0,
+      "gained": 0
+    },
+    "gpt1-73-language-rust-direct-python-to-rust-repeated": {
+      "passed": true,
+      "flags": [],
+      "lost": 0,
+      "gained": 0
+    },
+    "gpt1-73-language-rust-direct-python-to-rust-fresh": {
+      "passed": true,
+      "flags": [],
+      "lost": 0,
+      "gained": 0
+    },
+    "gpt1-73-language-python-direct-python-to-rust-trainer-repeated": {
+      "passed": true,
+      "flags": [],
+      "lost": 0,
+      "gained": 0
+    },
+    "gpt1-73-language-python-direct-python-to-rust-trainer-fresh": {
+      "passed": true,
+      "flags": [],
+      "lost": 0,
+      "gained": 0
+    },
+    "gpt1-73-language-python-direct-rust-to-rust-trainer-repeated": {
+      "passed": true,
+      "flags": [],
+      "lost": 0,
+      "gained": 0
+    },
+    "gpt1-73-language-python-direct-rust-to-rust-trainer-fresh": {
+      "passed": true,
+      "flags": [],
+      "lost": 0,
+      "gained": 0
+    },
+    "gpt1-137-arithmetic-python-direct-python-repeated-parent": {
+      "passed": true,
+      "flags": [],
+      "lost": 0,
+      "gained": 2
+    },
+    "gpt1-137-arithmetic-python-direct-python-fresh-parent": {
+      "passed": true,
+      "flags": [],
+      "lost": 0,
+      "gained": 0
+    },
+    "gpt1-137-mixed-python-direct-python-repeated-parent": {
+      "passed": true,
+      "flags": [],
+      "lost": 0,
+      "gained": 2
+    },
+    "gpt1-137-mixed-python-direct-python-repeated-arithmetic": {
+      "passed": false,
+      "flags": [
+        {
+          "code": "accuracy_regression",
+          "message": "Candidate accuracy lost baseline coverage.",
+          "lost_task_count": 2
+        }
+      ],
+      "lost": 2,
+      "gained": 2
+    },
+    "gpt1-137-mixed-python-direct-python-fresh-parent": {
+      "passed": true,
+      "flags": [],
+      "lost": 0,
+      "gained": 0
+    },
+    "gpt1-137-mixed-python-direct-python-fresh-arithmetic": {
+      "passed": true,
+      "flags": [],
+      "lost": 0,
+      "gained": 0
+    },
+    "gpt1-137-language-python-direct-python-repeated-parent": {
+      "passed": true,
+      "flags": [],
+      "lost": 0,
+      "gained": 0
+    },
+    "gpt1-137-language-python-direct-python-repeated-arithmetic": {
+      "passed": false,
+      "flags": [
+        {
+          "code": "accuracy_regression",
+          "message": "Candidate accuracy lost baseline coverage.",
+          "lost_task_count": 2
+        }
+      ],
+      "lost": 2,
+      "gained": 0
+    },
+    "gpt1-137-language-python-direct-python-fresh-parent": {
+      "passed": true,
+      "flags": [],
+      "lost": 0,
+      "gained": 0
+    },
+    "gpt1-137-language-python-direct-python-fresh-arithmetic": {
+      "passed": true,
+      "flags": [],
+      "lost": 0,
+      "gained": 0
+    },
+    "gpt1-137-arithmetic-python-direct-rust-repeated-parent": {
+      "passed": true,
+      "flags": [],
+      "lost": 0,
+      "gained": 2
+    },
+    "gpt1-137-arithmetic-python-direct-rust-fresh-parent": {
+      "passed": true,
+      "flags": [],
+      "lost": 0,
+      "gained": 0
+    },
+    "gpt1-137-mixed-python-direct-rust-repeated-parent": {
+      "passed": true,
+      "flags": [],
+      "lost": 0,
+      "gained": 2
+    },
+    "gpt1-137-mixed-python-direct-rust-repeated-arithmetic": {
+      "passed": false,
+      "flags": [
+        {
+          "code": "accuracy_regression",
+          "message": "Candidate accuracy lost baseline coverage.",
+          "lost_task_count": 2
+        }
+      ],
+      "lost": 2,
+      "gained": 2
+    },
+    "gpt1-137-mixed-python-direct-rust-fresh-parent": {
+      "passed": true,
+      "flags": [],
+      "lost": 0,
+      "gained": 0
+    },
+    "gpt1-137-mixed-python-direct-rust-fresh-arithmetic": {
+      "passed": true,
+      "flags": [],
+      "lost": 0,
+      "gained": 0
+    },
+    "gpt1-137-language-python-direct-rust-repeated-parent": {
+      "passed": true,
+      "flags": [],
+      "lost": 0,
+      "gained": 0
+    },
+    "gpt1-137-language-python-direct-rust-repeated-arithmetic": {
+      "passed": false,
+      "flags": [
+        {
+          "code": "accuracy_regression",
+          "message": "Candidate accuracy lost baseline coverage.",
+          "lost_task_count": 2
+        }
+      ],
+      "lost": 2,
+      "gained": 0
+    },
+    "gpt1-137-language-python-direct-rust-fresh-parent": {
+      "passed": true,
+      "flags": [],
+      "lost": 0,
+      "gained": 0
+    },
+    "gpt1-137-language-python-direct-rust-fresh-arithmetic": {
+      "passed": true,
+      "flags": [],
+      "lost": 0,
+      "gained": 0
+    },
+    "gpt1-137-arithmetic-rust-direct-python-repeated-parent": {
+      "passed": true,
+      "flags": [],
+      "lost": 0,
+      "gained": 2
+    },
+    "gpt1-137-arithmetic-rust-direct-python-fresh-parent": {
+      "passed": true,
+      "flags": [],
+      "lost": 0,
+      "gained": 0
+    },
+    "gpt1-137-mixed-rust-direct-python-repeated-parent": {
+      "passed": true,
+      "flags": [],
+      "lost": 0,
+      "gained": 2
+    },
+    "gpt1-137-mixed-rust-direct-python-repeated-arithmetic": {
+      "passed": false,
+      "flags": [
+        {
+          "code": "accuracy_regression",
+          "message": "Candidate accuracy lost baseline coverage.",
+          "lost_task_count": 2
+        }
+      ],
+      "lost": 2,
+      "gained": 2
+    },
+    "gpt1-137-mixed-rust-direct-python-fresh-parent": {
+      "passed": true,
+      "flags": [],
+      "lost": 0,
+      "gained": 0
+    },
+    "gpt1-137-mixed-rust-direct-python-fresh-arithmetic": {
+      "passed": true,
+      "flags": [],
+      "lost": 0,
+      "gained": 0
+    },
+    "gpt1-137-language-rust-direct-python-repeated-parent": {
+      "passed": true,
+      "flags": [],
+      "lost": 0,
+      "gained": 0
+    },
+    "gpt1-137-language-rust-direct-python-repeated-arithmetic": {
+      "passed": false,
+      "flags": [
+        {
+          "code": "accuracy_regression",
+          "message": "Candidate accuracy lost baseline coverage.",
+          "lost_task_count": 2
+        }
+      ],
+      "lost": 2,
+      "gained": 0
+    },
+    "gpt1-137-language-rust-direct-python-fresh-parent": {
+      "passed": true,
+      "flags": [],
+      "lost": 0,
+      "gained": 0
+    },
+    "gpt1-137-language-rust-direct-python-fresh-arithmetic": {
+      "passed": true,
+      "flags": [],
+      "lost": 0,
+      "gained": 0
+    },
+    "gpt1-137-arithmetic-rust-direct-rust-repeated-parent": {
+      "passed": true,
+      "flags": [],
+      "lost": 0,
+      "gained": 2
+    },
+    "gpt1-137-arithmetic-rust-direct-rust-fresh-parent": {
+      "passed": true,
+      "flags": [],
+      "lost": 0,
+      "gained": 0
+    },
+    "gpt1-137-mixed-rust-direct-rust-repeated-parent": {
+      "passed": true,
+      "flags": [],
+      "lost": 0,
+      "gained": 2
+    },
+    "gpt1-137-mixed-rust-direct-rust-repeated-arithmetic": {
+      "passed": false,
+      "flags": [
+        {
+          "code": "accuracy_regression",
+          "message": "Candidate accuracy lost baseline coverage.",
+          "lost_task_count": 2
+        }
+      ],
+      "lost": 2,
+      "gained": 2
+    },
+    "gpt1-137-mixed-rust-direct-rust-fresh-parent": {
+      "passed": true,
+      "flags": [],
+      "lost": 0,
+      "gained": 0
+    },
+    "gpt1-137-mixed-rust-direct-rust-fresh-arithmetic": {
+      "passed": true,
+      "flags": [],
+      "lost": 0,
+      "gained": 0
+    },
+    "gpt1-137-language-rust-direct-rust-repeated-parent": {
+      "passed": true,
+      "flags": [],
+      "lost": 0,
+      "gained": 0
+    },
+    "gpt1-137-language-rust-direct-rust-repeated-arithmetic": {
+      "passed": false,
+      "flags": [
+        {
+          "code": "accuracy_regression",
+          "message": "Candidate accuracy lost baseline coverage.",
+          "lost_task_count": 2
+        }
+      ],
+      "lost": 2,
+      "gained": 0
+    },
+    "gpt1-137-language-rust-direct-rust-fresh-parent": {
+      "passed": true,
+      "flags": [],
+      "lost": 0,
+      "gained": 0
+    },
+    "gpt1-137-language-rust-direct-rust-fresh-arithmetic": {
+      "passed": true,
+      "flags": [],
+      "lost": 0,
+      "gained": 0
+    },
+    "gpt1-137-arithmetic-python-direct-python-to-rust-repeated": {
+      "passed": true,
+      "flags": [],
+      "lost": 0,
+      "gained": 0
+    },
+    "gpt1-137-arithmetic-python-direct-python-to-rust-fresh": {
+      "passed": true,
+      "flags": [],
+      "lost": 0,
+      "gained": 0
+    },
+    "gpt1-137-arithmetic-rust-direct-python-to-rust-repeated": {
+      "passed": true,
+      "flags": [],
+      "lost": 0,
+      "gained": 0
+    },
+    "gpt1-137-arithmetic-rust-direct-python-to-rust-fresh": {
+      "passed": true,
+      "flags": [],
+      "lost": 0,
+      "gained": 0
+    },
+    "gpt1-137-arithmetic-python-direct-python-to-rust-trainer-repeated": {
+      "passed": true,
+      "flags": [],
+      "lost": 0,
+      "gained": 0
+    },
+    "gpt1-137-arithmetic-python-direct-python-to-rust-trainer-fresh": {
+      "passed": true,
+      "flags": [],
+      "lost": 0,
+      "gained": 0
+    },
+    "gpt1-137-arithmetic-python-direct-rust-to-rust-trainer-repeated": {
+      "passed": true,
+      "flags": [],
+      "lost": 0,
+      "gained": 0
+    },
+    "gpt1-137-arithmetic-python-direct-rust-to-rust-trainer-fresh": {
+      "passed": true,
+      "flags": [],
+      "lost": 0,
+      "gained": 0
+    },
+    "gpt1-137-mixed-python-direct-python-to-rust-repeated": {
+      "passed": true,
+      "flags": [],
+      "lost": 0,
+      "gained": 0
+    },
+    "gpt1-137-mixed-python-direct-python-to-rust-fresh": {
+      "passed": true,
+      "flags": [],
+      "lost": 0,
+      "gained": 0
+    },
+    "gpt1-137-mixed-rust-direct-python-to-rust-repeated": {
+      "passed": true,
+      "flags": [],
+      "lost": 0,
+      "gained": 0
+    },
+    "gpt1-137-mixed-rust-direct-python-to-rust-fresh": {
+      "passed": true,
+      "flags": [],
+      "lost": 0,
+      "gained": 0
+    },
+    "gpt1-137-mixed-python-direct-python-to-rust-trainer-repeated": {
+      "passed": true,
+      "flags": [],
+      "lost": 0,
+      "gained": 0
+    },
+    "gpt1-137-mixed-python-direct-python-to-rust-trainer-fresh": {
+      "passed": true,
+      "flags": [],
+      "lost": 0,
+      "gained": 0
+    },
+    "gpt1-137-mixed-python-direct-rust-to-rust-trainer-repeated": {
+      "passed": true,
+      "flags": [],
+      "lost": 0,
+      "gained": 0
+    },
+    "gpt1-137-mixed-python-direct-rust-to-rust-trainer-fresh": {
+      "passed": true,
+      "flags": [],
+      "lost": 0,
+      "gained": 0
+    },
+    "gpt1-137-language-python-direct-python-to-rust-repeated": {
+      "passed": true,
+      "flags": [],
+      "lost": 0,
+      "gained": 0
+    },
+    "gpt1-137-language-python-direct-python-to-rust-fresh": {
+      "passed": true,
+      "flags": [],
+      "lost": 0,
+      "gained": 0
+    },
+    "gpt1-137-language-rust-direct-python-to-rust-repeated": {
+      "passed": true,
+      "flags": [],
+      "lost": 0,
+      "gained": 0
+    },
+    "gpt1-137-language-rust-direct-python-to-rust-fresh": {
+      "passed": true,
+      "flags": [],
+      "lost": 0,
+      "gained": 0
+    },
+    "gpt1-137-language-python-direct-python-to-rust-trainer-repeated": {
+      "passed": true,
+      "flags": [],
+      "lost": 0,
+      "gained": 0
+    },
+    "gpt1-137-language-python-direct-python-to-rust-trainer-fresh": {
+      "passed": true,
+      "flags": [],
+      "lost": 0,
+      "gained": 0
+    },
+    "gpt1-137-language-python-direct-rust-to-rust-trainer-repeated": {
+      "passed": true,
+      "flags": [],
+      "lost": 0,
+      "gained": 0
+    },
+    "gpt1-137-language-python-direct-rust-to-rust-trainer-fresh": {
+      "passed": true,
+      "flags": [],
+      "lost": 0,
+      "gained": 0
+    },
+    "gpt2-73-arithmetic-python-direct-python-repeated-parent": {
+      "passed": true,
+      "flags": [],
+      "lost": 0,
+      "gained": 3
+    },
+    "gpt2-73-arithmetic-python-direct-python-fresh-parent": {
+      "passed": true,
+      "flags": [],
+      "lost": 0,
+      "gained": 0
+    },
+    "gpt2-73-arithmetic-python-direct-python-previous-practice": {
+      "passed": true,
+      "flags": [],
+      "lost": 0,
+      "gained": 0
+    },
+    "gpt2-73-mixed-python-direct-python-repeated-parent": {
+      "passed": true,
+      "flags": [],
+      "lost": 0,
+      "gained": 2
+    },
+    "gpt2-73-mixed-python-direct-python-repeated-arithmetic": {
+      "passed": false,
+      "flags": [
+        {
+          "code": "accuracy_regression",
+          "message": "Candidate accuracy lost baseline coverage.",
+          "lost_task_count": 2
+        }
+      ],
+      "lost": 2,
+      "gained": 1
+    },
+    "gpt2-73-mixed-python-direct-python-fresh-parent": {
+      "passed": true,
+      "flags": [],
+      "lost": 0,
+      "gained": 0
+    },
+    "gpt2-73-mixed-python-direct-python-fresh-arithmetic": {
+      "passed": true,
+      "flags": [],
+      "lost": 0,
+      "gained": 0
+    },
+    "gpt2-73-language-python-direct-python-repeated-parent": {
+      "passed": true,
+      "flags": [],
+      "lost": 0,
+      "gained": 0
+    },
+    "gpt2-73-language-python-direct-python-repeated-arithmetic": {
+      "passed": false,
+      "flags": [
+        {
+          "code": "accuracy_regression",
+          "message": "Candidate accuracy lost baseline coverage.",
+          "lost_task_count": 3
+        }
+      ],
+      "lost": 3,
+      "gained": 0
+    },
+    "gpt2-73-language-python-direct-python-fresh-parent": {
+      "passed": true,
+      "flags": [],
+      "lost": 0,
+      "gained": 0
+    },
+    "gpt2-73-language-python-direct-python-fresh-arithmetic": {
+      "passed": true,
+      "flags": [],
+      "lost": 0,
+      "gained": 0
+    },
+    "gpt2-73-arithmetic-python-direct-rust-repeated-parent": {
+      "passed": true,
+      "flags": [],
+      "lost": 0,
+      "gained": 3
+    },
+    "gpt2-73-arithmetic-python-direct-rust-fresh-parent": {
+      "passed": true,
+      "flags": [],
+      "lost": 0,
+      "gained": 0
+    },
+    "gpt2-73-arithmetic-python-direct-rust-previous-practice": {
+      "passed": true,
+      "flags": [],
+      "lost": 0,
+      "gained": 0
+    },
+    "gpt2-73-mixed-python-direct-rust-repeated-parent": {
+      "passed": true,
+      "flags": [],
+      "lost": 0,
+      "gained": 2
+    },
+    "gpt2-73-mixed-python-direct-rust-repeated-arithmetic": {
+      "passed": false,
+      "flags": [
+        {
+          "code": "accuracy_regression",
+          "message": "Candidate accuracy lost baseline coverage.",
+          "lost_task_count": 2
+        }
+      ],
+      "lost": 2,
+      "gained": 1
+    },
+    "gpt2-73-mixed-python-direct-rust-fresh-parent": {
+      "passed": true,
+      "flags": [],
+      "lost": 0,
+      "gained": 0
+    },
+    "gpt2-73-mixed-python-direct-rust-fresh-arithmetic": {
+      "passed": true,
+      "flags": [],
+      "lost": 0,
+      "gained": 0
+    },
+    "gpt2-73-language-python-direct-rust-repeated-parent": {
+      "passed": true,
+      "flags": [],
+      "lost": 0,
+      "gained": 0
+    },
+    "gpt2-73-language-python-direct-rust-repeated-arithmetic": {
+      "passed": false,
+      "flags": [
+        {
+          "code": "accuracy_regression",
+          "message": "Candidate accuracy lost baseline coverage.",
+          "lost_task_count": 3
+        }
+      ],
+      "lost": 3,
+      "gained": 0
+    },
+    "gpt2-73-language-python-direct-rust-fresh-parent": {
+      "passed": true,
+      "flags": [],
+      "lost": 0,
+      "gained": 0
+    },
+    "gpt2-73-language-python-direct-rust-fresh-arithmetic": {
+      "passed": true,
+      "flags": [],
+      "lost": 0,
+      "gained": 0
+    },
+    "gpt2-73-arithmetic-rust-direct-python-repeated-parent": {
+      "passed": true,
+      "flags": [],
+      "lost": 0,
+      "gained": 3
+    },
+    "gpt2-73-arithmetic-rust-direct-python-fresh-parent": {
+      "passed": true,
+      "flags": [],
+      "lost": 0,
+      "gained": 0
+    },
+    "gpt2-73-arithmetic-rust-direct-python-previous-practice": {
+      "passed": true,
+      "flags": [],
+      "lost": 0,
+      "gained": 0
+    },
+    "gpt2-73-mixed-rust-direct-python-repeated-parent": {
+      "passed": true,
+      "flags": [],
+      "lost": 0,
+      "gained": 2
+    },
+    "gpt2-73-mixed-rust-direct-python-repeated-arithmetic": {
+      "passed": false,
+      "flags": [
+        {
+          "code": "accuracy_regression",
+          "message": "Candidate accuracy lost baseline coverage.",
+          "lost_task_count": 2
+        }
+      ],
+      "lost": 2,
+      "gained": 1
+    },
+    "gpt2-73-mixed-rust-direct-python-fresh-parent": {
+      "passed": true,
+      "flags": [],
+      "lost": 0,
+      "gained": 0
+    },
+    "gpt2-73-mixed-rust-direct-python-fresh-arithmetic": {
+      "passed": true,
+      "flags": [],
+      "lost": 0,
+      "gained": 0
+    },
+    "gpt2-73-language-rust-direct-python-repeated-parent": {
+      "passed": true,
+      "flags": [],
+      "lost": 0,
+      "gained": 0
+    },
+    "gpt2-73-language-rust-direct-python-repeated-arithmetic": {
+      "passed": false,
+      "flags": [
+        {
+          "code": "accuracy_regression",
+          "message": "Candidate accuracy lost baseline coverage.",
+          "lost_task_count": 3
+        }
+      ],
+      "lost": 3,
+      "gained": 0
+    },
+    "gpt2-73-language-rust-direct-python-fresh-parent": {
+      "passed": true,
+      "flags": [],
+      "lost": 0,
+      "gained": 0
+    },
+    "gpt2-73-language-rust-direct-python-fresh-arithmetic": {
+      "passed": true,
+      "flags": [],
+      "lost": 0,
+      "gained": 0
+    },
+    "gpt2-73-arithmetic-rust-direct-rust-repeated-parent": {
+      "passed": true,
+      "flags": [],
+      "lost": 0,
+      "gained": 3
+    },
+    "gpt2-73-arithmetic-rust-direct-rust-fresh-parent": {
+      "passed": true,
+      "flags": [],
+      "lost": 0,
+      "gained": 0
+    },
+    "gpt2-73-arithmetic-rust-direct-rust-previous-practice": {
+      "passed": true,
+      "flags": [],
+      "lost": 0,
+      "gained": 0
+    },
+    "gpt2-73-mixed-rust-direct-rust-repeated-parent": {
+      "passed": true,
+      "flags": [],
+      "lost": 0,
+      "gained": 2
+    },
+    "gpt2-73-mixed-rust-direct-rust-repeated-arithmetic": {
+      "passed": false,
+      "flags": [
+        {
+          "code": "accuracy_regression",
+          "message": "Candidate accuracy lost baseline coverage.",
+          "lost_task_count": 2
+        }
+      ],
+      "lost": 2,
+      "gained": 1
+    },
+    "gpt2-73-mixed-rust-direct-rust-fresh-parent": {
+      "passed": true,
+      "flags": [],
+      "lost": 0,
+      "gained": 0
+    },
+    "gpt2-73-mixed-rust-direct-rust-fresh-arithmetic": {
+      "passed": true,
+      "flags": [],
+      "lost": 0,
+      "gained": 0
+    },
+    "gpt2-73-language-rust-direct-rust-repeated-parent": {
+      "passed": true,
+      "flags": [],
+      "lost": 0,
+      "gained": 0
+    },
+    "gpt2-73-language-rust-direct-rust-repeated-arithmetic": {
+      "passed": false,
+      "flags": [
+        {
+          "code": "accuracy_regression",
+          "message": "Candidate accuracy lost baseline coverage.",
+          "lost_task_count": 3
+        }
+      ],
+      "lost": 3,
+      "gained": 0
+    },
+    "gpt2-73-language-rust-direct-rust-fresh-parent": {
+      "passed": true,
+      "flags": [],
+      "lost": 0,
+      "gained": 0
+    },
+    "gpt2-73-language-rust-direct-rust-fresh-arithmetic": {
+      "passed": true,
+      "flags": [],
+      "lost": 0,
+      "gained": 0
+    },
+    "gpt2-73-arithmetic-python-direct-python-to-rust-repeated": {
+      "passed": true,
+      "flags": [],
+      "lost": 0,
+      "gained": 0
+    },
+    "gpt2-73-arithmetic-python-direct-python-to-rust-fresh": {
+      "passed": true,
+      "flags": [],
+      "lost": 0,
+      "gained": 0
+    },
+    "gpt2-73-arithmetic-rust-direct-python-to-rust-repeated": {
+      "passed": true,
+      "flags": [],
+      "lost": 0,
+      "gained": 0
+    },
+    "gpt2-73-arithmetic-rust-direct-python-to-rust-fresh": {
+      "passed": true,
+      "flags": [],
+      "lost": 0,
+      "gained": 0
+    },
+    "gpt2-73-arithmetic-python-direct-python-to-rust-trainer-repeated": {
+      "passed": true,
+      "flags": [],
+      "lost": 0,
+      "gained": 0
+    },
+    "gpt2-73-arithmetic-python-direct-python-to-rust-trainer-fresh": {
+      "passed": true,
+      "flags": [],
+      "lost": 0,
+      "gained": 0
+    },
+    "gpt2-73-arithmetic-python-direct-rust-to-rust-trainer-repeated": {
+      "passed": true,
+      "flags": [],
+      "lost": 0,
+      "gained": 0
+    },
+    "gpt2-73-arithmetic-python-direct-rust-to-rust-trainer-fresh": {
+      "passed": true,
+      "flags": [],
+      "lost": 0,
+      "gained": 0
+    },
+    "gpt2-73-mixed-python-direct-python-to-rust-repeated": {
+      "passed": true,
+      "flags": [],
+      "lost": 0,
+      "gained": 0
+    },
+    "gpt2-73-mixed-python-direct-python-to-rust-fresh": {
+      "passed": true,
+      "flags": [],
+      "lost": 0,
+      "gained": 0
+    },
+    "gpt2-73-mixed-rust-direct-python-to-rust-repeated": {
+      "passed": true,
+      "flags": [],
+      "lost": 0,
+      "gained": 0
+    },
+    "gpt2-73-mixed-rust-direct-python-to-rust-fresh": {
+      "passed": true,
+      "flags": [],
+      "lost": 0,
+      "gained": 0
+    },
+    "gpt2-73-mixed-python-direct-python-to-rust-trainer-repeated": {
+      "passed": true,
+      "flags": [],
+      "lost": 0,
+      "gained": 0
+    },
+    "gpt2-73-mixed-python-direct-python-to-rust-trainer-fresh": {
+      "passed": true,
+      "flags": [],
+      "lost": 0,
+      "gained": 0
+    },
+    "gpt2-73-mixed-python-direct-rust-to-rust-trainer-repeated": {
+      "passed": true,
+      "flags": [],
+      "lost": 0,
+      "gained": 0
+    },
+    "gpt2-73-mixed-python-direct-rust-to-rust-trainer-fresh": {
+      "passed": true,
+      "flags": [],
+      "lost": 0,
+      "gained": 0
+    },
+    "gpt2-73-language-python-direct-python-to-rust-repeated": {
+      "passed": true,
+      "flags": [],
+      "lost": 0,
+      "gained": 0
+    },
+    "gpt2-73-language-python-direct-python-to-rust-fresh": {
+      "passed": true,
+      "flags": [],
+      "lost": 0,
+      "gained": 0
+    },
+    "gpt2-73-language-rust-direct-python-to-rust-repeated": {
+      "passed": true,
+      "flags": [],
+      "lost": 0,
+      "gained": 0
+    },
+    "gpt2-73-language-rust-direct-python-to-rust-fresh": {
+      "passed": true,
+      "flags": [],
+      "lost": 0,
+      "gained": 0
+    },
+    "gpt2-73-language-python-direct-python-to-rust-trainer-repeated": {
+      "passed": true,
+      "flags": [],
+      "lost": 0,
+      "gained": 0
+    },
+    "gpt2-73-language-python-direct-python-to-rust-trainer-fresh": {
+      "passed": true,
+      "flags": [],
+      "lost": 0,
+      "gained": 0
+    },
+    "gpt2-73-language-python-direct-rust-to-rust-trainer-repeated": {
+      "passed": true,
+      "flags": [],
+      "lost": 0,
+      "gained": 0
+    },
+    "gpt2-73-language-python-direct-rust-to-rust-trainer-fresh": {
+      "passed": true,
+      "flags": [],
+      "lost": 0,
+      "gained": 0
+    },
+    "gpt2-137-arithmetic-python-direct-python-repeated-parent": {
+      "passed": true,
+      "flags": [],
+      "lost": 0,
+      "gained": 2
+    },
+    "gpt2-137-arithmetic-python-direct-python-fresh-parent": {
+      "passed": true,
+      "flags": [],
+      "lost": 0,
+      "gained": 0
+    },
+    "gpt2-137-mixed-python-direct-python-repeated-parent": {
+      "passed": true,
+      "flags": [],
+      "lost": 0,
+      "gained": 5
+    },
+    "gpt2-137-mixed-python-direct-python-repeated-arithmetic": {
+      "passed": true,
+      "flags": [],
+      "lost": 0,
+      "gained": 3
+    },
+    "gpt2-137-mixed-python-direct-python-fresh-parent": {
+      "passed": true,
+      "flags": [],
+      "lost": 0,
+      "gained": 0
+    },
+    "gpt2-137-mixed-python-direct-python-fresh-arithmetic": {
+      "passed": true,
+      "flags": [],
+      "lost": 0,
+      "gained": 0
+    },
+    "gpt2-137-language-python-direct-python-repeated-parent": {
+      "passed": true,
+      "flags": [],
+      "lost": 0,
+      "gained": 0
+    },
+    "gpt2-137-language-python-direct-python-repeated-arithmetic": {
+      "passed": false,
+      "flags": [
+        {
+          "code": "accuracy_regression",
+          "message": "Candidate accuracy lost baseline coverage.",
+          "lost_task_count": 2
+        }
+      ],
+      "lost": 2,
+      "gained": 0
+    },
+    "gpt2-137-language-python-direct-python-fresh-parent": {
+      "passed": true,
+      "flags": [],
+      "lost": 0,
+      "gained": 0
+    },
+    "gpt2-137-language-python-direct-python-fresh-arithmetic": {
+      "passed": true,
+      "flags": [],
+      "lost": 0,
+      "gained": 0
+    },
+    "gpt2-137-arithmetic-python-direct-rust-repeated-parent": {
+      "passed": true,
+      "flags": [],
+      "lost": 0,
+      "gained": 2
+    },
+    "gpt2-137-arithmetic-python-direct-rust-fresh-parent": {
+      "passed": true,
+      "flags": [],
+      "lost": 0,
+      "gained": 0
+    },
+    "gpt2-137-mixed-python-direct-rust-repeated-parent": {
+      "passed": true,
+      "flags": [],
+      "lost": 0,
+      "gained": 5
+    },
+    "gpt2-137-mixed-python-direct-rust-repeated-arithmetic": {
+      "passed": true,
+      "flags": [],
+      "lost": 0,
+      "gained": 3
+    },
+    "gpt2-137-mixed-python-direct-rust-fresh-parent": {
+      "passed": true,
+      "flags": [],
+      "lost": 0,
+      "gained": 0
+    },
+    "gpt2-137-mixed-python-direct-rust-fresh-arithmetic": {
+      "passed": true,
+      "flags": [],
+      "lost": 0,
+      "gained": 0
+    },
+    "gpt2-137-language-python-direct-rust-repeated-parent": {
+      "passed": true,
+      "flags": [],
+      "lost": 0,
+      "gained": 0
+    },
+    "gpt2-137-language-python-direct-rust-repeated-arithmetic": {
+      "passed": false,
+      "flags": [
+        {
+          "code": "accuracy_regression",
+          "message": "Candidate accuracy lost baseline coverage.",
+          "lost_task_count": 2
+        }
+      ],
+      "lost": 2,
+      "gained": 0
+    },
+    "gpt2-137-language-python-direct-rust-fresh-parent": {
+      "passed": true,
+      "flags": [],
+      "lost": 0,
+      "gained": 0
+    },
+    "gpt2-137-language-python-direct-rust-fresh-arithmetic": {
+      "passed": true,
+      "flags": [],
+      "lost": 0,
+      "gained": 0
+    },
+    "gpt2-137-arithmetic-rust-direct-python-repeated-parent": {
+      "passed": true,
+      "flags": [],
+      "lost": 0,
+      "gained": 2
+    },
+    "gpt2-137-arithmetic-rust-direct-python-fresh-parent": {
+      "passed": true,
+      "flags": [],
+      "lost": 0,
+      "gained": 0
+    },
+    "gpt2-137-mixed-rust-direct-python-repeated-parent": {
+      "passed": true,
+      "flags": [],
+      "lost": 0,
+      "gained": 5
+    },
+    "gpt2-137-mixed-rust-direct-python-repeated-arithmetic": {
+      "passed": true,
+      "flags": [],
+      "lost": 0,
+      "gained": 3
+    },
+    "gpt2-137-mixed-rust-direct-python-fresh-parent": {
+      "passed": true,
+      "flags": [],
+      "lost": 0,
+      "gained": 0
+    },
+    "gpt2-137-mixed-rust-direct-python-fresh-arithmetic": {
+      "passed": true,
+      "flags": [],
+      "lost": 0,
+      "gained": 0
+    },
+    "gpt2-137-language-rust-direct-python-repeated-parent": {
+      "passed": true,
+      "flags": [],
+      "lost": 0,
+      "gained": 0
+    },
+    "gpt2-137-language-rust-direct-python-repeated-arithmetic": {
+      "passed": false,
+      "flags": [
+        {
+          "code": "accuracy_regression",
+          "message": "Candidate accuracy lost baseline coverage.",
+          "lost_task_count": 2
+        }
+      ],
+      "lost": 2,
+      "gained": 0
+    },
+    "gpt2-137-language-rust-direct-python-fresh-parent": {
+      "passed": true,
+      "flags": [],
+      "lost": 0,
+      "gained": 0
+    },
+    "gpt2-137-language-rust-direct-python-fresh-arithmetic": {
+      "passed": true,
+      "flags": [],
+      "lost": 0,
+      "gained": 0
+    },
+    "gpt2-137-arithmetic-rust-direct-rust-repeated-parent": {
+      "passed": true,
+      "flags": [],
+      "lost": 0,
+      "gained": 2
+    },
+    "gpt2-137-arithmetic-rust-direct-rust-fresh-parent": {
+      "passed": true,
+      "flags": [],
+      "lost": 0,
+      "gained": 0
+    },
+    "gpt2-137-mixed-rust-direct-rust-repeated-parent": {
+      "passed": true,
+      "flags": [],
+      "lost": 0,
+      "gained": 5
+    },
+    "gpt2-137-mixed-rust-direct-rust-repeated-arithmetic": {
+      "passed": true,
+      "flags": [],
+      "lost": 0,
+      "gained": 3
+    },
+    "gpt2-137-mixed-rust-direct-rust-fresh-parent": {
+      "passed": true,
+      "flags": [],
+      "lost": 0,
+      "gained": 0
+    },
+    "gpt2-137-mixed-rust-direct-rust-fresh-arithmetic": {
+      "passed": true,
+      "flags": [],
+      "lost": 0,
+      "gained": 0
+    },
+    "gpt2-137-language-rust-direct-rust-repeated-parent": {
+      "passed": true,
+      "flags": [],
+      "lost": 0,
+      "gained": 0
+    },
+    "gpt2-137-language-rust-direct-rust-repeated-arithmetic": {
+      "passed": false,
+      "flags": [
+        {
+          "code": "accuracy_regression",
+          "message": "Candidate accuracy lost baseline coverage.",
+          "lost_task_count": 2
+        }
+      ],
+      "lost": 2,
+      "gained": 0
+    },
+    "gpt2-137-language-rust-direct-rust-fresh-parent": {
+      "passed": true,
+      "flags": [],
+      "lost": 0,
+      "gained": 0
+    },
+    "gpt2-137-language-rust-direct-rust-fresh-arithmetic": {
+      "passed": true,
+      "flags": [],
+      "lost": 0,
+      "gained": 0
+    },
+    "gpt2-137-arithmetic-python-direct-python-to-rust-repeated": {
+      "passed": true,
+      "flags": [],
+      "lost": 0,
+      "gained": 0
+    },
+    "gpt2-137-arithmetic-python-direct-python-to-rust-fresh": {
+      "passed": true,
+      "flags": [],
+      "lost": 0,
+      "gained": 0
+    },
+    "gpt2-137-arithmetic-rust-direct-python-to-rust-repeated": {
+      "passed": true,
+      "flags": [],
+      "lost": 0,
+      "gained": 0
+    },
+    "gpt2-137-arithmetic-rust-direct-python-to-rust-fresh": {
+      "passed": true,
+      "flags": [],
+      "lost": 0,
+      "gained": 0
+    },
+    "gpt2-137-arithmetic-python-direct-python-to-rust-trainer-repeated": {
+      "passed": true,
+      "flags": [],
+      "lost": 0,
+      "gained": 0
+    },
+    "gpt2-137-arithmetic-python-direct-python-to-rust-trainer-fresh": {
+      "passed": true,
+      "flags": [],
+      "lost": 0,
+      "gained": 0
+    },
+    "gpt2-137-arithmetic-python-direct-rust-to-rust-trainer-repeated": {
+      "passed": true,
+      "flags": [],
+      "lost": 0,
+      "gained": 0
+    },
+    "gpt2-137-arithmetic-python-direct-rust-to-rust-trainer-fresh": {
+      "passed": true,
+      "flags": [],
+      "lost": 0,
+      "gained": 0
+    },
+    "gpt2-137-mixed-python-direct-python-to-rust-repeated": {
+      "passed": true,
+      "flags": [],
+      "lost": 0,
+      "gained": 0
+    },
+    "gpt2-137-mixed-python-direct-python-to-rust-fresh": {
+      "passed": true,
+      "flags": [],
+      "lost": 0,
+      "gained": 0
+    },
+    "gpt2-137-mixed-rust-direct-python-to-rust-repeated": {
+      "passed": true,
+      "flags": [],
+      "lost": 0,
+      "gained": 0
+    },
+    "gpt2-137-mixed-rust-direct-python-to-rust-fresh": {
+      "passed": true,
+      "flags": [],
+      "lost": 0,
+      "gained": 0
+    },
+    "gpt2-137-mixed-python-direct-python-to-rust-trainer-repeated": {
+      "passed": true,
+      "flags": [],
+      "lost": 0,
+      "gained": 0
+    },
+    "gpt2-137-mixed-python-direct-python-to-rust-trainer-fresh": {
+      "passed": true,
+      "flags": [],
+      "lost": 0,
+      "gained": 0
+    },
+    "gpt2-137-mixed-python-direct-rust-to-rust-trainer-repeated": {
+      "passed": true,
+      "flags": [],
+      "lost": 0,
+      "gained": 0
+    },
+    "gpt2-137-mixed-python-direct-rust-to-rust-trainer-fresh": {
+      "passed": true,
+      "flags": [],
+      "lost": 0,
+      "gained": 0
+    },
+    "gpt2-137-language-python-direct-python-to-rust-repeated": {
+      "passed": true,
+      "flags": [],
+      "lost": 0,
+      "gained": 0
+    },
+    "gpt2-137-language-python-direct-python-to-rust-fresh": {
+      "passed": true,
+      "flags": [],
+      "lost": 0,
+      "gained": 0
+    },
+    "gpt2-137-language-rust-direct-python-to-rust-repeated": {
+      "passed": true,
+      "flags": [],
+      "lost": 0,
+      "gained": 0
+    },
+    "gpt2-137-language-rust-direct-python-to-rust-fresh": {
+      "passed": true,
+      "flags": [],
+      "lost": 0,
+      "gained": 0
+    },
+    "gpt2-137-language-python-direct-python-to-rust-trainer-repeated": {
+      "passed": true,
+      "flags": [],
+      "lost": 0,
+      "gained": 0
+    },
+    "gpt2-137-language-python-direct-python-to-rust-trainer-fresh": {
+      "passed": true,
+      "flags": [],
+      "lost": 0,
+      "gained": 0
+    },
+    "gpt2-137-language-python-direct-rust-to-rust-trainer-repeated": {
+      "passed": true,
+      "flags": [],
+      "lost": 0,
+      "gained": 0
+    },
+    "gpt2-137-language-python-direct-rust-to-rust-trainer-fresh": {
+      "passed": true,
+      "flags": [],
+      "lost": 0,
+      "gained": 0
+    }
+  }
+}

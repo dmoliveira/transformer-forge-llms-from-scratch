@@ -1,5 +1,10 @@
 # Release notes
 
+## Unreleased · Language rehearsal
+
+- [Compare arithmetic-only, 50/50 and language-only adaptation](https://dmoliveira.github.io/transformer-forge-llms-from-scratch/rehearsal.html) across two model families, two data-order seeds, and Python and Rust. The report includes source heatmaps, answer changes, training curves and target exposure.
+- Record the lower sampled language-loss regression alongside zero fresh arithmetic answers, a TinyStories regression, and the validation overlap found before checkpoint selection. Mark the replay pilot and existing answer-token adaptation in the [research catalog](https://dmoliveira.github.io/transformer-forge-llms-from-scratch/techniques.html#catalog).
+
 ## Unreleased · Arithmetic practice
 
 - [Compare arithmetic practice](https://dmoliveira.github.io/transformer-forge-llms-from-scratch/practice.html) with the same parent weights, 800 updates, held-out pairs and twelve-source language check in Python and Rust. Download the training trace, answer results, latency and memory records.

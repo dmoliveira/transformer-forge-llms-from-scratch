@@ -39,6 +39,12 @@
 <div class="report-notes">
   <div class="notes-nav"><strong>Lessons and failures</strong><a href="lessons.html">Browse the log →</a></div>
   <details>
+    <summary><span class="finding-kind f-fixed">Corrected</span> One validation window shared a 29-token test span</summary>
+    <p>An exact-span audit found one of 96 language-validation windows overlapped a selected test window. It was excluded before the validation-only seed-selection rule was applied. Candidate training windows were also screened against test and validation spans.</p>
+    <p>Keep the original pools and record the removal. The remaining 95 validation windows cover all twelve sources, with seven for SynLogic and eight for each other source.</p>
+    <p><strong>Next check</strong> · Add document-level provenance and near-duplicate screening; exact token matches cannot establish independence from pretraining. <a href="lessons.html#note-rehearsal-overlap">Evidence ↗</a></p>
+  </details>
+  <details>
     <summary><span class="finding-kind f-fixed">Corrected</span> One validation window matched 28 test rows</summary>
     <p>The original test had 1,536 rows. A scan found 114 full matches in training material, 48 in validation and 38 later repetitions. The groups overlapped. None of the 25,600 sampled continuation windows matched an entire test row.</p>
     <p>Exclude the union of 115 rows for every model. Re-evaluate the same weights on 45,472 targets. Keep the original 49,152-target results for comparison.</p>
