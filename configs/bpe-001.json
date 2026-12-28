@@ -1,0 +1,21 @@
+{
+  "study": "bpe-001",
+  "families": ["gpt1", "gpt2"],
+  "segmentation_seeds": [73, 137],
+  "probability": 0.1,
+  "sources": ["tinystories", "wiki"],
+  "bytes_per_source_min": 125000,
+  "max_excerpt_bytes": 1024,
+  "validation_windows_per_source": 32,
+  "test_windows_per_source": 64,
+  "rare_word_max_training_count": 5,
+  "equal_target_steps": 100,
+  "batch": 8,
+  "context": 32,
+  "eval_every": 50,
+  "prompt_tokens": 8,
+  "generated_tokens": 16,
+  "threads": 1,
+  "device": "mps",
+  "dtype": "float32"
+}
