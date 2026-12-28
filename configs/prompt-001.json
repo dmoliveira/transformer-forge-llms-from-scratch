@@ -1,0 +1,22 @@
+{
+  "study": "prompt-001",
+  "models": ["gpt1", "gpt2"],
+  "checkpoint_source": "whole-001",
+  "checkpoint_policy": "whole",
+  "checkpoint_backend": "python",
+  "training_seeds": [73, 137, 211],
+  "questions_per_group": 32,
+  "question_seed": 907,
+  "minimum_operand": 10,
+  "maximum_operand": 49,
+  "example": [8, 7],
+  "conditions": ["direct", "worked", "irrelevant"],
+  "batch": 8,
+  "generated_tokens": 12,
+  "warmup_batches": 3,
+  "threads": 1,
+  "device": "cpu",
+  "precision": "float32",
+  "decoder": "greedy",
+  "kv_cache": true
+}

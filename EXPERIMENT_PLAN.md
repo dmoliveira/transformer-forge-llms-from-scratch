@@ -1,0 +1,19 @@
+# Prompt experiment · plan 97
+
+Run the first [reasoning plan](docs/research/techniques.json) with the existing GPT-1 and GPT-2 256-token checkpoints from `whole-001`. Each checkpoint completed 56 training updates from scratch. They are early educational models, so this is a diagnostic of prompting, not evidence of general reasoning.
+
+## Question
+
+Can one worked arithmetic example help these models answer addition questions? Compare a short answer example, a worked example and an unrelated example. Use the same 64 generated questions and a common 12-token output limit. The two groups contain 32 questions requiring a carry and 32 without one. The example uses different operands from all test questions. Generated arithmetic questions are not individually screened against the models' pretraining data.
+
+## Fixed conditions
+
+- Use seeds 73, 137 and 211 from each model family. Load each Python-trained checkpoint in both Python and Rust to hold the weights fixed.
+- Generate the same inputs once, using the published GPT-1 tokenizer. Left-pad with periods to the longest encoded prompt so each request has identical input length. Log the padding overhead and the coverage within 32 and 256 positions. Never truncate a question.
+- Run one greedy generation of 12 tokens per question, in batches of eight. CPU, one thread, FP32, KV cache and three warmup batches are fixed. No retries or additional model calls.
+- Parse answers using a fixed checker. An arithmetic step is valid only when the equation is correct. A complete derivation must solve the original sum. Count missing answers, incomplete derivations and invalid steps in the denominator.
+- Record full worker wall time, CPU time, peak sampled process RSS, batch p50/p95/p99, first-token time, model/config/input hashes and all raw outputs under `runs/prompt-001`. Keep generated prompts and raw outputs local.
+- Compare each prompt condition against the direct control, then compare Python with Rust using the same inputs and checkpoint. Record correct answers gained and lost. Publish output hashes, lengths and scores without raw prompts or completions.
+- The three seeds are different trained models. They share the same 64 questions, so questions are not independent across seeds. Do not tune prompts or select checkpoints using these test results.
+
+The intervention tests prompting at a fixed token budget. Different numbers of left-padding tokens can themselves affect predictions. The models' 32-token counterparts may not fit the longest condition with the same output budget. Report excluded counts rather than silently truncating. [Wei et al.](https://arxiv.org/abs/2201.11903) studied much larger language models and more complex tasks.
