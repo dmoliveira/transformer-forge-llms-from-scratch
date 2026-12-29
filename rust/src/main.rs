@@ -3,6 +3,8 @@ mod aligned_adam;
 mod bench;
 mod data;
 mod decide;
+mod fit_horizon;
+mod horizon;
 mod model;
 mod plan;
 mod score;
@@ -54,6 +56,7 @@ enum Command {
     Decide(decide::Options),
     /// Adapt on a saved, shared binary training plan.
     Adapt(adapt::Options),
+    Horizon(fit_horizon::Options),
     /// Produce token IDs from a comma-separated prompt.
     Sample {
         /// Emit each generated ID on its own line as soon as it is sampled.
@@ -430,6 +433,13 @@ fn main() -> Result<()> {
                 tch::manual_seed(args.seed);
             }
             train(options, &model, &store, &config, &json)
+        }
+        Command::Horizon(options) => {
+            ensure!(
+                device == Device::Cpu && args.weights.is_some() && args.threads == 1,
+                "Horizon requires weights and one CPU thread"
+            );
+            fit_horizon::run(options, &model, &store, &config)
         }
         Command::Adapt(options) => {
             ensure!(

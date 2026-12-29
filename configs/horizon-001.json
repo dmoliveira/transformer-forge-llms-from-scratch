@@ -1,0 +1,68 @@
+{
+  "study": "horizon-001",
+  "source_study": "projection-001",
+  "families": [
+    "gpt1",
+    "gpt2"
+  ],
+  "arms": [
+    "cosine",
+    "free"
+  ],
+  "selection_seeds": [
+    73,
+    137,
+    211
+  ],
+  "sources": [
+    "tinystories",
+    "wiki",
+    "books",
+    "edu",
+    "gsm8k",
+    "arc_easy",
+    "arc_hard",
+    "synlogic",
+    "finemath",
+    "pg19",
+    "openmath",
+    "openbooks"
+  ],
+  "train_per_source": 32,
+  "validation_per_source": 16,
+  "test_per_source": 48,
+  "steps": 48,
+  "batch": 8,
+  "context": 32,
+  "prompt_tokens": 8,
+  "generated_tokens": 16,
+  "threads": 1,
+  "device": "cpu",
+  "dtype": "float32",
+  "optimizer": {
+    "betas": [
+      0.9,
+      0.999
+    ],
+    "clip_norm": 1.0,
+    "clip_epsilon": 1e-06,
+    "denominator_epsilon": 1e-08,
+    "weight_decay": 0.01,
+    "decay_min_ndim": 2,
+    "average_lr_power": 2,
+    "inner_momentum": 0
+  },
+  "budgets": [
+    16,
+    32,
+    48
+  ],
+  "rates": {
+    "low": 0.0005,
+    "high": 0.001
+  },
+  "search_seed": 73,
+  "restart_step": 24,
+  "warmup": 24,
+  "improvement_target": 0.01
+}
