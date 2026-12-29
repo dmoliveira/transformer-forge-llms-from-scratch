@@ -38,6 +38,14 @@ Build a Transformer language model from scratch in **Python and Rust**. Start wi
 - **An optional 14th stream** expresses 32,601 RuleTaker training theories as 121,548 checked deductions. Its 5,618,580 tokens reuse the same facts. The [offline lesson](datasets/README.md#offline-lesson) gives every stream equal time in a 56-step run.
 - **Start small.** A 144,080-byte file holds the exact windows for that lesson. Build it once, then disconnect the drive and replay the same input in both trainers.
 
+### 🔎 What leaks into a longer context?
+
+[Inspect every start](https://dmoliveira.github.io/transformer-forge-llms-from-scratch/context-screen.html#map) · [Compare Python and Rust](https://dmoliveira.github.io/transformer-forge-llms-from-scratch/context-screen.html#cost) · [Reproduce the screen](CONTEXT_SCREEN.md)
+
+- All **1,013** possible logic windows in the expansion test file matched expanded validation. Of those, **368** also matched planned training. We excluded the source from the long-context sample.
+- We retained **124 windows from 23 record fragments** for comparing identical targets at 32, 64 and 128 tokens. This screens the specific training plans and held-out panels. Full-corpus overlap remains open.
+- Direct and rolling checks agreed on every start. The latter needs 35,134 lookups per pass, down from 3,083,934. [Download counts by dataset](docs/studies/context-screen-001/sources.csv).
+
 ### 📊 What did the extra data change?
 
 [🔎 Screened results](https://dmoliveira.github.io/transformer-forge-llms-from-scratch/holdouts.html) · [Original mixtures](https://dmoliveira.github.io/transformer-forge-llms-from-scratch/mixtures.html) · [GPT-1 runs](https://dmoliveira.github.io/transformer-forge-llms-from-scratch/benchmarks.html?experiment=paired-005) · [GPT-2 runs](https://dmoliveira.github.io/transformer-forge-llms-from-scratch/benchmarks.html?experiment=paired-006) · [Python](https://dmoliveira.github.io/transformer-forge-llms-from-scratch/benchmarks-python.html?experiment=paired-006) · [Rust](https://dmoliveira.github.io/transformer-forge-llms-from-scratch/benchmarks-rust.html?experiment=paired-006)

@@ -1,5 +1,10 @@
 # Release notes
 
+## Unreleased · Long-context overlap explorer
+
+- [Inspect 30,534 legal starts](https://dmoliveira.github.io/transformer-forge-llms-from-scratch/context-screen.html) and each of the 263 disjoint candidates across nine files. The logic file yielded no eligible windows.
+- Replay Python and Rust on identical splits. Both algorithms agreed across all 80 measured workers and eight warmups. Median worker CPU went from 646.5 to 101.7 ms in Python and from 141.0 to 14.7 ms in Rust on a busy machine. The [report](docs/studies/context-screen-001/report.json) includes ranges, p50, p95, p99, peak memory and matched comparisons.
+
 ## Unreleased · Four Adam files, two distinct checkpoints
 
 - Stream the validation selections or download the paired configuration and weights. [GPT-1 Python](https://dmoliveira.github.io/transformer-forge-llms-from-scratch/playground.html?model=adam-factored-python) · [GPT-1 Rust](https://dmoliveira.github.io/transformer-forge-llms-from-scratch/playground.html?model=adam-factored-rust) · [GPT-2 Python](https://dmoliveira.github.io/transformer-forge-llms-from-scratch/playground.html?model=gpt2-rotary-adam-factored-python) · [GPT-2 Rust](https://dmoliveira.github.io/transformer-forge-llms-from-scratch/playground.html?model=gpt2-rotary-adam-factored-rust).

@@ -792,3 +792,15 @@ Each run sees 12,288 training targets. Evaluation uses 6,144 validation and 18,4
 For the private replay, set `EFFICIENCY_TOOL` to the matching `evaluate_efficiency.py`. Check the SHA-256 in [efficiency.json](docs/studies/moment-001/efficiency.json). The utility compares final-position correctness at one forward pass per window. A zero change in the number of passes can still mask lost correct answers. Review the paired losses and full greedy continuation hashes as well. The report never exports raw windows or completions.
 
 The two trainers wrote identical weights for each of the 12 pairs. An offline file identifies its contents. It cannot establish which executable wrote it. The registry lists both trainers for an identical selection, with separate links for their training and timing records. Check both download paths and their immutable hashes. The public selector records the chosen training file separately from the inference engine. In a timing export, an identical pair has trainer value `python+rust` and a separate `trainer_file` field for the selected release. A local import leaves this field null.
+
+## Long-context holdout screen
+
+Read [the fixed screen](CONTEXT_SCREEN.md) before using the 129-token comparison. Use the same offsets and final 32 targets across history lengths. Keep the projected and factored studies’ planned windows distinct from earlier parent pretraining. Count repeated passages, multiple exposure causes, first rejection reasons, represented records, eligible sources and actual targets. An excluded source has no score. If the training plans or expansion change, screen again under a new ID.
+
+~~~sh
+python -S -m gpt.context_report
+python -m gpt.context_report --export --site runs/context-screen-review --raw runs/context-screen-001 --tool "$EFFICIENCY_TOOL"
+python -m gpt.context_report --site runs/context-screen-review --raw runs/context-screen-001 --tool "$EFFICIENCY_TOOL"
+~~~
+
+The first command uses only released ranges, hashes and observations. The private replay also rebuilds the workload and checks the original logs. Each matched task is one source pass within one timed block. There are no prompt or completion tokens and no generation turns. Timing includes two warmups and twenty measured blocks per algorithm and language, reported separately.

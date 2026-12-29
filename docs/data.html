@@ -97,7 +97,8 @@
         <h3>What went wrong with the reasoning data?</h3>
         <p><strong>An empty file passed the original packing step.</strong> Its manifest listed 3.5M IDs. The audit stopped at split 010 of Reasoning Gym when it found zero bytes instead of seven million.</p>
         <p>We replayed the pinned source and matched all 13 split hashes through that point. After restoring the file, we reread all 117 splits. Seven unfinished downloads already matched their checksums. Two others needed more bytes.</p>
-        <p><strong>Next check.</strong> Exact hashes prove the files arrived intact. Before training, screen for repeated passages across collections and overlap with evaluation tasks. Review licenses, especially for individual code files. <a href="https://github.com/dmoliveira/transformer-forge-llms-from-scratch/blob/main/datasets/README.md#expansion-integrity">Reproduce the checks →</a></p>
+        <p><strong>What did the overlap screen find?</strong> All 1,013 long windows in the logic test file matched expanded validation. <a href="context-screen.html#map">See which windows survived across all nine sources →</a></p>
+        <p><strong>Next check.</strong> Before training, screen the full collections for repeated passages and overlap with evaluation tasks. Review licenses, especially for individual code files. <a href="https://github.com/dmoliveira/transformer-forge-llms-from-scratch/blob/main/datasets/README.md#expansion-integrity">Reproduce the checks →</a></p>
       </aside>
       <h3>What would a full mix contain?</h3>
       <p>Each bar shows a source’s share of the 10B target. The count below it shows the IDs packed so far. <a href="corpora.html#plan">Compare planned file sizes and experiments →</a></p>

@@ -261,6 +261,14 @@ Keep bundles containing plans or evaluation inputs private. To make a portable c
 
 The December 29 inventory covers 99 shards across nine sources. It holds **900,000,000 training IDs**, 36,864 validation IDs and 36,864 test IDs. This is 9% of the 10B target. The 96 pinned input files occupy 42,756,335,599 bytes before processing. A raw file, a packed shard and a training batch count three different things. Some sources overlap the smaller 13-stream library. Never add their totals or count these IDs as already trained.
 
+### Screen longer contexts
+
+[Inspect all offsets](https://dmoliveira.github.io/transformer-forge-llms-from-scratch/context-screen.html) · [Method](../CONTEXT_SCREEN.md) · [Decision intervals](../docs/studies/context-screen-001/decisions.json)
+
+The screen checks the 4,096-token test and validation files of group 000 against the actual moment-study plans and their held-out panels. Of the 30,534 legal test starts, 1,119 matched expanded validation, including 368 that matched planned training too. All 1,013 logic starts were blocked. We retained 124 centered windows with no repeated 29-token span across windows. The remaining training pool and earlier pretraining material still require separate checks.
+
+Run `python -S -m gpt.context_report` for the public replay. To verify exact matches, restore the earlier private plans and run the paired workers from the protocol. Never treat a file checksum as a split-overlap test.
+
 ### Reproduce the inventory
 
 Run from the repository root with Python 3.11 or later. The two offline checks read only the public files. They verify the recorded counts, change from the [December 27 inventory](../docs/research/packed-20261227.json), plan and tokenizer pins, source receipts and recovery evidence. They cannot inspect a remote copy of your data.

@@ -45,6 +45,7 @@ REPORTS = {
     "calibration-001": "calibration.html#quality",
     "contextual-001": "contextual.html#quality",
     "prior-001": "contextual.html#bank",
+    "context-screen-001": "context-screen.html#map",
     "moment-001": "moment.html#quality",
 }
 

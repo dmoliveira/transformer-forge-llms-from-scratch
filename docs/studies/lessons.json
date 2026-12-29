@@ -56,6 +56,11 @@
       "sha256": "e1124b8782dc59a278e7124a0a3ad38801472386572ac269d266cbc709dcf08c",
       "page": "calibration.html#quality"
     },
+    "context-screen-001": {
+      "report": "studies/context-screen-001/report.json",
+      "sha256": "a7b721435ecc7f24b227a337e30a310429e375e90f0477c1040e64e02174103f",
+      "page": "context-screen.html#map"
+    },
     "contextual-001": {
       "report": "studies/contextual-001/report.json",
       "sha256": "f415f88535522c8afc910df902bfed3302289557c2c56cd9007b6f0831293d10",
@@ -1025,6 +1030,30 @@
       "next": "Repeat on held-out documents with evaluation weights set in advance, with separate reporting for ARC and the other ten sources.",
       "studies": [
         "moment-001"
+      ]
+    },
+    {
+      "id": "context-screen-boundaries",
+      "topic": "Evaluation",
+      "status": "Open",
+      "title": "Every possible logic window shared a passage",
+      "observed": "All 1,013 legal starts in the logic test file shared a 29-token span with expanded validation. Of these, 368 also matched planned training. Reasoning lost 106 starts.",
+      "response": "Excluded logic from the long-context comparison and kept its zero count visible. After exposure, repetition and source limits, 124 windows from 23 record fragments remained across eight sources.",
+      "next": "Hold out new logic families before packing. Check training and validation overlaps before any long-context scoring, and report unavailable sources explicitly.",
+      "studies": [
+        "context-screen-001"
+      ]
+    },
+    {
+      "id": "context-screen-passes",
+      "topic": "Performance",
+      "status": "Measured gain",
+      "title": "A rolling scan preserves every overlap decision",
+      "observed": "The direct scan made 3,083,934 exact lookups per pass. Each adjacent window repeated 100 of the 101 span checks.",
+      "response": "Tracked the last match in each exposure group. This required 35,134 lookups. Both Python and Rust agreed on all 2,442,720 timed decisions across 80 workers, including simultaneous matches.",
+      "next": "Repeat on an idle host before ranking runtimes. The measured reduction concerns exact lookups and says nothing about model accuracy.",
+      "studies": [
+        "context-screen-001"
       ]
     }
   ]
