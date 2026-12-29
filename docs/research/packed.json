@@ -1,212 +1,1913 @@
 {
-  "began": "2026-12-27T10:12:49+00:00",
+  "began": "2026-12-29T03:44:19+00:00",
   "plan_sha256": "7865e723e185f7ef6841d081859a4cd514caaf7619c29e7fb3a1318f40229d60",
-  "description": "Read-only inventory of packed training IDs for the expansion. The source lock and tokenizer match. File sizes were checked against the manifests. Counts include only completed shards visible at the start of this scan. Content digests were not recomputed. These tokens may overlap previous material.",
+  "tokenizer_sha256": "ad8b2a00566d1cce8f64b3bb73243c716ddb130ef09ae073cecf217c84cc42d3",
+  "prior_sha256": "02b1e9490cc723ce1e38ef870ba53ba50ffe0920972e696c2ca35eaed3dab94a",
+  "description": "Read-only scan of packed expansion shards. All listed splits were checked for length, token range and SHA-256 against their manifests. This file lists raw byte lengths. See expansion-checks.json for raw source checksums and the reasoning split recovery. Packed IDs may include repeated text. The training library and this expansion overlap.",
+  "change": {
+    "retained": 34,
+    "added": 65,
+    "added_tokens": 733500000
+  },
   "rows": [
     {
       "source": "books",
       "index": 0,
       "train": 120000,
+      "tokens": {
+        "train": 120000,
+        "validation": 4096,
+        "test": 4096
+      },
+      "sha256": {
+        "train": "14860c4e90d7df5f4b7ffb987d3965128fadca4080aa23351fc07c61c6832266",
+        "validation": "96a76cc33215fd21459ef7a4740536beebba4eb0c8d24a750121a29000ee30c5",
+        "test": "f76040a4e8400eb9e11aa82f36dc741aeab231dc009b4d5b32ca54683c8f29dc"
+      },
       "manifest_sha256": "46a5144756e81edde2452f1324e3a01b0859419f9cd717d3f5febcc571da77fd"
     },
     {
       "source": "code",
       "index": 0,
       "train": 150000,
+      "tokens": {
+        "train": 150000,
+        "validation": 4096,
+        "test": 4096
+      },
+      "sha256": {
+        "train": "62af6c9260c8ab94eb8fbe159efa51c1bd91828708f4ee5320225f8df65d5e1d",
+        "validation": "da2cb317deaadfd05b40c1ea5583f8763887ead266925847e70f2a95b8992c3e",
+        "test": "1b5811e6070c9ca2a3fcf91d3487e8c1a96ce5543be8131f478f2a65f12fe883"
+      },
       "manifest_sha256": "2d84354c1a7c5d81c071e1c2d10d3537083b1f1f999bf8a7a7f6dd6e4cf52f17"
     },
     {
       "source": "logic",
       "index": 0,
       "train": 5000,
+      "tokens": {
+        "train": 5000,
+        "validation": 4096,
+        "test": 4096
+      },
+      "sha256": {
+        "train": "9ad3fdfef1fc9e9fe612c6d73f38c1a558b4bbab9b1921f6ea3b9ccedaae89ca",
+        "validation": "398ab6e235b4bf077721557e756e3e64b5fc36170f76d4d938d6ef7c69fb6dc1",
+        "test": "ad05ef7d9a10492df5150c5bd91b48eaef3227bb41ddae63b406107bce4b212b"
+      },
       "manifest_sha256": "2797e1f58a8cb8b07a95f433a1a4a6f640e36f7d9f5da99ea14b675a3d5f62d2"
     },
     {
       "source": "math",
       "index": 0,
       "train": 200000,
+      "tokens": {
+        "train": 200000,
+        "validation": 4096,
+        "test": 4096
+      },
+      "sha256": {
+        "train": "f2c408dacdd53fb3573407dd04fadcd604ff9bb4912d706b45c31c5bcec2e3b4",
+        "validation": "84f9e4a90ab503fd6171de711866ba9e970c9416217895ceaf4a2689bcb5e9f9",
+        "test": "6d8e8fcf2a4936c770679108f958670571232b5829058fc88f974f6bf6d002f5"
+      },
       "manifest_sha256": "f29f9b1c08f5e7eda79f378a847ad1293fda263e88c758303e41b916545a1a79"
     },
     {
       "source": "portuguese",
       "index": 0,
       "train": 30000,
+      "tokens": {
+        "train": 30000,
+        "validation": 4096,
+        "test": 4096
+      },
+      "sha256": {
+        "train": "ef4c15fe775782400bda95e8ab0ce76e52de85cea82b57367e9a317bbc6f4929",
+        "validation": "3ae17365f993f4daf35745c9652c7e69ca9fa946bf37bd30e86c2ae3a271fa46",
+        "test": "57a834aad5aa6e43f8cd124d8bd8a5cc584f913dedcd549ace9349a8e243b280"
+      },
       "manifest_sha256": "1b324bfbc3dd77df6d6658442240f148593a9e283656a7026e6110b356e45ad5"
     },
     {
       "source": "reasoning",
       "index": 0,
       "train": 35000,
+      "tokens": {
+        "train": 35000,
+        "validation": 4096,
+        "test": 4096
+      },
+      "sha256": {
+        "train": "8436294d5259041438c3fac01cdaa4a4539ef628d2b36d5b1fa91acd3a320b6b",
+        "validation": "ae93a9ef6ca77f6c356ff10b605fe3d0c87c3415510d895166e40d4b8348f534",
+        "test": "711eddaa0e5b9e348231ed0990a282bbffacafde2bfd1e33244473d99341e67c"
+      },
       "manifest_sha256": "8398a9bd73e07fd8d0609dd448ce6b28be46ce82a788012baa0f5831d47d60d8"
     },
     {
       "source": "science",
       "index": 0,
       "train": 80000,
+      "tokens": {
+        "train": 80000,
+        "validation": 4096,
+        "test": 4096
+      },
+      "sha256": {
+        "train": "d42f702ef8189756e110e6249278176e514504b5c837059ad76e1f48bd8fbf47",
+        "validation": "e7bd68f331dffee7a86170fba1a724d265186b3b5336de56608dcea1d4a2ffc3",
+        "test": "1f47a29c4a917ccec16e5bc2ae106d4f0e83bd4fa2d80eca7c9ff1b993e6ec4c"
+      },
       "manifest_sha256": "c8ebb93a3916fc79ca085dc27c93b2ee8bb022e2b0fbe6b8b0fc8ac2f6e9429d"
     },
     {
       "source": "textbooks",
       "index": 0,
       "train": 80000,
+      "tokens": {
+        "train": 80000,
+        "validation": 4096,
+        "test": 4096
+      },
+      "sha256": {
+        "train": "fbcec5409a17aa7f67912e51aedd14e688b2026fc2adea57299865d0233cf8d4",
+        "validation": "92f7c605204e9eacf0294ba36d5907a1b4180ab4dd639566ef1dcd8ac997214b",
+        "test": "649ecba853d544b212b62d80a3fe1d4c50aa8e186fdf7360d9ad898b0095cff7"
+      },
       "manifest_sha256": "cb697c1db0f89ac3c92a0640668ec90691d1f4c8dfc20c16c620e9eed80d6467"
     },
     {
       "source": "web",
       "index": 0,
       "train": 300000,
+      "tokens": {
+        "train": 300000,
+        "validation": 4096,
+        "test": 4096
+      },
+      "sha256": {
+        "train": "d6220a6a39120a4c34853dcf4c6b6741b67a8ea8eea02387218f8e0dcca451b4",
+        "validation": "612e6eb857431af43d2af9244b0609b4f2872765302ae450046fafff484f4902",
+        "test": "8b372ed428f4e60c778c1279725380fed27dfe088afef16f4d72917aae4e360e"
+      },
       "manifest_sha256": "f571c67247eff52d2292a65e5e455de921cd701de491dce8fc445f0c488f6c9e"
     },
     {
       "source": "books",
       "index": 1,
       "train": 1080000,
+      "tokens": {
+        "train": 1080000
+      },
+      "sha256": {
+        "train": "80cdb8fb33c00f74d9829bb832f625c1cf7dfb686a8eb0a841143226f229c9ae"
+      },
       "manifest_sha256": "f3d37bd730705a634219fb7af7ed10028f9e01fffd75791de7094d1d81a30fe0"
     },
     {
       "source": "code",
       "index": 1,
       "train": 1350000,
+      "tokens": {
+        "train": 1350000
+      },
+      "sha256": {
+        "train": "5da2938dd7babfc2002c5695f465348c43814007f4289cddf316e01a10d1d26f"
+      },
       "manifest_sha256": "a2926b0c0e2efbd15923242b56b2b42e3de645c449ec6ce4cbdbea27ecba033c"
     },
     {
       "source": "logic",
       "index": 1,
       "train": 45000,
+      "tokens": {
+        "train": 45000
+      },
+      "sha256": {
+        "train": "3c70c4e07992d97b78253d045794fdf5e9cfe90732c276e4da488c8ef2a220ff"
+      },
       "manifest_sha256": "9bd19335282cc2759ca713c5a50b3674a15cbfccae9e2577023c0b1e2e0ded4d"
     },
     {
       "source": "math",
       "index": 1,
       "train": 1800000,
+      "tokens": {
+        "train": 1800000
+      },
+      "sha256": {
+        "train": "63dbf2401ff22f2d0222925fb4437b17d44dc8d8edbddbd38a8578e84a6cdd50"
+      },
       "manifest_sha256": "7a3a2af9692deec4e72d8213a2f26a79aeac637f7ed4ada46a716c9a42774a9c"
     },
     {
       "source": "portuguese",
       "index": 1,
       "train": 270000,
+      "tokens": {
+        "train": 270000
+      },
+      "sha256": {
+        "train": "fc69338151e0d7f7d64427bba67157326a21bff238b57f9016e9a9119f1544bc"
+      },
       "manifest_sha256": "09eb2e913db8341b5775947693ab6dcfa1e7ccff96619fb6e13d20ebce7dd0a6"
     },
     {
       "source": "reasoning",
       "index": 1,
       "train": 315000,
+      "tokens": {
+        "train": 315000
+      },
+      "sha256": {
+        "train": "1e9999d23a5e37981335d8fd7f8aa7cad58ba18614d2faf65161a3a0a6667fc0"
+      },
       "manifest_sha256": "7b0719d1e34d6c8cce76103e80ea8f4050d22b7fef1d2fb47f6d85d1b0629753"
     },
     {
       "source": "science",
       "index": 1,
       "train": 720000,
+      "tokens": {
+        "train": 720000
+      },
+      "sha256": {
+        "train": "57a886cb0faa3072e8cdc7a73951295da9fd628bd184bd09cf99029d1b409b01"
+      },
       "manifest_sha256": "8fba56a6047de2069cab925b48aaf59432499a5ede8ceb20050c0e47eec8ee8f"
     },
     {
       "source": "textbooks",
       "index": 1,
       "train": 720000,
+      "tokens": {
+        "train": 720000
+      },
+      "sha256": {
+        "train": "688bbe52a993f05a9836be8bfa36dcfc10b65eca5630926bbf1bbf8a9e755ba8"
+      },
       "manifest_sha256": "e193800efc691a6952d5f653325ed7732ff5a6be2a08159199f323f2379391bc"
     },
     {
       "source": "web",
       "index": 1,
       "train": 2700000,
+      "tokens": {
+        "train": 2700000
+      },
+      "sha256": {
+        "train": "0a571739351ce7ed75bd912e1a4608c98e3be70c54590119baa539f079b0db21"
+      },
       "manifest_sha256": "6d914ff214b5f045a8e31c41c69b3da6d0e869e1aa52c5a839684ec2a3583fa4"
     },
     {
       "source": "books",
       "index": 2,
       "train": 10800000,
+      "tokens": {
+        "train": 10800000
+      },
+      "sha256": {
+        "train": "47f69f80f08d6ba81c77e09abb617d9e565ab9a00817d5b2d4b8f8d086ae6e89"
+      },
       "manifest_sha256": "313a6a931776125bc52e234e1464095ad63b66153620e2413b8bad39687b8030"
     },
     {
       "source": "code",
       "index": 2,
       "train": 13500000,
+      "tokens": {
+        "train": 13500000
+      },
+      "sha256": {
+        "train": "cc66cfbdaf472a4c599639ffb02bc6972687d1b5ef391b9da5bf3fb37c4ffd23"
+      },
       "manifest_sha256": "077db8cc19a9d9fef0e3a7e7545c07c54110a26371446ca18345dbcd12864c67"
     },
     {
       "source": "logic",
       "index": 2,
       "train": 450000,
+      "tokens": {
+        "train": 450000
+      },
+      "sha256": {
+        "train": "4ee9774e90c52fb66d0cca7df9a37b3794207ff4357307a172e02777bcff1a37"
+      },
       "manifest_sha256": "46edf6ef2952d09a2e07b8ed2f8b86d05171f01d200db37ff1ca201c19936cc3"
     },
     {
       "source": "math",
       "index": 2,
       "train": 18000000,
+      "tokens": {
+        "train": 18000000
+      },
+      "sha256": {
+        "train": "bfefcd1ac5225458ad552ba0041678bc5f09109cc6e87bfb2edef4a0954a5029"
+      },
       "manifest_sha256": "2992120fe43377bd96a06541c30ff12834f1a31ed0437aeba1df12c108433689"
     },
     {
       "source": "portuguese",
       "index": 2,
       "train": 2700000,
+      "tokens": {
+        "train": 2700000
+      },
+      "sha256": {
+        "train": "a322fc3044e972e8e8372a01e970c633f120ce5769e76dbce03de126645b2356"
+      },
       "manifest_sha256": "1fa88055b8bad5ab173eba0872899f4e7b21f70c208d22c853197e1c7cfd8fa6"
     },
     {
       "source": "reasoning",
       "index": 2,
       "train": 3150000,
+      "tokens": {
+        "train": 3150000
+      },
+      "sha256": {
+        "train": "cffc4d8c8ba15145f42517107b264f93ead7c77cf9a3e06bdf578073476233ff"
+      },
       "manifest_sha256": "7eb19f5323727af95d0cfcf6e5dcfa6e34ccb1c18a2e0c237a49f85ec9671ee2"
     },
     {
       "source": "science",
       "index": 2,
       "train": 7200000,
+      "tokens": {
+        "train": 7200000
+      },
+      "sha256": {
+        "train": "3c3d0dec97d48caac40e7b6f90d4a7bdb8da258a4d1040270fa6b708655afa8b"
+      },
       "manifest_sha256": "62cb94991195fa3cf13b4b27c84c219dc04f1a4a0990957d5204e843e37a0043"
     },
     {
       "source": "textbooks",
       "index": 2,
       "train": 7200000,
+      "tokens": {
+        "train": 7200000
+      },
+      "sha256": {
+        "train": "29effb0141483a26beb3cd2d6258fe72d3555f49c5601c70f074e0cab4a3b5a5"
+      },
       "manifest_sha256": "b4e71e9c189851bd4383f30a319c5cab667c678e9f751f318f2e872343b282b0"
     },
     {
       "source": "web",
       "index": 2,
       "train": 27000000,
+      "tokens": {
+        "train": 27000000
+      },
+      "sha256": {
+        "train": "d59a9fa30ccec48f76a86b9c32405a4fa9ea56a7af1949894ebddb6ff5e7ffea"
+      },
       "manifest_sha256": "ddb82fe7a10c510b033d156fceedf859ccdb515462f8d6fbb099719dac1d9ed5"
     },
     {
       "source": "books",
       "index": 3,
       "train": 12000000,
+      "tokens": {
+        "train": 12000000
+      },
+      "sha256": {
+        "train": "483ff74022604326d537dfa98c4357d1105455f78d75f56ebcabbe15330fbab2"
+      },
       "manifest_sha256": "a8b4a392cf3c35e3af63b6e1dbb523d44f83ddd9243eafdf4f5918a177a82bc2"
     },
     {
       "source": "code",
       "index": 3,
       "train": 15000000,
+      "tokens": {
+        "train": 15000000
+      },
+      "sha256": {
+        "train": "f614eccf5c613c695cfb1e5e72d82b62f61bd46772e68eecf5dbfc59e18247d3"
+      },
       "manifest_sha256": "bd746805cbeb786c6ae79e693c80999600c464ee5987118ad874b44ef6e563bc"
     },
     {
       "source": "logic",
       "index": 3,
       "train": 500000,
+      "tokens": {
+        "train": 500000
+      },
+      "sha256": {
+        "train": "6ab910215863990492c9f262c5faec89ebbee0ee716a79de7b03dfb42361a9e2"
+      },
       "manifest_sha256": "6d53a35419c05e6bd1f11cd712ef7377233eef20212267148fb4cdbf454aa923"
     },
     {
       "source": "math",
       "index": 3,
       "train": 20000000,
+      "tokens": {
+        "train": 20000000
+      },
+      "sha256": {
+        "train": "26d0b43882e10ac03c3a040be1edf5961be0a5a0a8d70771345287ef6b5b2bd2"
+      },
       "manifest_sha256": "8d8e148e41cb30bc393091ad680e2072a13f6641a1424acf55bb11e9ee18964a"
     },
     {
       "source": "portuguese",
       "index": 3,
       "train": 3000000,
+      "tokens": {
+        "train": 3000000
+      },
+      "sha256": {
+        "train": "4ca5548c2446c4c01ea77f80e60f248de74e9473fa0e94fa86b2a5bc4d5cdc7a"
+      },
       "manifest_sha256": "7aa83acd834530464c2eb49964e2f0ecef8a064e7f2bbfd08fe5ea8455cf933c"
+    },
+    {
+      "source": "reasoning",
+      "index": 3,
+      "train": 3500000,
+      "tokens": {
+        "train": 3500000
+      },
+      "sha256": {
+        "train": "9b3b55157998759627cf1106e04c1cde6ccc169d92445e67921d11fa8354ce25"
+      },
+      "manifest_sha256": "2d9baa5e66f6ac61742bae758d611369bf95a23e04e33357e3e926f29bb51951"
     },
     {
       "source": "science",
       "index": 3,
       "train": 8000000,
+      "tokens": {
+        "train": 8000000
+      },
+      "sha256": {
+        "train": "50976a699238937c54059398de240d809e2ddb015f0f4bac8547b2081f4497bf"
+      },
       "manifest_sha256": "4322eadd6ff30cdbabea8eca5413e007bf10c18c7cb39fecd6f441144da06e3a"
     },
     {
       "source": "textbooks",
       "index": 3,
       "train": 8000000,
+      "tokens": {
+        "train": 8000000
+      },
+      "sha256": {
+        "train": "eccd019a916f24e2560dffa4bf4afb0d9a3b832d056a972105cde6e01d00c94d"
+      },
       "manifest_sha256": "8196ebfe5c70295629d25d188dfa9d1fed5c556e3ac4df8fc682d3a450ec781a"
+    },
+    {
+      "source": "web",
+      "index": 3,
+      "train": 30000000,
+      "tokens": {
+        "train": 30000000
+      },
+      "sha256": {
+        "train": "88142e38dc84e34f9c471af0b5ba9b53d3a72b51e9cd862185b6046c0b6f8cc3"
+      },
+      "manifest_sha256": "8e0f4711e4605f3245c3d15f490c8d5e0d469e13b6ceeb0d50bc59a0b4498ab2"
+    },
+    {
+      "source": "books",
+      "index": 4,
+      "train": 12000000,
+      "tokens": {
+        "train": 12000000
+      },
+      "sha256": {
+        "train": "9d63bc3fe0aa8b2bfd2faaad2385c1ade1e6b1e247afead6ecf56bee114cfccc"
+      },
+      "manifest_sha256": "de65dd908bd0912c48dbc8e4a128426ba21deb02d7f15569e42fa3aafe3575f3"
+    },
+    {
+      "source": "code",
+      "index": 4,
+      "train": 15000000,
+      "tokens": {
+        "train": 15000000
+      },
+      "sha256": {
+        "train": "534900034bb35f5ef86d9e3068d59d318dd8c9ca2da63c42c7b836f2487e692e"
+      },
+      "manifest_sha256": "ad3941fbae3b59febb3053860fba3ee18aaea4be44ec82e602267475abf31050"
+    },
+    {
+      "source": "logic",
+      "index": 4,
+      "train": 500000,
+      "tokens": {
+        "train": 500000
+      },
+      "sha256": {
+        "train": "9d4c355d5c9dc7f48e8460b89e866c78d6216b58086d5fde2fb6b79a829d1a95"
+      },
+      "manifest_sha256": "35dd4a05a19dc51e27d581f5fb1cd78c2ac26e12d19c3a81e77f725830fc5d0a"
+    },
+    {
+      "source": "math",
+      "index": 4,
+      "train": 20000000,
+      "tokens": {
+        "train": 20000000
+      },
+      "sha256": {
+        "train": "b4c514b48f391288ad0673b62b049e296377cdc21bac9217529023561ddea83a"
+      },
+      "manifest_sha256": "69dc7a2d9a38af7cc356ae9aa19dc6f7872be6dca1c067fdebb04c0cb1e228f7"
+    },
+    {
+      "source": "portuguese",
+      "index": 4,
+      "train": 3000000,
+      "tokens": {
+        "train": 3000000
+      },
+      "sha256": {
+        "train": "5f692570b6028c9b272e35a17ea2ef1597f578ed563d5e26cca064114cfbab73"
+      },
+      "manifest_sha256": "83148fc9550ca92e32c54e3f75088f614ef24e9d72cbd49349427d3622801872"
+    },
+    {
+      "source": "reasoning",
+      "index": 4,
+      "train": 3500000,
+      "tokens": {
+        "train": 3500000
+      },
+      "sha256": {
+        "train": "5722de0cd8a9e9cd0be9b83b93348a847e5bdc875bccaaeb36410f11a469c383"
+      },
+      "manifest_sha256": "2cf36362df95525282dff19d07be9771fced609c5591a0bc08dd4581cc518652"
+    },
+    {
+      "source": "science",
+      "index": 4,
+      "train": 8000000,
+      "tokens": {
+        "train": 8000000
+      },
+      "sha256": {
+        "train": "56e3078764ac1072243d3261b04d29fb37d31c8127a5fb162f173d38e9474a3b"
+      },
+      "manifest_sha256": "4be747b2ea93c2a056fa8d7803677f8de436235628ebd209489f024e58b21e69"
+    },
+    {
+      "source": "textbooks",
+      "index": 4,
+      "train": 8000000,
+      "tokens": {
+        "train": 8000000
+      },
+      "sha256": {
+        "train": "0d1ce253d66ff8b025955ffe4b808b6e8a6b5a1041d9711c4f0e87846e34fbe9"
+      },
+      "manifest_sha256": "65442119b2eea7af7ec35399f27382bf104d4bdab0a1f7384fcc1334673283d2"
+    },
+    {
+      "source": "web",
+      "index": 4,
+      "train": 30000000,
+      "tokens": {
+        "train": 30000000
+      },
+      "sha256": {
+        "train": "b3556c3b53cdfb57c4d37eeffbd60b54f8553153e1aa56a554fbc5c2bac54342"
+      },
+      "manifest_sha256": "1f7c0502ef8daf282fb44af1f7e092d3bf33e263da25ebc773274a326964566a"
+    },
+    {
+      "source": "books",
+      "index": 5,
+      "train": 12000000,
+      "tokens": {
+        "train": 12000000
+      },
+      "sha256": {
+        "train": "f7b13424e89e48eda5ef5cf852c660b025da50abd0d768c7673911c2818de770"
+      },
+      "manifest_sha256": "15ce01edf34ef80fde4e8efec0c1750bde4909d0e5862e3e82740ba5717c324f"
+    },
+    {
+      "source": "code",
+      "index": 5,
+      "train": 15000000,
+      "tokens": {
+        "train": 15000000
+      },
+      "sha256": {
+        "train": "8696bcc5da26e8f25a6c0d81660a6424590b716ee521eb9f9e009ccf0e552567"
+      },
+      "manifest_sha256": "841f4f4d59f66b11d32054fd1b7a3fa7b629a4130560257ed31ec9d86610fa98"
+    },
+    {
+      "source": "logic",
+      "index": 5,
+      "train": 500000,
+      "tokens": {
+        "train": 500000
+      },
+      "sha256": {
+        "train": "2b2ec2c66ed2a4eff3d2d722b2c415f89ea978c5b807cc7b8f51e732d0256cd1"
+      },
+      "manifest_sha256": "e823f84a5850775deeb44203d2b407606a3c3a22df6dd8d4581db8fea1554474"
+    },
+    {
+      "source": "math",
+      "index": 5,
+      "train": 20000000,
+      "tokens": {
+        "train": 20000000
+      },
+      "sha256": {
+        "train": "a9eb69e9a1ad5f383c836f2288b2f6408afcdde6281b1c825526363039141a07"
+      },
+      "manifest_sha256": "44d827f50a976369350dc9b4b1d7fa5ede8eefeb9c0641ffe060b67a7cae9798"
+    },
+    {
+      "source": "portuguese",
+      "index": 5,
+      "train": 3000000,
+      "tokens": {
+        "train": 3000000
+      },
+      "sha256": {
+        "train": "7b819f65f40e80c20c0e7970c3b16666bc4243fe679f7637791c83b3f1176d8c"
+      },
+      "manifest_sha256": "dd802ab2b00e11f87ba631ade7c55ed089e7774ef5eddad063a07a65e8ba9824"
+    },
+    {
+      "source": "reasoning",
+      "index": 5,
+      "train": 3500000,
+      "tokens": {
+        "train": 3500000
+      },
+      "sha256": {
+        "train": "95b754b8493150ca34cd41e0509f1fd37ff00d8c896c431a5b4c6531e3d427ea"
+      },
+      "manifest_sha256": "a041cccc451fb7fa4a10cd79d09c4555a4e7b18dfb79145c70af83e89e19d483"
+    },
+    {
+      "source": "science",
+      "index": 5,
+      "train": 8000000,
+      "tokens": {
+        "train": 8000000
+      },
+      "sha256": {
+        "train": "367f2e8014ffc47144c4d44caf8ea3ac0f054c4f55fc452354a39394ab1dfe92"
+      },
+      "manifest_sha256": "aaf79343b734a1d17967cd3c20fd98719cd811e5aa54bc98771da1d97626fda3"
+    },
+    {
+      "source": "textbooks",
+      "index": 5,
+      "train": 8000000,
+      "tokens": {
+        "train": 8000000
+      },
+      "sha256": {
+        "train": "2e5084916b2bac4ace65cdf0e32073e9f08d94111a3742d1896343f2012b82c5"
+      },
+      "manifest_sha256": "8893d25386d80678b1b60e49a7b3b2172468e168595622b5da011b6e68b9c903"
+    },
+    {
+      "source": "web",
+      "index": 5,
+      "train": 30000000,
+      "tokens": {
+        "train": 30000000
+      },
+      "sha256": {
+        "train": "60002036e0ff069132ed9aebc8cb00d3bda6fb8df5c6c02d27e89ec788300d8d"
+      },
+      "manifest_sha256": "0a61acc8ccd8cf5c678fa49ac16b448f7ad486175f50878c77bb3687d8ed7308"
+    },
+    {
+      "source": "books",
+      "index": 6,
+      "train": 12000000,
+      "tokens": {
+        "train": 12000000
+      },
+      "sha256": {
+        "train": "fc4b962ceb291dffa1cb7abbad7a12e452ad88c9c84ad030bbad68eaa4ffc567"
+      },
+      "manifest_sha256": "37d4b62abd4a45905402b7cc3ad7d0bf124dfe35388ddb7be374b0cf6f03e864"
+    },
+    {
+      "source": "code",
+      "index": 6,
+      "train": 15000000,
+      "tokens": {
+        "train": 15000000
+      },
+      "sha256": {
+        "train": "20f5fea544631bbd550776d9af5e5d58cc96a15e09944bd0348987b42d69e198"
+      },
+      "manifest_sha256": "5e996f457e89f50e5475298f38f84381946156ea9f5ad6ddfdf0d0d7618db1e5"
+    },
+    {
+      "source": "logic",
+      "index": 6,
+      "train": 500000,
+      "tokens": {
+        "train": 500000
+      },
+      "sha256": {
+        "train": "c740db8cc85307494f4e65a1eedc791c505daf156624a2c2ec42dcab94c633dc"
+      },
+      "manifest_sha256": "956fa6cb6ce1a5b90576a00a13fd5d427c6f36fc28f6b58b95d6ba67620b6b5f"
+    },
+    {
+      "source": "math",
+      "index": 6,
+      "train": 20000000,
+      "tokens": {
+        "train": 20000000
+      },
+      "sha256": {
+        "train": "692e56e198f02f59d96ffd32222056099748a524fa31203bbf9ee70b6981efb8"
+      },
+      "manifest_sha256": "2366e9592baef291370c1947c136d1c957765424d5ef6be04b08e3554962ca58"
+    },
+    {
+      "source": "portuguese",
+      "index": 6,
+      "train": 3000000,
+      "tokens": {
+        "train": 3000000
+      },
+      "sha256": {
+        "train": "ec5adcf7d19ea74f6ead14e14a1dac3d8949292e6c3f297d3dc0d3579dbd6b15"
+      },
+      "manifest_sha256": "18b46b12f19b5e08e7ca4bb23ca3302df4be1c2797636a75a369f4ea9562f4ea"
+    },
+    {
+      "source": "reasoning",
+      "index": 6,
+      "train": 3500000,
+      "tokens": {
+        "train": 3500000
+      },
+      "sha256": {
+        "train": "a9c7be8a38c79afce99e6e58152f254771ee696081443b687323c1311ae23687"
+      },
+      "manifest_sha256": "a0051b74b046a1dc49cb00c6343ebe381293f12ffa4463c0191c586ab876cdf9"
+    },
+    {
+      "source": "science",
+      "index": 6,
+      "train": 8000000,
+      "tokens": {
+        "train": 8000000
+      },
+      "sha256": {
+        "train": "b034f748ea65b4807458ad376b86f89c5852794f14baaa6813c2191d535072c9"
+      },
+      "manifest_sha256": "f94432330d38342d8c7a5fe3c611437f48f1cd1e9059e32a3839c9c28d9bcc82"
+    },
+    {
+      "source": "textbooks",
+      "index": 6,
+      "train": 8000000,
+      "tokens": {
+        "train": 8000000
+      },
+      "sha256": {
+        "train": "1d4cc57cdee8d664b4f028c1b4cdf3ba6a1f435077dd58988c6ddf1addfbd077"
+      },
+      "manifest_sha256": "95bce8748ee8478eedf4d8dfb80c4b4b22bfbfbbf29c152f66eb77998707f402"
+    },
+    {
+      "source": "web",
+      "index": 6,
+      "train": 30000000,
+      "tokens": {
+        "train": 30000000
+      },
+      "sha256": {
+        "train": "3530938f3d23ebf23147f1c9b52b9cb28dd1fb287438089fed85dea7c1468866"
+      },
+      "manifest_sha256": "c4b0e57b27e81a9a3f61444ced5d2b7f20e854a57b6ab04966d18e9e2fa7fb59"
+    },
+    {
+      "source": "books",
+      "index": 7,
+      "train": 12000000,
+      "tokens": {
+        "train": 12000000
+      },
+      "sha256": {
+        "train": "b1b6355cfa33960fb43052c00ce935ef07fa306b3a5a115dfd10f60ec18bcc6c"
+      },
+      "manifest_sha256": "e4d07089efef9f2166808e19cfb79398af18e32ba889f7f170fd551a4f944b9e"
+    },
+    {
+      "source": "code",
+      "index": 7,
+      "train": 15000000,
+      "tokens": {
+        "train": 15000000
+      },
+      "sha256": {
+        "train": "c7dea484e06fe221ed14b1ab3be5e1b9c944d36c3b843c4fc6c09e98aa40f007"
+      },
+      "manifest_sha256": "cf3ca59809757a6a96ea3b715b85b585c3c3c7f8829c028ef38a3babbfb78667"
+    },
+    {
+      "source": "logic",
+      "index": 7,
+      "train": 500000,
+      "tokens": {
+        "train": 500000
+      },
+      "sha256": {
+        "train": "e709cf6b229989621709044fa00a8d13ca4691171b471f684bd5d0f349c5a4c4"
+      },
+      "manifest_sha256": "3fba0843af95c49c7ea2e1491dd26151c819588a02e9ee289286d79d53364f57"
+    },
+    {
+      "source": "math",
+      "index": 7,
+      "train": 20000000,
+      "tokens": {
+        "train": 20000000
+      },
+      "sha256": {
+        "train": "b203228d5147b496674db6babea2cd4a67509228dc722d55693b852b3f67def2"
+      },
+      "manifest_sha256": "400827e876ab67128ba86eed0acb4dfd7a366796070f5e35402a7f2b5124aaba"
+    },
+    {
+      "source": "portuguese",
+      "index": 7,
+      "train": 3000000,
+      "tokens": {
+        "train": 3000000
+      },
+      "sha256": {
+        "train": "08942e7641c7e9b077cc026ece096cf3922728df01153298ad8f0e0b15de3c39"
+      },
+      "manifest_sha256": "0ff4e04b0287e0ee91fe8babd1a6f998a72444055175ce1b7bdbc7746089c5b8"
+    },
+    {
+      "source": "reasoning",
+      "index": 7,
+      "train": 3500000,
+      "tokens": {
+        "train": 3500000
+      },
+      "sha256": {
+        "train": "238b6cd2bbc034eb550a1ffd06f3aced0bdca3a846738dcc65a68f50e8e96e8c"
+      },
+      "manifest_sha256": "a4e50077a5b42cd37e54928c97f80e774f42868ae35f9071ba8a152d8f0b1460"
+    },
+    {
+      "source": "science",
+      "index": 7,
+      "train": 8000000,
+      "tokens": {
+        "train": 8000000
+      },
+      "sha256": {
+        "train": "89bdb7f41a9a53c6ec466ddd7f67c434e21400f5b9d2224964c5de558219b214"
+      },
+      "manifest_sha256": "68b617b0ac49b363a561648bcb24c7111486637498647a943ee5e23c5e4d7bd2"
+    },
+    {
+      "source": "textbooks",
+      "index": 7,
+      "train": 8000000,
+      "tokens": {
+        "train": 8000000
+      },
+      "sha256": {
+        "train": "276ee8a4889018f19fd6367ce26fdd2cbc40ecde12b17fe1d5bf1d06d222caaf"
+      },
+      "manifest_sha256": "6d0971236c127dab5ebb5c7ce37a22f6f738c70c15d684707ef180f33d5cafed"
+    },
+    {
+      "source": "web",
+      "index": 7,
+      "train": 30000000,
+      "tokens": {
+        "train": 30000000
+      },
+      "sha256": {
+        "train": "69087a7b41d50751a3fa5893de2e0b5da67846d897ffcfa4f132d0746253332d"
+      },
+      "manifest_sha256": "fe10a510b20383d757754396ad172129cf158200cf09219403bd61550eb36de5"
+    },
+    {
+      "source": "books",
+      "index": 8,
+      "train": 12000000,
+      "tokens": {
+        "train": 12000000
+      },
+      "sha256": {
+        "train": "63c15948ccfe67017570c38bd0b902f28837db9f4a487be8f863f61e2f2e7d82"
+      },
+      "manifest_sha256": "1b97c4ecff162ed165f8cd0d40f231e56b07044881294355d97206d29655f81f"
+    },
+    {
+      "source": "code",
+      "index": 8,
+      "train": 15000000,
+      "tokens": {
+        "train": 15000000
+      },
+      "sha256": {
+        "train": "ff5e4260ceabfd2162978942c2a2af1a911e91cce2f5132d49d14df3d3c3bc4b"
+      },
+      "manifest_sha256": "0d1f690dd42d348ee51684fb8e466884cf8ea099af4fdc906a1d4ce89ffdf27c"
+    },
+    {
+      "source": "logic",
+      "index": 8,
+      "train": 500000,
+      "tokens": {
+        "train": 500000
+      },
+      "sha256": {
+        "train": "454183520750a5ebae955c429f657d532fd78dbd1155474d16d36fa2d26b2342"
+      },
+      "manifest_sha256": "53db473576a177906873bff3413be5dc19aaa073c27c2ff821fdbc202bd3cd2e"
+    },
+    {
+      "source": "math",
+      "index": 8,
+      "train": 20000000,
+      "tokens": {
+        "train": 20000000
+      },
+      "sha256": {
+        "train": "05bc4be2b33fd3c1a245b474367b978ebf64e466c752b8feb40bf72ee09e2c90"
+      },
+      "manifest_sha256": "420b429b1018776a861b8009ba1a10d62f8cdea07a6854ec04d3c21af4943646"
+    },
+    {
+      "source": "portuguese",
+      "index": 8,
+      "train": 3000000,
+      "tokens": {
+        "train": 3000000
+      },
+      "sha256": {
+        "train": "65f7e742c7b1ea82cb698c9573868d5e5910991a892132a627927450a4e5947b"
+      },
+      "manifest_sha256": "eaa45b7a813a29ee1510dc10dbf5c679baa5ba4ac6465b2a500e2fa31b68e1f0"
+    },
+    {
+      "source": "reasoning",
+      "index": 8,
+      "train": 3500000,
+      "tokens": {
+        "train": 3500000
+      },
+      "sha256": {
+        "train": "b54506c9d673489af2d32b9a01811b2ea296ed90db50f6911681665b2d3335d3"
+      },
+      "manifest_sha256": "7217abd427427857a2fbbe19a180c897adab9461769b9375c1307f19e5298c63"
+    },
+    {
+      "source": "science",
+      "index": 8,
+      "train": 8000000,
+      "tokens": {
+        "train": 8000000
+      },
+      "sha256": {
+        "train": "685b9f3f01125bfd04b0e2abef7a2432f08ea0f5774b80188ac60b7d0fedc64e"
+      },
+      "manifest_sha256": "6126da0bbf7f2edc10a9047827c5e32b44eb153c9257f97d04d99945f5dcac22"
+    },
+    {
+      "source": "textbooks",
+      "index": 8,
+      "train": 8000000,
+      "tokens": {
+        "train": 8000000
+      },
+      "sha256": {
+        "train": "0a6804b96a85b3fbeeb25f5de3cf204dd8856de3e7127c88a33b3a17fa9002d6"
+      },
+      "manifest_sha256": "4ddf610fbc9954ca06ceabe446e03a282600f428a54bcd358e2c4a76f44c6b20"
+    },
+    {
+      "source": "web",
+      "index": 8,
+      "train": 30000000,
+      "tokens": {
+        "train": 30000000
+      },
+      "sha256": {
+        "train": "68827fc8e19bdb128d9b7fafc6d64d21e210d49c5de73a0f014fd5a5e245494c"
+      },
+      "manifest_sha256": "51f7029e5697ec6fafc545703c0b48045726d9846a11f14b01cc2201aff9d698"
+    },
+    {
+      "source": "books",
+      "index": 9,
+      "train": 12000000,
+      "tokens": {
+        "train": 12000000
+      },
+      "sha256": {
+        "train": "792a1c9a1a27d2c72c8d987b28c25ab9db943e3cf7c7e6a4f18421a93ee10d70"
+      },
+      "manifest_sha256": "6b15d20b14868a5e975e123dcd9ce859ac83d76eabcd7bcda6c6be3cfaf5454b"
+    },
+    {
+      "source": "code",
+      "index": 9,
+      "train": 15000000,
+      "tokens": {
+        "train": 15000000
+      },
+      "sha256": {
+        "train": "c710be824018b9e11c42db00407fc13330231567474385015abf21d9ad7edc46"
+      },
+      "manifest_sha256": "adb1c5c2f82a268dddd8c38602c67ac48f37635f90799aea07400ec2df1645f1"
+    },
+    {
+      "source": "logic",
+      "index": 9,
+      "train": 500000,
+      "tokens": {
+        "train": 500000
+      },
+      "sha256": {
+        "train": "cfff787377f9af724c39a838b2685cef3259496cf780b13b8040b5db251a1468"
+      },
+      "manifest_sha256": "5ff40a97388751291fcda6c3cc082453205dc041016136d6b3669c52b191be04"
+    },
+    {
+      "source": "math",
+      "index": 9,
+      "train": 20000000,
+      "tokens": {
+        "train": 20000000
+      },
+      "sha256": {
+        "train": "e0b3b7de3134627c6fb9ab038517960ae1630018cf301fccfb5c786e61dec828"
+      },
+      "manifest_sha256": "b8ad4f9117108f132f9f39e51afc9e71644e3c9da85c04808ef9c97e44184497"
+    },
+    {
+      "source": "portuguese",
+      "index": 9,
+      "train": 3000000,
+      "tokens": {
+        "train": 3000000
+      },
+      "sha256": {
+        "train": "9b3d843d85be63a01cb705a36ec950b7ff2d8de7506849b5ca071a140ed5264a"
+      },
+      "manifest_sha256": "413b7c182d2d84f09c12d3667e445dd1067acd33bca2f8187767d674d96f6579"
+    },
+    {
+      "source": "reasoning",
+      "index": 9,
+      "train": 3500000,
+      "tokens": {
+        "train": 3500000
+      },
+      "sha256": {
+        "train": "0c7f19e9489004bd982ee9e2730823b8f2f46027042f430c5cfae997075a884a"
+      },
+      "manifest_sha256": "2ddac79fedd8c658e2dabd57e16c37991da16ec1cfabbb125d51b4e26ea9ce71"
+    },
+    {
+      "source": "science",
+      "index": 9,
+      "train": 8000000,
+      "tokens": {
+        "train": 8000000
+      },
+      "sha256": {
+        "train": "73eb135c36c73d1b1ecff7fb4d6f1ef351a1f173d318880e4ed359842e622541"
+      },
+      "manifest_sha256": "430aff91938cb7e428f432a58319902396789b2d1b1ce8016a6b832ac4998731"
+    },
+    {
+      "source": "textbooks",
+      "index": 9,
+      "train": 8000000,
+      "tokens": {
+        "train": 8000000
+      },
+      "sha256": {
+        "train": "b25ee27ca4bd6612165f400f0064d41a0e9444d665e0b353dbec1cf8310989cf"
+      },
+      "manifest_sha256": "124fb3085164a5d10a87d68fccc3fcb70fb02e7a655ea8403170dc4d37444abc"
+    },
+    {
+      "source": "web",
+      "index": 9,
+      "train": 30000000,
+      "tokens": {
+        "train": 30000000
+      },
+      "sha256": {
+        "train": "902d315d2ac348ef4e22ba1662a1801505f44f69b71839f29344781f2c0f8816"
+      },
+      "manifest_sha256": "ec5260b2e74a34b4429a0e86abb8aa76b43bb7ccca260cadeaab909a7b298be9"
+    },
+    {
+      "source": "books",
+      "index": 10,
+      "train": 12000000,
+      "tokens": {
+        "train": 12000000
+      },
+      "sha256": {
+        "train": "dcf90672d77d96c9b31c61526f9d3db197c063120074c6519c5e4f9b9d9e5571"
+      },
+      "manifest_sha256": "7ce84c99c712c4d335ae0781b9e85de664f049bc4e20e78829c25357ba3f377c"
+    },
+    {
+      "source": "code",
+      "index": 10,
+      "train": 15000000,
+      "tokens": {
+        "train": 15000000
+      },
+      "sha256": {
+        "train": "bce5d1aabd35b4214f204054675b05f924393e5eeab9d9690930a8c0c4b128ee"
+      },
+      "manifest_sha256": "878010e2e6d97ae4497438388a6ffb7cacb3f3562498484e52262b15c4747af6"
+    },
+    {
+      "source": "logic",
+      "index": 10,
+      "train": 500000,
+      "tokens": {
+        "train": 500000
+      },
+      "sha256": {
+        "train": "72e41a4bda9e5955dc6c8d246b29b34ccbd434a42da4862094d60ded9bcdbdd2"
+      },
+      "manifest_sha256": "73bd82fc450b05bfe5ace18586fa45be087ecbb980dba332f41592af8958d42d"
+    },
+    {
+      "source": "math",
+      "index": 10,
+      "train": 20000000,
+      "tokens": {
+        "train": 20000000
+      },
+      "sha256": {
+        "train": "b511d498b57d5bbf14972a7d78dd50a054ad1e133bdba6fbceb88362f1cb50f1"
+      },
+      "manifest_sha256": "cce2e6eb87f0a75974d5460a4de782b35fcca961bbe6b2caa8058f6bf8a2adaa"
+    },
+    {
+      "source": "portuguese",
+      "index": 10,
+      "train": 3000000,
+      "tokens": {
+        "train": 3000000
+      },
+      "sha256": {
+        "train": "6a5509448f4e1ffc3caf3e5474f6bff18887f1e0ba9bb346a9d32c330f8061d3"
+      },
+      "manifest_sha256": "0afe30be2308a90b950aa2831174ced1e7234630588cde179407904af57bcaa5"
+    },
+    {
+      "source": "reasoning",
+      "index": 10,
+      "train": 3500000,
+      "tokens": {
+        "train": 3500000
+      },
+      "sha256": {
+        "train": "6bcda733b51bc277f078bb8ac597d338405833e4b51c60618a4f8765bf7e85cb"
+      },
+      "manifest_sha256": "e339f6f5c29fb1b9b85b473709f7f9e6d041f33a932adedd4c8ce53fe425f06b"
+    },
+    {
+      "source": "science",
+      "index": 10,
+      "train": 8000000,
+      "tokens": {
+        "train": 8000000
+      },
+      "sha256": {
+        "train": "52662f17b77b3d06c748abddfe7781a0a7ce2b40d12028cfdcd0a6fddb83d670"
+      },
+      "manifest_sha256": "c78c36caa14feca938bc57966e9f0d7558d10ff6fb3030e3cb96dd737f51eeaf"
+    },
+    {
+      "source": "textbooks",
+      "index": 10,
+      "train": 8000000,
+      "tokens": {
+        "train": 8000000
+      },
+      "sha256": {
+        "train": "cd333f66823fccfddd0c520aefac3a3ef7fbe08b3c075844fc1c603c376770df"
+      },
+      "manifest_sha256": "fe17cb59ad82d275f08ac93538e11e58a124cfd2ac6cc2a25ebaef706855c129"
+    },
+    {
+      "source": "web",
+      "index": 10,
+      "train": 30000000,
+      "tokens": {
+        "train": 30000000
+      },
+      "sha256": {
+        "train": "cc75fc1396d5727201d9854c090de26b4ecf9e3d1334ffe1493b671a33d52616"
+      },
+      "manifest_sha256": "4916774b873c48056a8cd258be4b5a81ae9ea3a0f027720a6354fcf74ea87d28"
     }
   ],
-  "ended": "2026-12-27T10:16:07+00:00"
+  "raw": [
+    {
+      "source": "math",
+      "index": 0,
+      "status": "expected_length",
+      "observed_bytes": 284684820,
+      "partial_bytes": null
+    },
+    {
+      "source": "math",
+      "index": 1,
+      "status": "expected_length",
+      "observed_bytes": 284773965,
+      "partial_bytes": null
+    },
+    {
+      "source": "math",
+      "index": 2,
+      "status": "expected_length",
+      "observed_bytes": 286407909,
+      "partial_bytes": null
+    },
+    {
+      "source": "math",
+      "index": 3,
+      "status": "expected_length",
+      "observed_bytes": 286615349,
+      "partial_bytes": null
+    },
+    {
+      "source": "math",
+      "index": 4,
+      "status": "expected_length",
+      "observed_bytes": 287847133,
+      "partial_bytes": null
+    },
+    {
+      "source": "math",
+      "index": 5,
+      "status": "expected_length",
+      "observed_bytes": 288931475,
+      "partial_bytes": null
+    },
+    {
+      "source": "math",
+      "index": 6,
+      "status": "expected_length",
+      "observed_bytes": 285916752,
+      "partial_bytes": null
+    },
+    {
+      "source": "math",
+      "index": 7,
+      "status": "expected_length",
+      "observed_bytes": 287613757,
+      "partial_bytes": null
+    },
+    {
+      "source": "math",
+      "index": 8,
+      "status": "expected_length",
+      "observed_bytes": 286861763,
+      "partial_bytes": null
+    },
+    {
+      "source": "math",
+      "index": 9,
+      "status": "expected_length",
+      "observed_bytes": 287269661,
+      "partial_bytes": null
+    },
+    {
+      "source": "math",
+      "index": 10,
+      "status": "expected_length",
+      "observed_bytes": 285892807,
+      "partial_bytes": null
+    },
+    {
+      "source": "math",
+      "index": 11,
+      "status": "expected_length",
+      "observed_bytes": 284854630,
+      "partial_bytes": null
+    },
+    {
+      "source": "math",
+      "index": 12,
+      "status": "expected_length",
+      "observed_bytes": 285230750,
+      "partial_bytes": null
+    },
+    {
+      "source": "math",
+      "index": 13,
+      "status": "expected_length",
+      "observed_bytes": 285105883,
+      "partial_bytes": null
+    },
+    {
+      "source": "math",
+      "index": 14,
+      "status": "expected_length",
+      "observed_bytes": 286388383,
+      "partial_bytes": null
+    },
+    {
+      "source": "math",
+      "index": 15,
+      "status": "expected_length",
+      "observed_bytes": 287300048,
+      "partial_bytes": null
+    },
+    {
+      "source": "math",
+      "index": 16,
+      "status": "expected_length",
+      "observed_bytes": 288418140,
+      "partial_bytes": null
+    },
+    {
+      "source": "math",
+      "index": 17,
+      "status": "expected_length",
+      "observed_bytes": 289304294,
+      "partial_bytes": null
+    },
+    {
+      "source": "math",
+      "index": 18,
+      "status": "expected_length",
+      "observed_bytes": 285625844,
+      "partial_bytes": null
+    },
+    {
+      "source": "math",
+      "index": 19,
+      "status": "expected_length",
+      "observed_bytes": 286320892,
+      "partial_bytes": null
+    },
+    {
+      "source": "books",
+      "index": 0,
+      "status": "expected_length",
+      "observed_bytes": 263625303,
+      "partial_bytes": null
+    },
+    {
+      "source": "books",
+      "index": 1,
+      "status": "expected_length",
+      "observed_bytes": 263120763,
+      "partial_bytes": null
+    },
+    {
+      "source": "books",
+      "index": 2,
+      "status": "expected_length",
+      "observed_bytes": 277423066,
+      "partial_bytes": null
+    },
+    {
+      "source": "books",
+      "index": 3,
+      "status": "expected_length",
+      "observed_bytes": 299176732,
+      "partial_bytes": null
+    },
+    {
+      "source": "books",
+      "index": 4,
+      "status": "expected_length",
+      "observed_bytes": 286125545,
+      "partial_bytes": null
+    },
+    {
+      "source": "books",
+      "index": 5,
+      "status": "expected_length",
+      "observed_bytes": 297760057,
+      "partial_bytes": null
+    },
+    {
+      "source": "books",
+      "index": 6,
+      "status": "expected_length",
+      "observed_bytes": 299631789,
+      "partial_bytes": null
+    },
+    {
+      "source": "books",
+      "index": 7,
+      "status": "expected_length",
+      "observed_bytes": 289079624,
+      "partial_bytes": null
+    },
+    {
+      "source": "books",
+      "index": 8,
+      "status": "expected_length",
+      "observed_bytes": 321285554,
+      "partial_bytes": null
+    },
+    {
+      "source": "books",
+      "index": 9,
+      "status": "expected_length",
+      "observed_bytes": 317294178,
+      "partial_bytes": null
+    },
+    {
+      "source": "books",
+      "index": 10,
+      "status": "expected_length",
+      "observed_bytes": 341858884,
+      "partial_bytes": null
+    },
+    {
+      "source": "books",
+      "index": 11,
+      "status": "expected_length",
+      "observed_bytes": 322505745,
+      "partial_bytes": null
+    },
+    {
+      "source": "books",
+      "index": 12,
+      "status": "expected_length",
+      "observed_bytes": 308888286,
+      "partial_bytes": null
+    },
+    {
+      "source": "books",
+      "index": 13,
+      "status": "expected_length",
+      "observed_bytes": 316519088,
+      "partial_bytes": null
+    },
+    {
+      "source": "books",
+      "index": 14,
+      "status": "expected_length",
+      "observed_bytes": 320674558,
+      "partial_bytes": null
+    },
+    {
+      "source": "books",
+      "index": 15,
+      "status": "expected_length",
+      "observed_bytes": 331908202,
+      "partial_bytes": null
+    },
+    {
+      "source": "books",
+      "index": 16,
+      "status": "expected_length",
+      "observed_bytes": 309308436,
+      "partial_bytes": null
+    },
+    {
+      "source": "books",
+      "index": 17,
+      "status": "expected_length",
+      "observed_bytes": 329478122,
+      "partial_bytes": null
+    },
+    {
+      "source": "books",
+      "index": 18,
+      "status": "expected_length",
+      "observed_bytes": 319725955,
+      "partial_bytes": null
+    },
+    {
+      "source": "books",
+      "index": 19,
+      "status": "expected_length",
+      "observed_bytes": 309815419,
+      "partial_bytes": null
+    },
+    {
+      "source": "books",
+      "index": 20,
+      "status": "expected_length",
+      "observed_bytes": 300848629,
+      "partial_bytes": null
+    },
+    {
+      "source": "code",
+      "index": 0,
+      "status": "expected_length",
+      "observed_bytes": 355122552,
+      "partial_bytes": null
+    },
+    {
+      "source": "code",
+      "index": 1,
+      "status": "expected_length",
+      "observed_bytes": 361424967,
+      "partial_bytes": null
+    },
+    {
+      "source": "code",
+      "index": 2,
+      "status": "expected_length",
+      "observed_bytes": 355166159,
+      "partial_bytes": null
+    },
+    {
+      "source": "code",
+      "index": 3,
+      "status": "expected_length",
+      "observed_bytes": 360987950,
+      "partial_bytes": null
+    },
+    {
+      "source": "code",
+      "index": 4,
+      "status": "expected_length",
+      "observed_bytes": 351702387,
+      "partial_bytes": null
+    },
+    {
+      "source": "code",
+      "index": 5,
+      "status": "expected_length",
+      "observed_bytes": 360062432,
+      "partial_bytes": null
+    },
+    {
+      "source": "code",
+      "index": 6,
+      "status": "expected_length",
+      "observed_bytes": 355582821,
+      "partial_bytes": null
+    },
+    {
+      "source": "code",
+      "index": 7,
+      "status": "expected_length",
+      "observed_bytes": 356836045,
+      "partial_bytes": null
+    },
+    {
+      "source": "code",
+      "index": 8,
+      "status": "expected_length",
+      "observed_bytes": 354698908,
+      "partial_bytes": null
+    },
+    {
+      "source": "code",
+      "index": 9,
+      "status": "expected_length",
+      "observed_bytes": 357499345,
+      "partial_bytes": null
+    },
+    {
+      "source": "code",
+      "index": 10,
+      "status": "expected_length",
+      "observed_bytes": 357533990,
+      "partial_bytes": null
+    },
+    {
+      "source": "code",
+      "index": 11,
+      "status": "expected_length",
+      "observed_bytes": 358716282,
+      "partial_bytes": null
+    },
+    {
+      "source": "code",
+      "index": 12,
+      "status": "expected_length",
+      "observed_bytes": 356028441,
+      "partial_bytes": null
+    },
+    {
+      "source": "code",
+      "index": 13,
+      "status": "expected_length",
+      "observed_bytes": 355638068,
+      "partial_bytes": null
+    },
+    {
+      "source": "code",
+      "index": 14,
+      "status": "expected_length",
+      "observed_bytes": 360101945,
+      "partial_bytes": null
+    },
+    {
+      "source": "code",
+      "index": 15,
+      "status": "expected_length",
+      "observed_bytes": 364340379,
+      "partial_bytes": null
+    },
+    {
+      "source": "science",
+      "index": 0,
+      "status": "expected_length",
+      "observed_bytes": 281829135,
+      "partial_bytes": null
+    },
+    {
+      "source": "science",
+      "index": 1,
+      "status": "expected_length",
+      "observed_bytes": 285437097,
+      "partial_bytes": null
+    },
+    {
+      "source": "science",
+      "index": 2,
+      "status": "expected_length",
+      "observed_bytes": 288971586,
+      "partial_bytes": null
+    },
+    {
+      "source": "science",
+      "index": 3,
+      "status": "expected_length",
+      "observed_bytes": 280233270,
+      "partial_bytes": null
+    },
+    {
+      "source": "science",
+      "index": 4,
+      "status": "expected_length",
+      "observed_bytes": 285977680,
+      "partial_bytes": null
+    },
+    {
+      "source": "science",
+      "index": 5,
+      "status": "expected_length",
+      "observed_bytes": 287354373,
+      "partial_bytes": null
+    },
+    {
+      "source": "science",
+      "index": 6,
+      "status": "expected_length",
+      "observed_bytes": 288548455,
+      "partial_bytes": null
+    },
+    {
+      "source": "science",
+      "index": 7,
+      "status": "expected_length",
+      "observed_bytes": 284410209,
+      "partial_bytes": null
+    },
+    {
+      "source": "textbooks",
+      "index": 0,
+      "status": "expected_length",
+      "observed_bytes": 1174424341,
+      "partial_bytes": null
+    },
+    {
+      "source": "textbooks",
+      "index": 1,
+      "status": "expected_length",
+      "observed_bytes": 1175620980,
+      "partial_bytes": null
+    },
+    {
+      "source": "textbooks",
+      "index": 2,
+      "status": "expected_length",
+      "observed_bytes": 1177666049,
+      "partial_bytes": null
+    },
+    {
+      "source": "textbooks",
+      "index": 3,
+      "status": "expected_length",
+      "observed_bytes": 1174956442,
+      "partial_bytes": null
+    },
+    {
+      "source": "portuguese",
+      "index": 0,
+      "status": "expected_length",
+      "observed_bytes": 425972594,
+      "partial_bytes": null
+    },
+    {
+      "source": "portuguese",
+      "index": 1,
+      "status": "expected_length",
+      "observed_bytes": 212472795,
+      "partial_bytes": null
+    },
+    {
+      "source": "portuguese",
+      "index": 2,
+      "status": "expected_length",
+      "observed_bytes": 202884385,
+      "partial_bytes": null
+    },
+    {
+      "source": "portuguese",
+      "index": 3,
+      "status": "expected_length",
+      "observed_bytes": 218920129,
+      "partial_bytes": null
+    },
+    {
+      "source": "portuguese",
+      "index": 4,
+      "status": "expected_length",
+      "observed_bytes": 227282628,
+      "partial_bytes": null
+    },
+    {
+      "source": "portuguese",
+      "index": 5,
+      "status": "expected_length",
+      "observed_bytes": 292108528,
+      "partial_bytes": null
+    },
+    {
+      "source": "logic",
+      "index": 0,
+      "status": "expected_length",
+      "observed_bytes": 1069840715,
+      "partial_bytes": null
+    },
+    {
+      "source": "web",
+      "index": 0,
+      "status": "expected_length",
+      "observed_bytes": 2152222432,
+      "partial_bytes": null
+    },
+    {
+      "source": "web",
+      "index": 1,
+      "status": "expected_length",
+      "observed_bytes": 2151796315,
+      "partial_bytes": null
+    },
+    {
+      "source": "web",
+      "index": 2,
+      "status": "expected_length",
+      "observed_bytes": 2152437524,
+      "partial_bytes": 312411145
+    },
+    {
+      "source": "web",
+      "index": 3,
+      "status": "expected_length",
+      "observed_bytes": 2152338550,
+      "partial_bytes": null
+    },
+    {
+      "source": "web",
+      "index": 4,
+      "status": "expected_length",
+      "observed_bytes": 2152189947,
+      "partial_bytes": null
+    },
+    {
+      "source": "web",
+      "index": 5,
+      "status": "expected_length",
+      "observed_bytes": 2152689867,
+      "partial_bytes": 175439459
+    },
+    {
+      "source": "reasoning",
+      "index": 0,
+      "status": "expected_length",
+      "observed_bytes": 165690704,
+      "partial_bytes": null
+    },
+    {
+      "source": "reasoning",
+      "index": 1,
+      "status": "expected_length",
+      "observed_bytes": 165861245,
+      "partial_bytes": null
+    },
+    {
+      "source": "reasoning",
+      "index": 2,
+      "status": "expected_length",
+      "observed_bytes": 167306368,
+      "partial_bytes": null
+    },
+    {
+      "source": "reasoning",
+      "index": 3,
+      "status": "expected_length",
+      "observed_bytes": 165368098,
+      "partial_bytes": null
+    },
+    {
+      "source": "reasoning",
+      "index": 4,
+      "status": "expected_length",
+      "observed_bytes": 166784214,
+      "partial_bytes": null
+    },
+    {
+      "source": "reasoning",
+      "index": 5,
+      "status": "expected_length",
+      "observed_bytes": 167062323,
+      "partial_bytes": null
+    },
+    {
+      "source": "reasoning",
+      "index": 6,
+      "status": "expected_length",
+      "observed_bytes": 164870919,
+      "partial_bytes": null
+    },
+    {
+      "source": "reasoning",
+      "index": 7,
+      "status": "expected_length",
+      "observed_bytes": 167851025,
+      "partial_bytes": null
+    },
+    {
+      "source": "reasoning",
+      "index": 8,
+      "status": "expected_length",
+      "observed_bytes": 165358285,
+      "partial_bytes": null
+    },
+    {
+      "source": "reasoning",
+      "index": 9,
+      "status": "expected_length",
+      "observed_bytes": 166513251,
+      "partial_bytes": null
+    },
+    {
+      "source": "reasoning",
+      "index": 10,
+      "status": "expected_length",
+      "observed_bytes": 164557017,
+      "partial_bytes": null
+    },
+    {
+      "source": "reasoning",
+      "index": 11,
+      "status": "expected_length",
+      "observed_bytes": 165106525,
+      "partial_bytes": null
+    },
+    {
+      "source": "reasoning",
+      "index": 12,
+      "status": "expected_length",
+      "observed_bytes": 169029368,
+      "partial_bytes": null
+    },
+    {
+      "source": "reasoning",
+      "index": 13,
+      "status": "expected_length",
+      "observed_bytes": 167529370,
+      "partial_bytes": null
+    }
+  ],
+  "ended": "2026-12-29T03:50:33+00:00"
 }

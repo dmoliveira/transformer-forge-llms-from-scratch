@@ -162,8 +162,8 @@ function plan() {
   const when=snapshot.began.slice(0,10)+" at "+snapshot.began.slice(11,16)+" UTC";
   const top=tag("strong","",int(packed)+" training IDs recorded · "+d3.format(".2%")(packed/target)+" of target.");
   get("allocation").replaceChildren(top," The ",link("research/packed.json","inventory scan")," began on "+when+
-    " and covers "+snapshot.rows.length+" completed packed shards. We checked manifest pins and file lengths. Content hashes were not recomputed. The "+
-    totalFiles+" source files in the full plan total "+d3.sum(ordered,([,src])=>size(src)).toFixed(2)+" GB before processing.");
+    " and covers "+snapshot.rows.length+" completed packed shards. We checked the plan, tokenizer, file lengths, vocabulary range and every split checksum. The "+
+    totalFiles+" source files in the full plan total "+d3.sum(ordered,([,src])=>size(src)).toFixed(2)+" GB before processing. ",link("data.html#pack-recovery","Read about the recovered reasoning split →"));
   const notes=tag("details","plan-notes",tag("summary","",tag("strong","","Study design for each planned source")));
   const body=tag("div","detail");
   for(const [k] of ordered) {

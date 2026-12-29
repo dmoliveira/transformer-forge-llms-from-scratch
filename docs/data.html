@@ -3,12 +3,13 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <meta name="description" content="Explore 226 million training tokens across 13 streams, the separate 10B expansion target, new dataset suggestions and measured effects on GPT-1 and GPT-2.">
+  <meta name="description" content="Explore 226 million training tokens across 13 streams, a separate 900M-token expansion, new dataset suggestions and measured effects on GPT-1 and GPT-2.">
   <title>Datasets · Transformer Forge</title>
   <link rel="stylesheet" href="style.css">
   <link rel="stylesheet" href="studies.css">
   <script src="assets/d3.v7.min.js" defer></script>
   <script src="library.js" defer></script>
+  <script src="research/packing.js" defer></script>
   <script src="recipe.js" defer></script>
   <link rel="stylesheet" href="recipe.css">
   <link rel="stylesheet" href="mix-10b.css">
@@ -45,7 +46,7 @@
       <p>Compare training records, tokens and validation counts. Use held-out loss to see which subjects gained and which regressed. Explore five training candidates and five external tests separately.</p>
       <div class="jump-links"><a href="corpora.html">Explore the atlas →</a><a href="corpora.html#impact">Loss by source</a><a href="corpora.html#plan">10B allocation</a><a href="corpora.html#candidates">10 recommendations</a></div>
     </aside>
-    <p><a href="#next-steps">Next steps · Explore the 10B-token plan and download progress ↓</a></p>
+    <p><a href="#next-steps">Explore the 900M-token snapshot and the 10B target ↓</a></p>
     <section id="collections">
       <p class="label">01 / Corpus browser</p>
       <h2>What’s in each collection?</h2>
@@ -55,88 +56,122 @@
       <p>English-PD and PG-19 may include the same titles. Rights vary by work and jurisdiction. Web pages and generated solutions can contain errors. The <a href="https://github.com/dmoliveira/transformer-forge-llms-from-scratch/blob/main/datasets/extension.json">pinned manifest</a> lists the upstream files and checksums.</p>
     </section>
     <section id="next-steps" aria-labelledby="mix-heading">
-      <p class="label">Next steps / Data expansion</p>
-      <h2 id="mix-heading">Building a 10B-token training mix</h2>
-      <p>We’re collecting nine datasets for a new mix. The <a href="#combined">existing 13-source library</a> still supplies the training commands on this page. Some sources overlap, so the two totals should stay separate.</p>
-      <p><strong>Packing in progress</strong> · Inventory opened 27 Dec 2026 at 10:12 UTC. The figures are a snapshot of completed shards at the start of that scan.</p>
-      <div class="figures">
-        <div><strong>34</strong><small>Packed shards inventoried</small></div>
-        <div><strong>166,500,000</strong><small>Training IDs in those shards</small></div>
-        <div><strong>10 billion</strong><small>Planned training tokens</small></div>
+      <p class="label">Expansion / Data integrity · 29 Dec 2026</p>
+      <h2 id="mix-heading">900 million training IDs ready for review</h2>
+      <p>We’ve packed 9% of a proposed 10-billion-token mix across nine sources. This collection overlaps the <a href="#combined">13-stream training library</a>. Keep the totals separate. The experiments above still use their original data.</p>
+      <div class="figures mix-figures">
+        <div><strong>900,000,000</strong><small>Packed training IDs</small></div>
+        <div><strong>+733.5M</strong><small>Since 27 December</small></div>
+        <div><strong>99 shards</strong><small>117 checked splits</small></div>
+        <div><strong>42.76 GB</strong><small>96 verified source files</small></div>
       </div>
-      <p>We checked each listed shard’s plan, tokenizer and split file lengths against its manifest. We did not recompute content hashes. The <a href="research/packed.json">packing snapshot</a> counts training IDs only. The earlier 09:05 UTC snapshot recorded 12 verified source downloads and 665,000 training IDs.</p>
-      <p>Each bar shows the target share. The line below it shows how much was packed in the snapshot. <a href="corpora.html#plan">Compare all nine allocations and planned file sizes →</a></p>
+      <p>We kept the 34 shards from the <a href="research/packed-20261227.json">earlier scan</a> and verified 65 more. Each split passed checks for file length, token range and SHA-256. The 36,864 validation IDs and 36,864 test IDs are excluded from training counts.</p>
+      <div id="pack-workbench" hidden>
+        <div class="pack-head">
+          <div><h3>How much is packed?</h3><div class="pack-legend"><span id="pack-new"></span><span id="pack-old"></span></div></div>
+          <div class="filters"><label>Source<select id="pack-source"></select></label><button id="pack-reset" type="button">Reset</button></div>
+        </div>
+        <div class="pack-chart">
+          <div>
+            <div class="pack-readout" aria-live="polite" aria-atomic="true"><strong id="pack-total"></strong><span id="pack-diff"></span></div>
+            <div id="pack-plot"></div>
+            <label for="pack-index" id="pack-window"></label>
+            <input type="range" min="0" max="10" step="1" id="pack-index" aria-describedby="pack-detail">
+            <p id="pack-detail"></p>
+          </div>
+          <div class="pack-facts">
+            <p class="label">Full snapshot</p>
+            <div><strong id="pack-available"></strong><small id="pack-left"></small></div>
+            <div><strong id="pack-coverage"></strong><small id="pack-raw"></small></div>
+            <div><strong id="pack-eval"></strong><small id="pack-test"></small></div>
+          </div>
+        </div>
+        <div class="pack-bottom">
+          <div class="jump-links"><a href="research/packed.json" download>Split hashes ↓</a><a href="research/expansion-checks.json" download>Verification log ↓</a><a href="corpora.html#plan">Study plans →</a></div>
+          <button type="button" id="pack-csv">Download all groups · CSV</button>
+        </div>
+      </div>
+      <p id="pack-error" hidden>Interactive comparison unavailable. See the <a href="research/packed.json">split inventory</a> and <a href="research/expansion-checks.json">raw file checks</a>.</p>
+      <p>The horizontal axis counts groups of shards in packing order. Each complete group contains one shard per source. The first three bring the total to 1M, 10M and 100M training IDs. Each later group adds 100M. The earlier scan stopped partway through group four.</p>
+      <aside class="pack-incident" id="pack-recovery">
+        <h3>What went wrong with the reasoning data?</h3>
+        <p><strong>An empty file passed the original packing step.</strong> Its manifest listed 3.5M IDs. The audit stopped at split 010 of Reasoning Gym when it found zero bytes instead of seven million.</p>
+        <p>We replayed the pinned source and matched all 13 split hashes through that point. After restoring the file, we reread all 117 splits. Seven unfinished downloads already matched their checksums. Two others needed more bytes.</p>
+        <p><strong>Next check.</strong> Exact hashes prove the files arrived intact. Before training, screen for repeated passages across collections and overlap with evaluation tasks. Review licenses, especially for individual code files. <a href="https://github.com/dmoliveira/transformer-forge-llms-from-scratch/blob/main/datasets/README.md#expansion-integrity">Reproduce the checks →</a></p>
+      </aside>
+      <h3>What would a full mix contain?</h3>
+      <p>Each bar shows a source’s share of the 10B target. The count below it shows the IDs packed so far. <a href="corpora.html#plan">Compare planned file sizes and experiments →</a></p>
       <div class="mix-grid">
         <div class="mix-source">
           <h3><a href="https://huggingface.co/datasets/HuggingFaceFW/fineweb-edu">FineWeb-Edu</a></h3>
           <p>Educational web pages from the 10BT sample</p>
           <strong>3B tokens · 30%</strong>
           <div class="mix-meter" aria-hidden="true"><span style="width:30%"></span></div>
-          <small>30,000,000 training IDs packed · 1.00% of source target</small>
+          <small>270,000,000 training IDs packed · 9.00% of source target</small>
         </div>
         <div class="mix-source">
           <h3><a href="https://huggingface.co/datasets/HuggingFaceTB/finemath">FineMath 4+</a></h3>
           <p>Mathematical explanations and worked examples</p>
           <strong>2B tokens · 20%</strong>
           <div class="mix-meter" aria-hidden="true"><span style="width:20%"></span></div>
-          <small>40,000,000 training IDs packed · 2.00% of source target</small>
+          <small>180,000,000 training IDs packed · 9.00% of source target</small>
         </div>
         <div class="mix-source">
           <h3><a href="https://huggingface.co/datasets/codeparrot/github-code-clean">GitHub Code Clean</a></h3>
           <p>Source code filtered by repository license label</p>
           <strong>1.5B tokens · 15%</strong>
           <div class="mix-meter" aria-hidden="true"><span style="width:15%"></span></div>
-          <small>30,000,000 training IDs packed · 2.00% of source target</small>
+          <small>135,000,000 training IDs packed · 9.00% of source target</small>
         </div>
         <div class="mix-source">
           <h3><a href="https://huggingface.co/datasets/fla-hub/pg19">PG-19</a></h3>
           <p>Long-form books from Project Gutenberg</p>
           <strong>1.2B tokens · 12%</strong>
           <div class="mix-meter" aria-hidden="true"><span style="width:12%"></span></div>
-          <small>24,000,000 training IDs packed · 2.00% of source target</small>
+          <small>108,000,000 training IDs packed · 9.00% of source target</small>
         </div>
         <div class="mix-source">
           <h3><a href="https://huggingface.co/datasets/common-pile/arxiv_papers">Common Pile · arXiv</a></h3>
           <p>Scientific papers and technical vocabulary</p>
           <strong>800M tokens · 8%</strong>
           <div class="mix-meter" aria-hidden="true"><span style="width:8%"></span></div>
-          <small>16,000,000 training IDs packed · 2.00% of source target</small>
+          <small>72,000,000 training IDs packed · 9.00% of source target</small>
         </div>
         <div class="mix-source">
           <h3><a href="https://huggingface.co/datasets/HuggingFaceTB/smollm-corpus">Cosmopedia v2</a></h3>
           <p>Synthetic textbook explanations from SmolLM Corpus</p>
           <strong>800M tokens · 8%</strong>
           <div class="mix-meter" aria-hidden="true"><span style="width:8%"></span></div>
-          <small>16,000,000 training IDs packed · 2.00% of source target</small>
+          <small>72,000,000 training IDs packed · 9.00% of source target</small>
         </div>
         <div class="mix-source">
           <h3><a href="https://huggingface.co/datasets/reasoning-core/reasoning-gym">Reasoning Gym</a></h3>
           <p>Generated questions paired with answers</p>
           <strong>350M tokens · 3.5%</strong>
           <div class="mix-meter" aria-hidden="true"><span style="width:3.5%"></span></div>
-          <small>3,500,000 training IDs packed · 1.00% of source target</small>
+          <small>31,500,000 training IDs packed · 9.00% of source target</small>
         </div>
         <div class="mix-source">
           <h3><a href="https://huggingface.co/datasets/wikimedia/wikipedia">Portuguese Wikipedia</a></h3>
           <p>Encyclopedia articles from November 2023</p>
           <strong>300M tokens · 3%</strong>
           <div class="mix-meter" aria-hidden="true"><span style="width:3%"></span></div>
-          <small>6,000,000 training IDs packed · 2.00% of source target</small>
+          <small>27,000,000 training IDs packed · 9.00% of source target</small>
         </div>
         <div class="mix-source">
           <h3><a href="https://huggingface.co/datasets/Emulated-Inc/logic-grid-puzzles-training-pool">Logic grid puzzles</a></h3>
           <p>Clues paired with a solution grid or a single answer</p>
           <strong>50M tokens · 0.5%</strong>
           <div class="mix-meter" aria-hidden="true"><span style="width:0.5%"></span></div>
-          <small>1,000,000 training IDs packed · 2.00% of source target</small>
+          <small>4,500,000 training IDs packed · 9.00% of source target</small>
         </div>
       </div>
       <p><a href="mix-10b.json" download>Download the source manifest (JSON) ↓</a> · Includes revisions, filenames, sizes, checksums and targets. The selected files total 42.76 GB. Packing 10B tokens as 16-bit IDs would add 20 GB.</p>
       <h3>What happens next?</h3>
       <ol>
-        <li>Check the remaining files, remove exact repeats within each source and reserve separate documents for validation and testing. Review licenses and search for overlap across collections.</li>
-        <li>Build balanced samples at 1M, 10M and 100M tokens. Check whether each source yields enough usable text before counting it toward the 10B goal.</li>
-        <li>Compare Nano in Python and Rust on identical samples. Review validation loss, throughput and memory before moving to larger models.</li>
+        <li>Measure usable text by source after filtering. The selected files may yield fewer than 10B tokens.</li>
+        <li>Keep complete validation and test documents outside training and repeat the overlap screen against all training windows.</li>
+        <li>Compare the 1M, 10M and 100M pools with the same number of training draws in Python and Rust. Review validation loss before selecting a model for test scoring.</li>
       </ol>
     </section>
     <section id="combined">

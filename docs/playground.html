@@ -8,6 +8,7 @@
 <link rel="icon" href="assets/mini.png">
 <link rel="stylesheet" href="style.css">
 <link rel="stylesheet" href="playground.css">
+<script src="playground-tools.js" defer></script>
 <script src="playground.js" defer></script>
   <meta property="og:image" content="https://dmoliveira.github.io/transformer-forge-llms-from-scratch/assets/forge.png">
   <meta name="twitter:card" content="summary_large_image">
@@ -30,7 +31,11 @@
 <form>
 <fieldset id="controls" disabled>
 <aside>
-<label>Training checkpoint<select id="model"></select></label>
+<div class="chooser">
+  <label for="model">Training checkpoint</label>
+  <button id="browse" type="button" aria-haspopup="dialog" aria-controls="directory">Browse</button>
+</div>
+<select id="model" aria-describedby="selection-name"></select>
 <details id="local-files" hidden>
   <summary>Open a checkpoint from disk</summary>
   <p id="file-hint">Choose a verified Forge Mini file. Your weights and prompt stay in this tab. The browser downloads the pinned GPT-1 tokenizer unless you provide it below.</p>
@@ -39,7 +44,7 @@
   <p id="file-result" role="status"></p>
   <button type="button" id="clear-file" hidden>Remove local files</button>
 </details>
-<p id="description"></p>
+<p><strong id="selection-name"></strong><span id="description"></span></p>
 <a id="study" hidden>View this training run →</a>
 <a id="study-paired" hidden></a>
 <label>Inference engine<select id="backend"></select></label>
@@ -65,6 +70,19 @@
 <div><dt>Generation</dt><dd id="seconds">—</dd></div>
 <div><dt>Total time</dt><dd id="total">—</dd></div>
 </dl>
+<section id="latency-details" hidden aria-label="Time and latency">
+  <div class="picker-title"><strong>Where the time went</strong><span id="warmth"></span></div>
+  <div class="time-split" aria-hidden="true"><span id="setup-span"></span></div>
+  <div class="picker-title split-key"><span id="setup-label"></span><span id="generation-label"></span></div>
+  <details><summary id="latency-label">Per-token latency</summary>
+    <div id="per-token" role="img"></div>
+    <div class="latency-grid"><span>p50 <strong id="p50"></strong></span><span>p95 <strong id="p95"></strong></span><span>p99 <strong id="p99"></strong></span></div>
+    <p>Bars follow token order. Orange marks a time above p95. Each percentile uses the nearest rank within this run. With few tokens, p95 and p99 often equal the maximum.</p>
+    <p>Setup includes loading and tokenization. The first token also includes processing the prompt. Timing ends as each token is generated, before the browser paints it.</p>
+    <button type="button" id="timing-json" disabled>Download timing JSON ↓</button>
+    <p>Contains settings, counts, durations and model hashes. Prompt text and generated content stay out of the file.</p>
+  </details>
+</section>
 <p id="work" hidden></p>
 <p id="window"></p>
 </div>
@@ -91,6 +109,19 @@ python -m gpt.playground</pre>
       <div><strong>Try a cache experiment</strong><p>Use the same checkpoint, prompt and generation settings twice. Toggle reuse and compare the printed token counts. Separate a first download from a warm request. Sampling can change the continuation.</p></div>
       <div><a href="https://dmoliveira.github.io/transformer-forge-llms-from-scratch/workshop.html#cache">Step through reuse →</a><a href="https://dmoliveira.github.io/transformer-forge-llms-from-scratch/references.html#watch-inference">Inference lecture →</a></div>
     </aside>
-  </main>
+  <dialog id="directory" aria-labelledby="find-heading">
+  <div class="picker-title">
+    <div><span class="label">Transformer Forge</span><h2 id="find-heading">Choose a checkpoint</h2></div>
+    <button type="button" id="dismiss-directory" aria-label="Close checkpoint browser">Close</button>
+  </div>
+  <div class="picker-filters">
+    <label for="model-query">Search<input type="search" id="model-query" placeholder="Stories, DSIR, seed 137…" autocomplete="off" autofocus></label>
+    <label>Model family<select id="arch-choice"><option value="">All models</option><option value="gpt1">GPT-1</option><option value="gpt2">GPT-2</option></select></label>
+    <label>Trained in<select id="trainer-choice"><option value="">Both</option><option value="python">Python</option><option value="rust">Rust</option></select></label>
+  </div>
+  <div class="picker-title matches"><span id="matches" role="status"></span><button type="button" id="reset-directory">Reset filters</button></div>
+  <div id="directory-list" role="group" aria-label="Matching checkpoints"></div>
+</dialog>
+</main>
 <footer><a href="https://huggingface.co/dmztheone/transformer-forge-gpt1-2.7m">🤗 Model card &amp; files</a><a href="benchmarks.html">Compare training runs</a></footer>
 </body></html>

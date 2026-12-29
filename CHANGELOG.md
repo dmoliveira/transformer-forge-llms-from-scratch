@@ -1,5 +1,16 @@
 # Release notes
 
+## Unreleased · Checkpoint search and generation timing
+
+- Browse the [playground](https://dmoliveira.github.io/transformer-forge-llms-from-scratch/playground.html) by model family, trainer, experiment or seed. The full checkpoint identity stays visible on narrow screens.
+- Separate setup from decoding and inspect the latency of each generated token. Download JSON with counts, settings, file digests, elapsed times and p50, p95 and p99. Text, prompt tokens and local filenames stay out of the export.
+
+## Unreleased · Auditing the larger collection
+
+- Compare [900,000,000 packed training IDs](https://dmoliveira.github.io/transformer-forge-llms-from-scratch/data.html#next-steps) with 166,500,000 in the earlier scan. Inspect cumulative counts by source and download the chart data.
+- Reproduce [the integrity checks](datasets/README.md#expansion-integrity) for 96 pinned source files and 117 packed splits. The audit found one empty reasoning file. Replaying the pinned input matched the original SHA-256 before restoration.
+- Keep the original 226M-token training library separate. These inventory checks establish file integrity only. License review, cross-source deduplication and benchmark leakage checks remain open.
+
 ## Unreleased · Twelve more downloadable models
 
 - Access six [GPT‑1 Mini files](https://huggingface.co/dmztheone/transformer-forge-gpt1-2.7m/tree/ef31af1e89ae66a796bd90f97b714e2dbb2b4558) and six [GPT‑2 Mini files](https://huggingface.co/dmztheone/transformer-forge-gpt2-mini/tree/147a2c9fa9eeb35cbbfe9260b654e26937d239ae) from the adaptive curriculum, BPE-dropout and importance resampling studies. The cards pair each set of weights with the exact network configuration and the selection evidence.

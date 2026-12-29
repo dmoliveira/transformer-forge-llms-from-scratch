@@ -98,7 +98,7 @@ class Handler(BaseHTTPRequestHandler):
             if name in self.server.runs and parts[3] in ("weights.safetensors", "config.json"):
                 return self.reply((self.server.runs[name] / parts[3]).read_bytes(), "application/octet-stream")
         name = self.path[1:] or "playground.html"
-        if name not in {"playground.html", "style.css", "playground.css", "playground.js", "checkpoints.json", "assets/mini.png"}:
+        if name not in {"playground.html", "style.css", "playground.css", "playground.js", "playground-tools.js", "checkpoints.json", "assets/mini.png"}:
             return self.send_error(404)
         data = (DOCS / name).read_bytes()
         if name == "playground.html":

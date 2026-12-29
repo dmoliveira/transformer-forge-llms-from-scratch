@@ -42,7 +42,7 @@ Build a Transformer language model from scratch in **Python and Rust**. Start wi
 
 [🔎 Screened results](https://dmoliveira.github.io/transformer-forge-llms-from-scratch/holdouts.html) · [Original mixtures](https://dmoliveira.github.io/transformer-forge-llms-from-scratch/mixtures.html) · [GPT-1 runs](https://dmoliveira.github.io/transformer-forge-llms-from-scratch/benchmarks.html?experiment=paired-005) · [GPT-2 runs](https://dmoliveira.github.io/transformer-forge-llms-from-scratch/benchmarks.html?experiment=paired-006) · [Python](https://dmoliveira.github.io/transformer-forge-llms-from-scratch/benchmarks-python.html?experiment=paired-006) · [Rust](https://dmoliveira.github.io/transformer-forge-llms-from-scratch/benchmarks-rust.html?experiment=paired-006)
 
-The separate [10B-token plan](https://dmoliveira.github.io/transformer-forge-llms-from-scratch/data.html#next-steps) tracks a larger collection in progress. Its sources overlap with this library. The numbers below use the completed 12-source runs.
+The separate [10B-token plan](https://dmoliveira.github.io/transformer-forge-llms-from-scratch/data.html#next-steps) now has **900M packed training IDs** across nine sources. We verified all 96 input files and [recovered an empty reasoning split](https://dmoliveira.github.io/transformer-forge-llms-from-scratch/data.html#pack-recovery). The two collections overlap. Keep their totals separate. The numbers below use the completed 12-source runs.
 
 Each recipe starts from the same parent within its family. Every run took 1,600 updates and saw 204,800 targets. We chose the 12-source models by validation loss. The table shows **screened test loss** in nats per token across 45,472 predictions. Each source gets equal weight. Lower is better.
 
@@ -103,6 +103,10 @@ We gave all 12 sources the same number of places in a training run. Uniform samp
 - [A separate reference bank](https://dmoliveira.github.io/transformer-forge-llms-from-scratch/contextual.html#bank) moved the no-example result from **192 to 196 correct** and **0 to 19 complete pairs**. It gained 71 answers and lost 67. The paired 95% interval includes zero. This exploratory result needs replication.
 
 All three checks use fixed weights. The reports separate confidence, independent answers, paired outcomes and the cost of extra predictions. [Watch a calibration lesson](https://dmoliveira.github.io/transformer-forge-llms-from-scratch/references.html#watch-calibration) or [recompute the results](BENCHMARKS.md#frozen-confidence-calibration).
+
+### 🔍 Choose a checkpoint and measure a run
+
+In the [playground](https://dmoliveira.github.io/transformer-forge-llms-from-scratch/playground.html), choose a model from the menu. Choose **Browse** to filter by family, trainer or seed. Try `gpt-2 dsir`, choose a checkpoint, then generate twice with the same settings to compare a first download with a warm run. Expand **Per token after setup** to inspect latency and save a JSON trace without prompt text, generated text or local filenames. The percentiles describe this one request. The study reports cover repeated measurements.
 
 ### 📂 Open a trained model from disk
 

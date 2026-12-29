@@ -254,3 +254,39 @@ To run one lesson on a second machine, copy its `whole-plans` folder under `runs
 **If a transfer stops**, keep the local folder and use `python -m gpt.study_bundle --resume runs/offline-scoring-archive --mirror datasets/extended`. For an expanded copy, pass the original expanded folder instead. The check verifies the local files, compares the destination manifest and skips identical files. It stops if an existing file differs. After the transfer, rerun the checksum command on the drive. A manifest by itself does not prove that every file arrived.
 
 Keep bundles containing plans or evaluation inputs private. To make a portable copy of just the reports, omit `--plans`, `--evaluation` and `--mirror` and choose a fresh output path. The reports need no web server. External references, the online command builder and checkpoint downloads require internet access.
+
+## Expansion integrity
+
+[Explore the packed groups](https://dmoliveira.github.io/transformer-forge-llms-from-scratch/data.html#next-steps) · [Inspect the source lock](../docs/mix-10b.json) · [Compare file checks](../docs/research/expansion-checks.json) · [Review the split hashes](../docs/research/packed.json)
+
+The December 29 inventory covers 99 shards across nine sources. It holds **900,000,000 training IDs**, 36,864 validation IDs and 36,864 test IDs. This is 9% of the 10B target. The 96 pinned input files occupy 42,756,335,599 bytes before processing. A raw file, a packed shard and a training batch count three different things. Some sources overlap the smaller 13-stream library. Never add their totals or count these IDs as already trained.
+
+### Reproduce the inventory
+
+Run from the repository root with Python 3.11 or later. The two offline checks read only the public files. They verify the recorded counts, change from the [December 27 inventory](../docs/research/packed-20261227.json), plan and tokenizer pins, source receipts and recovery evidence. They cannot inspect a remote copy of your data.
+
+```bash
+python -S -m gpt.expansion_audit
+python -S -m gpt.expansion_checks
+```
+
+To read an existing mirror, set `root` to its expansion directory. It contains `raw/<source>/`, `packed/forge/<group>-<source>/` and `tokenizer.json`. Each source directory uses filenames from the locked revision. Choose new output paths for every attempt and leave the input tree unchanged during a scan. The full local checks read about 45 GB. They publish no text or token sequences.
+
+```bash
+root=datasets/extended/forge-10b
+python -m gpt.expansion_audit --root "$root" --output runs/packed-check.json
+python -S -m gpt.expansion_sources --root "$root" --output runs/source-check.jsonl
+```
+
+The packed scan checks contiguous indices per source, manifest membership, tokenizer, expected little-endian uint16 lengths, vocabulary range and each split’s SHA-256. The separate source scan hashes files against their pinned revisions. Inspect each status in the JSONL. A matching length alone cannot establish integrity. The 34 earlier shards match their recorded counts. The older inventory did not recompute their content hashes.
+
+### What failed and how to recover
+
+- The first packed scan stopped on an empty `010-reasoning/train.bin`. Its manifest expected 3,500,000 IDs or 7,000,000 bytes. Replaying the first locked Reasoning Gym file reproduced all 13 split hashes through group 11. We preserved the empty file, restored the matching replacement and reread every split. The cause of the empty file is unknown.
+- The first source scan found nine `.part` names. Seven complete files already matched their pinned hashes. Two FineWeb-Edu files were short. We staged their missing ranges separately, checked the entire files against the lock and rechecked them under the final names. The verification log retains both attempts.
+- `python -S -m gpt.expansion_fetch --root "$root" --source web --index 2` only inspects local data. Add `--fetch` to resume into a separate staging file, or also `--fresh` to avoid reusing the old prefix. Use `--install` only to place a fully verified file at an absent destination. Stop other writers first. Recheck affected entries with `gpt.expansion_sources --only web/2 web/5` and the same root and a fresh output path.
+- For this specific zero-byte failure, `python -m gpt.expansion_replay --root "$root" --index 10 --output runs/recovery` stages a matching file and a receipt outside the source tree. It refuses a healthy destination. Preserve the faulty input and compare the new digest with the original manifest before replacement.
+
+### Before training
+
+Check source licenses and individual code file terms. Audit document boundaries, duplicated passages across collections and overlap with evaluation tasks. Matching hashes establish file identity only. Retain the original evaluation windows and compare nested training pools at equal draws, separately from measuring the effect of a longer run.

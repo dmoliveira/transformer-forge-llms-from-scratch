@@ -1,6 +1,8 @@
 const el = id => document.getElementById(id);
 const local = document.body.hasAttribute("data-local");
 let models, worker, controller, tokenizer, registry;
+const picker = window.ForgeTools.catalog(() => models);
+const timing = window.ForgeTools.timing();
 const studyPages = {
   "practice-001":"practice.html#answers", "rehearsal-001":"rehearsal.html#answers",
   "curriculum-001":"curriculum.html#answers", "bpe-001":"bpe.html#quality", "dsir-001":"dsir.html#quality",
@@ -109,6 +111,8 @@ function linkStudy() {
   el("study").href=url.href;
 }
 function selectModel() {
+  picker();
+  timing.reset();
   discardWorker();
   const model = models[el("model").selectedIndex];
   const {name,context,size,architecture,hub,parameters} = model;
@@ -199,6 +203,7 @@ function finish(message,keepWorker=false) {
 }
 function update(d) {
   if(d.error) return finish(d.error);
+  timing.update(d);
   if(d.done) return finish("Complete · "+el("model").selectedOptions[0].textContent+" · inference with "+el("backend").selectedOptions[0].textContent+
     (local?"":d.warm?" · weights reused":" · weights loaded"),!local);
   if(d.inputs) { el("inputs").textContent=d.inputs; return; }
@@ -214,7 +219,7 @@ function update(d) {
   el("work").hidden=false;
   el("work").textContent=(cached?"KV cache on":"KV cache off")+" · "+work+" decoder positions processed · "+
     (original-work)+" repeated positions avoided · "+(inputs+d.count)+" total tokens";
-  el("speed").textContent=(d.count/d.seconds).toFixed(1);
+  el("speed").textContent=d.seconds>0?(d.count/d.seconds).toFixed(1):"—";
   if(d.count===1) el("first").textContent=d.total.toFixed(3)+"s";
   for(const k of ["seconds","total"]) el(k).textContent=d[k].toFixed(3)+"s";
 }
@@ -224,6 +229,7 @@ document.querySelector("form").onsubmit=async event=>{
     length:+el("length").value,temp:+el("temp").value,seed:+el("seed").value,kv_cache:el("kv").checked};
   if(!data.prompt) return finish("Please enter a prompt.");
   el("controls").disabled=true;
+  timing.start(models[el("model").selectedIndex],data);
   el("stop").hidden=false;
   el("status").textContent="Loading "+data.name+"…";
   el("output").textContent="";
