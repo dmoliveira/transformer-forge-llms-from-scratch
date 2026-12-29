@@ -19,17 +19,27 @@ from .dsir_logits import replay
 from .dsir_report import compare, csv_tables, emit, generate, score, write_csv
 from .dsir_study import candidates, workers
 from .moment_design import (
-    ARMS,
     ENGINES,
+    arms,
     budget,
     contrasts,
     history_keys,
+    history_record,
+    original_name,
     pair_key,
     require,
     select_seeds,
     summarize,
 )
-from .moment_study import PREVIOUS, ROOT, compare_tensors, measure, sealed
+from .moment_study import (
+    MOMENT_REPORT,
+    PREVIOUS,
+    ROOT,
+    compare_tensors,
+    measure,
+    sealed,
+)
+from .projection_design import FIELDS, diagnose, validation_pairs
 from .report import timing
 
 
@@ -65,6 +75,10 @@ def training_phase(root, meta, selection, stream):
                         "table_second_bytes",
                     ]
                 )
+                if "train_cpu_ms" in row:
+                    expected.add("train_cpu_ms")
+                if arm == "projected":
+                    expected.update(FIELDS)
             require(cols == expected, "Unexpected training field")
             emit(stream, dict(run=label, **row))
         train_rows = np.asarray([r["window_losses"] for r in steps]).reshape(-1)
@@ -106,13 +120,19 @@ def training_phase(root, meta, selection, stream):
             targets_per_s=1000 * plan["supervised_targets"] / clock["total_ms"],
             sources=source,
         )
+        if cfg["study"] == "projection-001":
+            training[label]["projection_diagnostics"] = diagnose(
+                arm, steps, valid, estimates
+            )
     require(
         losses == selection["validation_loss"]
         and selection["selected"] == select_seeds(cfg, losses),
         "Selected validation draw differs",
     )
     pairs = {}
-    for family, seed, arm in product(cfg["families"], cfg["selection_seeds"], ARMS):
+    for family, seed, arm in product(
+        cfg["families"], cfg["selection_seeds"], arms(cfg)
+    ):
         key = f"{family}-{seed}-{arm}"
         a, b = [f"{key}-{t}" for t in ENGINES]
         pairs[key] = {
@@ -167,20 +187,29 @@ def efficiency(tool, results, details):
 
 def history(base, meta, rows, details, outputs):
     """Reopen historical ranks privately. Historical workers never enter the time totals."""
-    previous = read(check(PREVIOUS, meta["prior_report_sha256"]))
+    if meta["settings"]["study"] == "projection-001":
+        previous = read(check(MOMENT_REPORT, meta["moment_report_sha256"]))
+        require(
+            previous["metadata"]["plans"] == meta["plans"],
+            "Expected matching control plans",
+        )
+    else:
+        previous = read(check(PREVIOUS, meta["prior_report_sha256"]))
     old = previous["metadata"]
     for k in ("evaluation", "prompts_sha256", "tokenizer"):
         require(meta[k] == old[k], "Wrong historical inputs")
     scoring = {}
     with open(os.devnull, "wb") as discard:
         for key in history_keys(meta["settings"]):
-            label, engine = key.rsplit("-", 1)
+            old_key = original_name(key)
+            label, engine = old_key.rsplit("-", 1)
             r, details[key] = score(base, old, f"{label}-score-{engine}", rows, discard)
             g, outputs[key] = generate(
                 base, old, f"{label}-generate-{engine}", rows, discard, discard
             )
             require(
-                r == previous["scoring"][key] and g == previous["generation"][key],
+                r == previous["scoring"][old_key]
+                and g == previous["generation"][old_key],
                 "Historical scores differ",
             )
             scoring[key] = r
@@ -223,6 +252,40 @@ def tables(data):
         for name, item in run["sources"].items()
     ]
     result["contrasts.csv"] = list(data["comparisons"].values())
+    if data["metadata"]["settings"]["study"] == "projection-001":
+        result["validation-change.csv"] = data["validation_comparisons"]
+        result["time-budget.csv"] = [
+            {"run": run, **cut}
+            for run, r in data["training"].items()
+            for cut in r["projection_diagnostics"]["budget"]
+        ]
+        result["refresh.csv"] = [
+            {"run": run, "step": row["step"], "captured_energy": row["fraction"]}
+            for run, r in data["training"].items()
+            for row in r["projection_diagnostics"].get("captures", [])
+        ]
+        result["phase-timing.csv"] = [
+            {"run": run, "phase": phase, "clock": key, **clock}
+            for run, r in data["training"].items()
+            for phase in ("scheduled", "ordinary", "svd")
+            for key, clock in r["projection_diagnostics"].get(phase, {}).items()
+        ]
+        for row in result["training.csv"]:
+            values = data["training"][row["run"]]
+            row.update(
+                {
+                    k: values.get(k, default)
+                    for k, default in (
+                        ("table_gradient_bytes", values["table_square_bytes"]),
+                        ("table_first_bytes", values["table_second_bytes"]),
+                        ("svd_output_bytes", 0),
+                        ("basis_bytes", 0),
+                    )
+                }
+            )
+            row["update_cpu_ms"] = values["projection_diagnostics"]["training_cpu"][
+                "total_ms"
+            ]
     return result
 
 
@@ -312,19 +375,17 @@ def export(root, base, logits, dest, tool):
         training_pairs=pairs,
         comparisons=results,
         summary=summarize(meta, training, scoring | old),
-        history={
-            "study": "dsir-001",
-            "keys": list(old),
-            "steps": 192,
-            "device": "mps",
-            "counted_in_totals": False,
-        },
+        history=history_record(cfg, old),
         totals=totals,
         total_updates=sum(r["steps"] for r in training.values()),
         total_worker_s=sum(r["wall_s"] for r in totals.values()),
         total_cpu_s=sum(r["cpu_s"] for r in totals.values()),
         logits=numeric,
     )
+    if cfg["study"] == "projection-001":
+        data["validation_comparisons"] = validation_pairs(
+            training, read(MOMENT_REPORT)["training"]
+        )
     write(dest / "efficiency.json", charges)
     write(dest / "logits.json", numeric)
     for name, records in tables(data).items():

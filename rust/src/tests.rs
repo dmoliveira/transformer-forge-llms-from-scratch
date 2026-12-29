@@ -139,3 +139,31 @@ fn table_updates_match_dense_and_count_live_moments() -> Result<()> {
     assert!(!w.equal(&wf));
     Ok(())
 }
+
+#[test]
+fn projected_counts_only_live_estimates_and_refreshes() -> Result<()> {
+    let vs = nn::VarStore::new(Device::Cpu);
+    assert!(AlignedAdam::projected(&vs).is_err());
+    let root = vs.root();
+    let w = (&root / "tokens").var("weight", &[11, 9], nn::Init::Const(1.0));
+    let b = root.var("bias", &[9], nn::Init::Const(0.));
+    let _unused = root.var("positions", &[4, 9], nn::Init::Const(0.));
+    let mut opt = AlignedAdam::projected(&vs)?;
+    assert_eq!(opt.state_bytes(), (0, 0));
+    for step in 1..=17 {
+        opt.zero_grad();
+        (w.square().sum(Kind::Float) + b.sum(Kind::Float)).backward();
+        opt.step(0.001)?;
+        assert_eq!(
+            opt.state_bytes(),
+            ((2 * 11 * 8 + 9 * 8 + 2 * 9) * 4, 11 * 8 * 4)
+        );
+        let (first, basis, metrics) = opt.projection_metrics().unwrap();
+        assert_eq!((first, basis), (11 * 8 * 4, 9 * 8 * 4));
+        assert_eq!(metrics.refresh, step == 1 || step == 17);
+        assert_eq!(metrics.captured.is_some(), metrics.refresh);
+    }
+    assert!(w.double_value(&[0, 0]) < 1.);
+    assert!(b.double_value(&[0]) < 0.);
+    Ok(())
+}

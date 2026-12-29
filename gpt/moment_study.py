@@ -1,7 +1,6 @@
 """Measure one Adam-state change using the frozen twelve-source data plans."""
 
 import argparse
-import hashlib
 import json
 import platform
 import shutil
@@ -28,7 +27,9 @@ from .dsir_study import (
     timed,
     workers,
 )
-from .moment_design import ARMS, ENGINES, budget, require, select_seeds
+from .moment_design import ENGINES, arms, budget, require, select_seeds
+from .projection_design import config_check, trace_check
+from .source_pins import pin_sources
 
 CONFIG = Path("configs/moment-001.json")
 PREVIOUS = Path("docs/studies/dsir-001/report.json")
@@ -45,15 +46,26 @@ EXTRA = [CONFIG, Path("MOMENT_PLAN.md"), Path("rust/src/optim/table_moment.rs")]
 ]
 
 
-def source_pins():
-    rev = subprocess.check_output(["git", "rev-parse", "HEAD"], text=True).strip()
-    hashes = {}
-    for path in sorted(set(SOURCES + EXTRA)):
-        blob = subprocess.check_output(["git", "show", f"{rev}:{path}"])
-        sha = hashlib.sha256(blob).hexdigest()
-        check(path, sha)
-        hashes[str(path)] = sha
-    return rev, hashes
+PROJECTED = Path("configs/projection-001.json")
+MOMENT_REPORT = Path("docs/studies/moment-001/report.json")
+PROJECTED_SOURCES = [
+    Path("gpt/projection_design.py"),
+    Path("gpt/table_projection.py"),
+    Path("rust/src/optim/table_projection.rs"),
+    Path("rust/src/optim/process_time.rs"),
+]
+
+
+def source_pins(projected=False):
+    files = SOURCES + EXTRA + PROJECTED_SOURCES
+    if projected:
+        files += [
+            PROJECTED,
+            Path("PROJECTION_PLAN.md"),
+            Path("gpt/projection_probe.py"),
+            Path("rust/examples/projection_probe.rs"),
+        ]
+    return pin_sources([*files, Path("gpt/source_pins.py")])
 
 
 def subset(full, slots, cfg):
@@ -95,7 +107,8 @@ def make_inputs(root, base, cfg):
     ):
         require(cfg[field] == orig[field], "Different input setting " + field)
     require(
-        tuple(cfg["arms"]) == ARMS and cfg["device"] == "cpu", "Unexpected intervention"
+        tuple(cfg["arms"]) == arms(cfg) and cfg["device"] == "cpu",
+        "Unexpected intervention",
     )
     for filename, sha in {
         "prompts.safetensors": meta["prompts_sha256"],
@@ -147,7 +160,24 @@ def make_inputs(root, base, cfg):
             "source_order_sha256": digest_array(slots[indices]),
             "supervised_targets": cfg["steps"] * cfg["batch"] * cfg["context"],
         }
+    historical = {}
+    if cfg["study"] == "projection-001":
+        config_check(cfg)
+        prior = read(MOMENT_REPORT)["metadata"]
+        for key in (
+            "models",
+            "plans",
+            "tokenizer",
+            "evaluation",
+            "prompts_sha256",
+            "datasets",
+            "screen",
+        ):
+            current = {"models": models, "plans": plans}.get(key, meta.get(key))
+            require(current == prior[key], "Initial plan differs from study 85: " + key)
+        historical["moment_report_sha256"] = digest(MOMENT_REPORT)
     return {
+        **historical,
         "prior_report_sha256": digest(PREVIOUS),
         "models": models,
         "plans": plans,
@@ -158,15 +188,19 @@ def make_inputs(root, base, cfg):
     }
 
 
-def prepare(root, base):
+def prepare(root, base, projected=False):
     require(
         not root.exists()
         and not root.is_symlink()
         and root.resolve().is_relative_to(Path("runs").resolve()),
         "Choose a fresh private runs folder",
     )
-    rev, pins = source_pins()
-    cfg = read(CONFIG)
+    rev, pins = source_pins(projected)
+    cfg = read(PROJECTED if projected else CONFIG)
+    if projected:
+        from .projection_probe import PROBE
+
+        require(PROBE.is_file(), "Build the projection_probe example")
     root.mkdir(mode=0o700, parents=True)
     start, cpu = time.perf_counter(), time.process_time()
     inputs = make_inputs(root, base, cfg)
@@ -208,6 +242,14 @@ def prepare(root, base):
             "cpu_s": time.process_time() - cpu,
         },
     )
+    if projected:
+        meta["probe_binary"] = digest(PROBE)
+        meta["timing"]["projection"] = (
+            "Right-basis SVD with sign canonicalization and retained energy on updates 1, 17 and 33. Time cutoffs use cumulative update wall time only."
+        )
+        meta["timing"]["train_cpu"] = (
+            "Process CPU time for each update from before gradient reset through optimizer completion. Excludes validation and writing."
+        )
     seal(root, "metadata", meta)
     print("Prepared", len(inputs["plans"]), "matched training plans", flush=True)
 
@@ -334,6 +376,8 @@ def measure(root, meta, job, preflight=False):
         meta["models"][family], arm, meta["settings"]["optimizer"]["tile_rows"]
     )
     for r in steps:
+        if meta["settings"]["study"] == "projection-001":
+            trace_check(r, expected, arm == "projected")
         require(
             all(r[k] == expected[k] for k in ("state_bytes", "table_second_bytes")),
             "Unexpected optimizer state",
@@ -419,7 +463,7 @@ def preflight(root):
         )
         target, weights = original_update(path, config, data["train"][0], lr)
         checks = report["checks"][family] = {"lr": lr, "initial_loss": target}
-        for arm in ARMS:
+        for arm in arms(cfg):
             states = []
             for trainer in ENGINES:
                 label = f"{family}-{s}-{arm}-{trainer}"
@@ -445,6 +489,15 @@ def preflight(root):
             require(
                 checks[arm]["max_abs"] <= 1e-7,
                 "Resolve first-step parity before training",
+            )
+        if cfg["study"] == "projection-001":
+            from .projection_probe import PROBE, run_probe
+
+            check(PROBE, meta["probe_binary"])
+            expected = budget(model, "projected", cfg["optimizer"]["tile_rows"])
+            worker = one / f"{family}-{s}-projected-python" / "first.safetensors"
+            checks["probe"] = run_probe(
+                one, family, path, config, data["train"][0], lr, expected, worker
             )
     report["wall_s"] = time.perf_counter() - t0
     seal(root, "preflight", report)
@@ -479,7 +532,7 @@ def train(root):
     summary = {
         "selected": select_seeds(meta["settings"], losses),
         "validation_loss": losses,
-        "criterion": "Final mean validation loss over 192 balanced rows and both trainers, factored arm only. Lower seed wins a tie.",
+        "criterion": f"Final mean validation loss over 192 balanced rows and both trainers, {arms(meta['settings'])[1]} arm only. Lower seed wins a tie.",
         "receipts": receipts,
         "preflight_sha256": digest(root / "preflight.json"),
     }
@@ -507,11 +560,20 @@ def main():
         "--mode", choices=("prepare", "preflight", "train", "evaluate"), required=True
     )
     parser.add_argument("--base", type=Path, default=Path("runs/dsir-001"))
-    parser.add_argument("--output", type=Path, default=ROOT)
+    parser.add_argument("--output", type=Path)
+    parser.add_argument(
+        "--study", choices=("moment-001", "projection-001"), default="moment-001"
+    )
     args = parser.parse_args()
+    if not args.output:
+        args.output = Path("runs") / args.study
     if args.mode == "prepare":
-        prepare(args.output, args.base)
+        prepare(args.output, args.base, args.study == "projection-001")
     else:
+        require(
+            sealed(args.output, "metadata")["settings"]["study"] == args.study,
+            "Wrong optimizer study",
+        )
         {"preflight": preflight, "train": train, "evaluate": evaluate}[args.mode](
             args.output
         )

@@ -82,6 +82,7 @@ enum Optimizer {
     Adam,
     Dense,
     Factored,
+    Projected,
 }
 
 enum Trainer {
@@ -91,7 +92,7 @@ enum Trainer {
 
 #[derive(Parser)]
 struct Train {
-    /// Adam or an aligned CPU diagnostic with dense or factored token-table state.
+    /// Adam or an aligned CPU diagnostic with dense, factored or rank-eight projected table state.
     #[arg(long, value_enum, default_value = "adam")]
     optimizer: Optimizer,
     /// Keep a separate checkpoint after the first update.
@@ -217,6 +218,7 @@ fn train(
     ensure!(total > 0, "Steps must be positive");
     let mut optimizer = match args.optimizer {
         Optimizer::Adam => Trainer::Adam(nn::Adam::default().build(store, config.peak_lr)?),
+        Optimizer::Projected => Trainer::Aligned(aligned_adam::AlignedAdam::projected(store)?),
         mode => Trainer::Aligned(aligned_adam::AlignedAdam::with_table(
             store,
             matches!(mode, Optimizer::Factored),
@@ -248,6 +250,11 @@ fn train(
     for step in 0..=total {
         if step > 0 {
             let tick = Instant::now();
+            let step_cpu = if trace.is_some() && matches!(&optimizer, Trainer::Aligned(_)) {
+                bench::cpu_ms()?
+            } else {
+                0.
+            };
             if let Some(seed) = args.step_seed {
                 tch::manual_seed(seed + step as i64);
             }
@@ -301,6 +308,11 @@ fn train(
                     ensure!(value.is_finite(), "Non-finite update");
                 }
                 let train_ms = tick.elapsed().as_secs_f64() * 1000.;
+                let train_cpu_ms = if update_clock.is_some() {
+                    bench::cpu_ms()? - step_cpu
+                } else {
+                    0.
+                };
                 let train_loss = Tensor::stack(&losses, 0)
                     .mean(tch::Kind::Float)
                     .double_value(&[]);
@@ -313,6 +325,15 @@ fn train(
                     record["optimizer_cpu_ms"] = cpu.into();
                     record["state_bytes"] = total.into();
                     record["table_second_bytes"] = table.into();
+                    record["train_cpu_ms"] = train_cpu_ms.into();
+                    if let Some((first, basis, m)) = opt.projection_metrics() {
+                        record["table_first_bytes"] = first.into();
+                        record["basis_bytes"] = basis.into();
+                        record["refresh"] = m.refresh.into();
+                        record["decomposition_ms"] = m.decomposition_ms.into();
+                        record["decomposition_cpu_ms"] = m.decomposition_cpu_ms.into();
+                        record["captured"] = serde_json::json!(m.captured);
+                    }
                 }
                 if let Some(rows) = windows {
                     let means = Vec::<f32>::try_from(Tensor::cat(&rows, 0))?;

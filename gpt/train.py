@@ -87,6 +87,8 @@ def train(args):
     for step in range(total + 1):
         if step:
             tick = time.perf_counter()
+            if aligned and trace:
+                step_cpu = time.process_time()
             if args.step_seed is not None:
                 torch.manual_seed(args.step_seed + step)
             model.train()
@@ -121,12 +123,15 @@ def train(args):
                     # Wait for all updates before stopping the clock on an asynchronous device.
                     torch.mps.synchronize()
                 elapsed = (time.perf_counter() - tick) * 1000
+                if aligned:
+                    train_cpu_ms = (time.process_time() - step_cpu) * 1000
                 record = dict(step=step, train_loss=torch.stack(losses).mean().item(),
                               lr=lr, train_ms=elapsed)
                 if aligned:
                     size, table = optimizer.state_bytes()
                     record.update(optimizer_ms=optim_ms, optimizer_cpu_ms=cpu_ms,
-                                  state_bytes=size, table_second_bytes=table)
+                                  state_bytes=size, table_second_bytes=table,
+                                  train_cpu_ms=train_cpu_ms, **optimizer.projection_metrics())
                 if windows:
                     record["window_losses"] = torch.cat(windows).tolist()
                 print(json.dumps(record), file=trace)
@@ -168,8 +173,8 @@ def main():
     parser.add_argument("--step-seed", type=int)
     parser.add_argument("--steps", type=int)
     parser.add_argument("--metrics", action="store_true", help="record CPU or synchronized MPS step timings and losses")
-    parser.add_argument("--optimizer", choices=["adam", "dense", "factored"], default="adam",
-                        help="Adam or an aligned CPU diagnostic with dense or factored token-table state")
+    parser.add_argument("--optimizer", choices=["adam", "dense", "factored", "projected"], default="adam",
+                        help="Adam or an aligned CPU diagnostic with dense, factored or rank-eight projected token-table state")
     parser.add_argument("--save-first", action="store_true", help="Keep a separate checkpoint after the first update")
     parser.add_argument("--target-position", type=int, help="train only the token at this zero-based window position")
     parser.add_argument("--micro-batch", type=int)

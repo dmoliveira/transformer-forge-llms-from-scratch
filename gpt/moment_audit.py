@@ -27,16 +27,19 @@ from .dsir_audit import (
     read,
 )
 from .moment_design import (
-    ARMS,
     ENGINES,
+    arms,
     budget,
     contrasts,
     history_keys,
+    history_record,
+    original_name,
     pair_key,
     require,
     select_seeds,
     summarize,
 )
+from .projection_design import check_probe, config_check, diagnose, validation_pairs
 
 SITE = Path("docs/studies/moment-001")
 ORIGINAL = Path("docs/studies/dsir-001")
@@ -44,8 +47,10 @@ ORIGINAL = Path("docs/studies/dsir-001")
 
 def protocol(meta, prior):
     cfg = meta["settings"]
+    require(cfg["study"] in ("moment-001", "projection-001"), "Unknown study")
+    recipe = f"configs/{cfg['study']}.json"
     require(
-        cfg == read(Path("configs/moment-001.json")) and cfg["study"] == "moment-001",
+        cfg == read(Path(recipe)),
         "Wrong recipe",
     )
     require(
@@ -54,9 +59,7 @@ def protocol(meta, prior):
         "Source hashes differ",
     )
     require(
-        "configs/moment-001.json" in meta["sources"]
-        and meta["sources"]["configs/moment-001.json"]
-        == digest(Path("configs/moment-001.json")),
+        recipe in meta["sources"] and meta["sources"][recipe] == digest(Path(recipe)),
         "Config not pinned",
     )
     for k in ("evaluation", "prompts_sha256", "datasets", "screen", "tokenizer"):
@@ -64,7 +67,7 @@ def protocol(meta, prior):
     require(
         cfg["sources"] == prior["settings"]["sources"]
         and cfg["families"] == prior["settings"]["families"]
-        and cfg["arms"] == list(ARMS),
+        and cfg["arms"] == list(arms(cfg)),
         "Wrong source order or network",
     )
     for family in cfg["families"]:
@@ -129,6 +132,13 @@ def validate_trace(cfg, model, plan, arm, info, trace):
         all(info[k] == v for k, v in expected.items()),
         "Wrong expected state calculation",
     )
+    if cfg["study"] == "projection-001":
+        require(
+            equal(
+                diagnose(arm, steps, valid, expected), info["projection_diagnostics"]
+            ),
+            "Projection metrics differ",
+        )
     lr = model["config"]["peak_lr"]
     warmup = model["config"]["warmup"]
     for row in steps:
@@ -199,7 +209,7 @@ def training(data, site):
     keys = {
         f"{f}-{s}-{a}-{t}"
         for f, s, a, t in product(
-            cfg["families"], cfg["selection_seeds"], ARMS, ENGINES
+            cfg["families"], cfg["selection_seeds"], arms(cfg), ENGINES
         )
     }
     require(set(traces) == set(runs) == keys, "Training workers differ")
@@ -208,6 +218,12 @@ def training(data, site):
         len(pre["workers"]) == 8 and pre["seed"] == 73 and pre["wall_s"] > 0,
         "Missing preflight",
     )
+    if cfg["study"] == "projection-001":
+        for family, model in meta["models"].items():
+            check_probe(
+                pre["checks"][family]["probe"],
+                budget(model, "projected", cfg["optimizer"]["tile_rows"]),
+            )
     costs = {}
     curves = {}
     for name, info in runs.items():
@@ -232,7 +248,7 @@ def training(data, site):
         and selection["selected"] == select_seeds(cfg, costs),
         "Wrong selection",
     )
-    for f, s, a in product(cfg["families"], cfg["selection_seeds"], ARMS):
+    for f, s, a in product(cfg["families"], cfg["selection_seeds"], arms(cfg)):
         key = f"{f}-{s}-{a}"
         record = data["training_pairs"][key]
         left, right = (key + "-" + k for k in ENGINES)
@@ -262,12 +278,13 @@ def training(data, site):
             )
 
 
-def previous_rows(original, keys):
+def previous_rows(original, keys, folder=ORIGINAL):
+    names = {original_name(k): k for k in keys}
     selected = set(keys)
     finals = defaultdict(list)
     hashes = defaultdict(list)
     for file in ("scores.jsonl.gz", "outcomes.jsonl"):
-        src = ORIGINAL / file
+        src = folder / file
         require(
             digest(src) == original["files"][file], "Historical measurement differs"
         )
@@ -276,8 +293,9 @@ def previous_rows(original, keys):
                 row = json.loads(line)
                 is_score = file == "scores.jsonl.gz"
                 name = row["run"].replace("-score-" if is_score else "-generate-", "-")
-                if name not in selected:
+                if name not in names:
                     continue
+                name = names[name]
                 rows = finals[name] if is_score else hashes[name]
                 require(row["index"] == len(rows), "Incorrect historical index")
                 rows.append(row["last_top1" if is_score else "sha256"])
@@ -310,22 +328,14 @@ def comparisons(data, site, original):
     finals = audit_scores(site, data)
     hashes = output_hashes(site, data)
     keys = history_keys(cfg)
-    require(
-        data["history"]
-        == {
-            "study": "dsir-001",
-            "keys": keys,
-            "steps": 192,
-            "device": "mps",
-            "counted_in_totals": False,
-        },
-        "Historical control mismatch",
-    )
-    prior, prior_hashes = previous_rows(original, keys)
-    scores = data["scoring"] | {k: original["scoring"][k] for k in keys}
+    projected = cfg["study"] == "projection-001"
+    require(data["history"] == history_record(cfg, keys), "Historical control mismatch")
+    prior, prior_hashes = previous_rows(original, keys, SITE if projected else ORIGINAL)
+    scores = data["scoring"] | {k: original["scoring"][original_name(k)] for k in keys}
     expected = {pair_key(kind, a, b): (kind, a, b) for kind, a, b in contrasts(cfg)}
     require(
-        set(expected) == set(data["comparisons"]) and len(expected) == 120,
+        set(expected) == set(data["comparisons"])
+        and len(expected) == (168 if projected else 120),
         "Missing matched contrasts",
     )
     charges = read(site / "efficiency.json")
@@ -359,7 +369,7 @@ def comparisons(data, site, original):
     )
 
 
-def replay(site, data, raw, base, logits, tool):
+def replay(site, data, raw, base, logits, tool, draws=None):
     from .moment_report import export
     from .moment_study import make_inputs, sealed
 
@@ -372,9 +382,18 @@ def replay(site, data, raw, base, logits, tool):
         and digest(raw / "validation-summary.json") == data["selection_sha256"],
         "Private receipt differs",
     )
+    if data["metadata"]["settings"]["study"] == "projection-001":
+        from .projection_probe import replay as replay_probe
+
+        replay_probe(raw, data["metadata"], data["preflight"])
     with tempfile.TemporaryDirectory(dir=raw) as tmp:
         output = Path(tmp)
-        inputs = make_inputs(output, base, data["metadata"]["settings"])
+        settings = data["metadata"]["settings"]
+        if draws is None:
+            draws = (
+                Path("runs/dsir-001") if settings["study"] == "projection-001" else base
+            )
+        inputs = make_inputs(output, draws, settings)
         require(
             all(data["metadata"][k] == v for k, v in inputs.items()),
             "Private input replay differs",
@@ -394,15 +413,26 @@ def audit(
     base=Path("runs/dsir-001"),
     logits=Path("runs/moment-001-logits"),
     tool=None,
+    draws=None,
 ):
     data = read(site / "report.json")
+    projected = data["metadata"]["settings"]["study"] == "projection-001"
     sizes = {
         "training.csv": 24,
         "runs.csv": 48,
         "datasets.csv": 576,
         "source-training.csv": 288,
-        "contrasts.csv": 120,
+        "contrasts.csv": 168 if projected else 120,
     }
+    if projected:
+        sizes.update(
+            {
+                "validation-change.csv": 192,
+                "time-budget.csv": 240,
+                "refresh.csv": 36,
+                "phase-timing.csv": 216,
+            }
+        )
     files = set(sizes) | {
         "scores.jsonl.gz",
         "outcomes.jsonl",
@@ -433,12 +463,43 @@ def audit(
     )
     prior = read(ORIGINAL / "report.json")
     protocol(data["metadata"], prior["metadata"])
+    if projected:
+        meta = data["metadata"]
+        config_check(meta["settings"])
+        require(
+            meta["moment_report_sha256"] == digest(SITE / "report.json"),
+            "Changed optimizer history",
+        )
+        prior = read(SITE / "report.json")
+        for k in (
+            "evaluation",
+            "prompts_sha256",
+            "datasets",
+            "screen",
+            "tokenizer",
+            "models",
+            "plans",
+            "processor",
+            "machine",
+            "torch",
+        ):
+            require(meta[k] == prior["metadata"][k], "Mismatched prior settings: " + k)
+        require(
+            equal(
+                validation_pairs(data["training"], prior["training"]),
+                data["validation_comparisons"],
+            ),
+            "Validation history differs",
+        )
+        require(
+            re.fullmatch("[0-9a-f]{64}", meta["probe_binary"]), "Invalid diagnostic pin"
+        )
     training(data, site)
     comparisons(data, site, prior)
     if raw:
-        replay(site, data, raw, base, logits, tool)
+        replay(site, data, raw, base, logits, tool, draws)
     print(
-        "Verified 24 trainers, 1,152 updates, 48 scorers, 48 generators and 120 comparisons"
+        f"Verified 24 trainers, 1,152 updates, 48 scorers, 48 generators and {len(data['comparisons'])} comparisons"
     )
 
 
@@ -449,5 +510,6 @@ if __name__ == "__main__":
     p.add_argument("--base", type=Path, default=Path("runs/dsir-001"))
     p.add_argument("--logits", type=Path, default=Path("runs/moment-001-logits"))
     p.add_argument("--tool", type=Path)
+    p.add_argument("--draws", type=Path, help="Original DSIR plans for input replay")
     args = p.parse_args()
-    audit(args.site, args.raw, args.base, args.logits, args.tool)
+    audit(args.site, args.raw, args.base, args.logits, args.tool, args.draws)

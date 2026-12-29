@@ -1,0 +1,73 @@
+{
+  "study": "projection-001",
+  "source_study": "moment-001",
+  "families": [
+    "gpt1",
+    "gpt2"
+  ],
+  "arms": [
+    "dense",
+    "projected"
+  ],
+  "selection_seeds": [
+    73,
+    137,
+    211
+  ],
+  "sources": [
+    "tinystories",
+    "wiki",
+    "books",
+    "edu",
+    "gsm8k",
+    "arc_easy",
+    "arc_hard",
+    "synlogic",
+    "finemath",
+    "pg19",
+    "openmath",
+    "openbooks"
+  ],
+  "train_per_source": 32,
+  "validation_per_source": 16,
+  "test_per_source": 48,
+  "steps": 48,
+  "eval_every": 16,
+  "batch": 8,
+  "context": 32,
+  "prompt_tokens": 8,
+  "generated_tokens": 16,
+  "threads": 1,
+  "device": "cpu",
+  "dtype": "float32",
+  "optimizer": {
+    "parameter": "tokens.weight",
+    "betas": [
+      0.9,
+      0.999
+    ],
+    "denominator_epsilon": 1e-08,
+    "clip_norm": 1.0,
+    "clip_epsilon": 1e-06,
+    "tile_rows": 1024
+  },
+  "projection": {
+    "rank": 8,
+    "refresh_every": 16,
+    "scale": 1.0,
+    "time_cutoffs_s": [
+      1,
+      2,
+      4,
+      8,
+      16,
+      32,
+      64,
+      128,
+      256,
+      512
+    ],
+    "on_refresh": "keep_moments",
+    "basis": "right_singular_vectors_positive_largest_pivot"
+  }
+}
