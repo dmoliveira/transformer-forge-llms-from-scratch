@@ -1,0 +1,41 @@
+{
+  "study": "pool-screen-001",
+  "revision": 1,
+  "previous": "context-screen-001",
+  "prior_config_sha256": "76a17405db89b8a4afbf6c2cfbf0eb5fe3439f352631604b4745a8fdcba967f4",
+  "decisions_sha256": "2eadd9245a878ea0750fa34a2baf90b5ecbeb91b9959a75923e8b1078a441094",
+  "groups": 11,
+  "total_train": 900000000,
+  "span": 29,
+  "step": 16,
+  "anchor": 14,
+  "window": 129,
+  "eligible_lengths": [
+    33,
+    129
+  ],
+  "methods": [
+    "python-direct",
+    "rust-direct",
+    "rust-anchored",
+    "python-anchored"
+  ],
+  "prefix_groups": [
+    0
+  ],
+  "warmup": 2,
+  "repetitions": 12,
+  "full": [
+    "python-anchored",
+    "rust-anchored"
+  ],
+  "carry": 28,
+  "quarantine": "whole-fragment",
+  "protected": [
+    "validation",
+    "main_test",
+    "extra_validation",
+    "extra_test"
+  ],
+  "diagnostic": "fitted"
+}
