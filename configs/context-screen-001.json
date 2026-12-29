@@ -1,0 +1,51 @@
+{
+  "study": "context-screen-001",
+  "revision": 1,
+  "owner": "moment-001",
+  "plans": {
+    "73": "f35e361aa225abbec8b19c35ec041c80b580c159e477ad2a127e45c7a78a305c",
+    "137": "61ecd149bbcb5ae1280f2d13bb36c6af0136b3666c2e30131ae195d5ddb6109d",
+    "211": "bb61ccea677f78000efdef828b70ddc9190d9b307931265270cf66c2b01fc824"
+  },
+  "test": "349ef73fffaf04ab08d886ea4be2bffffb9e023b3b5d00052cc8c1c5810d108d",
+  "tokenizer": "ad8b2a00566d1cce8f64b3bb73243c716ddb130ef09ae073cecf217c84cc42d3",
+  "packed_index": "f7b2daf4d838bbdfce243a631a888cc0783c4138a99905eb3e734af13ad410f4",
+  "sources": [
+    "books",
+    "code",
+    "logic",
+    "math",
+    "portuguese",
+    "reasoning",
+    "science",
+    "textbooks",
+    "web"
+  ],
+  "index": 0,
+  "split_length": 4096,
+  "delimiter": 40477,
+  "exposure": [
+    "fitted",
+    "validation",
+    "main_test",
+    "extra_validation"
+  ],
+  "span": 29,
+  "window": 129,
+  "contexts": [
+    32,
+    64,
+    128
+  ],
+  "targets": 32,
+  "cap": 16,
+  "order": "forge-positions:v1",
+  "methods": [
+    "python-direct",
+    "rust-direct",
+    "rust-rolling",
+    "python-rolling"
+  ],
+  "warmup": 2,
+  "repetitions": 20
+}
