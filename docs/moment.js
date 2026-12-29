@@ -234,9 +234,7 @@
         cfg.families
           .flatMap((fam) =>
             engines.map(
-              (t) => projection
-                ? "runs/" + study + "/" + [fam, selection[fam].seed, method, t].join("-")
-                : "hf:" + (fam === "gpt2" ? "gpt2-rotary-" : "") + "adam-factored-" + t,
+              (t) => "hf:" + (fam === "gpt2" ? "gpt2-rotary-" : "") + "adam-" + method + "-" + t,
             ),
           )
           .join(" \\\n  "),

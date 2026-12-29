@@ -62,7 +62,7 @@ Across all three draws, mean test loss changed by +0.01029 nats/token vs dense A
 
 **Experimental memory trade-off.** The retained directions captured 79.0% of squared gradient energy in GPT-1 and 93.5% in GPT-2, averaged over all refreshes. Test loss rose in every draw for both families. Inference still uses a full-size token table.
 
-The projected Adam selections are available locally pending Hub publication. [Configuration and evidence](https://dmoliveira.github.io/transformer-forge-llms-from-scratch/projection.html#records) · [Playground](https://dmoliveira.github.io/transformer-forge-llms-from-scratch/playground.html#local-files)
+Open the selected file in your browser or download it from the same page. [GPT-1 Python](https://dmoliveira.github.io/transformer-forge-llms-from-scratch/playground.html?model=adam-projected-python) · [GPT-1 Rust](https://dmoliveira.github.io/transformer-forge-llms-from-scratch/playground.html?model=adam-projected-rust) · [Configuration and evidence](https://dmoliveira.github.io/transformer-forge-llms-from-scratch/projection.html#records) · [Playground](https://dmoliveira.github.io/transformer-forge-llms-from-scratch/playground.html#local-files)
 
 ## 📚 Which documents should fill the training batch?
 

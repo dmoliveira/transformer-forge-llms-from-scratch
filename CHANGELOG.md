@@ -1,5 +1,10 @@
 # Release notes
 
+## Unreleased · Rank-eight models in the playground
+
+- Open a validation-selected file. [GPT-1 Python](https://dmoliveira.github.io/transformer-forge-llms-from-scratch/playground.html?model=adam-projected-python) · [GPT-1 Rust](https://dmoliveira.github.io/transformer-forge-llms-from-scratch/playground.html?model=adam-projected-rust) · [GPT-2 Python](https://dmoliveira.github.io/transformer-forge-llms-from-scratch/playground.html?model=gpt2-rotary-adam-projected-python) · [GPT-2 Rust](https://dmoliveira.github.io/transformer-forge-llms-from-scratch/playground.html?model=gpt2-rotary-adam-projected-rust).
+- Both training files in each pair share a checksum. The [playground](https://dmoliveira.github.io/transformer-forge-llms-from-scratch/playground.html) lists 39 distinct checkpoints from 43 published files. The rank-eight projection saved optimizer state during training. Each published model still has its full vocabulary table.
+
 ## Unreleased · Long-context overlap explorer
 
 - [Inspect 30,534 legal starts](https://dmoliveira.github.io/transformer-forge-llms-from-scratch/context-screen.html) and each of the 263 disjoint candidates across nine files. The logic file yielded no eligible windows.

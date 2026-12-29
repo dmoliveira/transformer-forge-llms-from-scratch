@@ -6,7 +6,7 @@
 
 [🧭 Technique atlas](https://dmoliveira.github.io/transformer-forge-llms-from-scratch/techniques.html) · [🗂️ Data atlas](https://dmoliveira.github.io/transformer-forge-llms-from-scratch/corpora.html) · [Prioritized experiments](https://dmoliveira.github.io/transformer-forge-llms-from-scratch/techniques.html#queue) · [Research issues](https://github.com/dmoliveira/transformer-forge-llms-from-scratch/issues?q=is%3Aissue%20label%3Aresearch)
 
-**[▶ Try 37 published checkpoints in the browser](https://dmoliveira.github.io/transformer-forge-llms-from-scratch/playground.html)** · [🤗 GPT-1 weights](https://huggingface.co/dmztheone/transformer-forge-gpt1-2.7m) · [🤗 GPT-2 weights](https://huggingface.co/dmztheone/transformer-forge-gpt2-mini) · [GPT-1 card](MODEL_CARD.md) · [GPT-2 card](GPT2_MODEL_CARD.md)
+**[▶ Try 39 published checkpoints in the browser](https://dmoliveira.github.io/transformer-forge-llms-from-scratch/playground.html)** · [🤗 GPT-1 weights](https://huggingface.co/dmztheone/transformer-forge-gpt1-2.7m) · [🤗 GPT-2 weights](https://huggingface.co/dmztheone/transformer-forge-gpt2-mini) · [GPT-1 card](MODEL_CARD.md) · [GPT-2 card](GPT2_MODEL_CARD.md)
 
 <p align="center">
   <a href="https://dmoliveira.github.io/transformer-forge-llms-from-scratch/"><img alt="GitHub Pages" src="https://img.shields.io/badge/Pages-Explore-117f91?style=flat-square&amp;logo=githubpages&amp;logoColor=white"></a>
@@ -108,6 +108,10 @@ One 40,478 × 64 token matrix needs 2,590,592 values to remember its squared gra
 - **Time.** Training 15m 40s · Scoring 48m 37s · Generation 59m 32s. The 120 workers took 2h 03m 49s in total on a shared host. Their process CPU time totaled 10m 40s. Avoid speed rankings from this run.
 
 ### 🧮 Projecting the tied token gradient
+
+**Stream or download the validation selection** · [GPT-1 Python](https://dmoliveira.github.io/transformer-forge-llms-from-scratch/playground.html?model=adam-projected-python) · [GPT-1 Rust](https://dmoliveira.github.io/transformer-forge-llms-from-scratch/playground.html?model=adam-projected-rust) · [GPT-2 Python](https://dmoliveira.github.io/transformer-forge-llms-from-scratch/playground.html?model=gpt2-rotary-adam-projected-python) · [GPT-2 Rust](https://dmoliveira.github.io/transformer-forge-llms-from-scratch/playground.html?model=gpt2-rotary-adam-projected-rust)
+
+Each pair produced identical bytes. Select the training file to see its own record while keeping the inference engine independent.
 
 [Explore the report](https://dmoliveira.github.io/transformer-forge-llms-from-scratch/projection.html#quality) · [Memory](https://dmoliveira.github.io/transformer-forge-llms-from-scratch/projection.html#memory) · [Dataset losses](https://dmoliveira.github.io/transformer-forge-llms-from-scratch/projection.html#learning) · [Python and Rust](https://dmoliveira.github.io/transformer-forge-llms-from-scratch/projection.html#compare) · [Timing](https://dmoliveira.github.io/transformer-forge-llms-from-scratch/projection.html#timing) · [Design](PROJECTION_PLAN.md)
 
