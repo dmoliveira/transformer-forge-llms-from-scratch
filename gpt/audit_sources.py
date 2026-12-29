@@ -57,8 +57,8 @@ def check(revision, hashes):
     # Read from the object store without checking out or executing old code.
     keys = list(hashes)
     permitted = re.compile(
-        r"(?:gpt|rust)/[-a-zA-Z0-9_./]+|configs/(?:curriculum|bpe|dsir|calibration|contextual|prior)-001[.]json"
-        r"|(?:DSIR|CALIBRATION|CONTEXTUAL|PRIOR)_PLAN[.]md"
+        r"(?:gpt|rust)/[-a-zA-Z0-9_./]+|configs/(?:curriculum|bpe|dsir|calibration|contextual|prior|moment)-001[.]json"
+        r"|(?:DSIR|CALIBRATION|CONTEXTUAL|PRIOR|MOMENT)_PLAN[.]md"
     )
     if any(not permitted.fullmatch(k) or ".." in k for k in keys):
         raise ValueError("Unexpected source path")

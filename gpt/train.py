@@ -11,6 +11,7 @@ import torch
 from safetensors.torch import load_file, save_file
 from torch.nn import functional as F
 
+from .aligned_adam import AlignedAdam
 from .data import Windows
 from .model import Config, build_model
 from .plan import load_plan
@@ -24,10 +25,17 @@ def rate(config, step, total):
     return config.peak_lr * (1 + math.cos(math.pi * fraction)) / 2
 
 
-def loss_on_batch(model, batch, target_position=None):
+def loss_on_batch(model, batch, target_position=None, window_losses=None):
     """Optionally train only the next token after a fixed-length prompt."""
     if target_position is None:
-        return model.loss(batch)
+        if window_losses is None:
+            return model.loss(batch)
+        # Share the log probabilities with the gradient computation.
+        logp = model(batch[:, :-1]).flatten(0, 1).log_softmax(-1)
+        targets = batch[:, 1:].reshape(-1)
+        by_token = -logp.detach().gather(1, targets[:, None])
+        window_losses.append(by_token.view(batch.size(0), -1).mean(1))
+        return F.nll_loss(logp, targets)
     if not 1 <= target_position < batch.size(1):
         raise ValueError("The target position must follow a nonempty prompt")
     logits = model(batch[:, :target_position], last_only=True)[:, 0]
@@ -61,7 +69,12 @@ def train(args):
         valid_data = Windows(args.root, args.sources, "validation", config.context)
         total = args.steps or math.ceil(train_data.size * config.epochs / tokens)
         held_out = valid_data.batch(args.eval_windows, device, fixed=True)
-    optimizer = torch.optim.Adam(model.parameters(), lr=config.peak_lr)
+    aligned = args.optimizer != "adam"
+    optimizer = (
+        AlignedAdam(model, table_mode=args.optimizer)
+        if aligned
+        else torch.optim.Adam(model.parameters(), lr=config.peak_lr)
+    )
     args.output.mkdir(parents=True, exist_ok=False)
     (args.output / "config.json").write_text(args.config.read_text())
     (args.output / "run.json").write_text(json.dumps(vars(args), default=str, indent=2))
@@ -70,41 +83,67 @@ def train(args):
           f"targets/update={measured_targets}", flush=True)
     start = time.perf_counter()
     trace = (args.output / "metrics.jsonl").open("w") if args.metrics else None
+    by_window = aligned and args.metrics and args.target_position is None
     for step in range(total + 1):
         if step:
             tick = time.perf_counter()
             if args.step_seed is not None:
                 torch.manual_seed(args.step_seed + step)
             model.train()
-            optimizer.param_groups[0]["lr"] = rate(config, step, total)
-            optimizer.zero_grad(set_to_none=True)
+            lr = rate(config, step, total)
+            if aligned:
+                optimizer.zero_grad()
+            else:
+                optimizer.param_groups[0]["lr"] = lr
+                optimizer.zero_grad(set_to_none=True)
             losses = []
+            windows = [] if by_window else None
             for part in range(accumulation):
                 batch = (train_data.batch(micro, device) if plan is None
                          else plan[step-1, part*micro:(part+1)*micro].to(device))
-                loss = loss_on_batch(model, batch, args.target_position)
+                loss = loss_on_batch(model, batch, args.target_position, windows)
                 (loss / accumulation).backward()
                 if trace:
                     losses.append(loss.detach())
-            torch.nn.utils.clip_grad_norm_(model.parameters(), 1.0, error_if_nonfinite=True)
-            optimizer.step()
+            if aligned:
+                if trace:
+                    optim_tick = time.perf_counter()
+                    optim_cpu = time.process_time()
+                optimizer.step(lr)
+                if trace:
+                    cpu_ms = (time.process_time() - optim_cpu) * 1000
+                    optim_ms = (time.perf_counter() - optim_tick) * 1000
+            else:
+                torch.nn.utils.clip_grad_norm_(model.parameters(), 1.0, error_if_nonfinite=True)
+                optimizer.step()
             if trace:
                 if device.type == "mps":
                     # Wait for all updates before stopping the clock on an asynchronous device.
                     torch.mps.synchronize()
                 elapsed = (time.perf_counter() - tick) * 1000
                 record = dict(step=step, train_loss=torch.stack(losses).mean().item(),
-                              lr=optimizer.param_groups[0]["lr"], train_ms=elapsed)
+                              lr=lr, train_ms=elapsed)
+                if aligned:
+                    size, table = optimizer.state_bytes()
+                    record.update(optimizer_ms=optim_ms, optimizer_cpu_ms=cpu_ms,
+                                  state_bytes=size, table_second_bytes=table)
+                if windows:
+                    record["window_losses"] = torch.cat(windows).tolist()
                 print(json.dumps(record), file=trace)
+            if step == 1 and args.save_first:
+                save_file(model.state_dict(), args.output / "first.safetensors")
         if step == total or step % args.eval_every == 0:
             tick = time.perf_counter()
             model.eval()
+            windows = [] if by_window else None
             with torch.inference_mode():
-                losses = [loss_on_batch(model, batch, args.target_position) * batch.size(0) for batch in held_out.split(micro)]
+                losses = [loss_on_batch(model, batch, args.target_position, windows) * batch.size(0) for batch in held_out.split(micro)]
                 value = torch.stack(losses).sum().item() / len(held_out)
             if trace:
-                print(json.dumps(dict(step=step, val_loss=value, validation_ms=(time.perf_counter()-tick)*1000)),
-                      file=trace, flush=True)
+                record = dict(step=step, val_loss=value, validation_ms=(time.perf_counter()-tick)*1000)
+                if windows:
+                    record["window_losses"] = torch.cat(windows).tolist()
+                print(json.dumps(record), file=trace, flush=True)
             elapsed = time.perf_counter() - start
             print(f"step={step} val_loss={value:.6f} ppl={math.exp(value):.2f} "
                   f"targets/s={step * measured_targets / elapsed:.0f}", flush=True)
@@ -129,6 +168,9 @@ def main():
     parser.add_argument("--step-seed", type=int)
     parser.add_argument("--steps", type=int)
     parser.add_argument("--metrics", action="store_true", help="record CPU or synchronized MPS step timings and losses")
+    parser.add_argument("--optimizer", choices=["adam", "dense", "factored"], default="adam",
+                        help="Adam or an aligned CPU diagnostic with dense or factored token-table state")
+    parser.add_argument("--save-first", action="store_true", help="Keep a separate checkpoint after the first update")
     parser.add_argument("--target-position", type=int, help="train only the token at this zero-based window position")
     parser.add_argument("--micro-batch", type=int)
     parser.add_argument("--eval-every", type=int, default=100)

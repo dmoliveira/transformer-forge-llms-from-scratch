@@ -107,3 +107,35 @@ fn aligned_adam_checks_gradients_before_writing() -> Result<()> {
     assert_eq!(unused.double_value(&[0]), 3.0);
     Ok(())
 }
+
+#[test]
+fn table_updates_match_dense_and_count_live_moments() -> Result<()> {
+    fn simulate(factored: Option<bool>) -> Result<(Tensor, Tensor, (usize, usize))> {
+        let vs = nn::VarStore::new(Device::Cpu);
+        let root = vs.root();
+        assert!(AlignedAdam::with_table(&vs, true).is_err());
+        let w = (&root / "tokens").var("weight", &[1030, 5], nn::Init::Const(0.5));
+        let b = root.var("bias", &[5], nn::Init::Const(-0.5));
+        let _unused = root.var("positions", &[8, 5], nn::Init::Const(0.));
+        let mut optimizer = match factored {
+            None => AlignedAdam::new(&vs)?,
+            Some(flag) => AlignedAdam::with_table(&vs, flag)?,
+        };
+        assert_eq!(optimizer.state_bytes(), (0, 0));
+        let weights = Tensor::arange(5150, (Kind::Float, Device::Cpu)).view([1030, 5]);
+        for _ in 0..4 {
+            optimizer.zero_grad();
+            ((&w * &weights).sum(Kind::Float) + b.sum(Kind::Float)).backward();
+            optimizer.step(0.0005)?;
+        }
+        Ok((w, b, optimizer.state_bytes()))
+    }
+    let (w, b, _) = simulate(None)?;
+    let (wd, bd, dense) = simulate(Some(false))?;
+    let (wf, _, factored) = simulate(Some(true))?;
+    assert_eq!(dense, ((5150 + 5) * 8, 5150 * 4));
+    assert_eq!(factored, ((5150 + 10 + 1030 + 5) * 4, (1030 + 5) * 4));
+    assert!(w.equal(&wd) && b.equal(&bd));
+    assert!(!w.equal(&wf));
+    Ok(())
+}

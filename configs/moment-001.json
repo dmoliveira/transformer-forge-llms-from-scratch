@@ -1,0 +1,29 @@
+{
+  "study": "moment-001",
+  "source_study": "dsir-001",
+  "families": ["gpt1", "gpt2"],
+  "arms": ["dense", "factored"],
+  "selection_seeds": [73, 137, 211],
+  "sources": ["tinystories", "wiki", "books", "edu", "gsm8k", "arc_easy", "arc_hard", "synlogic", "finemath", "pg19", "openmath", "openbooks"],
+  "train_per_source": 32,
+  "validation_per_source": 16,
+  "test_per_source": 48,
+  "steps": 48,
+  "eval_every": 16,
+  "batch": 8,
+  "context": 32,
+  "prompt_tokens": 8,
+  "generated_tokens": 16,
+  "threads": 1,
+  "device": "cpu",
+  "dtype": "float32",
+  "optimizer": {
+    "parameter": "tokens.weight",
+    "betas": [0.9, 0.999],
+    "denominator_epsilon": 1e-8,
+    "normalization_floor": "smallest normal FP32",
+    "clip_norm": 1.0,
+    "clip_epsilon": 1e-6,
+    "tile_rows": 1024
+  }
+}

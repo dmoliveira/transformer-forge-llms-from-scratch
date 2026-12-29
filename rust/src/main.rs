@@ -77,8 +77,26 @@ enum Command {
     },
 }
 
+#[derive(Clone, Copy, ValueEnum)]
+enum Optimizer {
+    Adam,
+    Dense,
+    Factored,
+}
+
+enum Trainer {
+    Adam(nn::Optimizer),
+    Aligned(aligned_adam::AlignedAdam),
+}
+
 #[derive(Parser)]
 struct Train {
+    /// Adam or an aligned CPU diagnostic with dense or factored token-table state.
+    #[arg(long, value_enum, default_value = "adam")]
+    optimizer: Optimizer,
+    /// Keep a separate checkpoint after the first update.
+    #[arg(long)]
+    save_first: bool,
     /// Use fixed train and validation windows instead of sampling a corpus.
     #[arg(long)]
     batch_plan: Option<PathBuf>,
@@ -116,9 +134,33 @@ fn rate(config: &Config, step: usize, total: usize) -> f64 {
     config.peak_lr * (1. + (std::f64::consts::PI * fraction).cos()) / 2.
 }
 
-fn loss_on_batch(model: &Decoder, window: &Tensor, train: bool, position: Option<usize>) -> Tensor {
+fn loss_on_batch(
+    model: &Decoder,
+    window: &Tensor,
+    train: bool,
+    position: Option<usize>,
+    rows: Option<&mut Vec<Tensor>>,
+) -> Tensor {
     match position {
-        None => model.loss(window, train),
+        None => {
+            if let Some(values) = rows {
+                let length = window.size()[1] - 1;
+                let targets = window.narrow(1, 1, length).reshape([-1]);
+                let logp = model
+                    .forward(&window.narrow(1, 0, length), train, false)
+                    .flatten(0, 1)
+                    .log_softmax(-1, tch::Kind::Float);
+                let losses = -logp.detach().gather(1, &targets.unsqueeze(1), false);
+                values.push(losses.view([-1, length]).mean_dim(
+                    [1i64].as_slice(),
+                    false,
+                    tch::Kind::Float,
+                ));
+                logp.nll_loss(&targets)
+            } else {
+                model.loss(window, train)
+            }
+        }
         Some(position) => model
             .forward(&window.narrow(1, 0, position as i64), train, true)
             .squeeze_dim(1)
@@ -173,7 +215,13 @@ fn train(
         )
     };
     ensure!(total > 0, "Steps must be positive");
-    let mut optimizer = nn::Adam::default().build(store, config.peak_lr)?;
+    let mut optimizer = match args.optimizer {
+        Optimizer::Adam => Trainer::Adam(nn::Adam::default().build(store, config.peak_lr)?),
+        mode => Trainer::Aligned(aligned_adam::AlignedAdam::with_table(
+            store,
+            matches!(mode, Optimizer::Factored),
+        )?),
+    };
     if let Some(parent) = args.output.parent() {
         fs::create_dir_all(parent)?;
     }
@@ -194,6 +242,9 @@ fn train(
         None
     };
     let start = Instant::now();
+    let by_window = args.metrics
+        && args.target_position.is_none()
+        && !matches!(args.optimizer, Optimizer::Adam);
     for step in 0..=total {
         if step > 0 {
             let tick = Instant::now();
@@ -201,9 +252,15 @@ fn train(
                 tch::manual_seed(seed + step as i64);
             }
             let lr = rate(config, step, total);
-            optimizer.set_lr(lr);
-            optimizer.zero_grad();
+            match &mut optimizer {
+                Trainer::Adam(opt) => {
+                    opt.set_lr(lr);
+                    opt.zero_grad();
+                }
+                Trainer::Aligned(opt) => opt.zero_grad(),
+            }
             let mut losses = Vec::new();
+            let mut windows = by_window.then(Vec::new);
             for part in 0..accumulation {
                 let window = match &train {
                     Input::Sample(data) => data.batch(micro, device, false)?,
@@ -212,14 +269,31 @@ fn train(
                         .narrow(0, (part * micro) as i64, micro as i64)
                         .to_device(device),
                 };
-                let loss = loss_on_batch(model, &window, true, args.target_position);
+                let loss =
+                    loss_on_batch(model, &window, true, args.target_position, windows.as_mut());
                 (&loss / accumulation as f64).backward();
                 if trace.is_some() {
                     losses.push(loss.detach());
                 }
             }
-            optimizer.clip_grad_norm(1.);
-            optimizer.step();
+            let update_clock = match &mut optimizer {
+                Trainer::Adam(opt) => {
+                    opt.clip_grad_norm(1.);
+                    opt.step();
+                    None
+                }
+                Trainer::Aligned(opt) if trace.is_some() => {
+                    let begin = Instant::now();
+                    let cpu = bench::cpu_ms()?;
+                    opt.step(lr)?;
+                    let cpu_ms = bench::cpu_ms()? - cpu;
+                    Some((begin.elapsed().as_secs_f64() * 1000., cpu_ms))
+                }
+                Trainer::Aligned(opt) => {
+                    opt.step(lr)?;
+                    None
+                }
+            };
             if let Some(log) = &mut trace {
                 if device == Device::Mps {
                     // Read a value after the update to synchronize the Metal command stream.
@@ -230,21 +304,36 @@ fn train(
                 let train_loss = Tensor::stack(&losses, 0)
                     .mean(tch::Kind::Float)
                     .double_value(&[]);
-                writeln!(
-                    log,
-                    "{}",
-                    serde_json::json!({"step": step, "lr": lr, "train_loss": train_loss, "train_ms": train_ms})
-                )?;
+                let mut record = serde_json::json!({
+                    "step": step, "lr": lr, "train_loss": train_loss, "train_ms": train_ms
+                });
+                if let (Trainer::Aligned(opt), Some((wall, cpu))) = (&optimizer, update_clock) {
+                    let (total, table) = opt.state_bytes();
+                    record["optimizer_ms"] = wall.into();
+                    record["optimizer_cpu_ms"] = cpu.into();
+                    record["state_bytes"] = total.into();
+                    record["table_second_bytes"] = table.into();
+                }
+                if let Some(rows) = windows {
+                    let means = Vec::<f32>::try_from(Tensor::cat(&rows, 0))?;
+                    record["window_losses"] = serde_json::json!(means);
+                }
+                writeln!(log, "{record}")?;
+            }
+            if step == 1 && args.save_first {
+                store.save(args.output.join("first.safetensors"))?;
             }
         }
         if step == total || step % args.eval_every == 0 {
             let tick = Instant::now();
+            let mut windows = by_window.then(Vec::new);
             let value = tch::no_grad(|| {
                 held_out
                     .split(micro as i64, 0)
                     .iter()
                     .map(|batch| {
-                        loss_on_batch(model, batch, false, args.target_position).double_value(&[])
+                        loss_on_batch(model, batch, false, args.target_position, windows.as_mut())
+                            .double_value(&[])
                             * batch.size()[0] as f64
                     })
                     .sum::<f64>()
@@ -253,11 +342,13 @@ fn train(
             ensure!(value.is_finite(), "Non-finite validation loss");
             if let Some(log) = &mut trace {
                 let validation_ms = tick.elapsed().as_secs_f64() * 1000.;
-                writeln!(
-                    log,
-                    "{}",
-                    serde_json::json!({"step": step, "val_loss": value, "validation_ms": validation_ms})
-                )?;
+                let mut record =
+                    serde_json::json!({"step":step,"val_loss":value,"validation_ms":validation_ms});
+                if let Some(rows) = windows {
+                    let means = Vec::<f32>::try_from(Tensor::cat(&rows, 0))?;
+                    record["window_losses"] = serde_json::json!(means);
+                }
+                writeln!(log, "{record}")?;
                 log.flush()?;
             }
             let speed = (step * measured_targets) as f64 / start.elapsed().as_secs_f64();
