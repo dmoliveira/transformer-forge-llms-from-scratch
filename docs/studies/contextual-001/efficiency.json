@@ -1,0 +1,3918 @@
+{
+  "source_sha256": "e93ffd413291a92c60528c81f5a76af0a53bb1f484f97ddb48bda4ec0ca34d18",
+  "scope": "One decision per question. Each corrected template includes one additional batch of three neutral inputs, charged once to the first question for accounting. Each label counts once. Model warm-ups are separate.",
+  "results": [
+    {
+      "before": "none-parent-python.raw",
+      "after": "none-parent-python.corrected",
+      "passed": false,
+      "flags": [
+        {
+          "code": "accuracy_regression",
+          "message": "Candidate accuracy lost baseline coverage.",
+          "lost_task_count": 192
+        }
+      ],
+      "questions_n": 384,
+      "questions_before": 192,
+      "questions_after": 192,
+      "questions_lost": 192,
+      "questions_gained": 192,
+      "extra_neutral_batches": 1,
+      "extra_examples": 3,
+      "extra_at_equal_or_better": true
+    },
+    {
+      "before": "none-parent-python.raw",
+      "after": "none-parent-python.previous",
+      "passed": true,
+      "flags": [],
+      "questions_n": 384,
+      "questions_before": 192,
+      "questions_after": 192,
+      "questions_lost": 0,
+      "questions_gained": 0,
+      "extra_neutral_batches": 0,
+      "extra_examples": 0,
+      "extra_at_equal_or_better": false
+    },
+    {
+      "before": "none-parent-python.previous",
+      "after": "none-parent-python.corrected",
+      "passed": false,
+      "flags": [
+        {
+          "code": "accuracy_regression",
+          "message": "Candidate accuracy lost baseline coverage.",
+          "lost_task_count": 192
+        }
+      ],
+      "questions_n": 384,
+      "questions_before": 192,
+      "questions_after": 192,
+      "questions_lost": 192,
+      "questions_gained": 192,
+      "extra_neutral_batches": 1,
+      "extra_examples": 3,
+      "extra_at_equal_or_better": true
+    },
+    {
+      "before": "none-parent-python.raw",
+      "after": "none-python-python.raw",
+      "passed": true,
+      "flags": [],
+      "questions_n": 384,
+      "questions_before": 192,
+      "questions_after": 192,
+      "questions_lost": 0,
+      "questions_gained": 0,
+      "extra_neutral_batches": 0,
+      "extra_examples": 0,
+      "extra_at_equal_or_better": false
+    },
+    {
+      "before": "none-parent-python.raw",
+      "after": "none-rust-python.raw",
+      "passed": true,
+      "flags": [],
+      "questions_n": 384,
+      "questions_before": 192,
+      "questions_after": 192,
+      "questions_lost": 0,
+      "questions_gained": 0,
+      "extra_neutral_batches": 0,
+      "extra_examples": 0,
+      "extra_at_equal_or_better": false
+    },
+    {
+      "before": "none-parent-python.raw",
+      "after": "none-parent-rust.raw",
+      "passed": true,
+      "flags": [],
+      "questions_n": 384,
+      "questions_before": 192,
+      "questions_after": 192,
+      "questions_lost": 0,
+      "questions_gained": 0,
+      "extra_neutral_batches": 0,
+      "extra_examples": 0,
+      "extra_at_equal_or_better": false
+    },
+    {
+      "before": "none-parent-python.corrected",
+      "after": "none-python-python.corrected",
+      "passed": false,
+      "flags": [
+        {
+          "code": "accuracy_regression",
+          "message": "Candidate accuracy lost baseline coverage.",
+          "lost_task_count": 192
+        }
+      ],
+      "questions_n": 384,
+      "questions_before": 192,
+      "questions_after": 192,
+      "questions_lost": 192,
+      "questions_gained": 192,
+      "extra_neutral_batches": 0,
+      "extra_examples": 0,
+      "extra_at_equal_or_better": false
+    },
+    {
+      "before": "none-parent-python.corrected",
+      "after": "none-rust-python.corrected",
+      "passed": false,
+      "flags": [
+        {
+          "code": "accuracy_regression",
+          "message": "Candidate accuracy lost baseline coverage.",
+          "lost_task_count": 192
+        }
+      ],
+      "questions_n": 384,
+      "questions_before": 192,
+      "questions_after": 192,
+      "questions_lost": 192,
+      "questions_gained": 192,
+      "extra_neutral_batches": 0,
+      "extra_examples": 0,
+      "extra_at_equal_or_better": false
+    },
+    {
+      "before": "none-parent-python.corrected",
+      "after": "none-parent-rust.corrected",
+      "passed": true,
+      "flags": [],
+      "questions_n": 384,
+      "questions_before": 192,
+      "questions_after": 192,
+      "questions_lost": 0,
+      "questions_gained": 0,
+      "extra_neutral_batches": 0,
+      "extra_examples": 0,
+      "extra_at_equal_or_better": false
+    },
+    {
+      "before": "positive-first-parent-python.raw",
+      "after": "positive-first-parent-python.corrected",
+      "passed": false,
+      "flags": [
+        {
+          "code": "accuracy_regression",
+          "message": "Candidate accuracy lost baseline coverage.",
+          "lost_task_count": 192
+        }
+      ],
+      "questions_n": 384,
+      "questions_before": 192,
+      "questions_after": 192,
+      "questions_lost": 192,
+      "questions_gained": 192,
+      "extra_neutral_batches": 1,
+      "extra_examples": 3,
+      "extra_at_equal_or_better": true
+    },
+    {
+      "before": "none-parent-python.raw",
+      "after": "positive-first-parent-python.raw",
+      "passed": true,
+      "flags": [],
+      "questions_n": 384,
+      "questions_before": 192,
+      "questions_after": 192,
+      "questions_lost": 0,
+      "questions_gained": 0,
+      "extra_neutral_batches": 0,
+      "extra_examples": 0,
+      "extra_at_equal_or_better": false
+    },
+    {
+      "before": "positive-first-parent-python.raw",
+      "after": "swap-positive-first-parent-python.raw",
+      "passed": false,
+      "flags": [
+        {
+          "code": "accuracy_regression",
+          "message": "Candidate accuracy lost baseline coverage.",
+          "lost_task_count": 192
+        }
+      ],
+      "questions_n": 384,
+      "questions_before": 192,
+      "questions_after": 192,
+      "questions_lost": 192,
+      "questions_gained": 192,
+      "extra_neutral_batches": 0,
+      "extra_examples": 0,
+      "extra_at_equal_or_better": false
+    },
+    {
+      "before": "positive-first-parent-python.raw",
+      "after": "negative-first-parent-python.raw",
+      "passed": true,
+      "flags": [],
+      "questions_n": 384,
+      "questions_before": 192,
+      "questions_after": 192,
+      "questions_lost": 0,
+      "questions_gained": 0,
+      "extra_neutral_batches": 0,
+      "extra_examples": 0,
+      "extra_at_equal_or_better": false
+    },
+    {
+      "before": "positive-first-parent-python.raw",
+      "after": "positive-first-python-python.raw",
+      "passed": true,
+      "flags": [],
+      "questions_n": 384,
+      "questions_before": 192,
+      "questions_after": 192,
+      "questions_lost": 0,
+      "questions_gained": 0,
+      "extra_neutral_batches": 0,
+      "extra_examples": 0,
+      "extra_at_equal_or_better": false
+    },
+    {
+      "before": "positive-first-parent-python.raw",
+      "after": "positive-first-rust-python.raw",
+      "passed": true,
+      "flags": [],
+      "questions_n": 384,
+      "questions_before": 192,
+      "questions_after": 192,
+      "questions_lost": 0,
+      "questions_gained": 0,
+      "extra_neutral_batches": 0,
+      "extra_examples": 0,
+      "extra_at_equal_or_better": false
+    },
+    {
+      "before": "positive-first-parent-python.raw",
+      "after": "positive-first-parent-rust.raw",
+      "passed": true,
+      "flags": [],
+      "questions_n": 384,
+      "questions_before": 192,
+      "questions_after": 192,
+      "questions_lost": 0,
+      "questions_gained": 0,
+      "extra_neutral_batches": 0,
+      "extra_examples": 0,
+      "extra_at_equal_or_better": false
+    },
+    {
+      "before": "none-parent-python.corrected",
+      "after": "positive-first-parent-python.corrected",
+      "passed": true,
+      "flags": [],
+      "questions_n": 384,
+      "questions_before": 192,
+      "questions_after": 192,
+      "questions_lost": 0,
+      "questions_gained": 0,
+      "extra_neutral_batches": 0,
+      "extra_examples": 0,
+      "extra_at_equal_or_better": false
+    },
+    {
+      "before": "positive-first-parent-python.corrected",
+      "after": "swap-positive-first-parent-python.corrected",
+      "passed": false,
+      "flags": [
+        {
+          "code": "accuracy_regression",
+          "message": "Candidate accuracy lost baseline coverage.",
+          "lost_task_count": 192
+        }
+      ],
+      "questions_n": 384,
+      "questions_before": 192,
+      "questions_after": 192,
+      "questions_lost": 192,
+      "questions_gained": 192,
+      "extra_neutral_batches": 0,
+      "extra_examples": 0,
+      "extra_at_equal_or_better": false
+    },
+    {
+      "before": "positive-first-parent-python.corrected",
+      "after": "negative-first-parent-python.corrected",
+      "passed": true,
+      "flags": [],
+      "questions_n": 384,
+      "questions_before": 192,
+      "questions_after": 192,
+      "questions_lost": 0,
+      "questions_gained": 0,
+      "extra_neutral_batches": 0,
+      "extra_examples": 0,
+      "extra_at_equal_or_better": false
+    },
+    {
+      "before": "positive-first-parent-python.corrected",
+      "after": "positive-first-python-python.corrected",
+      "passed": false,
+      "flags": [
+        {
+          "code": "accuracy_regression",
+          "message": "Candidate accuracy lost baseline coverage.",
+          "lost_task_count": 192
+        }
+      ],
+      "questions_n": 384,
+      "questions_before": 192,
+      "questions_after": 192,
+      "questions_lost": 192,
+      "questions_gained": 192,
+      "extra_neutral_batches": 0,
+      "extra_examples": 0,
+      "extra_at_equal_or_better": false
+    },
+    {
+      "before": "positive-first-parent-python.corrected",
+      "after": "positive-first-rust-python.corrected",
+      "passed": false,
+      "flags": [
+        {
+          "code": "accuracy_regression",
+          "message": "Candidate accuracy lost baseline coverage.",
+          "lost_task_count": 192
+        }
+      ],
+      "questions_n": 384,
+      "questions_before": 192,
+      "questions_after": 192,
+      "questions_lost": 192,
+      "questions_gained": 192,
+      "extra_neutral_batches": 0,
+      "extra_examples": 0,
+      "extra_at_equal_or_better": false
+    },
+    {
+      "before": "positive-first-parent-python.corrected",
+      "after": "positive-first-parent-rust.corrected",
+      "passed": true,
+      "flags": [],
+      "questions_n": 384,
+      "questions_before": 192,
+      "questions_after": 192,
+      "questions_lost": 0,
+      "questions_gained": 0,
+      "extra_neutral_batches": 0,
+      "extra_examples": 0,
+      "extra_at_equal_or_better": false
+    },
+    {
+      "before": "negative-first-parent-python.raw",
+      "after": "negative-first-parent-python.corrected",
+      "passed": false,
+      "flags": [
+        {
+          "code": "accuracy_regression",
+          "message": "Candidate accuracy lost baseline coverage.",
+          "lost_task_count": 192
+        }
+      ],
+      "questions_n": 384,
+      "questions_before": 192,
+      "questions_after": 192,
+      "questions_lost": 192,
+      "questions_gained": 192,
+      "extra_neutral_batches": 1,
+      "extra_examples": 3,
+      "extra_at_equal_or_better": true
+    },
+    {
+      "before": "none-parent-python.raw",
+      "after": "negative-first-parent-python.raw",
+      "passed": true,
+      "flags": [],
+      "questions_n": 384,
+      "questions_before": 192,
+      "questions_after": 192,
+      "questions_lost": 0,
+      "questions_gained": 0,
+      "extra_neutral_batches": 0,
+      "extra_examples": 0,
+      "extra_at_equal_or_better": false
+    },
+    {
+      "before": "negative-first-parent-python.raw",
+      "after": "swap-negative-first-parent-python.raw",
+      "passed": false,
+      "flags": [
+        {
+          "code": "accuracy_regression",
+          "message": "Candidate accuracy lost baseline coverage.",
+          "lost_task_count": 192
+        }
+      ],
+      "questions_n": 384,
+      "questions_before": 192,
+      "questions_after": 192,
+      "questions_lost": 192,
+      "questions_gained": 192,
+      "extra_neutral_batches": 0,
+      "extra_examples": 0,
+      "extra_at_equal_or_better": false
+    },
+    {
+      "before": "negative-first-parent-python.raw",
+      "after": "negative-first-python-python.raw",
+      "passed": true,
+      "flags": [],
+      "questions_n": 384,
+      "questions_before": 192,
+      "questions_after": 192,
+      "questions_lost": 0,
+      "questions_gained": 0,
+      "extra_neutral_batches": 0,
+      "extra_examples": 0,
+      "extra_at_equal_or_better": false
+    },
+    {
+      "before": "negative-first-parent-python.raw",
+      "after": "negative-first-rust-python.raw",
+      "passed": true,
+      "flags": [],
+      "questions_n": 384,
+      "questions_before": 192,
+      "questions_after": 192,
+      "questions_lost": 0,
+      "questions_gained": 0,
+      "extra_neutral_batches": 0,
+      "extra_examples": 0,
+      "extra_at_equal_or_better": false
+    },
+    {
+      "before": "negative-first-parent-python.raw",
+      "after": "negative-first-parent-rust.raw",
+      "passed": true,
+      "flags": [],
+      "questions_n": 384,
+      "questions_before": 192,
+      "questions_after": 192,
+      "questions_lost": 0,
+      "questions_gained": 0,
+      "extra_neutral_batches": 0,
+      "extra_examples": 0,
+      "extra_at_equal_or_better": false
+    },
+    {
+      "before": "none-parent-python.corrected",
+      "after": "negative-first-parent-python.corrected",
+      "passed": true,
+      "flags": [],
+      "questions_n": 384,
+      "questions_before": 192,
+      "questions_after": 192,
+      "questions_lost": 0,
+      "questions_gained": 0,
+      "extra_neutral_batches": 0,
+      "extra_examples": 0,
+      "extra_at_equal_or_better": false
+    },
+    {
+      "before": "negative-first-parent-python.corrected",
+      "after": "swap-negative-first-parent-python.corrected",
+      "passed": false,
+      "flags": [
+        {
+          "code": "accuracy_regression",
+          "message": "Candidate accuracy lost baseline coverage.",
+          "lost_task_count": 192
+        }
+      ],
+      "questions_n": 384,
+      "questions_before": 192,
+      "questions_after": 192,
+      "questions_lost": 192,
+      "questions_gained": 192,
+      "extra_neutral_batches": 0,
+      "extra_examples": 0,
+      "extra_at_equal_or_better": false
+    },
+    {
+      "before": "negative-first-parent-python.corrected",
+      "after": "negative-first-python-python.corrected",
+      "passed": false,
+      "flags": [
+        {
+          "code": "accuracy_regression",
+          "message": "Candidate accuracy lost baseline coverage.",
+          "lost_task_count": 192
+        }
+      ],
+      "questions_n": 384,
+      "questions_before": 192,
+      "questions_after": 192,
+      "questions_lost": 192,
+      "questions_gained": 192,
+      "extra_neutral_batches": 0,
+      "extra_examples": 0,
+      "extra_at_equal_or_better": false
+    },
+    {
+      "before": "negative-first-parent-python.corrected",
+      "after": "negative-first-rust-python.corrected",
+      "passed": false,
+      "flags": [
+        {
+          "code": "accuracy_regression",
+          "message": "Candidate accuracy lost baseline coverage.",
+          "lost_task_count": 192
+        }
+      ],
+      "questions_n": 384,
+      "questions_before": 192,
+      "questions_after": 192,
+      "questions_lost": 192,
+      "questions_gained": 192,
+      "extra_neutral_batches": 0,
+      "extra_examples": 0,
+      "extra_at_equal_or_better": false
+    },
+    {
+      "before": "negative-first-parent-python.corrected",
+      "after": "negative-first-parent-rust.corrected",
+      "passed": true,
+      "flags": [],
+      "questions_n": 384,
+      "questions_before": 192,
+      "questions_after": 192,
+      "questions_lost": 0,
+      "questions_gained": 0,
+      "extra_neutral_batches": 0,
+      "extra_examples": 0,
+      "extra_at_equal_or_better": false
+    },
+    {
+      "before": "swap-positive-first-parent-python.raw",
+      "after": "swap-positive-first-parent-python.corrected",
+      "passed": false,
+      "flags": [
+        {
+          "code": "accuracy_regression",
+          "message": "Candidate accuracy lost baseline coverage.",
+          "lost_task_count": 192
+        }
+      ],
+      "questions_n": 384,
+      "questions_before": 192,
+      "questions_after": 192,
+      "questions_lost": 192,
+      "questions_gained": 192,
+      "extra_neutral_batches": 1,
+      "extra_examples": 3,
+      "extra_at_equal_or_better": true
+    },
+    {
+      "before": "none-parent-python.raw",
+      "after": "swap-positive-first-parent-python.raw",
+      "passed": false,
+      "flags": [
+        {
+          "code": "accuracy_regression",
+          "message": "Candidate accuracy lost baseline coverage.",
+          "lost_task_count": 192
+        }
+      ],
+      "questions_n": 384,
+      "questions_before": 192,
+      "questions_after": 192,
+      "questions_lost": 192,
+      "questions_gained": 192,
+      "extra_neutral_batches": 0,
+      "extra_examples": 0,
+      "extra_at_equal_or_better": false
+    },
+    {
+      "before": "swap-positive-first-parent-python.raw",
+      "after": "swap-negative-first-parent-python.raw",
+      "passed": true,
+      "flags": [],
+      "questions_n": 384,
+      "questions_before": 192,
+      "questions_after": 192,
+      "questions_lost": 0,
+      "questions_gained": 0,
+      "extra_neutral_batches": 0,
+      "extra_examples": 0,
+      "extra_at_equal_or_better": false
+    },
+    {
+      "before": "swap-positive-first-parent-python.raw",
+      "after": "swap-positive-first-python-python.raw",
+      "passed": true,
+      "flags": [],
+      "questions_n": 384,
+      "questions_before": 192,
+      "questions_after": 192,
+      "questions_lost": 0,
+      "questions_gained": 0,
+      "extra_neutral_batches": 0,
+      "extra_examples": 0,
+      "extra_at_equal_or_better": false
+    },
+    {
+      "before": "swap-positive-first-parent-python.raw",
+      "after": "swap-positive-first-rust-python.raw",
+      "passed": true,
+      "flags": [],
+      "questions_n": 384,
+      "questions_before": 192,
+      "questions_after": 192,
+      "questions_lost": 0,
+      "questions_gained": 0,
+      "extra_neutral_batches": 0,
+      "extra_examples": 0,
+      "extra_at_equal_or_better": false
+    },
+    {
+      "before": "swap-positive-first-parent-python.raw",
+      "after": "swap-positive-first-parent-rust.raw",
+      "passed": true,
+      "flags": [],
+      "questions_n": 384,
+      "questions_before": 192,
+      "questions_after": 192,
+      "questions_lost": 0,
+      "questions_gained": 0,
+      "extra_neutral_batches": 0,
+      "extra_examples": 0,
+      "extra_at_equal_or_better": false
+    },
+    {
+      "before": "none-parent-python.corrected",
+      "after": "swap-positive-first-parent-python.corrected",
+      "passed": false,
+      "flags": [
+        {
+          "code": "accuracy_regression",
+          "message": "Candidate accuracy lost baseline coverage.",
+          "lost_task_count": 192
+        }
+      ],
+      "questions_n": 384,
+      "questions_before": 192,
+      "questions_after": 192,
+      "questions_lost": 192,
+      "questions_gained": 192,
+      "extra_neutral_batches": 0,
+      "extra_examples": 0,
+      "extra_at_equal_or_better": false
+    },
+    {
+      "before": "swap-positive-first-parent-python.corrected",
+      "after": "swap-negative-first-parent-python.corrected",
+      "passed": true,
+      "flags": [],
+      "questions_n": 384,
+      "questions_before": 192,
+      "questions_after": 192,
+      "questions_lost": 0,
+      "questions_gained": 0,
+      "extra_neutral_batches": 0,
+      "extra_examples": 0,
+      "extra_at_equal_or_better": false
+    },
+    {
+      "before": "swap-positive-first-parent-python.corrected",
+      "after": "swap-positive-first-python-python.corrected",
+      "passed": false,
+      "flags": [
+        {
+          "code": "accuracy_regression",
+          "message": "Candidate accuracy lost baseline coverage.",
+          "lost_task_count": 192
+        }
+      ],
+      "questions_n": 384,
+      "questions_before": 192,
+      "questions_after": 192,
+      "questions_lost": 192,
+      "questions_gained": 192,
+      "extra_neutral_batches": 0,
+      "extra_examples": 0,
+      "extra_at_equal_or_better": false
+    },
+    {
+      "before": "swap-positive-first-parent-python.corrected",
+      "after": "swap-positive-first-rust-python.corrected",
+      "passed": false,
+      "flags": [
+        {
+          "code": "accuracy_regression",
+          "message": "Candidate accuracy lost baseline coverage.",
+          "lost_task_count": 192
+        }
+      ],
+      "questions_n": 384,
+      "questions_before": 192,
+      "questions_after": 192,
+      "questions_lost": 192,
+      "questions_gained": 192,
+      "extra_neutral_batches": 0,
+      "extra_examples": 0,
+      "extra_at_equal_or_better": false
+    },
+    {
+      "before": "swap-positive-first-parent-python.corrected",
+      "after": "swap-positive-first-parent-rust.corrected",
+      "passed": true,
+      "flags": [],
+      "questions_n": 384,
+      "questions_before": 192,
+      "questions_after": 192,
+      "questions_lost": 0,
+      "questions_gained": 0,
+      "extra_neutral_batches": 0,
+      "extra_examples": 0,
+      "extra_at_equal_or_better": false
+    },
+    {
+      "before": "swap-negative-first-parent-python.raw",
+      "after": "swap-negative-first-parent-python.corrected",
+      "passed": false,
+      "flags": [
+        {
+          "code": "accuracy_regression",
+          "message": "Candidate accuracy lost baseline coverage.",
+          "lost_task_count": 192
+        }
+      ],
+      "questions_n": 384,
+      "questions_before": 192,
+      "questions_after": 192,
+      "questions_lost": 192,
+      "questions_gained": 192,
+      "extra_neutral_batches": 1,
+      "extra_examples": 3,
+      "extra_at_equal_or_better": true
+    },
+    {
+      "before": "none-parent-python.raw",
+      "after": "swap-negative-first-parent-python.raw",
+      "passed": false,
+      "flags": [
+        {
+          "code": "accuracy_regression",
+          "message": "Candidate accuracy lost baseline coverage.",
+          "lost_task_count": 192
+        }
+      ],
+      "questions_n": 384,
+      "questions_before": 192,
+      "questions_after": 192,
+      "questions_lost": 192,
+      "questions_gained": 192,
+      "extra_neutral_batches": 0,
+      "extra_examples": 0,
+      "extra_at_equal_or_better": false
+    },
+    {
+      "before": "swap-negative-first-parent-python.raw",
+      "after": "swap-negative-first-python-python.raw",
+      "passed": true,
+      "flags": [],
+      "questions_n": 384,
+      "questions_before": 192,
+      "questions_after": 192,
+      "questions_lost": 0,
+      "questions_gained": 0,
+      "extra_neutral_batches": 0,
+      "extra_examples": 0,
+      "extra_at_equal_or_better": false
+    },
+    {
+      "before": "swap-negative-first-parent-python.raw",
+      "after": "swap-negative-first-rust-python.raw",
+      "passed": true,
+      "flags": [],
+      "questions_n": 384,
+      "questions_before": 192,
+      "questions_after": 192,
+      "questions_lost": 0,
+      "questions_gained": 0,
+      "extra_neutral_batches": 0,
+      "extra_examples": 0,
+      "extra_at_equal_or_better": false
+    },
+    {
+      "before": "swap-negative-first-parent-python.raw",
+      "after": "swap-negative-first-parent-rust.raw",
+      "passed": true,
+      "flags": [],
+      "questions_n": 384,
+      "questions_before": 192,
+      "questions_after": 192,
+      "questions_lost": 0,
+      "questions_gained": 0,
+      "extra_neutral_batches": 0,
+      "extra_examples": 0,
+      "extra_at_equal_or_better": false
+    },
+    {
+      "before": "none-parent-python.corrected",
+      "after": "swap-negative-first-parent-python.corrected",
+      "passed": false,
+      "flags": [
+        {
+          "code": "accuracy_regression",
+          "message": "Candidate accuracy lost baseline coverage.",
+          "lost_task_count": 192
+        }
+      ],
+      "questions_n": 384,
+      "questions_before": 192,
+      "questions_after": 192,
+      "questions_lost": 192,
+      "questions_gained": 192,
+      "extra_neutral_batches": 0,
+      "extra_examples": 0,
+      "extra_at_equal_or_better": false
+    },
+    {
+      "before": "swap-negative-first-parent-python.corrected",
+      "after": "swap-negative-first-python-python.corrected",
+      "passed": false,
+      "flags": [
+        {
+          "code": "accuracy_regression",
+          "message": "Candidate accuracy lost baseline coverage.",
+          "lost_task_count": 192
+        }
+      ],
+      "questions_n": 384,
+      "questions_before": 192,
+      "questions_after": 192,
+      "questions_lost": 192,
+      "questions_gained": 192,
+      "extra_neutral_batches": 0,
+      "extra_examples": 0,
+      "extra_at_equal_or_better": false
+    },
+    {
+      "before": "swap-negative-first-parent-python.corrected",
+      "after": "swap-negative-first-rust-python.corrected",
+      "passed": false,
+      "flags": [
+        {
+          "code": "accuracy_regression",
+          "message": "Candidate accuracy lost baseline coverage.",
+          "lost_task_count": 192
+        }
+      ],
+      "questions_n": 384,
+      "questions_before": 192,
+      "questions_after": 192,
+      "questions_lost": 192,
+      "questions_gained": 192,
+      "extra_neutral_batches": 0,
+      "extra_examples": 0,
+      "extra_at_equal_or_better": false
+    },
+    {
+      "before": "swap-negative-first-parent-python.corrected",
+      "after": "swap-negative-first-parent-rust.corrected",
+      "passed": true,
+      "flags": [],
+      "questions_n": 384,
+      "questions_before": 192,
+      "questions_after": 192,
+      "questions_lost": 0,
+      "questions_gained": 0,
+      "extra_neutral_batches": 0,
+      "extra_examples": 0,
+      "extra_at_equal_or_better": false
+    },
+    {
+      "before": "none-parent-rust.raw",
+      "after": "none-parent-rust.corrected",
+      "passed": false,
+      "flags": [
+        {
+          "code": "accuracy_regression",
+          "message": "Candidate accuracy lost baseline coverage.",
+          "lost_task_count": 192
+        }
+      ],
+      "questions_n": 384,
+      "questions_before": 192,
+      "questions_after": 192,
+      "questions_lost": 192,
+      "questions_gained": 192,
+      "extra_neutral_batches": 1,
+      "extra_examples": 3,
+      "extra_at_equal_or_better": true
+    },
+    {
+      "before": "none-parent-rust.raw",
+      "after": "none-parent-rust.previous",
+      "passed": true,
+      "flags": [],
+      "questions_n": 384,
+      "questions_before": 192,
+      "questions_after": 192,
+      "questions_lost": 0,
+      "questions_gained": 0,
+      "extra_neutral_batches": 0,
+      "extra_examples": 0,
+      "extra_at_equal_or_better": false
+    },
+    {
+      "before": "none-parent-rust.previous",
+      "after": "none-parent-rust.corrected",
+      "passed": false,
+      "flags": [
+        {
+          "code": "accuracy_regression",
+          "message": "Candidate accuracy lost baseline coverage.",
+          "lost_task_count": 192
+        }
+      ],
+      "questions_n": 384,
+      "questions_before": 192,
+      "questions_after": 192,
+      "questions_lost": 192,
+      "questions_gained": 192,
+      "extra_neutral_batches": 1,
+      "extra_examples": 3,
+      "extra_at_equal_or_better": true
+    },
+    {
+      "before": "none-parent-rust.raw",
+      "after": "none-python-rust.raw",
+      "passed": true,
+      "flags": [],
+      "questions_n": 384,
+      "questions_before": 192,
+      "questions_after": 192,
+      "questions_lost": 0,
+      "questions_gained": 0,
+      "extra_neutral_batches": 0,
+      "extra_examples": 0,
+      "extra_at_equal_or_better": false
+    },
+    {
+      "before": "none-parent-rust.raw",
+      "after": "none-rust-rust.raw",
+      "passed": true,
+      "flags": [],
+      "questions_n": 384,
+      "questions_before": 192,
+      "questions_after": 192,
+      "questions_lost": 0,
+      "questions_gained": 0,
+      "extra_neutral_batches": 0,
+      "extra_examples": 0,
+      "extra_at_equal_or_better": false
+    },
+    {
+      "before": "none-parent-rust.corrected",
+      "after": "none-python-rust.corrected",
+      "passed": false,
+      "flags": [
+        {
+          "code": "accuracy_regression",
+          "message": "Candidate accuracy lost baseline coverage.",
+          "lost_task_count": 192
+        }
+      ],
+      "questions_n": 384,
+      "questions_before": 192,
+      "questions_after": 192,
+      "questions_lost": 192,
+      "questions_gained": 192,
+      "extra_neutral_batches": 0,
+      "extra_examples": 0,
+      "extra_at_equal_or_better": false
+    },
+    {
+      "before": "none-parent-rust.corrected",
+      "after": "none-rust-rust.corrected",
+      "passed": false,
+      "flags": [
+        {
+          "code": "accuracy_regression",
+          "message": "Candidate accuracy lost baseline coverage.",
+          "lost_task_count": 192
+        }
+      ],
+      "questions_n": 384,
+      "questions_before": 192,
+      "questions_after": 192,
+      "questions_lost": 192,
+      "questions_gained": 192,
+      "extra_neutral_batches": 0,
+      "extra_examples": 0,
+      "extra_at_equal_or_better": false
+    },
+    {
+      "before": "positive-first-parent-rust.raw",
+      "after": "positive-first-parent-rust.corrected",
+      "passed": false,
+      "flags": [
+        {
+          "code": "accuracy_regression",
+          "message": "Candidate accuracy lost baseline coverage.",
+          "lost_task_count": 192
+        }
+      ],
+      "questions_n": 384,
+      "questions_before": 192,
+      "questions_after": 192,
+      "questions_lost": 192,
+      "questions_gained": 192,
+      "extra_neutral_batches": 1,
+      "extra_examples": 3,
+      "extra_at_equal_or_better": true
+    },
+    {
+      "before": "none-parent-rust.raw",
+      "after": "positive-first-parent-rust.raw",
+      "passed": true,
+      "flags": [],
+      "questions_n": 384,
+      "questions_before": 192,
+      "questions_after": 192,
+      "questions_lost": 0,
+      "questions_gained": 0,
+      "extra_neutral_batches": 0,
+      "extra_examples": 0,
+      "extra_at_equal_or_better": false
+    },
+    {
+      "before": "positive-first-parent-rust.raw",
+      "after": "swap-positive-first-parent-rust.raw",
+      "passed": false,
+      "flags": [
+        {
+          "code": "accuracy_regression",
+          "message": "Candidate accuracy lost baseline coverage.",
+          "lost_task_count": 192
+        }
+      ],
+      "questions_n": 384,
+      "questions_before": 192,
+      "questions_after": 192,
+      "questions_lost": 192,
+      "questions_gained": 192,
+      "extra_neutral_batches": 0,
+      "extra_examples": 0,
+      "extra_at_equal_or_better": false
+    },
+    {
+      "before": "positive-first-parent-rust.raw",
+      "after": "negative-first-parent-rust.raw",
+      "passed": true,
+      "flags": [],
+      "questions_n": 384,
+      "questions_before": 192,
+      "questions_after": 192,
+      "questions_lost": 0,
+      "questions_gained": 0,
+      "extra_neutral_batches": 0,
+      "extra_examples": 0,
+      "extra_at_equal_or_better": false
+    },
+    {
+      "before": "positive-first-parent-rust.raw",
+      "after": "positive-first-python-rust.raw",
+      "passed": true,
+      "flags": [],
+      "questions_n": 384,
+      "questions_before": 192,
+      "questions_after": 192,
+      "questions_lost": 0,
+      "questions_gained": 0,
+      "extra_neutral_batches": 0,
+      "extra_examples": 0,
+      "extra_at_equal_or_better": false
+    },
+    {
+      "before": "positive-first-parent-rust.raw",
+      "after": "positive-first-rust-rust.raw",
+      "passed": true,
+      "flags": [],
+      "questions_n": 384,
+      "questions_before": 192,
+      "questions_after": 192,
+      "questions_lost": 0,
+      "questions_gained": 0,
+      "extra_neutral_batches": 0,
+      "extra_examples": 0,
+      "extra_at_equal_or_better": false
+    },
+    {
+      "before": "none-parent-rust.corrected",
+      "after": "positive-first-parent-rust.corrected",
+      "passed": true,
+      "flags": [],
+      "questions_n": 384,
+      "questions_before": 192,
+      "questions_after": 192,
+      "questions_lost": 0,
+      "questions_gained": 0,
+      "extra_neutral_batches": 0,
+      "extra_examples": 0,
+      "extra_at_equal_or_better": false
+    },
+    {
+      "before": "positive-first-parent-rust.corrected",
+      "after": "swap-positive-first-parent-rust.corrected",
+      "passed": false,
+      "flags": [
+        {
+          "code": "accuracy_regression",
+          "message": "Candidate accuracy lost baseline coverage.",
+          "lost_task_count": 192
+        }
+      ],
+      "questions_n": 384,
+      "questions_before": 192,
+      "questions_after": 192,
+      "questions_lost": 192,
+      "questions_gained": 192,
+      "extra_neutral_batches": 0,
+      "extra_examples": 0,
+      "extra_at_equal_or_better": false
+    },
+    {
+      "before": "positive-first-parent-rust.corrected",
+      "after": "negative-first-parent-rust.corrected",
+      "passed": true,
+      "flags": [],
+      "questions_n": 384,
+      "questions_before": 192,
+      "questions_after": 192,
+      "questions_lost": 0,
+      "questions_gained": 0,
+      "extra_neutral_batches": 0,
+      "extra_examples": 0,
+      "extra_at_equal_or_better": false
+    },
+    {
+      "before": "positive-first-parent-rust.corrected",
+      "after": "positive-first-python-rust.corrected",
+      "passed": false,
+      "flags": [
+        {
+          "code": "accuracy_regression",
+          "message": "Candidate accuracy lost baseline coverage.",
+          "lost_task_count": 192
+        }
+      ],
+      "questions_n": 384,
+      "questions_before": 192,
+      "questions_after": 192,
+      "questions_lost": 192,
+      "questions_gained": 192,
+      "extra_neutral_batches": 0,
+      "extra_examples": 0,
+      "extra_at_equal_or_better": false
+    },
+    {
+      "before": "positive-first-parent-rust.corrected",
+      "after": "positive-first-rust-rust.corrected",
+      "passed": false,
+      "flags": [
+        {
+          "code": "accuracy_regression",
+          "message": "Candidate accuracy lost baseline coverage.",
+          "lost_task_count": 192
+        }
+      ],
+      "questions_n": 384,
+      "questions_before": 192,
+      "questions_after": 192,
+      "questions_lost": 192,
+      "questions_gained": 192,
+      "extra_neutral_batches": 0,
+      "extra_examples": 0,
+      "extra_at_equal_or_better": false
+    },
+    {
+      "before": "negative-first-parent-rust.raw",
+      "after": "negative-first-parent-rust.corrected",
+      "passed": false,
+      "flags": [
+        {
+          "code": "accuracy_regression",
+          "message": "Candidate accuracy lost baseline coverage.",
+          "lost_task_count": 192
+        }
+      ],
+      "questions_n": 384,
+      "questions_before": 192,
+      "questions_after": 192,
+      "questions_lost": 192,
+      "questions_gained": 192,
+      "extra_neutral_batches": 1,
+      "extra_examples": 3,
+      "extra_at_equal_or_better": true
+    },
+    {
+      "before": "none-parent-rust.raw",
+      "after": "negative-first-parent-rust.raw",
+      "passed": true,
+      "flags": [],
+      "questions_n": 384,
+      "questions_before": 192,
+      "questions_after": 192,
+      "questions_lost": 0,
+      "questions_gained": 0,
+      "extra_neutral_batches": 0,
+      "extra_examples": 0,
+      "extra_at_equal_or_better": false
+    },
+    {
+      "before": "negative-first-parent-rust.raw",
+      "after": "swap-negative-first-parent-rust.raw",
+      "passed": false,
+      "flags": [
+        {
+          "code": "accuracy_regression",
+          "message": "Candidate accuracy lost baseline coverage.",
+          "lost_task_count": 192
+        }
+      ],
+      "questions_n": 384,
+      "questions_before": 192,
+      "questions_after": 192,
+      "questions_lost": 192,
+      "questions_gained": 192,
+      "extra_neutral_batches": 0,
+      "extra_examples": 0,
+      "extra_at_equal_or_better": false
+    },
+    {
+      "before": "negative-first-parent-rust.raw",
+      "after": "negative-first-python-rust.raw",
+      "passed": true,
+      "flags": [],
+      "questions_n": 384,
+      "questions_before": 192,
+      "questions_after": 192,
+      "questions_lost": 0,
+      "questions_gained": 0,
+      "extra_neutral_batches": 0,
+      "extra_examples": 0,
+      "extra_at_equal_or_better": false
+    },
+    {
+      "before": "negative-first-parent-rust.raw",
+      "after": "negative-first-rust-rust.raw",
+      "passed": true,
+      "flags": [],
+      "questions_n": 384,
+      "questions_before": 192,
+      "questions_after": 192,
+      "questions_lost": 0,
+      "questions_gained": 0,
+      "extra_neutral_batches": 0,
+      "extra_examples": 0,
+      "extra_at_equal_or_better": false
+    },
+    {
+      "before": "none-parent-rust.corrected",
+      "after": "negative-first-parent-rust.corrected",
+      "passed": true,
+      "flags": [],
+      "questions_n": 384,
+      "questions_before": 192,
+      "questions_after": 192,
+      "questions_lost": 0,
+      "questions_gained": 0,
+      "extra_neutral_batches": 0,
+      "extra_examples": 0,
+      "extra_at_equal_or_better": false
+    },
+    {
+      "before": "negative-first-parent-rust.corrected",
+      "after": "swap-negative-first-parent-rust.corrected",
+      "passed": false,
+      "flags": [
+        {
+          "code": "accuracy_regression",
+          "message": "Candidate accuracy lost baseline coverage.",
+          "lost_task_count": 192
+        }
+      ],
+      "questions_n": 384,
+      "questions_before": 192,
+      "questions_after": 192,
+      "questions_lost": 192,
+      "questions_gained": 192,
+      "extra_neutral_batches": 0,
+      "extra_examples": 0,
+      "extra_at_equal_or_better": false
+    },
+    {
+      "before": "negative-first-parent-rust.corrected",
+      "after": "negative-first-python-rust.corrected",
+      "passed": false,
+      "flags": [
+        {
+          "code": "accuracy_regression",
+          "message": "Candidate accuracy lost baseline coverage.",
+          "lost_task_count": 192
+        }
+      ],
+      "questions_n": 384,
+      "questions_before": 192,
+      "questions_after": 192,
+      "questions_lost": 192,
+      "questions_gained": 192,
+      "extra_neutral_batches": 0,
+      "extra_examples": 0,
+      "extra_at_equal_or_better": false
+    },
+    {
+      "before": "negative-first-parent-rust.corrected",
+      "after": "negative-first-rust-rust.corrected",
+      "passed": false,
+      "flags": [
+        {
+          "code": "accuracy_regression",
+          "message": "Candidate accuracy lost baseline coverage.",
+          "lost_task_count": 192
+        }
+      ],
+      "questions_n": 384,
+      "questions_before": 192,
+      "questions_after": 192,
+      "questions_lost": 192,
+      "questions_gained": 192,
+      "extra_neutral_batches": 0,
+      "extra_examples": 0,
+      "extra_at_equal_or_better": false
+    },
+    {
+      "before": "swap-positive-first-parent-rust.raw",
+      "after": "swap-positive-first-parent-rust.corrected",
+      "passed": false,
+      "flags": [
+        {
+          "code": "accuracy_regression",
+          "message": "Candidate accuracy lost baseline coverage.",
+          "lost_task_count": 192
+        }
+      ],
+      "questions_n": 384,
+      "questions_before": 192,
+      "questions_after": 192,
+      "questions_lost": 192,
+      "questions_gained": 192,
+      "extra_neutral_batches": 1,
+      "extra_examples": 3,
+      "extra_at_equal_or_better": true
+    },
+    {
+      "before": "none-parent-rust.raw",
+      "after": "swap-positive-first-parent-rust.raw",
+      "passed": false,
+      "flags": [
+        {
+          "code": "accuracy_regression",
+          "message": "Candidate accuracy lost baseline coverage.",
+          "lost_task_count": 192
+        }
+      ],
+      "questions_n": 384,
+      "questions_before": 192,
+      "questions_after": 192,
+      "questions_lost": 192,
+      "questions_gained": 192,
+      "extra_neutral_batches": 0,
+      "extra_examples": 0,
+      "extra_at_equal_or_better": false
+    },
+    {
+      "before": "swap-positive-first-parent-rust.raw",
+      "after": "swap-negative-first-parent-rust.raw",
+      "passed": true,
+      "flags": [],
+      "questions_n": 384,
+      "questions_before": 192,
+      "questions_after": 192,
+      "questions_lost": 0,
+      "questions_gained": 0,
+      "extra_neutral_batches": 0,
+      "extra_examples": 0,
+      "extra_at_equal_or_better": false
+    },
+    {
+      "before": "swap-positive-first-parent-rust.raw",
+      "after": "swap-positive-first-python-rust.raw",
+      "passed": true,
+      "flags": [],
+      "questions_n": 384,
+      "questions_before": 192,
+      "questions_after": 192,
+      "questions_lost": 0,
+      "questions_gained": 0,
+      "extra_neutral_batches": 0,
+      "extra_examples": 0,
+      "extra_at_equal_or_better": false
+    },
+    {
+      "before": "swap-positive-first-parent-rust.raw",
+      "after": "swap-positive-first-rust-rust.raw",
+      "passed": true,
+      "flags": [],
+      "questions_n": 384,
+      "questions_before": 192,
+      "questions_after": 192,
+      "questions_lost": 0,
+      "questions_gained": 0,
+      "extra_neutral_batches": 0,
+      "extra_examples": 0,
+      "extra_at_equal_or_better": false
+    },
+    {
+      "before": "none-parent-rust.corrected",
+      "after": "swap-positive-first-parent-rust.corrected",
+      "passed": false,
+      "flags": [
+        {
+          "code": "accuracy_regression",
+          "message": "Candidate accuracy lost baseline coverage.",
+          "lost_task_count": 192
+        }
+      ],
+      "questions_n": 384,
+      "questions_before": 192,
+      "questions_after": 192,
+      "questions_lost": 192,
+      "questions_gained": 192,
+      "extra_neutral_batches": 0,
+      "extra_examples": 0,
+      "extra_at_equal_or_better": false
+    },
+    {
+      "before": "swap-positive-first-parent-rust.corrected",
+      "after": "swap-negative-first-parent-rust.corrected",
+      "passed": true,
+      "flags": [],
+      "questions_n": 384,
+      "questions_before": 192,
+      "questions_after": 192,
+      "questions_lost": 0,
+      "questions_gained": 0,
+      "extra_neutral_batches": 0,
+      "extra_examples": 0,
+      "extra_at_equal_or_better": false
+    },
+    {
+      "before": "swap-positive-first-parent-rust.corrected",
+      "after": "swap-positive-first-python-rust.corrected",
+      "passed": false,
+      "flags": [
+        {
+          "code": "accuracy_regression",
+          "message": "Candidate accuracy lost baseline coverage.",
+          "lost_task_count": 192
+        }
+      ],
+      "questions_n": 384,
+      "questions_before": 192,
+      "questions_after": 192,
+      "questions_lost": 192,
+      "questions_gained": 192,
+      "extra_neutral_batches": 0,
+      "extra_examples": 0,
+      "extra_at_equal_or_better": false
+    },
+    {
+      "before": "swap-positive-first-parent-rust.corrected",
+      "after": "swap-positive-first-rust-rust.corrected",
+      "passed": false,
+      "flags": [
+        {
+          "code": "accuracy_regression",
+          "message": "Candidate accuracy lost baseline coverage.",
+          "lost_task_count": 192
+        }
+      ],
+      "questions_n": 384,
+      "questions_before": 192,
+      "questions_after": 192,
+      "questions_lost": 192,
+      "questions_gained": 192,
+      "extra_neutral_batches": 0,
+      "extra_examples": 0,
+      "extra_at_equal_or_better": false
+    },
+    {
+      "before": "swap-negative-first-parent-rust.raw",
+      "after": "swap-negative-first-parent-rust.corrected",
+      "passed": false,
+      "flags": [
+        {
+          "code": "accuracy_regression",
+          "message": "Candidate accuracy lost baseline coverage.",
+          "lost_task_count": 192
+        }
+      ],
+      "questions_n": 384,
+      "questions_before": 192,
+      "questions_after": 192,
+      "questions_lost": 192,
+      "questions_gained": 192,
+      "extra_neutral_batches": 1,
+      "extra_examples": 3,
+      "extra_at_equal_or_better": true
+    },
+    {
+      "before": "none-parent-rust.raw",
+      "after": "swap-negative-first-parent-rust.raw",
+      "passed": false,
+      "flags": [
+        {
+          "code": "accuracy_regression",
+          "message": "Candidate accuracy lost baseline coverage.",
+          "lost_task_count": 192
+        }
+      ],
+      "questions_n": 384,
+      "questions_before": 192,
+      "questions_after": 192,
+      "questions_lost": 192,
+      "questions_gained": 192,
+      "extra_neutral_batches": 0,
+      "extra_examples": 0,
+      "extra_at_equal_or_better": false
+    },
+    {
+      "before": "swap-negative-first-parent-rust.raw",
+      "after": "swap-negative-first-python-rust.raw",
+      "passed": true,
+      "flags": [],
+      "questions_n": 384,
+      "questions_before": 192,
+      "questions_after": 192,
+      "questions_lost": 0,
+      "questions_gained": 0,
+      "extra_neutral_batches": 0,
+      "extra_examples": 0,
+      "extra_at_equal_or_better": false
+    },
+    {
+      "before": "swap-negative-first-parent-rust.raw",
+      "after": "swap-negative-first-rust-rust.raw",
+      "passed": true,
+      "flags": [],
+      "questions_n": 384,
+      "questions_before": 192,
+      "questions_after": 192,
+      "questions_lost": 0,
+      "questions_gained": 0,
+      "extra_neutral_batches": 0,
+      "extra_examples": 0,
+      "extra_at_equal_or_better": false
+    },
+    {
+      "before": "none-parent-rust.corrected",
+      "after": "swap-negative-first-parent-rust.corrected",
+      "passed": false,
+      "flags": [
+        {
+          "code": "accuracy_regression",
+          "message": "Candidate accuracy lost baseline coverage.",
+          "lost_task_count": 192
+        }
+      ],
+      "questions_n": 384,
+      "questions_before": 192,
+      "questions_after": 192,
+      "questions_lost": 192,
+      "questions_gained": 192,
+      "extra_neutral_batches": 0,
+      "extra_examples": 0,
+      "extra_at_equal_or_better": false
+    },
+    {
+      "before": "swap-negative-first-parent-rust.corrected",
+      "after": "swap-negative-first-python-rust.corrected",
+      "passed": false,
+      "flags": [
+        {
+          "code": "accuracy_regression",
+          "message": "Candidate accuracy lost baseline coverage.",
+          "lost_task_count": 192
+        }
+      ],
+      "questions_n": 384,
+      "questions_before": 192,
+      "questions_after": 192,
+      "questions_lost": 192,
+      "questions_gained": 192,
+      "extra_neutral_batches": 0,
+      "extra_examples": 0,
+      "extra_at_equal_or_better": false
+    },
+    {
+      "before": "swap-negative-first-parent-rust.corrected",
+      "after": "swap-negative-first-rust-rust.corrected",
+      "passed": false,
+      "flags": [
+        {
+          "code": "accuracy_regression",
+          "message": "Candidate accuracy lost baseline coverage.",
+          "lost_task_count": 192
+        }
+      ],
+      "questions_n": 384,
+      "questions_before": 192,
+      "questions_after": 192,
+      "questions_lost": 192,
+      "questions_gained": 192,
+      "extra_neutral_batches": 0,
+      "extra_examples": 0,
+      "extra_at_equal_or_better": false
+    },
+    {
+      "before": "none-python-python.raw",
+      "after": "none-python-python.corrected",
+      "passed": false,
+      "flags": [
+        {
+          "code": "turn_count_regression",
+          "message": "Candidate used more turns while maintaining or improving accuracy.",
+          "turn_delta": 1
+        },
+        {
+          "code": "token_regression",
+          "token_delta": 771
+        }
+      ],
+      "questions_n": 384,
+      "questions_before": 192,
+      "questions_after": 192,
+      "questions_lost": 0,
+      "questions_gained": 0,
+      "extra_neutral_batches": 1,
+      "extra_examples": 3,
+      "extra_at_equal_or_better": true
+    },
+    {
+      "before": "none-python-python.raw",
+      "after": "none-python-python.previous",
+      "passed": true,
+      "flags": [],
+      "questions_n": 384,
+      "questions_before": 192,
+      "questions_after": 192,
+      "questions_lost": 0,
+      "questions_gained": 0,
+      "extra_neutral_batches": 0,
+      "extra_examples": 0,
+      "extra_at_equal_or_better": false
+    },
+    {
+      "before": "none-python-python.previous",
+      "after": "none-python-python.corrected",
+      "passed": false,
+      "flags": [
+        {
+          "code": "turn_count_regression",
+          "message": "Candidate used more turns while maintaining or improving accuracy.",
+          "turn_delta": 1
+        },
+        {
+          "code": "token_regression",
+          "token_delta": 771
+        }
+      ],
+      "questions_n": 384,
+      "questions_before": 192,
+      "questions_after": 192,
+      "questions_lost": 0,
+      "questions_gained": 0,
+      "extra_neutral_batches": 1,
+      "extra_examples": 3,
+      "extra_at_equal_or_better": true
+    },
+    {
+      "before": "none-python-python.raw",
+      "after": "none-rust-python.raw",
+      "passed": true,
+      "flags": [],
+      "questions_n": 384,
+      "questions_before": 192,
+      "questions_after": 192,
+      "questions_lost": 0,
+      "questions_gained": 0,
+      "extra_neutral_batches": 0,
+      "extra_examples": 0,
+      "extra_at_equal_or_better": false
+    },
+    {
+      "before": "none-python-python.raw",
+      "after": "none-python-rust.raw",
+      "passed": true,
+      "flags": [],
+      "questions_n": 384,
+      "questions_before": 192,
+      "questions_after": 192,
+      "questions_lost": 0,
+      "questions_gained": 0,
+      "extra_neutral_batches": 0,
+      "extra_examples": 0,
+      "extra_at_equal_or_better": false
+    },
+    {
+      "before": "none-python-python.corrected",
+      "after": "none-rust-python.corrected",
+      "passed": true,
+      "flags": [],
+      "questions_n": 384,
+      "questions_before": 192,
+      "questions_after": 192,
+      "questions_lost": 0,
+      "questions_gained": 0,
+      "extra_neutral_batches": 0,
+      "extra_examples": 0,
+      "extra_at_equal_or_better": false
+    },
+    {
+      "before": "none-python-python.corrected",
+      "after": "none-python-rust.corrected",
+      "passed": true,
+      "flags": [],
+      "questions_n": 384,
+      "questions_before": 192,
+      "questions_after": 192,
+      "questions_lost": 0,
+      "questions_gained": 0,
+      "extra_neutral_batches": 0,
+      "extra_examples": 0,
+      "extra_at_equal_or_better": false
+    },
+    {
+      "before": "positive-first-python-python.raw",
+      "after": "positive-first-python-python.corrected",
+      "passed": false,
+      "flags": [
+        {
+          "code": "turn_count_regression",
+          "message": "Candidate used more turns while maintaining or improving accuracy.",
+          "turn_delta": 1
+        },
+        {
+          "code": "token_regression",
+          "token_delta": 771
+        }
+      ],
+      "questions_n": 384,
+      "questions_before": 192,
+      "questions_after": 192,
+      "questions_lost": 0,
+      "questions_gained": 0,
+      "extra_neutral_batches": 1,
+      "extra_examples": 3,
+      "extra_at_equal_or_better": true
+    },
+    {
+      "before": "none-python-python.raw",
+      "after": "positive-first-python-python.raw",
+      "passed": true,
+      "flags": [],
+      "questions_n": 384,
+      "questions_before": 192,
+      "questions_after": 192,
+      "questions_lost": 0,
+      "questions_gained": 0,
+      "extra_neutral_batches": 0,
+      "extra_examples": 0,
+      "extra_at_equal_or_better": false
+    },
+    {
+      "before": "positive-first-python-python.raw",
+      "after": "swap-positive-first-python-python.raw",
+      "passed": false,
+      "flags": [
+        {
+          "code": "accuracy_regression",
+          "message": "Candidate accuracy lost baseline coverage.",
+          "lost_task_count": 192
+        }
+      ],
+      "questions_n": 384,
+      "questions_before": 192,
+      "questions_after": 192,
+      "questions_lost": 192,
+      "questions_gained": 192,
+      "extra_neutral_batches": 0,
+      "extra_examples": 0,
+      "extra_at_equal_or_better": false
+    },
+    {
+      "before": "positive-first-python-python.raw",
+      "after": "negative-first-python-python.raw",
+      "passed": true,
+      "flags": [],
+      "questions_n": 384,
+      "questions_before": 192,
+      "questions_after": 192,
+      "questions_lost": 0,
+      "questions_gained": 0,
+      "extra_neutral_batches": 0,
+      "extra_examples": 0,
+      "extra_at_equal_or_better": false
+    },
+    {
+      "before": "positive-first-python-python.raw",
+      "after": "positive-first-rust-python.raw",
+      "passed": true,
+      "flags": [],
+      "questions_n": 384,
+      "questions_before": 192,
+      "questions_after": 192,
+      "questions_lost": 0,
+      "questions_gained": 0,
+      "extra_neutral_batches": 0,
+      "extra_examples": 0,
+      "extra_at_equal_or_better": false
+    },
+    {
+      "before": "positive-first-python-python.raw",
+      "after": "positive-first-python-rust.raw",
+      "passed": true,
+      "flags": [],
+      "questions_n": 384,
+      "questions_before": 192,
+      "questions_after": 192,
+      "questions_lost": 0,
+      "questions_gained": 0,
+      "extra_neutral_batches": 0,
+      "extra_examples": 0,
+      "extra_at_equal_or_better": false
+    },
+    {
+      "before": "none-python-python.corrected",
+      "after": "positive-first-python-python.corrected",
+      "passed": true,
+      "flags": [],
+      "questions_n": 384,
+      "questions_before": 192,
+      "questions_after": 192,
+      "questions_lost": 0,
+      "questions_gained": 0,
+      "extra_neutral_batches": 0,
+      "extra_examples": 0,
+      "extra_at_equal_or_better": false
+    },
+    {
+      "before": "positive-first-python-python.corrected",
+      "after": "swap-positive-first-python-python.corrected",
+      "passed": false,
+      "flags": [
+        {
+          "code": "accuracy_regression",
+          "message": "Candidate accuracy lost baseline coverage.",
+          "lost_task_count": 192
+        }
+      ],
+      "questions_n": 384,
+      "questions_before": 192,
+      "questions_after": 192,
+      "questions_lost": 192,
+      "questions_gained": 192,
+      "extra_neutral_batches": 0,
+      "extra_examples": 0,
+      "extra_at_equal_or_better": false
+    },
+    {
+      "before": "positive-first-python-python.corrected",
+      "after": "negative-first-python-python.corrected",
+      "passed": true,
+      "flags": [],
+      "questions_n": 384,
+      "questions_before": 192,
+      "questions_after": 192,
+      "questions_lost": 0,
+      "questions_gained": 0,
+      "extra_neutral_batches": 0,
+      "extra_examples": 0,
+      "extra_at_equal_or_better": false
+    },
+    {
+      "before": "positive-first-python-python.corrected",
+      "after": "positive-first-rust-python.corrected",
+      "passed": true,
+      "flags": [],
+      "questions_n": 384,
+      "questions_before": 192,
+      "questions_after": 192,
+      "questions_lost": 0,
+      "questions_gained": 0,
+      "extra_neutral_batches": 0,
+      "extra_examples": 0,
+      "extra_at_equal_or_better": false
+    },
+    {
+      "before": "positive-first-python-python.corrected",
+      "after": "positive-first-python-rust.corrected",
+      "passed": true,
+      "flags": [],
+      "questions_n": 384,
+      "questions_before": 192,
+      "questions_after": 192,
+      "questions_lost": 0,
+      "questions_gained": 0,
+      "extra_neutral_batches": 0,
+      "extra_examples": 0,
+      "extra_at_equal_or_better": false
+    },
+    {
+      "before": "negative-first-python-python.raw",
+      "after": "negative-first-python-python.corrected",
+      "passed": false,
+      "flags": [
+        {
+          "code": "turn_count_regression",
+          "message": "Candidate used more turns while maintaining or improving accuracy.",
+          "turn_delta": 1
+        },
+        {
+          "code": "token_regression",
+          "token_delta": 771
+        }
+      ],
+      "questions_n": 384,
+      "questions_before": 192,
+      "questions_after": 192,
+      "questions_lost": 0,
+      "questions_gained": 0,
+      "extra_neutral_batches": 1,
+      "extra_examples": 3,
+      "extra_at_equal_or_better": true
+    },
+    {
+      "before": "none-python-python.raw",
+      "after": "negative-first-python-python.raw",
+      "passed": true,
+      "flags": [],
+      "questions_n": 384,
+      "questions_before": 192,
+      "questions_after": 192,
+      "questions_lost": 0,
+      "questions_gained": 0,
+      "extra_neutral_batches": 0,
+      "extra_examples": 0,
+      "extra_at_equal_or_better": false
+    },
+    {
+      "before": "negative-first-python-python.raw",
+      "after": "swap-negative-first-python-python.raw",
+      "passed": false,
+      "flags": [
+        {
+          "code": "accuracy_regression",
+          "message": "Candidate accuracy lost baseline coverage.",
+          "lost_task_count": 192
+        }
+      ],
+      "questions_n": 384,
+      "questions_before": 192,
+      "questions_after": 192,
+      "questions_lost": 192,
+      "questions_gained": 192,
+      "extra_neutral_batches": 0,
+      "extra_examples": 0,
+      "extra_at_equal_or_better": false
+    },
+    {
+      "before": "negative-first-python-python.raw",
+      "after": "negative-first-rust-python.raw",
+      "passed": true,
+      "flags": [],
+      "questions_n": 384,
+      "questions_before": 192,
+      "questions_after": 192,
+      "questions_lost": 0,
+      "questions_gained": 0,
+      "extra_neutral_batches": 0,
+      "extra_examples": 0,
+      "extra_at_equal_or_better": false
+    },
+    {
+      "before": "negative-first-python-python.raw",
+      "after": "negative-first-python-rust.raw",
+      "passed": true,
+      "flags": [],
+      "questions_n": 384,
+      "questions_before": 192,
+      "questions_after": 192,
+      "questions_lost": 0,
+      "questions_gained": 0,
+      "extra_neutral_batches": 0,
+      "extra_examples": 0,
+      "extra_at_equal_or_better": false
+    },
+    {
+      "before": "none-python-python.corrected",
+      "after": "negative-first-python-python.corrected",
+      "passed": true,
+      "flags": [],
+      "questions_n": 384,
+      "questions_before": 192,
+      "questions_after": 192,
+      "questions_lost": 0,
+      "questions_gained": 0,
+      "extra_neutral_batches": 0,
+      "extra_examples": 0,
+      "extra_at_equal_or_better": false
+    },
+    {
+      "before": "negative-first-python-python.corrected",
+      "after": "swap-negative-first-python-python.corrected",
+      "passed": false,
+      "flags": [
+        {
+          "code": "accuracy_regression",
+          "message": "Candidate accuracy lost baseline coverage.",
+          "lost_task_count": 192
+        }
+      ],
+      "questions_n": 384,
+      "questions_before": 192,
+      "questions_after": 192,
+      "questions_lost": 192,
+      "questions_gained": 192,
+      "extra_neutral_batches": 0,
+      "extra_examples": 0,
+      "extra_at_equal_or_better": false
+    },
+    {
+      "before": "negative-first-python-python.corrected",
+      "after": "negative-first-rust-python.corrected",
+      "passed": true,
+      "flags": [],
+      "questions_n": 384,
+      "questions_before": 192,
+      "questions_after": 192,
+      "questions_lost": 0,
+      "questions_gained": 0,
+      "extra_neutral_batches": 0,
+      "extra_examples": 0,
+      "extra_at_equal_or_better": false
+    },
+    {
+      "before": "negative-first-python-python.corrected",
+      "after": "negative-first-python-rust.corrected",
+      "passed": true,
+      "flags": [],
+      "questions_n": 384,
+      "questions_before": 192,
+      "questions_after": 192,
+      "questions_lost": 0,
+      "questions_gained": 0,
+      "extra_neutral_batches": 0,
+      "extra_examples": 0,
+      "extra_at_equal_or_better": false
+    },
+    {
+      "before": "swap-positive-first-python-python.raw",
+      "after": "swap-positive-first-python-python.corrected",
+      "passed": false,
+      "flags": [
+        {
+          "code": "turn_count_regression",
+          "message": "Candidate used more turns while maintaining or improving accuracy.",
+          "turn_delta": 1
+        },
+        {
+          "code": "token_regression",
+          "token_delta": 771
+        }
+      ],
+      "questions_n": 384,
+      "questions_before": 192,
+      "questions_after": 192,
+      "questions_lost": 0,
+      "questions_gained": 0,
+      "extra_neutral_batches": 1,
+      "extra_examples": 3,
+      "extra_at_equal_or_better": true
+    },
+    {
+      "before": "none-python-python.raw",
+      "after": "swap-positive-first-python-python.raw",
+      "passed": false,
+      "flags": [
+        {
+          "code": "accuracy_regression",
+          "message": "Candidate accuracy lost baseline coverage.",
+          "lost_task_count": 192
+        }
+      ],
+      "questions_n": 384,
+      "questions_before": 192,
+      "questions_after": 192,
+      "questions_lost": 192,
+      "questions_gained": 192,
+      "extra_neutral_batches": 0,
+      "extra_examples": 0,
+      "extra_at_equal_or_better": false
+    },
+    {
+      "before": "swap-positive-first-python-python.raw",
+      "after": "swap-negative-first-python-python.raw",
+      "passed": true,
+      "flags": [],
+      "questions_n": 384,
+      "questions_before": 192,
+      "questions_after": 192,
+      "questions_lost": 0,
+      "questions_gained": 0,
+      "extra_neutral_batches": 0,
+      "extra_examples": 0,
+      "extra_at_equal_or_better": false
+    },
+    {
+      "before": "swap-positive-first-python-python.raw",
+      "after": "swap-positive-first-rust-python.raw",
+      "passed": true,
+      "flags": [],
+      "questions_n": 384,
+      "questions_before": 192,
+      "questions_after": 192,
+      "questions_lost": 0,
+      "questions_gained": 0,
+      "extra_neutral_batches": 0,
+      "extra_examples": 0,
+      "extra_at_equal_or_better": false
+    },
+    {
+      "before": "swap-positive-first-python-python.raw",
+      "after": "swap-positive-first-python-rust.raw",
+      "passed": true,
+      "flags": [],
+      "questions_n": 384,
+      "questions_before": 192,
+      "questions_after": 192,
+      "questions_lost": 0,
+      "questions_gained": 0,
+      "extra_neutral_batches": 0,
+      "extra_examples": 0,
+      "extra_at_equal_or_better": false
+    },
+    {
+      "before": "none-python-python.corrected",
+      "after": "swap-positive-first-python-python.corrected",
+      "passed": false,
+      "flags": [
+        {
+          "code": "accuracy_regression",
+          "message": "Candidate accuracy lost baseline coverage.",
+          "lost_task_count": 192
+        }
+      ],
+      "questions_n": 384,
+      "questions_before": 192,
+      "questions_after": 192,
+      "questions_lost": 192,
+      "questions_gained": 192,
+      "extra_neutral_batches": 0,
+      "extra_examples": 0,
+      "extra_at_equal_or_better": false
+    },
+    {
+      "before": "swap-positive-first-python-python.corrected",
+      "after": "swap-negative-first-python-python.corrected",
+      "passed": true,
+      "flags": [],
+      "questions_n": 384,
+      "questions_before": 192,
+      "questions_after": 192,
+      "questions_lost": 0,
+      "questions_gained": 0,
+      "extra_neutral_batches": 0,
+      "extra_examples": 0,
+      "extra_at_equal_or_better": false
+    },
+    {
+      "before": "swap-positive-first-python-python.corrected",
+      "after": "swap-positive-first-rust-python.corrected",
+      "passed": true,
+      "flags": [],
+      "questions_n": 384,
+      "questions_before": 192,
+      "questions_after": 192,
+      "questions_lost": 0,
+      "questions_gained": 0,
+      "extra_neutral_batches": 0,
+      "extra_examples": 0,
+      "extra_at_equal_or_better": false
+    },
+    {
+      "before": "swap-positive-first-python-python.corrected",
+      "after": "swap-positive-first-python-rust.corrected",
+      "passed": true,
+      "flags": [],
+      "questions_n": 384,
+      "questions_before": 192,
+      "questions_after": 192,
+      "questions_lost": 0,
+      "questions_gained": 0,
+      "extra_neutral_batches": 0,
+      "extra_examples": 0,
+      "extra_at_equal_or_better": false
+    },
+    {
+      "before": "swap-negative-first-python-python.raw",
+      "after": "swap-negative-first-python-python.corrected",
+      "passed": false,
+      "flags": [
+        {
+          "code": "turn_count_regression",
+          "message": "Candidate used more turns while maintaining or improving accuracy.",
+          "turn_delta": 1
+        },
+        {
+          "code": "token_regression",
+          "token_delta": 771
+        }
+      ],
+      "questions_n": 384,
+      "questions_before": 192,
+      "questions_after": 192,
+      "questions_lost": 0,
+      "questions_gained": 0,
+      "extra_neutral_batches": 1,
+      "extra_examples": 3,
+      "extra_at_equal_or_better": true
+    },
+    {
+      "before": "none-python-python.raw",
+      "after": "swap-negative-first-python-python.raw",
+      "passed": false,
+      "flags": [
+        {
+          "code": "accuracy_regression",
+          "message": "Candidate accuracy lost baseline coverage.",
+          "lost_task_count": 192
+        }
+      ],
+      "questions_n": 384,
+      "questions_before": 192,
+      "questions_after": 192,
+      "questions_lost": 192,
+      "questions_gained": 192,
+      "extra_neutral_batches": 0,
+      "extra_examples": 0,
+      "extra_at_equal_or_better": false
+    },
+    {
+      "before": "swap-negative-first-python-python.raw",
+      "after": "swap-negative-first-rust-python.raw",
+      "passed": true,
+      "flags": [],
+      "questions_n": 384,
+      "questions_before": 192,
+      "questions_after": 192,
+      "questions_lost": 0,
+      "questions_gained": 0,
+      "extra_neutral_batches": 0,
+      "extra_examples": 0,
+      "extra_at_equal_or_better": false
+    },
+    {
+      "before": "swap-negative-first-python-python.raw",
+      "after": "swap-negative-first-python-rust.raw",
+      "passed": true,
+      "flags": [],
+      "questions_n": 384,
+      "questions_before": 192,
+      "questions_after": 192,
+      "questions_lost": 0,
+      "questions_gained": 0,
+      "extra_neutral_batches": 0,
+      "extra_examples": 0,
+      "extra_at_equal_or_better": false
+    },
+    {
+      "before": "none-python-python.corrected",
+      "after": "swap-negative-first-python-python.corrected",
+      "passed": false,
+      "flags": [
+        {
+          "code": "accuracy_regression",
+          "message": "Candidate accuracy lost baseline coverage.",
+          "lost_task_count": 192
+        }
+      ],
+      "questions_n": 384,
+      "questions_before": 192,
+      "questions_after": 192,
+      "questions_lost": 192,
+      "questions_gained": 192,
+      "extra_neutral_batches": 0,
+      "extra_examples": 0,
+      "extra_at_equal_or_better": false
+    },
+    {
+      "before": "swap-negative-first-python-python.corrected",
+      "after": "swap-negative-first-rust-python.corrected",
+      "passed": true,
+      "flags": [],
+      "questions_n": 384,
+      "questions_before": 192,
+      "questions_after": 192,
+      "questions_lost": 0,
+      "questions_gained": 0,
+      "extra_neutral_batches": 0,
+      "extra_examples": 0,
+      "extra_at_equal_or_better": false
+    },
+    {
+      "before": "swap-negative-first-python-python.corrected",
+      "after": "swap-negative-first-python-rust.corrected",
+      "passed": true,
+      "flags": [],
+      "questions_n": 384,
+      "questions_before": 192,
+      "questions_after": 192,
+      "questions_lost": 0,
+      "questions_gained": 0,
+      "extra_neutral_batches": 0,
+      "extra_examples": 0,
+      "extra_at_equal_or_better": false
+    },
+    {
+      "before": "none-python-rust.raw",
+      "after": "none-python-rust.corrected",
+      "passed": false,
+      "flags": [
+        {
+          "code": "turn_count_regression",
+          "message": "Candidate used more turns while maintaining or improving accuracy.",
+          "turn_delta": 1
+        },
+        {
+          "code": "token_regression",
+          "token_delta": 771
+        }
+      ],
+      "questions_n": 384,
+      "questions_before": 192,
+      "questions_after": 192,
+      "questions_lost": 0,
+      "questions_gained": 0,
+      "extra_neutral_batches": 1,
+      "extra_examples": 3,
+      "extra_at_equal_or_better": true
+    },
+    {
+      "before": "none-python-rust.raw",
+      "after": "none-python-rust.previous",
+      "passed": true,
+      "flags": [],
+      "questions_n": 384,
+      "questions_before": 192,
+      "questions_after": 192,
+      "questions_lost": 0,
+      "questions_gained": 0,
+      "extra_neutral_batches": 0,
+      "extra_examples": 0,
+      "extra_at_equal_or_better": false
+    },
+    {
+      "before": "none-python-rust.previous",
+      "after": "none-python-rust.corrected",
+      "passed": false,
+      "flags": [
+        {
+          "code": "turn_count_regression",
+          "message": "Candidate used more turns while maintaining or improving accuracy.",
+          "turn_delta": 1
+        },
+        {
+          "code": "token_regression",
+          "token_delta": 771
+        }
+      ],
+      "questions_n": 384,
+      "questions_before": 192,
+      "questions_after": 192,
+      "questions_lost": 0,
+      "questions_gained": 0,
+      "extra_neutral_batches": 1,
+      "extra_examples": 3,
+      "extra_at_equal_or_better": true
+    },
+    {
+      "before": "none-python-rust.raw",
+      "after": "none-rust-rust.raw",
+      "passed": true,
+      "flags": [],
+      "questions_n": 384,
+      "questions_before": 192,
+      "questions_after": 192,
+      "questions_lost": 0,
+      "questions_gained": 0,
+      "extra_neutral_batches": 0,
+      "extra_examples": 0,
+      "extra_at_equal_or_better": false
+    },
+    {
+      "before": "none-python-rust.corrected",
+      "after": "none-rust-rust.corrected",
+      "passed": true,
+      "flags": [],
+      "questions_n": 384,
+      "questions_before": 192,
+      "questions_after": 192,
+      "questions_lost": 0,
+      "questions_gained": 0,
+      "extra_neutral_batches": 0,
+      "extra_examples": 0,
+      "extra_at_equal_or_better": false
+    },
+    {
+      "before": "positive-first-python-rust.raw",
+      "after": "positive-first-python-rust.corrected",
+      "passed": false,
+      "flags": [
+        {
+          "code": "turn_count_regression",
+          "message": "Candidate used more turns while maintaining or improving accuracy.",
+          "turn_delta": 1
+        },
+        {
+          "code": "token_regression",
+          "token_delta": 771
+        }
+      ],
+      "questions_n": 384,
+      "questions_before": 192,
+      "questions_after": 192,
+      "questions_lost": 0,
+      "questions_gained": 0,
+      "extra_neutral_batches": 1,
+      "extra_examples": 3,
+      "extra_at_equal_or_better": true
+    },
+    {
+      "before": "none-python-rust.raw",
+      "after": "positive-first-python-rust.raw",
+      "passed": true,
+      "flags": [],
+      "questions_n": 384,
+      "questions_before": 192,
+      "questions_after": 192,
+      "questions_lost": 0,
+      "questions_gained": 0,
+      "extra_neutral_batches": 0,
+      "extra_examples": 0,
+      "extra_at_equal_or_better": false
+    },
+    {
+      "before": "positive-first-python-rust.raw",
+      "after": "swap-positive-first-python-rust.raw",
+      "passed": false,
+      "flags": [
+        {
+          "code": "accuracy_regression",
+          "message": "Candidate accuracy lost baseline coverage.",
+          "lost_task_count": 192
+        }
+      ],
+      "questions_n": 384,
+      "questions_before": 192,
+      "questions_after": 192,
+      "questions_lost": 192,
+      "questions_gained": 192,
+      "extra_neutral_batches": 0,
+      "extra_examples": 0,
+      "extra_at_equal_or_better": false
+    },
+    {
+      "before": "positive-first-python-rust.raw",
+      "after": "negative-first-python-rust.raw",
+      "passed": true,
+      "flags": [],
+      "questions_n": 384,
+      "questions_before": 192,
+      "questions_after": 192,
+      "questions_lost": 0,
+      "questions_gained": 0,
+      "extra_neutral_batches": 0,
+      "extra_examples": 0,
+      "extra_at_equal_or_better": false
+    },
+    {
+      "before": "positive-first-python-rust.raw",
+      "after": "positive-first-rust-rust.raw",
+      "passed": true,
+      "flags": [],
+      "questions_n": 384,
+      "questions_before": 192,
+      "questions_after": 192,
+      "questions_lost": 0,
+      "questions_gained": 0,
+      "extra_neutral_batches": 0,
+      "extra_examples": 0,
+      "extra_at_equal_or_better": false
+    },
+    {
+      "before": "none-python-rust.corrected",
+      "after": "positive-first-python-rust.corrected",
+      "passed": true,
+      "flags": [],
+      "questions_n": 384,
+      "questions_before": 192,
+      "questions_after": 192,
+      "questions_lost": 0,
+      "questions_gained": 0,
+      "extra_neutral_batches": 0,
+      "extra_examples": 0,
+      "extra_at_equal_or_better": false
+    },
+    {
+      "before": "positive-first-python-rust.corrected",
+      "after": "swap-positive-first-python-rust.corrected",
+      "passed": false,
+      "flags": [
+        {
+          "code": "accuracy_regression",
+          "message": "Candidate accuracy lost baseline coverage.",
+          "lost_task_count": 192
+        }
+      ],
+      "questions_n": 384,
+      "questions_before": 192,
+      "questions_after": 192,
+      "questions_lost": 192,
+      "questions_gained": 192,
+      "extra_neutral_batches": 0,
+      "extra_examples": 0,
+      "extra_at_equal_or_better": false
+    },
+    {
+      "before": "positive-first-python-rust.corrected",
+      "after": "negative-first-python-rust.corrected",
+      "passed": true,
+      "flags": [],
+      "questions_n": 384,
+      "questions_before": 192,
+      "questions_after": 192,
+      "questions_lost": 0,
+      "questions_gained": 0,
+      "extra_neutral_batches": 0,
+      "extra_examples": 0,
+      "extra_at_equal_or_better": false
+    },
+    {
+      "before": "positive-first-python-rust.corrected",
+      "after": "positive-first-rust-rust.corrected",
+      "passed": true,
+      "flags": [],
+      "questions_n": 384,
+      "questions_before": 192,
+      "questions_after": 192,
+      "questions_lost": 0,
+      "questions_gained": 0,
+      "extra_neutral_batches": 0,
+      "extra_examples": 0,
+      "extra_at_equal_or_better": false
+    },
+    {
+      "before": "negative-first-python-rust.raw",
+      "after": "negative-first-python-rust.corrected",
+      "passed": false,
+      "flags": [
+        {
+          "code": "turn_count_regression",
+          "message": "Candidate used more turns while maintaining or improving accuracy.",
+          "turn_delta": 1
+        },
+        {
+          "code": "token_regression",
+          "token_delta": 771
+        }
+      ],
+      "questions_n": 384,
+      "questions_before": 192,
+      "questions_after": 192,
+      "questions_lost": 0,
+      "questions_gained": 0,
+      "extra_neutral_batches": 1,
+      "extra_examples": 3,
+      "extra_at_equal_or_better": true
+    },
+    {
+      "before": "none-python-rust.raw",
+      "after": "negative-first-python-rust.raw",
+      "passed": true,
+      "flags": [],
+      "questions_n": 384,
+      "questions_before": 192,
+      "questions_after": 192,
+      "questions_lost": 0,
+      "questions_gained": 0,
+      "extra_neutral_batches": 0,
+      "extra_examples": 0,
+      "extra_at_equal_or_better": false
+    },
+    {
+      "before": "negative-first-python-rust.raw",
+      "after": "swap-negative-first-python-rust.raw",
+      "passed": false,
+      "flags": [
+        {
+          "code": "accuracy_regression",
+          "message": "Candidate accuracy lost baseline coverage.",
+          "lost_task_count": 192
+        }
+      ],
+      "questions_n": 384,
+      "questions_before": 192,
+      "questions_after": 192,
+      "questions_lost": 192,
+      "questions_gained": 192,
+      "extra_neutral_batches": 0,
+      "extra_examples": 0,
+      "extra_at_equal_or_better": false
+    },
+    {
+      "before": "negative-first-python-rust.raw",
+      "after": "negative-first-rust-rust.raw",
+      "passed": true,
+      "flags": [],
+      "questions_n": 384,
+      "questions_before": 192,
+      "questions_after": 192,
+      "questions_lost": 0,
+      "questions_gained": 0,
+      "extra_neutral_batches": 0,
+      "extra_examples": 0,
+      "extra_at_equal_or_better": false
+    },
+    {
+      "before": "none-python-rust.corrected",
+      "after": "negative-first-python-rust.corrected",
+      "passed": true,
+      "flags": [],
+      "questions_n": 384,
+      "questions_before": 192,
+      "questions_after": 192,
+      "questions_lost": 0,
+      "questions_gained": 0,
+      "extra_neutral_batches": 0,
+      "extra_examples": 0,
+      "extra_at_equal_or_better": false
+    },
+    {
+      "before": "negative-first-python-rust.corrected",
+      "after": "swap-negative-first-python-rust.corrected",
+      "passed": false,
+      "flags": [
+        {
+          "code": "accuracy_regression",
+          "message": "Candidate accuracy lost baseline coverage.",
+          "lost_task_count": 192
+        }
+      ],
+      "questions_n": 384,
+      "questions_before": 192,
+      "questions_after": 192,
+      "questions_lost": 192,
+      "questions_gained": 192,
+      "extra_neutral_batches": 0,
+      "extra_examples": 0,
+      "extra_at_equal_or_better": false
+    },
+    {
+      "before": "negative-first-python-rust.corrected",
+      "after": "negative-first-rust-rust.corrected",
+      "passed": true,
+      "flags": [],
+      "questions_n": 384,
+      "questions_before": 192,
+      "questions_after": 192,
+      "questions_lost": 0,
+      "questions_gained": 0,
+      "extra_neutral_batches": 0,
+      "extra_examples": 0,
+      "extra_at_equal_or_better": false
+    },
+    {
+      "before": "swap-positive-first-python-rust.raw",
+      "after": "swap-positive-first-python-rust.corrected",
+      "passed": false,
+      "flags": [
+        {
+          "code": "turn_count_regression",
+          "message": "Candidate used more turns while maintaining or improving accuracy.",
+          "turn_delta": 1
+        },
+        {
+          "code": "token_regression",
+          "token_delta": 771
+        }
+      ],
+      "questions_n": 384,
+      "questions_before": 192,
+      "questions_after": 192,
+      "questions_lost": 0,
+      "questions_gained": 0,
+      "extra_neutral_batches": 1,
+      "extra_examples": 3,
+      "extra_at_equal_or_better": true
+    },
+    {
+      "before": "none-python-rust.raw",
+      "after": "swap-positive-first-python-rust.raw",
+      "passed": false,
+      "flags": [
+        {
+          "code": "accuracy_regression",
+          "message": "Candidate accuracy lost baseline coverage.",
+          "lost_task_count": 192
+        }
+      ],
+      "questions_n": 384,
+      "questions_before": 192,
+      "questions_after": 192,
+      "questions_lost": 192,
+      "questions_gained": 192,
+      "extra_neutral_batches": 0,
+      "extra_examples": 0,
+      "extra_at_equal_or_better": false
+    },
+    {
+      "before": "swap-positive-first-python-rust.raw",
+      "after": "swap-negative-first-python-rust.raw",
+      "passed": true,
+      "flags": [],
+      "questions_n": 384,
+      "questions_before": 192,
+      "questions_after": 192,
+      "questions_lost": 0,
+      "questions_gained": 0,
+      "extra_neutral_batches": 0,
+      "extra_examples": 0,
+      "extra_at_equal_or_better": false
+    },
+    {
+      "before": "swap-positive-first-python-rust.raw",
+      "after": "swap-positive-first-rust-rust.raw",
+      "passed": true,
+      "flags": [],
+      "questions_n": 384,
+      "questions_before": 192,
+      "questions_after": 192,
+      "questions_lost": 0,
+      "questions_gained": 0,
+      "extra_neutral_batches": 0,
+      "extra_examples": 0,
+      "extra_at_equal_or_better": false
+    },
+    {
+      "before": "none-python-rust.corrected",
+      "after": "swap-positive-first-python-rust.corrected",
+      "passed": false,
+      "flags": [
+        {
+          "code": "accuracy_regression",
+          "message": "Candidate accuracy lost baseline coverage.",
+          "lost_task_count": 192
+        }
+      ],
+      "questions_n": 384,
+      "questions_before": 192,
+      "questions_after": 192,
+      "questions_lost": 192,
+      "questions_gained": 192,
+      "extra_neutral_batches": 0,
+      "extra_examples": 0,
+      "extra_at_equal_or_better": false
+    },
+    {
+      "before": "swap-positive-first-python-rust.corrected",
+      "after": "swap-negative-first-python-rust.corrected",
+      "passed": true,
+      "flags": [],
+      "questions_n": 384,
+      "questions_before": 192,
+      "questions_after": 192,
+      "questions_lost": 0,
+      "questions_gained": 0,
+      "extra_neutral_batches": 0,
+      "extra_examples": 0,
+      "extra_at_equal_or_better": false
+    },
+    {
+      "before": "swap-positive-first-python-rust.corrected",
+      "after": "swap-positive-first-rust-rust.corrected",
+      "passed": true,
+      "flags": [],
+      "questions_n": 384,
+      "questions_before": 192,
+      "questions_after": 192,
+      "questions_lost": 0,
+      "questions_gained": 0,
+      "extra_neutral_batches": 0,
+      "extra_examples": 0,
+      "extra_at_equal_or_better": false
+    },
+    {
+      "before": "swap-negative-first-python-rust.raw",
+      "after": "swap-negative-first-python-rust.corrected",
+      "passed": false,
+      "flags": [
+        {
+          "code": "turn_count_regression",
+          "message": "Candidate used more turns while maintaining or improving accuracy.",
+          "turn_delta": 1
+        },
+        {
+          "code": "token_regression",
+          "token_delta": 771
+        }
+      ],
+      "questions_n": 384,
+      "questions_before": 192,
+      "questions_after": 192,
+      "questions_lost": 0,
+      "questions_gained": 0,
+      "extra_neutral_batches": 1,
+      "extra_examples": 3,
+      "extra_at_equal_or_better": true
+    },
+    {
+      "before": "none-python-rust.raw",
+      "after": "swap-negative-first-python-rust.raw",
+      "passed": false,
+      "flags": [
+        {
+          "code": "accuracy_regression",
+          "message": "Candidate accuracy lost baseline coverage.",
+          "lost_task_count": 192
+        }
+      ],
+      "questions_n": 384,
+      "questions_before": 192,
+      "questions_after": 192,
+      "questions_lost": 192,
+      "questions_gained": 192,
+      "extra_neutral_batches": 0,
+      "extra_examples": 0,
+      "extra_at_equal_or_better": false
+    },
+    {
+      "before": "swap-negative-first-python-rust.raw",
+      "after": "swap-negative-first-rust-rust.raw",
+      "passed": true,
+      "flags": [],
+      "questions_n": 384,
+      "questions_before": 192,
+      "questions_after": 192,
+      "questions_lost": 0,
+      "questions_gained": 0,
+      "extra_neutral_batches": 0,
+      "extra_examples": 0,
+      "extra_at_equal_or_better": false
+    },
+    {
+      "before": "none-python-rust.corrected",
+      "after": "swap-negative-first-python-rust.corrected",
+      "passed": false,
+      "flags": [
+        {
+          "code": "accuracy_regression",
+          "message": "Candidate accuracy lost baseline coverage.",
+          "lost_task_count": 192
+        }
+      ],
+      "questions_n": 384,
+      "questions_before": 192,
+      "questions_after": 192,
+      "questions_lost": 192,
+      "questions_gained": 192,
+      "extra_neutral_batches": 0,
+      "extra_examples": 0,
+      "extra_at_equal_or_better": false
+    },
+    {
+      "before": "swap-negative-first-python-rust.corrected",
+      "after": "swap-negative-first-rust-rust.corrected",
+      "passed": true,
+      "flags": [],
+      "questions_n": 384,
+      "questions_before": 192,
+      "questions_after": 192,
+      "questions_lost": 0,
+      "questions_gained": 0,
+      "extra_neutral_batches": 0,
+      "extra_examples": 0,
+      "extra_at_equal_or_better": false
+    },
+    {
+      "before": "none-rust-python.raw",
+      "after": "none-rust-python.corrected",
+      "passed": false,
+      "flags": [
+        {
+          "code": "turn_count_regression",
+          "message": "Candidate used more turns while maintaining or improving accuracy.",
+          "turn_delta": 1
+        },
+        {
+          "code": "token_regression",
+          "token_delta": 771
+        }
+      ],
+      "questions_n": 384,
+      "questions_before": 192,
+      "questions_after": 192,
+      "questions_lost": 0,
+      "questions_gained": 0,
+      "extra_neutral_batches": 1,
+      "extra_examples": 3,
+      "extra_at_equal_or_better": true
+    },
+    {
+      "before": "none-rust-python.raw",
+      "after": "none-rust-python.previous",
+      "passed": true,
+      "flags": [],
+      "questions_n": 384,
+      "questions_before": 192,
+      "questions_after": 192,
+      "questions_lost": 0,
+      "questions_gained": 0,
+      "extra_neutral_batches": 0,
+      "extra_examples": 0,
+      "extra_at_equal_or_better": false
+    },
+    {
+      "before": "none-rust-python.previous",
+      "after": "none-rust-python.corrected",
+      "passed": false,
+      "flags": [
+        {
+          "code": "turn_count_regression",
+          "message": "Candidate used more turns while maintaining or improving accuracy.",
+          "turn_delta": 1
+        },
+        {
+          "code": "token_regression",
+          "token_delta": 771
+        }
+      ],
+      "questions_n": 384,
+      "questions_before": 192,
+      "questions_after": 192,
+      "questions_lost": 0,
+      "questions_gained": 0,
+      "extra_neutral_batches": 1,
+      "extra_examples": 3,
+      "extra_at_equal_or_better": true
+    },
+    {
+      "before": "none-rust-python.raw",
+      "after": "none-rust-rust.raw",
+      "passed": true,
+      "flags": [],
+      "questions_n": 384,
+      "questions_before": 192,
+      "questions_after": 192,
+      "questions_lost": 0,
+      "questions_gained": 0,
+      "extra_neutral_batches": 0,
+      "extra_examples": 0,
+      "extra_at_equal_or_better": false
+    },
+    {
+      "before": "none-rust-python.corrected",
+      "after": "none-rust-rust.corrected",
+      "passed": true,
+      "flags": [],
+      "questions_n": 384,
+      "questions_before": 192,
+      "questions_after": 192,
+      "questions_lost": 0,
+      "questions_gained": 0,
+      "extra_neutral_batches": 0,
+      "extra_examples": 0,
+      "extra_at_equal_or_better": false
+    },
+    {
+      "before": "positive-first-rust-python.raw",
+      "after": "positive-first-rust-python.corrected",
+      "passed": false,
+      "flags": [
+        {
+          "code": "turn_count_regression",
+          "message": "Candidate used more turns while maintaining or improving accuracy.",
+          "turn_delta": 1
+        },
+        {
+          "code": "token_regression",
+          "token_delta": 771
+        }
+      ],
+      "questions_n": 384,
+      "questions_before": 192,
+      "questions_after": 192,
+      "questions_lost": 0,
+      "questions_gained": 0,
+      "extra_neutral_batches": 1,
+      "extra_examples": 3,
+      "extra_at_equal_or_better": true
+    },
+    {
+      "before": "none-rust-python.raw",
+      "after": "positive-first-rust-python.raw",
+      "passed": true,
+      "flags": [],
+      "questions_n": 384,
+      "questions_before": 192,
+      "questions_after": 192,
+      "questions_lost": 0,
+      "questions_gained": 0,
+      "extra_neutral_batches": 0,
+      "extra_examples": 0,
+      "extra_at_equal_or_better": false
+    },
+    {
+      "before": "positive-first-rust-python.raw",
+      "after": "swap-positive-first-rust-python.raw",
+      "passed": false,
+      "flags": [
+        {
+          "code": "accuracy_regression",
+          "message": "Candidate accuracy lost baseline coverage.",
+          "lost_task_count": 192
+        }
+      ],
+      "questions_n": 384,
+      "questions_before": 192,
+      "questions_after": 192,
+      "questions_lost": 192,
+      "questions_gained": 192,
+      "extra_neutral_batches": 0,
+      "extra_examples": 0,
+      "extra_at_equal_or_better": false
+    },
+    {
+      "before": "positive-first-rust-python.raw",
+      "after": "negative-first-rust-python.raw",
+      "passed": true,
+      "flags": [],
+      "questions_n": 384,
+      "questions_before": 192,
+      "questions_after": 192,
+      "questions_lost": 0,
+      "questions_gained": 0,
+      "extra_neutral_batches": 0,
+      "extra_examples": 0,
+      "extra_at_equal_or_better": false
+    },
+    {
+      "before": "positive-first-rust-python.raw",
+      "after": "positive-first-rust-rust.raw",
+      "passed": true,
+      "flags": [],
+      "questions_n": 384,
+      "questions_before": 192,
+      "questions_after": 192,
+      "questions_lost": 0,
+      "questions_gained": 0,
+      "extra_neutral_batches": 0,
+      "extra_examples": 0,
+      "extra_at_equal_or_better": false
+    },
+    {
+      "before": "none-rust-python.corrected",
+      "after": "positive-first-rust-python.corrected",
+      "passed": true,
+      "flags": [],
+      "questions_n": 384,
+      "questions_before": 192,
+      "questions_after": 192,
+      "questions_lost": 0,
+      "questions_gained": 0,
+      "extra_neutral_batches": 0,
+      "extra_examples": 0,
+      "extra_at_equal_or_better": false
+    },
+    {
+      "before": "positive-first-rust-python.corrected",
+      "after": "swap-positive-first-rust-python.corrected",
+      "passed": false,
+      "flags": [
+        {
+          "code": "accuracy_regression",
+          "message": "Candidate accuracy lost baseline coverage.",
+          "lost_task_count": 192
+        }
+      ],
+      "questions_n": 384,
+      "questions_before": 192,
+      "questions_after": 192,
+      "questions_lost": 192,
+      "questions_gained": 192,
+      "extra_neutral_batches": 0,
+      "extra_examples": 0,
+      "extra_at_equal_or_better": false
+    },
+    {
+      "before": "positive-first-rust-python.corrected",
+      "after": "negative-first-rust-python.corrected",
+      "passed": true,
+      "flags": [],
+      "questions_n": 384,
+      "questions_before": 192,
+      "questions_after": 192,
+      "questions_lost": 0,
+      "questions_gained": 0,
+      "extra_neutral_batches": 0,
+      "extra_examples": 0,
+      "extra_at_equal_or_better": false
+    },
+    {
+      "before": "positive-first-rust-python.corrected",
+      "after": "positive-first-rust-rust.corrected",
+      "passed": true,
+      "flags": [],
+      "questions_n": 384,
+      "questions_before": 192,
+      "questions_after": 192,
+      "questions_lost": 0,
+      "questions_gained": 0,
+      "extra_neutral_batches": 0,
+      "extra_examples": 0,
+      "extra_at_equal_or_better": false
+    },
+    {
+      "before": "negative-first-rust-python.raw",
+      "after": "negative-first-rust-python.corrected",
+      "passed": false,
+      "flags": [
+        {
+          "code": "turn_count_regression",
+          "message": "Candidate used more turns while maintaining or improving accuracy.",
+          "turn_delta": 1
+        },
+        {
+          "code": "token_regression",
+          "token_delta": 771
+        }
+      ],
+      "questions_n": 384,
+      "questions_before": 192,
+      "questions_after": 192,
+      "questions_lost": 0,
+      "questions_gained": 0,
+      "extra_neutral_batches": 1,
+      "extra_examples": 3,
+      "extra_at_equal_or_better": true
+    },
+    {
+      "before": "none-rust-python.raw",
+      "after": "negative-first-rust-python.raw",
+      "passed": true,
+      "flags": [],
+      "questions_n": 384,
+      "questions_before": 192,
+      "questions_after": 192,
+      "questions_lost": 0,
+      "questions_gained": 0,
+      "extra_neutral_batches": 0,
+      "extra_examples": 0,
+      "extra_at_equal_or_better": false
+    },
+    {
+      "before": "negative-first-rust-python.raw",
+      "after": "swap-negative-first-rust-python.raw",
+      "passed": false,
+      "flags": [
+        {
+          "code": "accuracy_regression",
+          "message": "Candidate accuracy lost baseline coverage.",
+          "lost_task_count": 192
+        }
+      ],
+      "questions_n": 384,
+      "questions_before": 192,
+      "questions_after": 192,
+      "questions_lost": 192,
+      "questions_gained": 192,
+      "extra_neutral_batches": 0,
+      "extra_examples": 0,
+      "extra_at_equal_or_better": false
+    },
+    {
+      "before": "negative-first-rust-python.raw",
+      "after": "negative-first-rust-rust.raw",
+      "passed": true,
+      "flags": [],
+      "questions_n": 384,
+      "questions_before": 192,
+      "questions_after": 192,
+      "questions_lost": 0,
+      "questions_gained": 0,
+      "extra_neutral_batches": 0,
+      "extra_examples": 0,
+      "extra_at_equal_or_better": false
+    },
+    {
+      "before": "none-rust-python.corrected",
+      "after": "negative-first-rust-python.corrected",
+      "passed": true,
+      "flags": [],
+      "questions_n": 384,
+      "questions_before": 192,
+      "questions_after": 192,
+      "questions_lost": 0,
+      "questions_gained": 0,
+      "extra_neutral_batches": 0,
+      "extra_examples": 0,
+      "extra_at_equal_or_better": false
+    },
+    {
+      "before": "negative-first-rust-python.corrected",
+      "after": "swap-negative-first-rust-python.corrected",
+      "passed": false,
+      "flags": [
+        {
+          "code": "accuracy_regression",
+          "message": "Candidate accuracy lost baseline coverage.",
+          "lost_task_count": 192
+        }
+      ],
+      "questions_n": 384,
+      "questions_before": 192,
+      "questions_after": 192,
+      "questions_lost": 192,
+      "questions_gained": 192,
+      "extra_neutral_batches": 0,
+      "extra_examples": 0,
+      "extra_at_equal_or_better": false
+    },
+    {
+      "before": "negative-first-rust-python.corrected",
+      "after": "negative-first-rust-rust.corrected",
+      "passed": true,
+      "flags": [],
+      "questions_n": 384,
+      "questions_before": 192,
+      "questions_after": 192,
+      "questions_lost": 0,
+      "questions_gained": 0,
+      "extra_neutral_batches": 0,
+      "extra_examples": 0,
+      "extra_at_equal_or_better": false
+    },
+    {
+      "before": "swap-positive-first-rust-python.raw",
+      "after": "swap-positive-first-rust-python.corrected",
+      "passed": false,
+      "flags": [
+        {
+          "code": "turn_count_regression",
+          "message": "Candidate used more turns while maintaining or improving accuracy.",
+          "turn_delta": 1
+        },
+        {
+          "code": "token_regression",
+          "token_delta": 771
+        }
+      ],
+      "questions_n": 384,
+      "questions_before": 192,
+      "questions_after": 192,
+      "questions_lost": 0,
+      "questions_gained": 0,
+      "extra_neutral_batches": 1,
+      "extra_examples": 3,
+      "extra_at_equal_or_better": true
+    },
+    {
+      "before": "none-rust-python.raw",
+      "after": "swap-positive-first-rust-python.raw",
+      "passed": false,
+      "flags": [
+        {
+          "code": "accuracy_regression",
+          "message": "Candidate accuracy lost baseline coverage.",
+          "lost_task_count": 192
+        }
+      ],
+      "questions_n": 384,
+      "questions_before": 192,
+      "questions_after": 192,
+      "questions_lost": 192,
+      "questions_gained": 192,
+      "extra_neutral_batches": 0,
+      "extra_examples": 0,
+      "extra_at_equal_or_better": false
+    },
+    {
+      "before": "swap-positive-first-rust-python.raw",
+      "after": "swap-negative-first-rust-python.raw",
+      "passed": true,
+      "flags": [],
+      "questions_n": 384,
+      "questions_before": 192,
+      "questions_after": 192,
+      "questions_lost": 0,
+      "questions_gained": 0,
+      "extra_neutral_batches": 0,
+      "extra_examples": 0,
+      "extra_at_equal_or_better": false
+    },
+    {
+      "before": "swap-positive-first-rust-python.raw",
+      "after": "swap-positive-first-rust-rust.raw",
+      "passed": true,
+      "flags": [],
+      "questions_n": 384,
+      "questions_before": 192,
+      "questions_after": 192,
+      "questions_lost": 0,
+      "questions_gained": 0,
+      "extra_neutral_batches": 0,
+      "extra_examples": 0,
+      "extra_at_equal_or_better": false
+    },
+    {
+      "before": "none-rust-python.corrected",
+      "after": "swap-positive-first-rust-python.corrected",
+      "passed": false,
+      "flags": [
+        {
+          "code": "accuracy_regression",
+          "message": "Candidate accuracy lost baseline coverage.",
+          "lost_task_count": 192
+        }
+      ],
+      "questions_n": 384,
+      "questions_before": 192,
+      "questions_after": 192,
+      "questions_lost": 192,
+      "questions_gained": 192,
+      "extra_neutral_batches": 0,
+      "extra_examples": 0,
+      "extra_at_equal_or_better": false
+    },
+    {
+      "before": "swap-positive-first-rust-python.corrected",
+      "after": "swap-negative-first-rust-python.corrected",
+      "passed": true,
+      "flags": [],
+      "questions_n": 384,
+      "questions_before": 192,
+      "questions_after": 192,
+      "questions_lost": 0,
+      "questions_gained": 0,
+      "extra_neutral_batches": 0,
+      "extra_examples": 0,
+      "extra_at_equal_or_better": false
+    },
+    {
+      "before": "swap-positive-first-rust-python.corrected",
+      "after": "swap-positive-first-rust-rust.corrected",
+      "passed": true,
+      "flags": [],
+      "questions_n": 384,
+      "questions_before": 192,
+      "questions_after": 192,
+      "questions_lost": 0,
+      "questions_gained": 0,
+      "extra_neutral_batches": 0,
+      "extra_examples": 0,
+      "extra_at_equal_or_better": false
+    },
+    {
+      "before": "swap-negative-first-rust-python.raw",
+      "after": "swap-negative-first-rust-python.corrected",
+      "passed": false,
+      "flags": [
+        {
+          "code": "turn_count_regression",
+          "message": "Candidate used more turns while maintaining or improving accuracy.",
+          "turn_delta": 1
+        },
+        {
+          "code": "token_regression",
+          "token_delta": 771
+        }
+      ],
+      "questions_n": 384,
+      "questions_before": 192,
+      "questions_after": 192,
+      "questions_lost": 0,
+      "questions_gained": 0,
+      "extra_neutral_batches": 1,
+      "extra_examples": 3,
+      "extra_at_equal_or_better": true
+    },
+    {
+      "before": "none-rust-python.raw",
+      "after": "swap-negative-first-rust-python.raw",
+      "passed": false,
+      "flags": [
+        {
+          "code": "accuracy_regression",
+          "message": "Candidate accuracy lost baseline coverage.",
+          "lost_task_count": 192
+        }
+      ],
+      "questions_n": 384,
+      "questions_before": 192,
+      "questions_after": 192,
+      "questions_lost": 192,
+      "questions_gained": 192,
+      "extra_neutral_batches": 0,
+      "extra_examples": 0,
+      "extra_at_equal_or_better": false
+    },
+    {
+      "before": "swap-negative-first-rust-python.raw",
+      "after": "swap-negative-first-rust-rust.raw",
+      "passed": true,
+      "flags": [],
+      "questions_n": 384,
+      "questions_before": 192,
+      "questions_after": 192,
+      "questions_lost": 0,
+      "questions_gained": 0,
+      "extra_neutral_batches": 0,
+      "extra_examples": 0,
+      "extra_at_equal_or_better": false
+    },
+    {
+      "before": "none-rust-python.corrected",
+      "after": "swap-negative-first-rust-python.corrected",
+      "passed": false,
+      "flags": [
+        {
+          "code": "accuracy_regression",
+          "message": "Candidate accuracy lost baseline coverage.",
+          "lost_task_count": 192
+        }
+      ],
+      "questions_n": 384,
+      "questions_before": 192,
+      "questions_after": 192,
+      "questions_lost": 192,
+      "questions_gained": 192,
+      "extra_neutral_batches": 0,
+      "extra_examples": 0,
+      "extra_at_equal_or_better": false
+    },
+    {
+      "before": "swap-negative-first-rust-python.corrected",
+      "after": "swap-negative-first-rust-rust.corrected",
+      "passed": true,
+      "flags": [],
+      "questions_n": 384,
+      "questions_before": 192,
+      "questions_after": 192,
+      "questions_lost": 0,
+      "questions_gained": 0,
+      "extra_neutral_batches": 0,
+      "extra_examples": 0,
+      "extra_at_equal_or_better": false
+    },
+    {
+      "before": "none-rust-rust.raw",
+      "after": "none-rust-rust.corrected",
+      "passed": false,
+      "flags": [
+        {
+          "code": "turn_count_regression",
+          "message": "Candidate used more turns while maintaining or improving accuracy.",
+          "turn_delta": 1
+        },
+        {
+          "code": "token_regression",
+          "token_delta": 771
+        }
+      ],
+      "questions_n": 384,
+      "questions_before": 192,
+      "questions_after": 192,
+      "questions_lost": 0,
+      "questions_gained": 0,
+      "extra_neutral_batches": 1,
+      "extra_examples": 3,
+      "extra_at_equal_or_better": true
+    },
+    {
+      "before": "none-rust-rust.raw",
+      "after": "none-rust-rust.previous",
+      "passed": true,
+      "flags": [],
+      "questions_n": 384,
+      "questions_before": 192,
+      "questions_after": 192,
+      "questions_lost": 0,
+      "questions_gained": 0,
+      "extra_neutral_batches": 0,
+      "extra_examples": 0,
+      "extra_at_equal_or_better": false
+    },
+    {
+      "before": "none-rust-rust.previous",
+      "after": "none-rust-rust.corrected",
+      "passed": false,
+      "flags": [
+        {
+          "code": "turn_count_regression",
+          "message": "Candidate used more turns while maintaining or improving accuracy.",
+          "turn_delta": 1
+        },
+        {
+          "code": "token_regression",
+          "token_delta": 771
+        }
+      ],
+      "questions_n": 384,
+      "questions_before": 192,
+      "questions_after": 192,
+      "questions_lost": 0,
+      "questions_gained": 0,
+      "extra_neutral_batches": 1,
+      "extra_examples": 3,
+      "extra_at_equal_or_better": true
+    },
+    {
+      "before": "positive-first-rust-rust.raw",
+      "after": "positive-first-rust-rust.corrected",
+      "passed": false,
+      "flags": [
+        {
+          "code": "turn_count_regression",
+          "message": "Candidate used more turns while maintaining or improving accuracy.",
+          "turn_delta": 1
+        },
+        {
+          "code": "token_regression",
+          "token_delta": 771
+        }
+      ],
+      "questions_n": 384,
+      "questions_before": 192,
+      "questions_after": 192,
+      "questions_lost": 0,
+      "questions_gained": 0,
+      "extra_neutral_batches": 1,
+      "extra_examples": 3,
+      "extra_at_equal_or_better": true
+    },
+    {
+      "before": "none-rust-rust.raw",
+      "after": "positive-first-rust-rust.raw",
+      "passed": true,
+      "flags": [],
+      "questions_n": 384,
+      "questions_before": 192,
+      "questions_after": 192,
+      "questions_lost": 0,
+      "questions_gained": 0,
+      "extra_neutral_batches": 0,
+      "extra_examples": 0,
+      "extra_at_equal_or_better": false
+    },
+    {
+      "before": "positive-first-rust-rust.raw",
+      "after": "swap-positive-first-rust-rust.raw",
+      "passed": false,
+      "flags": [
+        {
+          "code": "accuracy_regression",
+          "message": "Candidate accuracy lost baseline coverage.",
+          "lost_task_count": 192
+        }
+      ],
+      "questions_n": 384,
+      "questions_before": 192,
+      "questions_after": 192,
+      "questions_lost": 192,
+      "questions_gained": 192,
+      "extra_neutral_batches": 0,
+      "extra_examples": 0,
+      "extra_at_equal_or_better": false
+    },
+    {
+      "before": "positive-first-rust-rust.raw",
+      "after": "negative-first-rust-rust.raw",
+      "passed": true,
+      "flags": [],
+      "questions_n": 384,
+      "questions_before": 192,
+      "questions_after": 192,
+      "questions_lost": 0,
+      "questions_gained": 0,
+      "extra_neutral_batches": 0,
+      "extra_examples": 0,
+      "extra_at_equal_or_better": false
+    },
+    {
+      "before": "none-rust-rust.corrected",
+      "after": "positive-first-rust-rust.corrected",
+      "passed": true,
+      "flags": [],
+      "questions_n": 384,
+      "questions_before": 192,
+      "questions_after": 192,
+      "questions_lost": 0,
+      "questions_gained": 0,
+      "extra_neutral_batches": 0,
+      "extra_examples": 0,
+      "extra_at_equal_or_better": false
+    },
+    {
+      "before": "positive-first-rust-rust.corrected",
+      "after": "swap-positive-first-rust-rust.corrected",
+      "passed": false,
+      "flags": [
+        {
+          "code": "accuracy_regression",
+          "message": "Candidate accuracy lost baseline coverage.",
+          "lost_task_count": 192
+        }
+      ],
+      "questions_n": 384,
+      "questions_before": 192,
+      "questions_after": 192,
+      "questions_lost": 192,
+      "questions_gained": 192,
+      "extra_neutral_batches": 0,
+      "extra_examples": 0,
+      "extra_at_equal_or_better": false
+    },
+    {
+      "before": "positive-first-rust-rust.corrected",
+      "after": "negative-first-rust-rust.corrected",
+      "passed": true,
+      "flags": [],
+      "questions_n": 384,
+      "questions_before": 192,
+      "questions_after": 192,
+      "questions_lost": 0,
+      "questions_gained": 0,
+      "extra_neutral_batches": 0,
+      "extra_examples": 0,
+      "extra_at_equal_or_better": false
+    },
+    {
+      "before": "negative-first-rust-rust.raw",
+      "after": "negative-first-rust-rust.corrected",
+      "passed": false,
+      "flags": [
+        {
+          "code": "turn_count_regression",
+          "message": "Candidate used more turns while maintaining or improving accuracy.",
+          "turn_delta": 1
+        },
+        {
+          "code": "token_regression",
+          "token_delta": 771
+        }
+      ],
+      "questions_n": 384,
+      "questions_before": 192,
+      "questions_after": 192,
+      "questions_lost": 0,
+      "questions_gained": 0,
+      "extra_neutral_batches": 1,
+      "extra_examples": 3,
+      "extra_at_equal_or_better": true
+    },
+    {
+      "before": "none-rust-rust.raw",
+      "after": "negative-first-rust-rust.raw",
+      "passed": true,
+      "flags": [],
+      "questions_n": 384,
+      "questions_before": 192,
+      "questions_after": 192,
+      "questions_lost": 0,
+      "questions_gained": 0,
+      "extra_neutral_batches": 0,
+      "extra_examples": 0,
+      "extra_at_equal_or_better": false
+    },
+    {
+      "before": "negative-first-rust-rust.raw",
+      "after": "swap-negative-first-rust-rust.raw",
+      "passed": false,
+      "flags": [
+        {
+          "code": "accuracy_regression",
+          "message": "Candidate accuracy lost baseline coverage.",
+          "lost_task_count": 192
+        }
+      ],
+      "questions_n": 384,
+      "questions_before": 192,
+      "questions_after": 192,
+      "questions_lost": 192,
+      "questions_gained": 192,
+      "extra_neutral_batches": 0,
+      "extra_examples": 0,
+      "extra_at_equal_or_better": false
+    },
+    {
+      "before": "none-rust-rust.corrected",
+      "after": "negative-first-rust-rust.corrected",
+      "passed": true,
+      "flags": [],
+      "questions_n": 384,
+      "questions_before": 192,
+      "questions_after": 192,
+      "questions_lost": 0,
+      "questions_gained": 0,
+      "extra_neutral_batches": 0,
+      "extra_examples": 0,
+      "extra_at_equal_or_better": false
+    },
+    {
+      "before": "negative-first-rust-rust.corrected",
+      "after": "swap-negative-first-rust-rust.corrected",
+      "passed": false,
+      "flags": [
+        {
+          "code": "accuracy_regression",
+          "message": "Candidate accuracy lost baseline coverage.",
+          "lost_task_count": 192
+        }
+      ],
+      "questions_n": 384,
+      "questions_before": 192,
+      "questions_after": 192,
+      "questions_lost": 192,
+      "questions_gained": 192,
+      "extra_neutral_batches": 0,
+      "extra_examples": 0,
+      "extra_at_equal_or_better": false
+    },
+    {
+      "before": "swap-positive-first-rust-rust.raw",
+      "after": "swap-positive-first-rust-rust.corrected",
+      "passed": false,
+      "flags": [
+        {
+          "code": "turn_count_regression",
+          "message": "Candidate used more turns while maintaining or improving accuracy.",
+          "turn_delta": 1
+        },
+        {
+          "code": "token_regression",
+          "token_delta": 771
+        }
+      ],
+      "questions_n": 384,
+      "questions_before": 192,
+      "questions_after": 192,
+      "questions_lost": 0,
+      "questions_gained": 0,
+      "extra_neutral_batches": 1,
+      "extra_examples": 3,
+      "extra_at_equal_or_better": true
+    },
+    {
+      "before": "none-rust-rust.raw",
+      "after": "swap-positive-first-rust-rust.raw",
+      "passed": false,
+      "flags": [
+        {
+          "code": "accuracy_regression",
+          "message": "Candidate accuracy lost baseline coverage.",
+          "lost_task_count": 192
+        }
+      ],
+      "questions_n": 384,
+      "questions_before": 192,
+      "questions_after": 192,
+      "questions_lost": 192,
+      "questions_gained": 192,
+      "extra_neutral_batches": 0,
+      "extra_examples": 0,
+      "extra_at_equal_or_better": false
+    },
+    {
+      "before": "swap-positive-first-rust-rust.raw",
+      "after": "swap-negative-first-rust-rust.raw",
+      "passed": true,
+      "flags": [],
+      "questions_n": 384,
+      "questions_before": 192,
+      "questions_after": 192,
+      "questions_lost": 0,
+      "questions_gained": 0,
+      "extra_neutral_batches": 0,
+      "extra_examples": 0,
+      "extra_at_equal_or_better": false
+    },
+    {
+      "before": "none-rust-rust.corrected",
+      "after": "swap-positive-first-rust-rust.corrected",
+      "passed": false,
+      "flags": [
+        {
+          "code": "accuracy_regression",
+          "message": "Candidate accuracy lost baseline coverage.",
+          "lost_task_count": 192
+        }
+      ],
+      "questions_n": 384,
+      "questions_before": 192,
+      "questions_after": 192,
+      "questions_lost": 192,
+      "questions_gained": 192,
+      "extra_neutral_batches": 0,
+      "extra_examples": 0,
+      "extra_at_equal_or_better": false
+    },
+    {
+      "before": "swap-positive-first-rust-rust.corrected",
+      "after": "swap-negative-first-rust-rust.corrected",
+      "passed": true,
+      "flags": [],
+      "questions_n": 384,
+      "questions_before": 192,
+      "questions_after": 192,
+      "questions_lost": 0,
+      "questions_gained": 0,
+      "extra_neutral_batches": 0,
+      "extra_examples": 0,
+      "extra_at_equal_or_better": false
+    },
+    {
+      "before": "swap-negative-first-rust-rust.raw",
+      "after": "swap-negative-first-rust-rust.corrected",
+      "passed": false,
+      "flags": [
+        {
+          "code": "turn_count_regression",
+          "message": "Candidate used more turns while maintaining or improving accuracy.",
+          "turn_delta": 1
+        },
+        {
+          "code": "token_regression",
+          "token_delta": 771
+        }
+      ],
+      "questions_n": 384,
+      "questions_before": 192,
+      "questions_after": 192,
+      "questions_lost": 0,
+      "questions_gained": 0,
+      "extra_neutral_batches": 1,
+      "extra_examples": 3,
+      "extra_at_equal_or_better": true
+    },
+    {
+      "before": "none-rust-rust.raw",
+      "after": "swap-negative-first-rust-rust.raw",
+      "passed": false,
+      "flags": [
+        {
+          "code": "accuracy_regression",
+          "message": "Candidate accuracy lost baseline coverage.",
+          "lost_task_count": 192
+        }
+      ],
+      "questions_n": 384,
+      "questions_before": 192,
+      "questions_after": 192,
+      "questions_lost": 192,
+      "questions_gained": 192,
+      "extra_neutral_batches": 0,
+      "extra_examples": 0,
+      "extra_at_equal_or_better": false
+    },
+    {
+      "before": "none-rust-rust.corrected",
+      "after": "swap-negative-first-rust-rust.corrected",
+      "passed": false,
+      "flags": [
+        {
+          "code": "accuracy_regression",
+          "message": "Candidate accuracy lost baseline coverage.",
+          "lost_task_count": 192
+        }
+      ],
+      "questions_n": 384,
+      "questions_before": 192,
+      "questions_after": 192,
+      "questions_lost": 192,
+      "questions_gained": 192,
+      "extra_neutral_batches": 0,
+      "extra_examples": 0,
+      "extra_at_equal_or_better": false
+    }
+  ]
+}

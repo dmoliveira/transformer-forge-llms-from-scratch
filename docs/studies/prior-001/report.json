@@ -1,0 +1,3963 @@
+{
+  "scores": {
+    "parent-python": {
+      "raw": {
+        "n": 384,
+        "correct": 192,
+        "accuracy": 0.5,
+        "confidence": 0.9793813436367973,
+        "gap": 0.4793813436367973,
+        "ece": 0.4793813436367973,
+        "nll": 1.9537823652006505,
+        "brier": 0.47981340628829644,
+        "ties": 0,
+        "both_correct": 0,
+        "positive_higher": 98,
+        "negative_higher": 94,
+        "pair_ties": 0,
+        "predicted_true": 0,
+        "true_positive": 0,
+        "true_negative": 192,
+        "positive_recall": 0.0,
+        "negative_recall": 1.0
+      },
+      "previous": {
+        "n": 384,
+        "correct": 192,
+        "accuracy": 0.5,
+        "confidence": 0.5096632018727435,
+        "gap": 0.009663201872743499,
+        "ece": 0.009663201872743535,
+        "nll": 0.6933347408047003,
+        "brier": 0.2500937624857658,
+        "ties": 0,
+        "both_correct": 0,
+        "positive_higher": 98,
+        "negative_higher": 94,
+        "pair_ties": 0,
+        "predicted_true": 0,
+        "true_positive": 0,
+        "true_negative": 192,
+        "positive_recall": 0.0,
+        "negative_recall": 1.0
+      },
+      "neutral": {
+        "n": 384,
+        "correct": 192,
+        "accuracy": 0.5,
+        "confidence": 0.5495528497789695,
+        "gap": 0.049552849778969454,
+        "ece": 0.04955284977896949,
+        "nll": 0.6994353889175713,
+        "brier": 0.2531052914321418,
+        "ties": 0,
+        "both_correct": 0,
+        "positive_higher": 98,
+        "negative_higher": 94,
+        "pair_ties": 0,
+        "predicted_true": 384,
+        "true_positive": 192,
+        "true_negative": 0,
+        "positive_recall": 1.0,
+        "negative_recall": 0.0
+      },
+      "4": {
+        "n": 384,
+        "correct": 191,
+        "accuracy": 0.4973958333333333,
+        "confidence": 0.5230590355520554,
+        "gap": 0.025663202218722037,
+        "ece": 0.025663202218722047,
+        "nll": 0.6951936193782525,
+        "brier": 0.25101579631180143,
+        "ties": 0,
+        "both_correct": 1,
+        "positive_higher": 98,
+        "negative_higher": 94,
+        "pair_ties": 0,
+        "predicted_true": 307,
+        "true_positive": 153,
+        "true_negative": 38,
+        "positive_recall": 0.796875,
+        "negative_recall": 0.19791666666666666
+      },
+      "16": {
+        "n": 384,
+        "correct": 190,
+        "accuracy": 0.4947916666666667,
+        "confidence": 0.5191273915186381,
+        "gap": 0.024335724851971385,
+        "ece": 0.024335724851971382,
+        "nll": 0.6944927887763246,
+        "brier": 0.25067023254856935,
+        "ties": 0,
+        "both_correct": 0,
+        "positive_higher": 98,
+        "negative_higher": 94,
+        "pair_ties": 0,
+        "predicted_true": 154,
+        "true_positive": 76,
+        "true_negative": 114,
+        "positive_recall": 0.3958333333333333,
+        "negative_recall": 0.59375
+      },
+      "64": {
+        "n": 384,
+        "correct": 193,
+        "accuracy": 0.5026041666666666,
+        "confidence": 0.5195666888936805,
+        "gap": 0.016962522227013888,
+        "ece": 0.01696252222701389,
+        "nll": 0.6944879780256854,
+        "brier": 0.2506680642892622,
+        "ties": 0,
+        "both_correct": 1,
+        "positive_higher": 98,
+        "negative_higher": 94,
+        "pair_ties": 0,
+        "predicted_true": 145,
+        "true_positive": 73,
+        "true_negative": 120,
+        "positive_recall": 0.3802083333333333,
+        "negative_recall": 0.625
+      },
+      "384": {
+        "n": 384,
+        "correct": 193,
+        "accuracy": 0.5026041666666666,
+        "confidence": 0.5195010715917044,
+        "gap": 0.016896904925037814,
+        "ece": 0.01689690492503783,
+        "nll": 0.6944877258681283,
+        "brier": 0.2506679094724153,
+        "ties": 0,
+        "both_correct": 1,
+        "positive_higher": 98,
+        "negative_higher": 94,
+        "pair_ties": 0,
+        "predicted_true": 145,
+        "true_positive": 73,
+        "true_negative": 120,
+        "positive_recall": 0.3802083333333333,
+        "negative_recall": 0.625
+      }
+    },
+    "parent-rust": {
+      "raw": {
+        "n": 384,
+        "correct": 192,
+        "accuracy": 0.5,
+        "confidence": 0.9793813436367973,
+        "gap": 0.4793813436367973,
+        "ece": 0.4793813436367973,
+        "nll": 1.9537823652006505,
+        "brier": 0.47981340628829644,
+        "ties": 0,
+        "both_correct": 0,
+        "positive_higher": 98,
+        "negative_higher": 94,
+        "pair_ties": 0,
+        "predicted_true": 0,
+        "true_positive": 0,
+        "true_negative": 192,
+        "positive_recall": 0.0,
+        "negative_recall": 1.0
+      },
+      "previous": {
+        "n": 384,
+        "correct": 192,
+        "accuracy": 0.5,
+        "confidence": 0.5096632018727435,
+        "gap": 0.009663201872743499,
+        "ece": 0.009663201872743535,
+        "nll": 0.6933347408047003,
+        "brier": 0.2500937624857658,
+        "ties": 0,
+        "both_correct": 0,
+        "positive_higher": 98,
+        "negative_higher": 94,
+        "pair_ties": 0,
+        "predicted_true": 0,
+        "true_positive": 0,
+        "true_negative": 192,
+        "positive_recall": 0.0,
+        "negative_recall": 1.0
+      },
+      "neutral": {
+        "n": 384,
+        "correct": 192,
+        "accuracy": 0.5,
+        "confidence": 0.5495528497789695,
+        "gap": 0.049552849778969454,
+        "ece": 0.04955284977896949,
+        "nll": 0.6994353889175713,
+        "brier": 0.2531052914321418,
+        "ties": 0,
+        "both_correct": 0,
+        "positive_higher": 98,
+        "negative_higher": 94,
+        "pair_ties": 0,
+        "predicted_true": 384,
+        "true_positive": 192,
+        "true_negative": 0,
+        "positive_recall": 1.0,
+        "negative_recall": 0.0
+      },
+      "4": {
+        "n": 384,
+        "correct": 191,
+        "accuracy": 0.4973958333333333,
+        "confidence": 0.5230590355520554,
+        "gap": 0.025663202218722037,
+        "ece": 0.025663202218722047,
+        "nll": 0.6951936193782525,
+        "brier": 0.25101579631180143,
+        "ties": 0,
+        "both_correct": 1,
+        "positive_higher": 98,
+        "negative_higher": 94,
+        "pair_ties": 0,
+        "predicted_true": 307,
+        "true_positive": 153,
+        "true_negative": 38,
+        "positive_recall": 0.796875,
+        "negative_recall": 0.19791666666666666
+      },
+      "16": {
+        "n": 384,
+        "correct": 190,
+        "accuracy": 0.4947916666666667,
+        "confidence": 0.5191273915186381,
+        "gap": 0.024335724851971385,
+        "ece": 0.024335724851971382,
+        "nll": 0.6944927887763246,
+        "brier": 0.25067023254856935,
+        "ties": 0,
+        "both_correct": 0,
+        "positive_higher": 98,
+        "negative_higher": 94,
+        "pair_ties": 0,
+        "predicted_true": 154,
+        "true_positive": 76,
+        "true_negative": 114,
+        "positive_recall": 0.3958333333333333,
+        "negative_recall": 0.59375
+      },
+      "64": {
+        "n": 384,
+        "correct": 193,
+        "accuracy": 0.5026041666666666,
+        "confidence": 0.5195666888936805,
+        "gap": 0.016962522227013888,
+        "ece": 0.01696252222701389,
+        "nll": 0.6944879780256854,
+        "brier": 0.2506680642892622,
+        "ties": 0,
+        "both_correct": 1,
+        "positive_higher": 98,
+        "negative_higher": 94,
+        "pair_ties": 0,
+        "predicted_true": 145,
+        "true_positive": 73,
+        "true_negative": 120,
+        "positive_recall": 0.3802083333333333,
+        "negative_recall": 0.625
+      },
+      "384": {
+        "n": 384,
+        "correct": 193,
+        "accuracy": 0.5026041666666666,
+        "confidence": 0.5195010715917044,
+        "gap": 0.016896904925037814,
+        "ece": 0.01689690492503783,
+        "nll": 0.6944877258681283,
+        "brier": 0.2506679094724153,
+        "ties": 0,
+        "both_correct": 1,
+        "positive_higher": 98,
+        "negative_higher": 94,
+        "pair_ties": 0,
+        "predicted_true": 145,
+        "true_positive": 73,
+        "true_negative": 120,
+        "positive_recall": 0.3802083333333333,
+        "negative_recall": 0.625
+      }
+    },
+    "python-python": {
+      "raw": {
+        "n": 384,
+        "correct": 192,
+        "accuracy": 0.5,
+        "confidence": 0.5456153741902738,
+        "gap": 0.04561537419027384,
+        "ece": 0.04561537419027384,
+        "nll": 0.6967782309148829,
+        "brier": 0.25180845939886004,
+        "ties": 0,
+        "both_correct": 0,
+        "positive_higher": 102,
+        "negative_higher": 90,
+        "pair_ties": 0,
+        "predicted_true": 0,
+        "true_positive": 0,
+        "true_negative": 192,
+        "positive_recall": 0.0,
+        "negative_recall": 1.0
+      },
+      "previous": {
+        "n": 384,
+        "correct": 192,
+        "accuracy": 0.5,
+        "confidence": 0.5062013019843541,
+        "gap": 0.006201301984354091,
+        "ece": 0.006201301984354091,
+        "nll": 0.6931425898445418,
+        "brier": 0.24999770732022905,
+        "ties": 0,
+        "both_correct": 0,
+        "positive_higher": 102,
+        "negative_higher": 90,
+        "pair_ties": 0,
+        "predicted_true": 0,
+        "true_positive": 0,
+        "true_negative": 192,
+        "positive_recall": 0.0,
+        "negative_recall": 1.0
+      },
+      "neutral": {
+        "n": 384,
+        "correct": 192,
+        "accuracy": 0.5,
+        "confidence": 0.5391260458968234,
+        "gap": 0.03912604589682345,
+        "ece": 0.03912604589682345,
+        "nll": 0.6956702637607721,
+        "brier": 0.2512580327264466,
+        "ties": 0,
+        "both_correct": 0,
+        "positive_higher": 102,
+        "negative_higher": 90,
+        "pair_ties": 0,
+        "predicted_true": 0,
+        "true_positive": 0,
+        "true_negative": 192,
+        "positive_recall": 0.0,
+        "negative_recall": 1.0
+      },
+      "4": {
+        "n": 384,
+        "correct": 200,
+        "accuracy": 0.5208333333333334,
+        "confidence": 0.5048668233542185,
+        "gap": -0.015966509979114862,
+        "ece": 0.015966509979114862,
+        "nll": 0.6926085275413166,
+        "brier": 0.2497307129246398,
+        "ties": 0,
+        "both_correct": 16,
+        "positive_higher": 102,
+        "negative_higher": 90,
+        "pair_ties": 0,
+        "predicted_true": 108,
+        "true_positive": 58,
+        "true_negative": 142,
+        "positive_recall": 0.3020833333333333,
+        "negative_recall": 0.7395833333333334
+      },
+      "16": {
+        "n": 384,
+        "correct": 197,
+        "accuracy": 0.5130208333333334,
+        "confidence": 0.5041876689366941,
+        "gap": -0.008833164396639281,
+        "ece": 0.008833164396639207,
+        "nll": 0.6925998180617267,
+        "brier": 0.24972636589880573,
+        "ties": 0,
+        "both_correct": 29,
+        "positive_higher": 102,
+        "negative_higher": 90,
+        "pair_ties": 0,
+        "predicted_true": 193,
+        "true_positive": 99,
+        "true_negative": 98,
+        "positive_recall": 0.515625,
+        "negative_recall": 0.5104166666666666
+      },
+      "64": {
+        "n": 384,
+        "correct": 196,
+        "accuracy": 0.5104166666666666,
+        "confidence": 0.5044111820036793,
+        "gap": -0.006005484662987337,
+        "ece": 0.006005484662987337,
+        "nll": 0.6926004801616235,
+        "brier": 0.24972669085077726,
+        "ties": 0,
+        "both_correct": 20,
+        "positive_higher": 102,
+        "negative_higher": 90,
+        "pair_ties": 0,
+        "predicted_true": 142,
+        "true_positive": 73,
+        "true_negative": 123,
+        "positive_recall": 0.3802083333333333,
+        "negative_recall": 0.640625
+      },
+      "384": {
+        "n": 384,
+        "correct": 196,
+        "accuracy": 0.5104166666666666,
+        "confidence": 0.5044464217274744,
+        "gap": -0.005970244939192182,
+        "ece": 0.005970244939192219,
+        "nll": 0.6926009954079694,
+        "brier": 0.249726948185139,
+        "ties": 0,
+        "both_correct": 19,
+        "positive_higher": 102,
+        "negative_higher": 90,
+        "pair_ties": 0,
+        "predicted_true": 138,
+        "true_positive": 71,
+        "true_negative": 125,
+        "positive_recall": 0.3697916666666667,
+        "negative_recall": 0.6510416666666666
+      }
+    },
+    "python-rust": {
+      "raw": {
+        "n": 384,
+        "correct": 192,
+        "accuracy": 0.5,
+        "confidence": 0.5456153741902738,
+        "gap": 0.04561537419027384,
+        "ece": 0.04561537419027384,
+        "nll": 0.6967782309148829,
+        "brier": 0.25180845939886004,
+        "ties": 0,
+        "both_correct": 0,
+        "positive_higher": 102,
+        "negative_higher": 90,
+        "pair_ties": 0,
+        "predicted_true": 0,
+        "true_positive": 0,
+        "true_negative": 192,
+        "positive_recall": 0.0,
+        "negative_recall": 1.0
+      },
+      "previous": {
+        "n": 384,
+        "correct": 192,
+        "accuracy": 0.5,
+        "confidence": 0.5062013019843541,
+        "gap": 0.006201301984354091,
+        "ece": 0.006201301984354091,
+        "nll": 0.6931425898445418,
+        "brier": 0.24999770732022905,
+        "ties": 0,
+        "both_correct": 0,
+        "positive_higher": 102,
+        "negative_higher": 90,
+        "pair_ties": 0,
+        "predicted_true": 0,
+        "true_positive": 0,
+        "true_negative": 192,
+        "positive_recall": 0.0,
+        "negative_recall": 1.0
+      },
+      "neutral": {
+        "n": 384,
+        "correct": 192,
+        "accuracy": 0.5,
+        "confidence": 0.5391260458968234,
+        "gap": 0.03912604589682345,
+        "ece": 0.03912604589682345,
+        "nll": 0.6956702637607721,
+        "brier": 0.2512580327264466,
+        "ties": 0,
+        "both_correct": 0,
+        "positive_higher": 102,
+        "negative_higher": 90,
+        "pair_ties": 0,
+        "predicted_true": 0,
+        "true_positive": 0,
+        "true_negative": 192,
+        "positive_recall": 0.0,
+        "negative_recall": 1.0
+      },
+      "4": {
+        "n": 384,
+        "correct": 200,
+        "accuracy": 0.5208333333333334,
+        "confidence": 0.5048668233542185,
+        "gap": -0.015966509979114862,
+        "ece": 0.015966509979114862,
+        "nll": 0.6926085275413166,
+        "brier": 0.2497307129246398,
+        "ties": 0,
+        "both_correct": 16,
+        "positive_higher": 102,
+        "negative_higher": 90,
+        "pair_ties": 0,
+        "predicted_true": 108,
+        "true_positive": 58,
+        "true_negative": 142,
+        "positive_recall": 0.3020833333333333,
+        "negative_recall": 0.7395833333333334
+      },
+      "16": {
+        "n": 384,
+        "correct": 197,
+        "accuracy": 0.5130208333333334,
+        "confidence": 0.5041876689366941,
+        "gap": -0.008833164396639281,
+        "ece": 0.008833164396639207,
+        "nll": 0.6925998180617267,
+        "brier": 0.24972636589880573,
+        "ties": 0,
+        "both_correct": 29,
+        "positive_higher": 102,
+        "negative_higher": 90,
+        "pair_ties": 0,
+        "predicted_true": 193,
+        "true_positive": 99,
+        "true_negative": 98,
+        "positive_recall": 0.515625,
+        "negative_recall": 0.5104166666666666
+      },
+      "64": {
+        "n": 384,
+        "correct": 196,
+        "accuracy": 0.5104166666666666,
+        "confidence": 0.5044111820036793,
+        "gap": -0.006005484662987337,
+        "ece": 0.006005484662987337,
+        "nll": 0.6926004801616235,
+        "brier": 0.24972669085077726,
+        "ties": 0,
+        "both_correct": 20,
+        "positive_higher": 102,
+        "negative_higher": 90,
+        "pair_ties": 0,
+        "predicted_true": 142,
+        "true_positive": 73,
+        "true_negative": 123,
+        "positive_recall": 0.3802083333333333,
+        "negative_recall": 0.640625
+      },
+      "384": {
+        "n": 384,
+        "correct": 196,
+        "accuracy": 0.5104166666666666,
+        "confidence": 0.5044464217274744,
+        "gap": -0.005970244939192182,
+        "ece": 0.005970244939192219,
+        "nll": 0.6926009954079694,
+        "brier": 0.249726948185139,
+        "ties": 0,
+        "both_correct": 19,
+        "positive_higher": 102,
+        "negative_higher": 90,
+        "pair_ties": 0,
+        "predicted_true": 138,
+        "true_positive": 71,
+        "true_negative": 125,
+        "positive_recall": 0.3697916666666667,
+        "negative_recall": 0.6510416666666666
+      }
+    },
+    "rust-python": {
+      "raw": {
+        "n": 384,
+        "correct": 192,
+        "accuracy": 0.5,
+        "confidence": 0.5456153895965377,
+        "gap": 0.04561538959653766,
+        "ece": 0.04561538959653758,
+        "nll": 0.6967782358605726,
+        "brier": 0.2518084618398396,
+        "ties": 0,
+        "both_correct": 0,
+        "positive_higher": 102,
+        "negative_higher": 89,
+        "pair_ties": 1,
+        "predicted_true": 0,
+        "true_positive": 0,
+        "true_negative": 192,
+        "positive_recall": 0.0,
+        "negative_recall": 1.0
+      },
+      "previous": {
+        "n": 384,
+        "correct": 192,
+        "accuracy": 0.5,
+        "confidence": 0.5062011967660098,
+        "gap": 0.006201196766009831,
+        "ece": 0.006201196766009831,
+        "nll": 0.6931425886734288,
+        "brier": 0.24999770673458768,
+        "ties": 0,
+        "both_correct": 0,
+        "positive_higher": 102,
+        "negative_higher": 89,
+        "pair_ties": 1,
+        "predicted_true": 0,
+        "true_positive": 0,
+        "true_negative": 192,
+        "positive_recall": 0.0,
+        "negative_recall": 1.0
+      },
+      "neutral": {
+        "n": 384,
+        "correct": 192,
+        "accuracy": 0.5,
+        "confidence": 0.5391263297593518,
+        "gap": 0.03912632975935182,
+        "ece": 0.03912632975935182,
+        "nll": 0.6956703105720268,
+        "brier": 0.25125805599806195,
+        "ties": 0,
+        "both_correct": 0,
+        "positive_higher": 102,
+        "negative_higher": 89,
+        "pair_ties": 1,
+        "predicted_true": 0,
+        "true_positive": 0,
+        "true_negative": 192,
+        "positive_recall": 0.0,
+        "negative_recall": 1.0
+      },
+      "4": {
+        "n": 384,
+        "correct": 200,
+        "accuracy": 0.5208333333333334,
+        "confidence": 0.5048669409761961,
+        "gap": -0.01596639235713726,
+        "ece": 0.015966392357137222,
+        "nll": 0.692608530661885,
+        "brier": 0.24973071448557613,
+        "ties": 0,
+        "both_correct": 16,
+        "positive_higher": 102,
+        "negative_higher": 89,
+        "pair_ties": 1,
+        "predicted_true": 108,
+        "true_positive": 58,
+        "true_negative": 142,
+        "positive_recall": 0.3020833333333333,
+        "negative_recall": 0.7395833333333334
+      },
+      "16": {
+        "n": 384,
+        "correct": 197,
+        "accuracy": 0.5130208333333334,
+        "confidence": 0.5041877331964467,
+        "gap": -0.008833100136886651,
+        "ece": 0.008833100136886577,
+        "nll": 0.6925998201303568,
+        "brier": 0.24972636693356834,
+        "ties": 0,
+        "both_correct": 29,
+        "positive_higher": 102,
+        "negative_higher": 89,
+        "pair_ties": 1,
+        "predicted_true": 193,
+        "true_positive": 99,
+        "true_negative": 98,
+        "positive_recall": 0.515625,
+        "negative_recall": 0.5104166666666666
+      },
+      "64": {
+        "n": 384,
+        "correct": 196,
+        "accuracy": 0.5104166666666666,
+        "confidence": 0.5044112492970144,
+        "gap": -0.006005417369652211,
+        "ece": 0.006005417369652284,
+        "nll": 0.6926004822553095,
+        "brier": 0.24972669189824206,
+        "ties": 0,
+        "both_correct": 20,
+        "positive_higher": 102,
+        "negative_higher": 89,
+        "pair_ties": 1,
+        "predicted_true": 142,
+        "true_positive": 73,
+        "true_negative": 123,
+        "positive_recall": 0.3802083333333333,
+        "negative_recall": 0.640625
+      },
+      "384": {
+        "n": 384,
+        "correct": 196,
+        "accuracy": 0.5104166666666666,
+        "confidence": 0.5044464876176281,
+        "gap": -0.005970179049038515,
+        "ece": 0.005970179049038515,
+        "nll": 0.6926009974777083,
+        "brier": 0.24972694922064959,
+        "ties": 0,
+        "both_correct": 19,
+        "positive_higher": 102,
+        "negative_higher": 89,
+        "pair_ties": 1,
+        "predicted_true": 138,
+        "true_positive": 71,
+        "true_negative": 125,
+        "positive_recall": 0.3697916666666667,
+        "negative_recall": 0.6510416666666666
+      }
+    },
+    "rust-rust": {
+      "raw": {
+        "n": 384,
+        "correct": 192,
+        "accuracy": 0.5,
+        "confidence": 0.5456153895965377,
+        "gap": 0.04561538959653766,
+        "ece": 0.04561538959653758,
+        "nll": 0.6967782358605726,
+        "brier": 0.2518084618398396,
+        "ties": 0,
+        "both_correct": 0,
+        "positive_higher": 102,
+        "negative_higher": 89,
+        "pair_ties": 1,
+        "predicted_true": 0,
+        "true_positive": 0,
+        "true_negative": 192,
+        "positive_recall": 0.0,
+        "negative_recall": 1.0
+      },
+      "previous": {
+        "n": 384,
+        "correct": 192,
+        "accuracy": 0.5,
+        "confidence": 0.5062011967660098,
+        "gap": 0.006201196766009831,
+        "ece": 0.006201196766009831,
+        "nll": 0.6931425886734288,
+        "brier": 0.24999770673458768,
+        "ties": 0,
+        "both_correct": 0,
+        "positive_higher": 102,
+        "negative_higher": 89,
+        "pair_ties": 1,
+        "predicted_true": 0,
+        "true_positive": 0,
+        "true_negative": 192,
+        "positive_recall": 0.0,
+        "negative_recall": 1.0
+      },
+      "neutral": {
+        "n": 384,
+        "correct": 192,
+        "accuracy": 0.5,
+        "confidence": 0.5391263297593518,
+        "gap": 0.03912632975935182,
+        "ece": 0.03912632975935182,
+        "nll": 0.6956703105720268,
+        "brier": 0.25125805599806195,
+        "ties": 0,
+        "both_correct": 0,
+        "positive_higher": 102,
+        "negative_higher": 89,
+        "pair_ties": 1,
+        "predicted_true": 0,
+        "true_positive": 0,
+        "true_negative": 192,
+        "positive_recall": 0.0,
+        "negative_recall": 1.0
+      },
+      "4": {
+        "n": 384,
+        "correct": 200,
+        "accuracy": 0.5208333333333334,
+        "confidence": 0.5048669409761961,
+        "gap": -0.01596639235713726,
+        "ece": 0.015966392357137222,
+        "nll": 0.692608530661885,
+        "brier": 0.24973071448557613,
+        "ties": 0,
+        "both_correct": 16,
+        "positive_higher": 102,
+        "negative_higher": 89,
+        "pair_ties": 1,
+        "predicted_true": 108,
+        "true_positive": 58,
+        "true_negative": 142,
+        "positive_recall": 0.3020833333333333,
+        "negative_recall": 0.7395833333333334
+      },
+      "16": {
+        "n": 384,
+        "correct": 197,
+        "accuracy": 0.5130208333333334,
+        "confidence": 0.5041877331964467,
+        "gap": -0.008833100136886651,
+        "ece": 0.008833100136886577,
+        "nll": 0.6925998201303568,
+        "brier": 0.24972636693356834,
+        "ties": 0,
+        "both_correct": 29,
+        "positive_higher": 102,
+        "negative_higher": 89,
+        "pair_ties": 1,
+        "predicted_true": 193,
+        "true_positive": 99,
+        "true_negative": 98,
+        "positive_recall": 0.515625,
+        "negative_recall": 0.5104166666666666
+      },
+      "64": {
+        "n": 384,
+        "correct": 196,
+        "accuracy": 0.5104166666666666,
+        "confidence": 0.5044112492970144,
+        "gap": -0.006005417369652211,
+        "ece": 0.006005417369652284,
+        "nll": 0.6926004822553095,
+        "brier": 0.24972669189824206,
+        "ties": 0,
+        "both_correct": 20,
+        "positive_higher": 102,
+        "negative_higher": 89,
+        "pair_ties": 1,
+        "predicted_true": 142,
+        "true_positive": 73,
+        "true_negative": 123,
+        "positive_recall": 0.3802083333333333,
+        "negative_recall": 0.640625
+      },
+      "384": {
+        "n": 384,
+        "correct": 196,
+        "accuracy": 0.5104166666666666,
+        "confidence": 0.5044464876176281,
+        "gap": -0.005970179049038515,
+        "ece": 0.005970179049038515,
+        "nll": 0.6926009974777083,
+        "brier": 0.24972694922064959,
+        "ties": 0,
+        "both_correct": 19,
+        "positive_higher": 102,
+        "negative_higher": 89,
+        "pair_ties": 1,
+        "predicted_true": 138,
+        "true_positive": 71,
+        "true_negative": 125,
+        "positive_recall": 0.3697916666666667,
+        "negative_recall": 0.6510416666666666
+      }
+    }
+  },
+  "original_worker_costs": {
+    "parent-python": {
+      "reference": {
+        "cpu_s": 5.712458,
+        "wall_s": 50.52437979198294,
+        "peak_rss_mib": 245.03125,
+        "latency": {
+          "n": 48,
+          "total_ms": 23661.3139968249,
+          "mean_ms": 492.9440416005188,
+          "p50": 469.1586249973625,
+          "p95": 871.6477919952013,
+          "p99": 959.6472909906879
+        }
+      },
+      "neutral": {
+        "cpu_s": 2.459003,
+        "wall_s": 14.007607667008415,
+        "peak_rss_mib": 233.671875,
+        "latency": {
+          "n": 1,
+          "total_ms": 27.032207988668233,
+          "mean_ms": 27.032207988668233,
+          "p50": 27.032207988668233,
+          "p95": 27.032207988668233,
+          "p99": 27.032207988668233
+        }
+      },
+      "test": {
+        "cpu_s": 4.743124,
+        "wall_s": 94.70494787499774,
+        "peak_rss_mib": 243.90625,
+        "latency": {
+          "n": 48,
+          "total_ms": 35031.02062724065,
+          "mean_ms": 729.8129297341802,
+          "p50": 692.5239160191268,
+          "p95": 1086.3866250147112,
+          "p99": 1148.8844589912333
+        }
+      }
+    },
+    "parent-rust": {
+      "reference": {
+        "cpu_s": 2.547866,
+        "wall_s": 26.72876254201401,
+        "peak_rss_mib": 157.90625,
+        "latency": {
+          "n": 48,
+          "total_ms": 19658.576041,
+          "mean_ms": 409.55366752083336,
+          "p50": 369.629417,
+          "p95": 913.535834,
+          "p99": 1007.4088750000001
+        }
+      },
+      "neutral": {
+        "cpu_s": 0.389553,
+        "wall_s": 1.8319884169613943,
+        "peak_rss_mib": 142.671875,
+        "latency": {
+          "n": 1,
+          "total_ms": 53.408459,
+          "mean_ms": 53.408459,
+          "p50": 53.408459,
+          "p95": 53.408459,
+          "p99": 53.408459
+        }
+      },
+      "test": {
+        "cpu_s": 2.2183789999999997,
+        "wall_s": 41.086108041985426,
+        "peak_rss_mib": 156.5625,
+        "latency": {
+          "n": 48,
+          "total_ms": 34012.244711,
+          "mean_ms": 708.5884314791666,
+          "p50": 730.935375,
+          "p95": 1036.912625,
+          "p99": 1138.632042
+        }
+      }
+    },
+    "python-python": {
+      "reference": {
+        "cpu_s": 5.210243999999999,
+        "wall_s": 54.13907258299878,
+        "peak_rss_mib": 245.546875,
+        "latency": {
+          "n": 48,
+          "total_ms": 27802.35078604892,
+          "mean_ms": 579.2156413760191,
+          "p50": 587.316290999297,
+          "p95": 910.7560829725116,
+          "p99": 1008.4444159874693
+        }
+      },
+      "neutral": {
+        "cpu_s": 2.316966,
+        "wall_s": 11.069354749983177,
+        "peak_rss_mib": 233.90625,
+        "latency": {
+          "n": 1,
+          "total_ms": 95.14712501550093,
+          "mean_ms": 95.14712501550093,
+          "p50": 95.14712501550093,
+          "p95": 95.14712501550093,
+          "p99": 95.14712501550093
+        }
+      },
+      "test": {
+        "cpu_s": 4.228561,
+        "wall_s": 55.74812500004191,
+        "peak_rss_mib": 251.171875,
+        "latency": {
+          "n": 48,
+          "total_ms": 28718.239877955057,
+          "mean_ms": 598.2966641240637,
+          "p50": 585.7272080029361,
+          "p95": 939.6187920356169,
+          "p99": 1230.0581249874085
+        }
+      }
+    },
+    "python-rust": {
+      "reference": {
+        "cpu_s": 2.485213,
+        "wall_s": 20.33844937500544,
+        "peak_rss_mib": 157.796875,
+        "latency": {
+          "n": 48,
+          "total_ms": 14871.042749,
+          "mean_ms": 309.81339060416667,
+          "p50": 304.97112500000003,
+          "p95": 461.31275,
+          "p99": 483.474
+        }
+      },
+      "neutral": {
+        "cpu_s": 0.394246,
+        "wall_s": 2.5475844999891706,
+        "peak_rss_mib": 141.671875,
+        "latency": {
+          "n": 1,
+          "total_ms": 10.992625,
+          "mean_ms": 10.992625,
+          "p50": 10.992625,
+          "p95": 10.992625,
+          "p99": 10.992625
+        }
+      },
+      "test": {
+        "cpu_s": 1.99151,
+        "wall_s": 40.32713570800843,
+        "peak_rss_mib": 159.84375,
+        "latency": {
+          "n": 48,
+          "total_ms": 32286.654165,
+          "mean_ms": 672.6386284375,
+          "p50": 639.5208749999999,
+          "p95": 1098.1152080000002,
+          "p99": 1291.017083
+        }
+      }
+    },
+    "rust-python": {
+      "reference": {
+        "cpu_s": 5.636819,
+        "wall_s": 42.693420041003264,
+        "peak_rss_mib": 252.015625,
+        "latency": {
+          "n": 48,
+          "total_ms": 21370.28703809483,
+          "mean_ms": 445.2143132936423,
+          "p50": 399.03104095719755,
+          "p95": 792.1008749981411,
+          "p99": 882.1235830546357
+        }
+      },
+      "neutral": {
+        "cpu_s": 2.899757,
+        "wall_s": 16.333023999992292,
+        "peak_rss_mib": 225.046875,
+        "latency": {
+          "n": 1,
+          "total_ms": 18.225833016913384,
+          "mean_ms": 18.225833016913384,
+          "p50": 18.225833016913384,
+          "p95": 18.225833016913384,
+          "p99": 18.225833016913384
+        }
+      },
+      "test": {
+        "cpu_s": 4.677511,
+        "wall_s": 86.05427845899248,
+        "peak_rss_mib": 247.890625,
+        "latency": {
+          "n": 48,
+          "total_ms": 36194.819089374505,
+          "mean_ms": 754.0587310286355,
+          "p50": 724.4677920243703,
+          "p95": 1102.6857920223847,
+          "p99": 1179.8877919791266
+        }
+      }
+    },
+    "rust-rust": {
+      "reference": {
+        "cpu_s": 2.667433,
+        "wall_s": 24.51550512498943,
+        "peak_rss_mib": 149.25,
+        "latency": {
+          "n": 48,
+          "total_ms": 19329.32692,
+          "mean_ms": 402.69431083333336,
+          "p50": 344.48229200000003,
+          "p95": 702.4942090000001,
+          "p99": 819.13275
+        }
+      },
+      "neutral": {
+        "cpu_s": 0.542,
+        "wall_s": 6.794892792007886,
+        "peak_rss_mib": 141.09375,
+        "latency": {
+          "n": 1,
+          "total_ms": 176.034958,
+          "mean_ms": 176.034958,
+          "p50": 176.034958,
+          "p95": 176.034958,
+          "p99": 176.034958
+        }
+      },
+      "test": {
+        "cpu_s": 2.10271,
+        "wall_s": 36.8095689159818,
+        "peak_rss_mib": 148.09375,
+        "latency": {
+          "n": 48,
+          "total_ms": 30663.936246,
+          "mean_ms": 638.832005125,
+          "p50": 634.234291,
+          "p95": 839.630167,
+          "p99": 997.692833
+        }
+      }
+    }
+  },
+  "contrasts": [
+    {
+      "setting": "parent-python",
+      "before": "neutral",
+      "after": "4",
+      "questions": {
+        "n": 384,
+        "before": 192,
+        "after": 191,
+        "lost": 39,
+        "gained": 38
+      },
+      "theories": {
+        "n": 192,
+        "before": 0,
+        "after": 1,
+        "lost": 0,
+        "gained": 1
+      },
+      "max_margin_abs": 0.12411393013505334
+    },
+    {
+      "setting": "parent-python",
+      "before": "neutral",
+      "after": "16",
+      "questions": {
+        "n": 384,
+        "before": 192,
+        "after": 190,
+        "lost": 116,
+        "gained": 114
+      },
+      "theories": {
+        "n": 192,
+        "before": 0,
+        "after": 0,
+        "lost": 0,
+        "gained": 0
+      },
+      "max_margin_abs": 0.19298135936459282
+    },
+    {
+      "setting": "parent-python",
+      "before": "neutral",
+      "after": "64",
+      "questions": {
+        "n": 384,
+        "before": 192,
+        "after": 193,
+        "lost": 119,
+        "gained": 120
+      },
+      "theories": {
+        "n": 192,
+        "before": 0,
+        "after": 1,
+        "lost": 0,
+        "gained": 1
+      },
+      "max_margin_abs": 0.2008472541776105
+    },
+    {
+      "setting": "parent-python",
+      "before": "neutral",
+      "after": "384",
+      "questions": {
+        "n": 384,
+        "before": 192,
+        "after": 193,
+        "lost": 119,
+        "gained": 120
+      },
+      "theories": {
+        "n": 192,
+        "before": 0,
+        "after": 1,
+        "lost": 0,
+        "gained": 1
+      },
+      "max_margin_abs": 0.19977798322061346
+    },
+    {
+      "setting": "parent-python",
+      "before": "4",
+      "after": "16",
+      "questions": {
+        "n": 384,
+        "before": 191,
+        "after": 190,
+        "lost": 77,
+        "gained": 76
+      },
+      "theories": {
+        "n": 192,
+        "before": 1,
+        "after": 0,
+        "lost": 1,
+        "gained": 0
+      },
+      "max_margin_abs": 0.06886742922953948
+    },
+    {
+      "setting": "parent-python",
+      "before": "16",
+      "after": "64",
+      "questions": {
+        "n": 384,
+        "before": 190,
+        "after": 193,
+        "lost": 3,
+        "gained": 6
+      },
+      "theories": {
+        "n": 192,
+        "before": 0,
+        "after": 1,
+        "lost": 0,
+        "gained": 1
+      },
+      "max_margin_abs": 0.007865894813017693
+    },
+    {
+      "setting": "parent-python",
+      "before": "64",
+      "after": "384",
+      "questions": {
+        "n": 384,
+        "before": 193,
+        "after": 193,
+        "lost": 0,
+        "gained": 0
+      },
+      "theories": {
+        "n": 192,
+        "before": 1,
+        "after": 1,
+        "lost": 0,
+        "gained": 0
+      },
+      "max_margin_abs": 0.0010692709569970482
+    },
+    {
+      "setting": "parent-rust",
+      "before": "neutral",
+      "after": "4",
+      "questions": {
+        "n": 384,
+        "before": 192,
+        "after": 191,
+        "lost": 39,
+        "gained": 38
+      },
+      "theories": {
+        "n": 192,
+        "before": 0,
+        "after": 1,
+        "lost": 0,
+        "gained": 1
+      },
+      "max_margin_abs": 0.12411393013505334
+    },
+    {
+      "setting": "parent-rust",
+      "before": "neutral",
+      "after": "16",
+      "questions": {
+        "n": 384,
+        "before": 192,
+        "after": 190,
+        "lost": 116,
+        "gained": 114
+      },
+      "theories": {
+        "n": 192,
+        "before": 0,
+        "after": 0,
+        "lost": 0,
+        "gained": 0
+      },
+      "max_margin_abs": 0.19298135936459282
+    },
+    {
+      "setting": "parent-rust",
+      "before": "neutral",
+      "after": "64",
+      "questions": {
+        "n": 384,
+        "before": 192,
+        "after": 193,
+        "lost": 119,
+        "gained": 120
+      },
+      "theories": {
+        "n": 192,
+        "before": 0,
+        "after": 1,
+        "lost": 0,
+        "gained": 1
+      },
+      "max_margin_abs": 0.2008472541776105
+    },
+    {
+      "setting": "parent-rust",
+      "before": "neutral",
+      "after": "384",
+      "questions": {
+        "n": 384,
+        "before": 192,
+        "after": 193,
+        "lost": 119,
+        "gained": 120
+      },
+      "theories": {
+        "n": 192,
+        "before": 0,
+        "after": 1,
+        "lost": 0,
+        "gained": 1
+      },
+      "max_margin_abs": 0.19977798322061346
+    },
+    {
+      "setting": "parent-rust",
+      "before": "4",
+      "after": "16",
+      "questions": {
+        "n": 384,
+        "before": 191,
+        "after": 190,
+        "lost": 77,
+        "gained": 76
+      },
+      "theories": {
+        "n": 192,
+        "before": 1,
+        "after": 0,
+        "lost": 1,
+        "gained": 0
+      },
+      "max_margin_abs": 0.06886742922953948
+    },
+    {
+      "setting": "parent-rust",
+      "before": "16",
+      "after": "64",
+      "questions": {
+        "n": 384,
+        "before": 190,
+        "after": 193,
+        "lost": 3,
+        "gained": 6
+      },
+      "theories": {
+        "n": 192,
+        "before": 0,
+        "after": 1,
+        "lost": 0,
+        "gained": 1
+      },
+      "max_margin_abs": 0.007865894813017693
+    },
+    {
+      "setting": "parent-rust",
+      "before": "64",
+      "after": "384",
+      "questions": {
+        "n": 384,
+        "before": 193,
+        "after": 193,
+        "lost": 0,
+        "gained": 0
+      },
+      "theories": {
+        "n": 192,
+        "before": 1,
+        "after": 1,
+        "lost": 0,
+        "gained": 0
+      },
+      "max_margin_abs": 0.0010692709569970482
+    },
+    {
+      "setting": "python-python",
+      "before": "neutral",
+      "after": "4",
+      "questions": {
+        "n": 384,
+        "before": 192,
+        "after": 200,
+        "lost": 50,
+        "gained": 58
+      },
+      "theories": {
+        "n": 192,
+        "before": 0,
+        "after": 16,
+        "lost": 0,
+        "gained": 16
+      },
+      "max_margin_abs": 0.1480134244073279
+    },
+    {
+      "setting": "python-python",
+      "before": "neutral",
+      "after": "16",
+      "questions": {
+        "n": 384,
+        "before": 192,
+        "after": 197,
+        "lost": 94,
+        "gained": 99
+      },
+      "theories": {
+        "n": 192,
+        "before": 0,
+        "after": 29,
+        "lost": 0,
+        "gained": 29
+      },
+      "max_margin_abs": 0.15972388063636
+    },
+    {
+      "setting": "python-python",
+      "before": "neutral",
+      "after": "64",
+      "questions": {
+        "n": 384,
+        "before": 192,
+        "after": 196,
+        "lost": 69,
+        "gained": 73
+      },
+      "theories": {
+        "n": 192,
+        "before": 0,
+        "after": 20,
+        "lost": 0,
+        "gained": 20
+      },
+      "max_margin_abs": 0.15315732384765346
+    },
+    {
+      "setting": "python-python",
+      "before": "neutral",
+      "after": "384",
+      "questions": {
+        "n": 384,
+        "before": 192,
+        "after": 196,
+        "lost": 67,
+        "gained": 71
+      },
+      "theories": {
+        "n": 192,
+        "before": 0,
+        "after": 19,
+        "lost": 0,
+        "gained": 19
+      },
+      "max_margin_abs": 0.1526351884681435
+    },
+    {
+      "setting": "python-python",
+      "before": "4",
+      "after": "16",
+      "questions": {
+        "n": 384,
+        "before": 200,
+        "after": 197,
+        "lost": 44,
+        "gained": 41
+      },
+      "theories": {
+        "n": 192,
+        "before": 16,
+        "after": 29,
+        "lost": 8,
+        "gained": 21
+      },
+      "max_margin_abs": 0.011710456229032107
+    },
+    {
+      "setting": "python-python",
+      "before": "16",
+      "after": "64",
+      "questions": {
+        "n": 384,
+        "before": 197,
+        "after": 196,
+        "lost": 26,
+        "gained": 25
+      },
+      "theories": {
+        "n": 192,
+        "before": 29,
+        "after": 20,
+        "lost": 12,
+        "gained": 3
+      },
+      "max_margin_abs": 0.006566556788706546
+    },
+    {
+      "setting": "python-python",
+      "before": "64",
+      "after": "384",
+      "questions": {
+        "n": 384,
+        "before": 196,
+        "after": 196,
+        "lost": 2,
+        "gained": 2
+      },
+      "theories": {
+        "n": 192,
+        "before": 20,
+        "after": 19,
+        "lost": 2,
+        "gained": 1
+      },
+      "max_margin_abs": 0.0005221353795099581
+    },
+    {
+      "setting": "python-rust",
+      "before": "neutral",
+      "after": "4",
+      "questions": {
+        "n": 384,
+        "before": 192,
+        "after": 200,
+        "lost": 50,
+        "gained": 58
+      },
+      "theories": {
+        "n": 192,
+        "before": 0,
+        "after": 16,
+        "lost": 0,
+        "gained": 16
+      },
+      "max_margin_abs": 0.1480134244073279
+    },
+    {
+      "setting": "python-rust",
+      "before": "neutral",
+      "after": "16",
+      "questions": {
+        "n": 384,
+        "before": 192,
+        "after": 197,
+        "lost": 94,
+        "gained": 99
+      },
+      "theories": {
+        "n": 192,
+        "before": 0,
+        "after": 29,
+        "lost": 0,
+        "gained": 29
+      },
+      "max_margin_abs": 0.15972388063636
+    },
+    {
+      "setting": "python-rust",
+      "before": "neutral",
+      "after": "64",
+      "questions": {
+        "n": 384,
+        "before": 192,
+        "after": 196,
+        "lost": 69,
+        "gained": 73
+      },
+      "theories": {
+        "n": 192,
+        "before": 0,
+        "after": 20,
+        "lost": 0,
+        "gained": 20
+      },
+      "max_margin_abs": 0.15315732384765346
+    },
+    {
+      "setting": "python-rust",
+      "before": "neutral",
+      "after": "384",
+      "questions": {
+        "n": 384,
+        "before": 192,
+        "after": 196,
+        "lost": 67,
+        "gained": 71
+      },
+      "theories": {
+        "n": 192,
+        "before": 0,
+        "after": 19,
+        "lost": 0,
+        "gained": 19
+      },
+      "max_margin_abs": 0.1526351884681435
+    },
+    {
+      "setting": "python-rust",
+      "before": "4",
+      "after": "16",
+      "questions": {
+        "n": 384,
+        "before": 200,
+        "after": 197,
+        "lost": 44,
+        "gained": 41
+      },
+      "theories": {
+        "n": 192,
+        "before": 16,
+        "after": 29,
+        "lost": 8,
+        "gained": 21
+      },
+      "max_margin_abs": 0.011710456229032107
+    },
+    {
+      "setting": "python-rust",
+      "before": "16",
+      "after": "64",
+      "questions": {
+        "n": 384,
+        "before": 197,
+        "after": 196,
+        "lost": 26,
+        "gained": 25
+      },
+      "theories": {
+        "n": 192,
+        "before": 29,
+        "after": 20,
+        "lost": 12,
+        "gained": 3
+      },
+      "max_margin_abs": 0.006566556788706546
+    },
+    {
+      "setting": "python-rust",
+      "before": "64",
+      "after": "384",
+      "questions": {
+        "n": 384,
+        "before": 196,
+        "after": 196,
+        "lost": 2,
+        "gained": 2
+      },
+      "theories": {
+        "n": 192,
+        "before": 20,
+        "after": 19,
+        "lost": 2,
+        "gained": 1
+      },
+      "max_margin_abs": 0.0005221353795099581
+    },
+    {
+      "setting": "rust-python",
+      "before": "neutral",
+      "after": "4",
+      "questions": {
+        "n": 384,
+        "before": 192,
+        "after": 200,
+        "lost": 50,
+        "gained": 58
+      },
+      "theories": {
+        "n": 192,
+        "before": 0,
+        "after": 16,
+        "lost": 0,
+        "gained": 16
+      },
+      "max_margin_abs": 0.1480141025077415
+    },
+    {
+      "setting": "rust-python",
+      "before": "neutral",
+      "after": "16",
+      "questions": {
+        "n": 384,
+        "before": 192,
+        "after": 197,
+        "lost": 94,
+        "gained": 99
+      },
+      "theories": {
+        "n": 192,
+        "before": 0,
+        "after": 29,
+        "lost": 0,
+        "gained": 29
+      },
+      "max_margin_abs": 0.15972498874734964
+    },
+    {
+      "setting": "rust-python",
+      "before": "neutral",
+      "after": "64",
+      "questions": {
+        "n": 384,
+        "before": 192,
+        "after": 196,
+        "lost": 69,
+        "gained": 73
+      },
+      "theories": {
+        "n": 192,
+        "before": 0,
+        "after": 20,
+        "lost": 0,
+        "gained": 20
+      },
+      "max_margin_abs": 0.1531584672954579
+    },
+    {
+      "setting": "rust-python",
+      "before": "neutral",
+      "after": "384",
+      "questions": {
+        "n": 384,
+        "before": 192,
+        "after": 196,
+        "lost": 67,
+        "gained": 71
+      },
+      "theories": {
+        "n": 192,
+        "before": 0,
+        "after": 19,
+        "lost": 0,
+        "gained": 19
+      },
+      "max_margin_abs": 0.15263635464735448
+    },
+    {
+      "setting": "rust-python",
+      "before": "4",
+      "after": "16",
+      "questions": {
+        "n": 384,
+        "before": 200,
+        "after": 197,
+        "lost": 44,
+        "gained": 41
+      },
+      "theories": {
+        "n": 192,
+        "before": 16,
+        "after": 29,
+        "lost": 8,
+        "gained": 21
+      },
+      "max_margin_abs": 0.011710886239608143
+    },
+    {
+      "setting": "rust-python",
+      "before": "16",
+      "after": "64",
+      "questions": {
+        "n": 384,
+        "before": 197,
+        "after": 196,
+        "lost": 26,
+        "gained": 25
+      },
+      "theories": {
+        "n": 192,
+        "before": 29,
+        "after": 20,
+        "lost": 12,
+        "gained": 3
+      },
+      "max_margin_abs": 0.006566521451891738
+    },
+    {
+      "setting": "rust-python",
+      "before": "64",
+      "after": "384",
+      "questions": {
+        "n": 384,
+        "before": 196,
+        "after": 196,
+        "lost": 2,
+        "gained": 2
+      },
+      "theories": {
+        "n": 192,
+        "before": 20,
+        "after": 19,
+        "lost": 2,
+        "gained": 1
+      },
+      "max_margin_abs": 0.0005221126481034233
+    },
+    {
+      "setting": "rust-rust",
+      "before": "neutral",
+      "after": "4",
+      "questions": {
+        "n": 384,
+        "before": 192,
+        "after": 200,
+        "lost": 50,
+        "gained": 58
+      },
+      "theories": {
+        "n": 192,
+        "before": 0,
+        "after": 16,
+        "lost": 0,
+        "gained": 16
+      },
+      "max_margin_abs": 0.1480141025077415
+    },
+    {
+      "setting": "rust-rust",
+      "before": "neutral",
+      "after": "16",
+      "questions": {
+        "n": 384,
+        "before": 192,
+        "after": 197,
+        "lost": 94,
+        "gained": 99
+      },
+      "theories": {
+        "n": 192,
+        "before": 0,
+        "after": 29,
+        "lost": 0,
+        "gained": 29
+      },
+      "max_margin_abs": 0.15972498874734964
+    },
+    {
+      "setting": "rust-rust",
+      "before": "neutral",
+      "after": "64",
+      "questions": {
+        "n": 384,
+        "before": 192,
+        "after": 196,
+        "lost": 69,
+        "gained": 73
+      },
+      "theories": {
+        "n": 192,
+        "before": 0,
+        "after": 20,
+        "lost": 0,
+        "gained": 20
+      },
+      "max_margin_abs": 0.1531584672954579
+    },
+    {
+      "setting": "rust-rust",
+      "before": "neutral",
+      "after": "384",
+      "questions": {
+        "n": 384,
+        "before": 192,
+        "after": 196,
+        "lost": 67,
+        "gained": 71
+      },
+      "theories": {
+        "n": 192,
+        "before": 0,
+        "after": 19,
+        "lost": 0,
+        "gained": 19
+      },
+      "max_margin_abs": 0.15263635464735448
+    },
+    {
+      "setting": "rust-rust",
+      "before": "4",
+      "after": "16",
+      "questions": {
+        "n": 384,
+        "before": 200,
+        "after": 197,
+        "lost": 44,
+        "gained": 41
+      },
+      "theories": {
+        "n": 192,
+        "before": 16,
+        "after": 29,
+        "lost": 8,
+        "gained": 21
+      },
+      "max_margin_abs": 0.011710886239608143
+    },
+    {
+      "setting": "rust-rust",
+      "before": "16",
+      "after": "64",
+      "questions": {
+        "n": 384,
+        "before": 197,
+        "after": 196,
+        "lost": 26,
+        "gained": 25
+      },
+      "theories": {
+        "n": 192,
+        "before": 29,
+        "after": 20,
+        "lost": 12,
+        "gained": 3
+      },
+      "max_margin_abs": 0.006566521451891738
+    },
+    {
+      "setting": "rust-rust",
+      "before": "64",
+      "after": "384",
+      "questions": {
+        "n": 384,
+        "before": 196,
+        "after": 196,
+        "lost": 2,
+        "gained": 2
+      },
+      "theories": {
+        "n": 192,
+        "before": 20,
+        "after": 19,
+        "lost": 2,
+        "gained": 1
+      },
+      "max_margin_abs": 0.0005221126481034233
+    }
+  ],
+  "primary": {
+    "settings": [
+      "python-python",
+      "python-rust",
+      "rust-python",
+      "rust-rust"
+    ],
+    "raw": {
+      "accuracy": 0.5,
+      "positive_recall": 0.0,
+      "negative_recall": 1.0,
+      "both_correct": 0,
+      "nll": 0.6967782333877277,
+      "brier": 0.2518084606193498,
+      "correct": 192,
+      "predicted_true": 0,
+      "positive_higher": 102
+    },
+    "previous": {
+      "accuracy": 0.5,
+      "positive_recall": 0.0,
+      "negative_recall": 1.0,
+      "both_correct": 0,
+      "nll": 0.6931425892589853,
+      "brier": 0.24999770702740837,
+      "correct": 192,
+      "predicted_true": 0,
+      "positive_higher": 102
+    },
+    "neutral": {
+      "accuracy": 0.5,
+      "positive_recall": 0.0,
+      "negative_recall": 1.0,
+      "both_correct": 0,
+      "nll": 0.6956702871663994,
+      "brier": 0.2512580443622543,
+      "correct": 192,
+      "predicted_true": 0,
+      "positive_higher": 102
+    },
+    "4": {
+      "accuracy": 0.5208333333333334,
+      "positive_recall": 0.3020833333333333,
+      "negative_recall": 0.7395833333333334,
+      "both_correct": 16,
+      "nll": 0.6926085291016009,
+      "brier": 0.24973071370510797,
+      "correct": 200,
+      "predicted_true": 108,
+      "positive_higher": 102
+    },
+    "16": {
+      "accuracy": 0.5130208333333334,
+      "positive_recall": 0.515625,
+      "negative_recall": 0.5104166666666666,
+      "both_correct": 29,
+      "nll": 0.6925998190960417,
+      "brier": 0.24972636641618703,
+      "correct": 197,
+      "predicted_true": 193,
+      "positive_higher": 102
+    },
+    "64": {
+      "accuracy": 0.5104166666666666,
+      "positive_recall": 0.3802083333333333,
+      "negative_recall": 0.640625,
+      "both_correct": 20,
+      "nll": 0.6926004812084665,
+      "brier": 0.24972669137450965,
+      "correct": 196,
+      "predicted_true": 142,
+      "positive_higher": 102
+    },
+    "384": {
+      "accuracy": 0.5104166666666666,
+      "positive_recall": 0.3697916666666667,
+      "negative_recall": 0.6510416666666666,
+      "both_correct": 19,
+      "nll": 0.6926009964428388,
+      "brier": 0.2497269487028943,
+      "correct": 196,
+      "predicted_true": 138,
+      "positive_higher": 102
+    },
+    "vs_raw": {
+      "accuracy_delta": 0.01041666666666663,
+      "ci": [
+        -0.018229166666666668,
+        0.041666666666666664
+      ]
+    },
+    "vs_neutral": {
+      "accuracy_delta": 0.01041666666666663,
+      "ci": [
+        -0.018229166666666668,
+        0.041666666666666664
+      ]
+    },
+    "vs_previous": {
+      "accuracy_delta": 0.01041666666666663,
+      "ci": [
+        -0.018229166666666668,
+        0.041666666666666664
+      ]
+    }
+  },
+  "runtime": [
+    {
+      "first": "parent-python",
+      "second": "parent-rust",
+      "method": "raw",
+      "questions": {
+        "n": 384,
+        "before": 192,
+        "after": 192,
+        "lost": 0,
+        "gained": 0
+      },
+      "theories": {
+        "n": 192,
+        "before": 0,
+        "after": 0,
+        "lost": 0,
+        "gained": 0
+      },
+      "max_margin_abs": 0.0
+    },
+    {
+      "first": "parent-python",
+      "second": "parent-rust",
+      "method": "previous",
+      "questions": {
+        "n": 384,
+        "before": 192,
+        "after": 192,
+        "lost": 0,
+        "gained": 0
+      },
+      "theories": {
+        "n": 192,
+        "before": 0,
+        "after": 0,
+        "lost": 0,
+        "gained": 0
+      },
+      "max_margin_abs": 0.0
+    },
+    {
+      "first": "parent-python",
+      "second": "parent-rust",
+      "method": "neutral",
+      "questions": {
+        "n": 384,
+        "before": 192,
+        "after": 192,
+        "lost": 0,
+        "gained": 0
+      },
+      "theories": {
+        "n": 192,
+        "before": 0,
+        "after": 0,
+        "lost": 0,
+        "gained": 0
+      },
+      "max_margin_abs": 0.0
+    },
+    {
+      "first": "parent-python",
+      "second": "parent-rust",
+      "method": "4",
+      "questions": {
+        "n": 384,
+        "before": 191,
+        "after": 191,
+        "lost": 0,
+        "gained": 0
+      },
+      "theories": {
+        "n": 192,
+        "before": 1,
+        "after": 1,
+        "lost": 0,
+        "gained": 0
+      },
+      "max_margin_abs": 0.0
+    },
+    {
+      "first": "parent-python",
+      "second": "parent-rust",
+      "method": "16",
+      "questions": {
+        "n": 384,
+        "before": 190,
+        "after": 190,
+        "lost": 0,
+        "gained": 0
+      },
+      "theories": {
+        "n": 192,
+        "before": 0,
+        "after": 0,
+        "lost": 0,
+        "gained": 0
+      },
+      "max_margin_abs": 0.0
+    },
+    {
+      "first": "parent-python",
+      "second": "parent-rust",
+      "method": "64",
+      "questions": {
+        "n": 384,
+        "before": 193,
+        "after": 193,
+        "lost": 0,
+        "gained": 0
+      },
+      "theories": {
+        "n": 192,
+        "before": 1,
+        "after": 1,
+        "lost": 0,
+        "gained": 0
+      },
+      "max_margin_abs": 0.0
+    },
+    {
+      "first": "parent-python",
+      "second": "parent-rust",
+      "method": "384",
+      "questions": {
+        "n": 384,
+        "before": 193,
+        "after": 193,
+        "lost": 0,
+        "gained": 0
+      },
+      "theories": {
+        "n": 192,
+        "before": 1,
+        "after": 1,
+        "lost": 0,
+        "gained": 0
+      },
+      "max_margin_abs": 0.0
+    },
+    {
+      "first": "python-python",
+      "second": "python-rust",
+      "method": "raw",
+      "questions": {
+        "n": 384,
+        "before": 192,
+        "after": 192,
+        "lost": 0,
+        "gained": 0
+      },
+      "theories": {
+        "n": 192,
+        "before": 0,
+        "after": 0,
+        "lost": 0,
+        "gained": 0
+      },
+      "max_margin_abs": 0.0
+    },
+    {
+      "first": "python-python",
+      "second": "python-rust",
+      "method": "previous",
+      "questions": {
+        "n": 384,
+        "before": 192,
+        "after": 192,
+        "lost": 0,
+        "gained": 0
+      },
+      "theories": {
+        "n": 192,
+        "before": 0,
+        "after": 0,
+        "lost": 0,
+        "gained": 0
+      },
+      "max_margin_abs": 0.0
+    },
+    {
+      "first": "python-python",
+      "second": "python-rust",
+      "method": "neutral",
+      "questions": {
+        "n": 384,
+        "before": 192,
+        "after": 192,
+        "lost": 0,
+        "gained": 0
+      },
+      "theories": {
+        "n": 192,
+        "before": 0,
+        "after": 0,
+        "lost": 0,
+        "gained": 0
+      },
+      "max_margin_abs": 0.0
+    },
+    {
+      "first": "python-python",
+      "second": "python-rust",
+      "method": "4",
+      "questions": {
+        "n": 384,
+        "before": 200,
+        "after": 200,
+        "lost": 0,
+        "gained": 0
+      },
+      "theories": {
+        "n": 192,
+        "before": 16,
+        "after": 16,
+        "lost": 0,
+        "gained": 0
+      },
+      "max_margin_abs": 0.0
+    },
+    {
+      "first": "python-python",
+      "second": "python-rust",
+      "method": "16",
+      "questions": {
+        "n": 384,
+        "before": 197,
+        "after": 197,
+        "lost": 0,
+        "gained": 0
+      },
+      "theories": {
+        "n": 192,
+        "before": 29,
+        "after": 29,
+        "lost": 0,
+        "gained": 0
+      },
+      "max_margin_abs": 0.0
+    },
+    {
+      "first": "python-python",
+      "second": "python-rust",
+      "method": "64",
+      "questions": {
+        "n": 384,
+        "before": 196,
+        "after": 196,
+        "lost": 0,
+        "gained": 0
+      },
+      "theories": {
+        "n": 192,
+        "before": 20,
+        "after": 20,
+        "lost": 0,
+        "gained": 0
+      },
+      "max_margin_abs": 0.0
+    },
+    {
+      "first": "python-python",
+      "second": "python-rust",
+      "method": "384",
+      "questions": {
+        "n": 384,
+        "before": 196,
+        "after": 196,
+        "lost": 0,
+        "gained": 0
+      },
+      "theories": {
+        "n": 192,
+        "before": 19,
+        "after": 19,
+        "lost": 0,
+        "gained": 0
+      },
+      "max_margin_abs": 0.0
+    },
+    {
+      "first": "rust-python",
+      "second": "rust-rust",
+      "method": "raw",
+      "questions": {
+        "n": 384,
+        "before": 192,
+        "after": 192,
+        "lost": 0,
+        "gained": 0
+      },
+      "theories": {
+        "n": 192,
+        "before": 0,
+        "after": 0,
+        "lost": 0,
+        "gained": 0
+      },
+      "max_margin_abs": 0.0
+    },
+    {
+      "first": "rust-python",
+      "second": "rust-rust",
+      "method": "previous",
+      "questions": {
+        "n": 384,
+        "before": 192,
+        "after": 192,
+        "lost": 0,
+        "gained": 0
+      },
+      "theories": {
+        "n": 192,
+        "before": 0,
+        "after": 0,
+        "lost": 0,
+        "gained": 0
+      },
+      "max_margin_abs": 0.0
+    },
+    {
+      "first": "rust-python",
+      "second": "rust-rust",
+      "method": "neutral",
+      "questions": {
+        "n": 384,
+        "before": 192,
+        "after": 192,
+        "lost": 0,
+        "gained": 0
+      },
+      "theories": {
+        "n": 192,
+        "before": 0,
+        "after": 0,
+        "lost": 0,
+        "gained": 0
+      },
+      "max_margin_abs": 0.0
+    },
+    {
+      "first": "rust-python",
+      "second": "rust-rust",
+      "method": "4",
+      "questions": {
+        "n": 384,
+        "before": 200,
+        "after": 200,
+        "lost": 0,
+        "gained": 0
+      },
+      "theories": {
+        "n": 192,
+        "before": 16,
+        "after": 16,
+        "lost": 0,
+        "gained": 0
+      },
+      "max_margin_abs": 0.0
+    },
+    {
+      "first": "rust-python",
+      "second": "rust-rust",
+      "method": "16",
+      "questions": {
+        "n": 384,
+        "before": 197,
+        "after": 197,
+        "lost": 0,
+        "gained": 0
+      },
+      "theories": {
+        "n": 192,
+        "before": 29,
+        "after": 29,
+        "lost": 0,
+        "gained": 0
+      },
+      "max_margin_abs": 0.0
+    },
+    {
+      "first": "rust-python",
+      "second": "rust-rust",
+      "method": "64",
+      "questions": {
+        "n": 384,
+        "before": 196,
+        "after": 196,
+        "lost": 0,
+        "gained": 0
+      },
+      "theories": {
+        "n": 192,
+        "before": 20,
+        "after": 20,
+        "lost": 0,
+        "gained": 0
+      },
+      "max_margin_abs": 0.0
+    },
+    {
+      "first": "rust-python",
+      "second": "rust-rust",
+      "method": "384",
+      "questions": {
+        "n": 384,
+        "before": 196,
+        "after": 196,
+        "lost": 0,
+        "gained": 0
+      },
+      "theories": {
+        "n": 192,
+        "before": 19,
+        "after": 19,
+        "lost": 0,
+        "gained": 0
+      },
+      "max_margin_abs": 0.0
+    }
+  ],
+  "trainer": [
+    {
+      "first": "python-python",
+      "second": "rust-python",
+      "method": "raw",
+      "questions": {
+        "n": 384,
+        "before": 192,
+        "after": 192,
+        "lost": 0,
+        "gained": 0
+      },
+      "theories": {
+        "n": 192,
+        "before": 0,
+        "after": 0,
+        "lost": 0,
+        "gained": 0
+      },
+      "max_margin_abs": 1.4543533325195312e-05
+    },
+    {
+      "first": "python-python",
+      "second": "rust-python",
+      "method": "previous",
+      "questions": {
+        "n": 384,
+        "before": 192,
+        "after": 192,
+        "lost": 0,
+        "gained": 0
+      },
+      "theories": {
+        "n": 192,
+        "before": 0,
+        "after": 0,
+        "lost": 0,
+        "gained": 0
+      },
+      "max_margin_abs": 2.434498354578901e-06
+    },
+    {
+      "first": "python-python",
+      "second": "rust-python",
+      "method": "neutral",
+      "questions": {
+        "n": 384,
+        "before": 192,
+        "after": 192,
+        "lost": 0,
+        "gained": 0
+      },
+      "theories": {
+        "n": 192,
+        "before": 0,
+        "after": 0,
+        "lost": 0,
+        "gained": 0
+      },
+      "max_margin_abs": 1.3463202999552948e-05
+    },
+    {
+      "first": "python-python",
+      "second": "rust-python",
+      "method": "4",
+      "questions": {
+        "n": 384,
+        "before": 200,
+        "after": 200,
+        "lost": 0,
+        "gained": 0
+      },
+      "theories": {
+        "n": 192,
+        "before": 16,
+        "after": 16,
+        "lost": 0,
+        "gained": 0
+      },
+      "max_margin_abs": 1.4141303413151007e-05
+    },
+    {
+      "first": "python-python",
+      "second": "rust-python",
+      "method": "16",
+      "questions": {
+        "n": 384,
+        "before": 197,
+        "after": 197,
+        "lost": 0,
+        "gained": 0
+      },
+      "theories": {
+        "n": 192,
+        "before": 29,
+        "after": 29,
+        "lost": 0,
+        "gained": 0
+      },
+      "max_margin_abs": 1.4571313989186763e-05
+    },
+    {
+      "first": "python-python",
+      "second": "rust-python",
+      "method": "64",
+      "questions": {
+        "n": 384,
+        "before": 196,
+        "after": 196,
+        "lost": 0,
+        "gained": 0
+      },
+      "theories": {
+        "n": 192,
+        "before": 20,
+        "after": 20,
+        "lost": 0,
+        "gained": 0
+      },
+      "max_margin_abs": 1.460665080399437e-05
+    },
+    {
+      "first": "python-python",
+      "second": "rust-python",
+      "method": "384",
+      "questions": {
+        "n": 384,
+        "before": 196,
+        "after": 196,
+        "lost": 0,
+        "gained": 0
+      },
+      "theories": {
+        "n": 192,
+        "before": 19,
+        "after": 19,
+        "lost": 0,
+        "gained": 0
+      },
+      "max_margin_abs": 1.462938221052923e-05
+    },
+    {
+      "first": "python-rust",
+      "second": "rust-rust",
+      "method": "raw",
+      "questions": {
+        "n": 384,
+        "before": 192,
+        "after": 192,
+        "lost": 0,
+        "gained": 0
+      },
+      "theories": {
+        "n": 192,
+        "before": 0,
+        "after": 0,
+        "lost": 0,
+        "gained": 0
+      },
+      "max_margin_abs": 1.4543533325195312e-05
+    },
+    {
+      "first": "python-rust",
+      "second": "rust-rust",
+      "method": "previous",
+      "questions": {
+        "n": 384,
+        "before": 192,
+        "after": 192,
+        "lost": 0,
+        "gained": 0
+      },
+      "theories": {
+        "n": 192,
+        "before": 0,
+        "after": 0,
+        "lost": 0,
+        "gained": 0
+      },
+      "max_margin_abs": 2.434498354578901e-06
+    },
+    {
+      "first": "python-rust",
+      "second": "rust-rust",
+      "method": "neutral",
+      "questions": {
+        "n": 384,
+        "before": 192,
+        "after": 192,
+        "lost": 0,
+        "gained": 0
+      },
+      "theories": {
+        "n": 192,
+        "before": 0,
+        "after": 0,
+        "lost": 0,
+        "gained": 0
+      },
+      "max_margin_abs": 1.3463202999552948e-05
+    },
+    {
+      "first": "python-rust",
+      "second": "rust-rust",
+      "method": "4",
+      "questions": {
+        "n": 384,
+        "before": 200,
+        "after": 200,
+        "lost": 0,
+        "gained": 0
+      },
+      "theories": {
+        "n": 192,
+        "before": 16,
+        "after": 16,
+        "lost": 0,
+        "gained": 0
+      },
+      "max_margin_abs": 1.4141303413151007e-05
+    },
+    {
+      "first": "python-rust",
+      "second": "rust-rust",
+      "method": "16",
+      "questions": {
+        "n": 384,
+        "before": 197,
+        "after": 197,
+        "lost": 0,
+        "gained": 0
+      },
+      "theories": {
+        "n": 192,
+        "before": 29,
+        "after": 29,
+        "lost": 0,
+        "gained": 0
+      },
+      "max_margin_abs": 1.4571313989186763e-05
+    },
+    {
+      "first": "python-rust",
+      "second": "rust-rust",
+      "method": "64",
+      "questions": {
+        "n": 384,
+        "before": 196,
+        "after": 196,
+        "lost": 0,
+        "gained": 0
+      },
+      "theories": {
+        "n": 192,
+        "before": 20,
+        "after": 20,
+        "lost": 0,
+        "gained": 0
+      },
+      "max_margin_abs": 1.460665080399437e-05
+    },
+    {
+      "first": "python-rust",
+      "second": "rust-rust",
+      "method": "384",
+      "questions": {
+        "n": 384,
+        "before": 196,
+        "after": 196,
+        "lost": 0,
+        "gained": 0
+      },
+      "theories": {
+        "n": 192,
+        "before": 19,
+        "after": 19,
+        "lost": 0,
+        "gained": 0
+      },
+      "max_margin_abs": 1.462938221052923e-05
+    }
+  ],
+  "metadata": {
+    "settings": {
+      "study": "prior-001",
+      "reference_study": "calibration-001",
+      "test_study": "contextual-001",
+      "reference_report_sha256": "e1124b8782dc59a278e7124a0a3ad38801472386572ac269d266cbc709dcf08c",
+      "reference_margins_sha256": "57380ff53792be9081ecc074dd2f3ebb9dd3cc9228264d185b22db5594de3b90",
+      "width": 256,
+      "models": [
+        "parent",
+        "python",
+        "rust"
+      ],
+      "engines": [
+        "python",
+        "rust"
+      ],
+      "sizes": [
+        4,
+        16,
+        64,
+        384
+      ],
+      "focus": 384,
+      "prompt": "none",
+      "test_theories": 192,
+      "batch": 8,
+      "warmup": 5,
+      "repetitions": 101,
+      "bootstrap_pairs": 2000,
+      "bootstrap_seed": 8451,
+      "training_updates": 0,
+      "new_model_calls": 0
+    },
+    "git_revision": "cebc52302fd12600bfb18c26d88d95060ea5fbf9",
+    "sources": {
+      "configs/prior-001.json": "0b4ea74b4d2633d8b5ede4d36d558064a11ce7bbafde93e0250ad0fe20edbef7",
+      "PRIOR_PLAN.md": "8975303a665be0235fcab930087ad2bc0d5d9f60e370ab24353a449ff1f506b0",
+      "rust/src/bin/prior.rs": "5fd088c42335e2132cf62d4da8845e20c9323bd7b924c4d8e48c7c58109296af",
+      "gpt/prior.py": "1a5dded77bdd6eff7c668a4f21da3ca162a0b44947960eb0c55e015d5de30d0e",
+      "gpt/prior_data.py": "e0805375be8b3134215b1ceb567c33af16574374da1d6b571ac2ec785b88e366",
+      "gpt/prior_study.py": "9e567edc450848c399490de06eab4714a093ea4d5b49581a0d8db6aa78fc01a9",
+      "gpt/contextual.py": "430981d0d3cc05993c195a8945b7bd3e8fe3350bd61abadb27cb311cadd79f74",
+      "gpt/calibration_data.py": "36151641e669e5c503391507364985f3f974b44e1f4c789b827915e3e128c01b",
+      "gpt/calibration_study.py": "a06fe6c6552731bb4be8e6564320614b88260f9ae546215f0848bf096665885d"
+    },
+    "binary_sha256": "6944d250d21d649e050b0c6530a25cdb3d90ae3b97be4025e5e28f6aa5072519",
+    "environment": {
+      "cpu": "arm64",
+      "os": "Darwin",
+      "python": "3.12.16",
+      "rust": "rustc 1.100.1 (20ddd0171 2026-11-25)",
+      "shared_host": true,
+      "device": "cpu",
+      "dtype": "float64",
+      "threads": 1,
+      "rss_interval_ms": 10
+    }
+  },
+  "offsets": {
+    "parent-python-4": -3.941093188164778,
+    "parent-python-16": -3.8722257589352385,
+    "parent-python-64": -3.8643598641222208,
+    "parent-python-384": -3.865429135079218,
+    "parent-rust-4": -3.941093188164778,
+    "parent-rust-16": -3.8722257589352385,
+    "parent-rust-64": -3.8643598641222208,
+    "parent-rust-384": -3.865429135079218,
+    "python-python-4": -0.17416204985244754,
+    "python-python-16": -0.18587250608147965,
+    "python-python-64": -0.1793059492927731,
+    "python-python-384": -0.17878381391326315,
+    "python-rust-4": -0.17416204985244754,
+    "python-rust-16": -0.18587250608147965,
+    "python-rust-64": -0.1793059492927731,
+    "python-rust-384": -0.17878381391326315,
+    "rust-python-4": -0.1741616476225355,
+    "rust-python-16": -0.18587253386214364,
+    "rust-python-64": -0.1793060124102519,
+    "rust-python-384": -0.17878389976214848,
+    "rust-rust-4": -0.1741616476225355,
+    "rust-rust-16": -0.18587253386214364,
+    "rust-rust-64": -0.1793060124102519,
+    "rust-rust-384": -0.17878389976214848
+  },
+  "offsets_sha256": "5dccbc89bcf489f05f55cd5e4992e5c3b922b43ec9ec967e82a2df134d36d5b0",
+  "test": {
+    "report_sha256": "f415f88535522c8afc910df902bfed3302289557c2c56cd9007b6f0831293d10",
+    "scores_sha256": "ac4dad19aa395758a229ad5ac7ffd63426ac944c3b47fb2e880a2777268b64e1"
+  },
+  "workers": {
+    "fit-python": {
+      "wall_s": 9.826933708973229,
+      "user_s": 0.44413199999999997,
+      "system_s": 0.057366999999999994,
+      "cpu_s": 0.5014989999999999,
+      "peak_rss_mib": 16.15625,
+      "sampled_peak_rss_mib": 16.140625,
+      "rss_samples": 592,
+      "log_sha256": "a3e73e1030c7f0434842e9c6ed09020367e23cb31abc9227d247f508013b9ecd",
+      "inputs_sha256": "f73fbd970ce4cc4fac7da4cb4b3f3be0deb45c72c66cf99f4ea6602326f644bf",
+      "groups": {
+        "parent-python-4": {
+          "max_abs": 0.0,
+          "clock": {
+            "n": 101,
+            "sum_ns": 744405,
+            "mean_ns": 7370.346534653465,
+            "p50_ns": 6792,
+            "p95_ns": 7000,
+            "p99_ns": 11542
+          }
+        },
+        "parent-python-16": {
+          "max_abs": 0.0,
+          "clock": {
+            "n": 101,
+            "sum_ns": 9136954,
+            "mean_ns": 90464.89108910892,
+            "p50_ns": 20042,
+            "p95_ns": 141416,
+            "p99_ns": 2094958
+          }
+        },
+        "parent-python-64": {
+          "max_abs": 0.0,
+          "clock": {
+            "n": 101,
+            "sum_ns": 336717877,
+            "mean_ns": 3333840.3663366335,
+            "p50_ns": 70167,
+            "p95_ns": 23516791,
+            "p99_ns": 62163625
+          }
+        },
+        "parent-python-384": {
+          "max_abs": 0.0,
+          "clock": {
+            "n": 101,
+            "sum_ns": 820846293,
+            "mean_ns": 8127191.01980198,
+            "p50_ns": 3882625,
+            "p95_ns": 31380708,
+            "p99_ns": 53887333
+          }
+        },
+        "parent-rust-4": {
+          "max_abs": 0.0,
+          "clock": {
+            "n": 101,
+            "sum_ns": 552974,
+            "mean_ns": 5474.990099009901,
+            "p50_ns": 5459,
+            "p95_ns": 5542,
+            "p99_ns": 5667
+          }
+        },
+        "parent-rust-16": {
+          "max_abs": 0.0,
+          "clock": {
+            "n": 101,
+            "sum_ns": 34219016,
+            "mean_ns": 338802.1386138614,
+            "p50_ns": 16084,
+            "p95_ns": 33625,
+            "p99_ns": 10427667
+          }
+        },
+        "parent-rust-64": {
+          "max_abs": 0.0,
+          "clock": {
+            "n": 101,
+            "sum_ns": 228998424,
+            "mean_ns": 2267311.128712871,
+            "p50_ns": 59917,
+            "p95_ns": 11022250,
+            "p99_ns": 30143166
+          }
+        },
+        "parent-rust-384": {
+          "max_abs": 0.0,
+          "clock": {
+            "n": 101,
+            "sum_ns": 650902200,
+            "mean_ns": 6444576.237623762,
+            "p50_ns": 1504166,
+            "p95_ns": 24360416,
+            "p99_ns": 33848625
+          }
+        },
+        "python-python-4": {
+          "max_abs": 0.0,
+          "clock": {
+            "n": 101,
+            "sum_ns": 78861260,
+            "mean_ns": 780804.5544554455,
+            "p50_ns": 5583,
+            "p95_ns": 10375,
+            "p99_ns": 18274417
+          }
+        },
+        "python-python-16": {
+          "max_abs": 0.0,
+          "clock": {
+            "n": 101,
+            "sum_ns": 115600841,
+            "mean_ns": 1144562.7821782178,
+            "p50_ns": 16333,
+            "p95_ns": 4904250,
+            "p99_ns": 31135417
+          }
+        },
+        "python-python-64": {
+          "max_abs": 0.0,
+          "clock": {
+            "n": 101,
+            "sum_ns": 236192624,
+            "mean_ns": 2338540.831683168,
+            "p50_ns": 71250,
+            "p95_ns": 14358917,
+            "p99_ns": 29691208
+          }
+        },
+        "python-python-384": {
+          "max_abs": 0.0,
+          "clock": {
+            "n": 101,
+            "sum_ns": 1292223877,
+            "mean_ns": 12794295.811881188,
+            "p50_ns": 7439541,
+            "p95_ns": 44755792,
+            "p99_ns": 74718500
+          }
+        },
+        "python-rust-4": {
+          "max_abs": 0.0,
+          "clock": {
+            "n": 101,
+            "sum_ns": 19662034,
+            "mean_ns": 194673.60396039605,
+            "p50_ns": 6875,
+            "p95_ns": 13125,
+            "p99_ns": 3893333
+          }
+        },
+        "python-rust-16": {
+          "max_abs": 0.0,
+          "clock": {
+            "n": 101,
+            "sum_ns": 191232242,
+            "mean_ns": 1893388.5346534653,
+            "p50_ns": 20084,
+            "p95_ns": 12621042,
+            "p99_ns": 37484708
+          }
+        },
+        "python-rust-64": {
+          "max_abs": 0.0,
+          "clock": {
+            "n": 101,
+            "sum_ns": 210196324,
+            "mean_ns": 2081151.7227722772,
+            "p50_ns": 71167,
+            "p95_ns": 10317625,
+            "p99_ns": 25355583
+          }
+        },
+        "python-rust-384": {
+          "max_abs": 0.0,
+          "clock": {
+            "n": 101,
+            "sum_ns": 1411201169,
+            "mean_ns": 13972288.801980197,
+            "p50_ns": 6486292,
+            "p95_ns": 65876291,
+            "p99_ns": 76949500
+          }
+        },
+        "rust-python-4": {
+          "max_abs": 0.0,
+          "clock": {
+            "n": 101,
+            "sum_ns": 559431,
+            "mean_ns": 5538.920792079208,
+            "p50_ns": 5458,
+            "p95_ns": 5625,
+            "p99_ns": 9083
+          }
+        },
+        "rust-python-16": {
+          "max_abs": 0.0,
+          "clock": {
+            "n": 101,
+            "sum_ns": 56755501,
+            "mean_ns": 561935.6534653465,
+            "p50_ns": 20083,
+            "p95_ns": 6725833,
+            "p99_ns": 7785959
+          }
+        },
+        "rust-python-64": {
+          "max_abs": 0.0,
+          "clock": {
+            "n": 101,
+            "sum_ns": 334473914,
+            "mean_ns": 3311622.910891089,
+            "p50_ns": 71833,
+            "p95_ns": 19006583,
+            "p99_ns": 50994583
+          }
+        },
+        "rust-python-384": {
+          "max_abs": 0.0,
+          "clock": {
+            "n": 101,
+            "sum_ns": 887238831,
+            "mean_ns": 8784542.881188119,
+            "p50_ns": 3092083,
+            "p95_ns": 29992125,
+            "p99_ns": 51930166
+          }
+        },
+        "rust-rust-4": {
+          "max_abs": 0.0,
+          "clock": {
+            "n": 101,
+            "sum_ns": 32991794,
+            "mean_ns": 326651.42574257427,
+            "p50_ns": 5583,
+            "p95_ns": 202333,
+            "p99_ns": 7109958
+          }
+        },
+        "rust-rust-16": {
+          "max_abs": 0.0,
+          "clock": {
+            "n": 101,
+            "sum_ns": 15285295,
+            "mean_ns": 151339.55445544556,
+            "p50_ns": 13167,
+            "p95_ns": 17375,
+            "p99_ns": 4245084
+          }
+        },
+        "rust-rust-64": {
+          "max_abs": 0.0,
+          "clock": {
+            "n": 101,
+            "sum_ns": 10465496,
+            "mean_ns": 103618.77227722772,
+            "p50_ns": 70292,
+            "p95_ns": 154250,
+            "p99_ns": 1139125
+          }
+        },
+        "rust-rust-384": {
+          "max_abs": 0.0,
+          "clock": {
+            "n": 101,
+            "sum_ns": 933194292,
+            "mean_ns": 9239547.445544554,
+            "p50_ns": 1771042,
+            "p95_ns": 38278500,
+            "p99_ns": 63134000
+          }
+        }
+      }
+    },
+    "fit-rust": {
+      "wall_s": 0.12013879104051739,
+      "user_s": 0.021058999999999998,
+      "system_s": 0.009361999999999999,
+      "cpu_s": 0.030420999999999997,
+      "peak_rss_mib": 1.96875,
+      "sampled_peak_rss_mib": 1.96875,
+      "rss_samples": 5,
+      "log_sha256": "ff5bbe6f275fc1982dd5a92cf7d9e1dc191bd061ad34038e0673e55bb4f56dc7",
+      "inputs_sha256": "f73fbd970ce4cc4fac7da4cb4b3f3be0deb45c72c66cf99f4ea6602326f644bf",
+      "groups": {
+        "parent-python-4": {
+          "max_abs": 4.440892098500626e-16,
+          "clock": {
+            "n": 101,
+            "sum_ns": 72001,
+            "mean_ns": 712.8811881188119,
+            "p50_ns": 583,
+            "p95_ns": 625,
+            "p99_ns": 1000
+          }
+        },
+        "parent-python-16": {
+          "max_abs": 0.0,
+          "clock": {
+            "n": 101,
+            "sum_ns": 160629,
+            "mean_ns": 1590.3861386138615,
+            "p50_ns": 1250,
+            "p95_ns": 1458,
+            "p99_ns": 6375
+          }
+        },
+        "parent-python-64": {
+          "max_abs": 4.440892098500626e-16,
+          "clock": {
+            "n": 101,
+            "sum_ns": 387375,
+            "mean_ns": 3835.3960396039606,
+            "p50_ns": 3833,
+            "p95_ns": 3917,
+            "p99_ns": 3958
+          }
+        },
+        "parent-python-384": {
+          "max_abs": 8.881784197001252e-16,
+          "clock": {
+            "n": 101,
+            "sum_ns": 34994796,
+            "mean_ns": 346483.1287128713,
+            "p50_ns": 21208,
+            "p95_ns": 137667,
+            "p99_ns": 9153833
+          }
+        },
+        "parent-rust-4": {
+          "max_abs": 4.440892098500626e-16,
+          "clock": {
+            "n": 101,
+            "sum_ns": 53956,
+            "mean_ns": 534.2178217821782,
+            "p50_ns": 542,
+            "p95_ns": 542,
+            "p99_ns": 542
+          }
+        },
+        "parent-rust-16": {
+          "max_abs": 0.0,
+          "clock": {
+            "n": 101,
+            "sum_ns": 124003,
+            "mean_ns": 1227.7524752475247,
+            "p50_ns": 1209,
+            "p95_ns": 1250,
+            "p99_ns": 1291
+          }
+        },
+        "parent-rust-64": {
+          "max_abs": 4.440892098500626e-16,
+          "clock": {
+            "n": 101,
+            "sum_ns": 669753,
+            "mean_ns": 6631.217821782178,
+            "p50_ns": 3792,
+            "p95_ns": 3958,
+            "p99_ns": 6042
+          }
+        },
+        "parent-rust-384": {
+          "max_abs": 8.881784197001252e-16,
+          "clock": {
+            "n": 101,
+            "sum_ns": 2147580,
+            "mean_ns": 21263.168316831685,
+            "p50_ns": 21166,
+            "p95_ns": 21333,
+            "p99_ns": 21458
+          }
+        },
+        "python-python-4": {
+          "max_abs": 0.0,
+          "clock": {
+            "n": 101,
+            "sum_ns": 52087,
+            "mean_ns": 515.7128712871287,
+            "p50_ns": 500,
+            "p95_ns": 542,
+            "p99_ns": 542
+          }
+        },
+        "python-python-16": {
+          "max_abs": 4.440892098500626e-16,
+          "clock": {
+            "n": 101,
+            "sum_ns": 1795045,
+            "mean_ns": 17772.72277227723,
+            "p50_ns": 1208,
+            "p95_ns": 1250,
+            "p99_ns": 1917
+          }
+        },
+        "python-python-64": {
+          "max_abs": 0.0,
+          "clock": {
+            "n": 101,
+            "sum_ns": 374790,
+            "mean_ns": 3710.792079207921,
+            "p50_ns": 3708,
+            "p95_ns": 3833,
+            "p99_ns": 3834
+          }
+        },
+        "python-python-384": {
+          "max_abs": 8.881784197001252e-16,
+          "clock": {
+            "n": 101,
+            "sum_ns": 2129995,
+            "mean_ns": 21089.059405940596,
+            "p50_ns": 20458,
+            "p95_ns": 20709,
+            "p99_ns": 37500
+          }
+        },
+        "python-rust-4": {
+          "max_abs": 0.0,
+          "clock": {
+            "n": 101,
+            "sum_ns": 139916,
+            "mean_ns": 1385.3069306930693,
+            "p50_ns": 500,
+            "p95_ns": 542,
+            "p99_ns": 666
+          }
+        },
+        "python-rust-16": {
+          "max_abs": 4.440892098500626e-16,
+          "clock": {
+            "n": 101,
+            "sum_ns": 120206,
+            "mean_ns": 1190.1584158415842,
+            "p50_ns": 1167,
+            "p95_ns": 1250,
+            "p99_ns": 1292
+          }
+        },
+        "python-rust-64": {
+          "max_abs": 0.0,
+          "clock": {
+            "n": 101,
+            "sum_ns": 1462499,
+            "mean_ns": 14480.18811881188,
+            "p50_ns": 3708,
+            "p95_ns": 3875,
+            "p99_ns": 370583
+          }
+        },
+        "python-rust-384": {
+          "max_abs": 8.881784197001252e-16,
+          "clock": {
+            "n": 101,
+            "sum_ns": 2520672,
+            "mean_ns": 24957.148514851484,
+            "p50_ns": 20542,
+            "p95_ns": 20958,
+            "p99_ns": 181708
+          }
+        },
+        "rust-python-4": {
+          "max_abs": 0.0,
+          "clock": {
+            "n": 101,
+            "sum_ns": 52459,
+            "mean_ns": 519.3960396039604,
+            "p50_ns": 500,
+            "p95_ns": 542,
+            "p99_ns": 583
+          }
+        },
+        "rust-python-16": {
+          "max_abs": 8.881784197001252e-16,
+          "clock": {
+            "n": 101,
+            "sum_ns": 121833,
+            "mean_ns": 1206.2673267326732,
+            "p50_ns": 1208,
+            "p95_ns": 1292,
+            "p99_ns": 1333
+          }
+        },
+        "rust-python-64": {
+          "max_abs": 8.881784197001252e-16,
+          "clock": {
+            "n": 101,
+            "sum_ns": 420710,
+            "mean_ns": 4165.445544554455,
+            "p50_ns": 3709,
+            "p95_ns": 3875,
+            "p99_ns": 3917
+          }
+        },
+        "rust-python-384": {
+          "max_abs": 8.881784197001252e-16,
+          "clock": {
+            "n": 101,
+            "sum_ns": 2521037,
+            "mean_ns": 24960.762376237624,
+            "p50_ns": 20500,
+            "p95_ns": 23083,
+            "p99_ns": 92666
+          }
+        },
+        "rust-rust-4": {
+          "max_abs": 0.0,
+          "clock": {
+            "n": 101,
+            "sum_ns": 53083,
+            "mean_ns": 525.5742574257425,
+            "p50_ns": 541,
+            "p95_ns": 542,
+            "p99_ns": 666
+          }
+        },
+        "rust-rust-16": {
+          "max_abs": 8.881784197001252e-16,
+          "clock": {
+            "n": 101,
+            "sum_ns": 121788,
+            "mean_ns": 1205.8217821782177,
+            "p50_ns": 1208,
+            "p95_ns": 1250,
+            "p99_ns": 1333
+          }
+        },
+        "rust-rust-64": {
+          "max_abs": 8.881784197001252e-16,
+          "clock": {
+            "n": 101,
+            "sum_ns": 376087,
+            "mean_ns": 3723.633663366337,
+            "p50_ns": 3708,
+            "p95_ns": 3833,
+            "p99_ns": 3875
+          }
+        },
+        "rust-rust-384": {
+          "max_abs": 8.881784197001252e-16,
+          "clock": {
+            "n": 101,
+            "sum_ns": 2487706,
+            "mean_ns": 24630.752475247526,
+            "p50_ns": 20458,
+            "p95_ns": 39958,
+            "p99_ns": 107125
+          }
+        }
+      }
+    },
+    "apply-python": {
+      "wall_s": 4.369392832973972,
+      "user_s": 0.144028,
+      "system_s": 0.057269999999999995,
+      "cpu_s": 0.20129799999999998,
+      "peak_rss_mib": 16.59375,
+      "sampled_peak_rss_mib": 16.578125,
+      "rss_samples": 222,
+      "log_sha256": "1a12a87e81665337b96574bc93939144b1d300e7af7d0a944f3dc40ce22d17cb",
+      "inputs_sha256": "c01f3d06e49f306d0fcc858ff5b41864d69ea9d557b8c9e1ba9fd78629618f65",
+      "groups": {
+        "parent-python-4": {
+          "max_abs": 0.0,
+          "clock": {
+            "n": 101,
+            "sum_ns": 59353456,
+            "mean_ns": 587657.9801980198,
+            "p50_ns": 20958,
+            "p95_ns": 4600709,
+            "p99_ns": 11004166
+          }
+        },
+        "parent-python-16": {
+          "max_abs": 0.0,
+          "clock": {
+            "n": 101,
+            "sum_ns": 81337585,
+            "mean_ns": 805322.6237623763,
+            "p50_ns": 20958,
+            "p95_ns": 4728083,
+            "p99_ns": 16897292
+          }
+        },
+        "parent-python-64": {
+          "max_abs": 0.0,
+          "clock": {
+            "n": 101,
+            "sum_ns": 156117830,
+            "mean_ns": 1545721.0891089109,
+            "p50_ns": 21291,
+            "p95_ns": 9146042,
+            "p99_ns": 23310292
+          }
+        },
+        "parent-python-384": {
+          "max_abs": 0.0,
+          "clock": {
+            "n": 101,
+            "sum_ns": 8755334,
+            "mean_ns": 86686.47524752475,
+            "p50_ns": 21000,
+            "p95_ns": 54000,
+            "p99_ns": 2745375
+          }
+        },
+        "parent-rust-4": {
+          "max_abs": 0.0,
+          "clock": {
+            "n": 101,
+            "sum_ns": 12692753,
+            "mean_ns": 125670.82178217822,
+            "p50_ns": 20834,
+            "p95_ns": 43000,
+            "p99_ns": 4408625
+          }
+        },
+        "parent-rust-16": {
+          "max_abs": 0.0,
+          "clock": {
+            "n": 101,
+            "sum_ns": 2932827,
+            "mean_ns": 29037.89108910891,
+            "p50_ns": 21042,
+            "p95_ns": 59875,
+            "p99_ns": 162292
+          }
+        },
+        "parent-rust-64": {
+          "max_abs": 0.0,
+          "clock": {
+            "n": 101,
+            "sum_ns": 177158917,
+            "mean_ns": 1754048.6831683167,
+            "p50_ns": 21208,
+            "p95_ns": 4549166,
+            "p99_ns": 35060958
+          }
+        },
+        "parent-rust-384": {
+          "max_abs": 0.0,
+          "clock": {
+            "n": 101,
+            "sum_ns": 29780630,
+            "mean_ns": 294857.72277227725,
+            "p50_ns": 21000,
+            "p95_ns": 2073334,
+            "p99_ns": 5329291
+          }
+        },
+        "python-python-4": {
+          "max_abs": 0.0,
+          "clock": {
+            "n": 101,
+            "sum_ns": 168170456,
+            "mean_ns": 1665054.0198019801,
+            "p50_ns": 21542,
+            "p95_ns": 14556625,
+            "p99_ns": 18899541
+          }
+        },
+        "python-python-16": {
+          "max_abs": 0.0,
+          "clock": {
+            "n": 101,
+            "sum_ns": 186710404,
+            "mean_ns": 1848617.8613861387,
+            "p50_ns": 20958,
+            "p95_ns": 142125,
+            "p99_ns": 14569541
+          }
+        },
+        "python-python-64": {
+          "max_abs": 0.0,
+          "clock": {
+            "n": 101,
+            "sum_ns": 22235954,
+            "mean_ns": 220157.9603960396,
+            "p50_ns": 20958,
+            "p95_ns": 42292,
+            "p99_ns": 5388542
+          }
+        },
+        "python-python-384": {
+          "max_abs": 0.0,
+          "clock": {
+            "n": 101,
+            "sum_ns": 193896163,
+            "mean_ns": 1919763.9900990098,
+            "p50_ns": 21084,
+            "p95_ns": 14354292,
+            "p99_ns": 29089666
+          }
+        },
+        "python-rust-4": {
+          "max_abs": 0.0,
+          "clock": {
+            "n": 101,
+            "sum_ns": 6845914,
+            "mean_ns": 67781.32673267326,
+            "p50_ns": 20959,
+            "p95_ns": 60167,
+            "p99_ns": 430292
+          }
+        },
+        "python-rust-16": {
+          "max_abs": 0.0,
+          "clock": {
+            "n": 101,
+            "sum_ns": 16126333,
+            "mean_ns": 159666.66336633664,
+            "p50_ns": 20917,
+            "p95_ns": 103875,
+            "p99_ns": 3085334
+          }
+        },
+        "python-rust-64": {
+          "max_abs": 0.0,
+          "clock": {
+            "n": 101,
+            "sum_ns": 86163870,
+            "mean_ns": 853107.6237623763,
+            "p50_ns": 21000,
+            "p95_ns": 5256375,
+            "p99_ns": 18000333
+          }
+        },
+        "python-rust-384": {
+          "max_abs": 0.0,
+          "clock": {
+            "n": 101,
+            "sum_ns": 31659082,
+            "mean_ns": 313456.2574257426,
+            "p50_ns": 21083,
+            "p95_ns": 239708,
+            "p99_ns": 6094542
+          }
+        },
+        "rust-python-4": {
+          "max_abs": 0.0,
+          "clock": {
+            "n": 101,
+            "sum_ns": 3728416,
+            "mean_ns": 36915.0099009901,
+            "p50_ns": 20833,
+            "p95_ns": 61125,
+            "p99_ns": 442167
+          }
+        },
+        "rust-python-16": {
+          "max_abs": 0.0,
+          "clock": {
+            "n": 101,
+            "sum_ns": 53142500,
+            "mean_ns": 526163.3663366337,
+            "p50_ns": 20917,
+            "p95_ns": 79708,
+            "p99_ns": 541334
+          }
+        },
+        "rust-python-64": {
+          "max_abs": 0.0,
+          "clock": {
+            "n": 101,
+            "sum_ns": 2157364,
+            "mean_ns": 21360.039603960395,
+            "p50_ns": 20875,
+            "p95_ns": 21458,
+            "p99_ns": 22167
+          }
+        },
+        "rust-python-384": {
+          "max_abs": 0.0,
+          "clock": {
+            "n": 101,
+            "sum_ns": 104116919,
+            "mean_ns": 1030860.5841584158,
+            "p50_ns": 20875,
+            "p95_ns": 5363084,
+            "p99_ns": 12281791
+          }
+        },
+        "rust-rust-4": {
+          "max_abs": 0.0,
+          "clock": {
+            "n": 101,
+            "sum_ns": 164119204,
+            "mean_ns": 1624942.6138613862,
+            "p50_ns": 21250,
+            "p95_ns": 12734500,
+            "p99_ns": 27426417
+          }
+        },
+        "rust-rust-16": {
+          "max_abs": 0.0,
+          "clock": {
+            "n": 101,
+            "sum_ns": 15577042,
+            "mean_ns": 154228.13861386137,
+            "p50_ns": 21292,
+            "p95_ns": 154834,
+            "p99_ns": 1196875
+          }
+        },
+        "rust-rust-64": {
+          "max_abs": 0.0,
+          "clock": {
+            "n": 101,
+            "sum_ns": 6873996,
+            "mean_ns": 68059.36633663367,
+            "p50_ns": 20833,
+            "p95_ns": 96500,
+            "p99_ns": 1282000
+          }
+        },
+        "rust-rust-384": {
+          "max_abs": 0.0,
+          "clock": {
+            "n": 101,
+            "sum_ns": 17031714,
+            "mean_ns": 168630.8316831683,
+            "p50_ns": 21083,
+            "p95_ns": 259000,
+            "p99_ns": 4724667
+          }
+        }
+      }
+    },
+    "apply-rust": {
+      "wall_s": 0.15854329097783193,
+      "user_s": 0.0040479999999999995,
+      "system_s": 0.007467,
+      "cpu_s": 0.011515,
+      "peak_rss_mib": 2.078125,
+      "sampled_peak_rss_mib": null,
+      "rss_samples": 0,
+      "log_sha256": "3fed5e77ad28fc9825f33b4aed90042cd5f9460ad99f90b8ddf1c37d6f1bd5e1",
+      "inputs_sha256": "c01f3d06e49f306d0fcc858ff5b41864d69ea9d557b8c9e1ba9fd78629618f65",
+      "groups": {
+        "parent-python-4": {
+          "max_abs": 0.0,
+          "clock": {
+            "n": 101,
+            "sum_ns": 9001,
+            "mean_ns": 89.11881188118812,
+            "p50_ns": 83,
+            "p95_ns": 125,
+            "p99_ns": 125
+          }
+        },
+        "parent-python-16": {
+          "max_abs": 0.0,
+          "clock": {
+            "n": 101,
+            "sum_ns": 7795,
+            "mean_ns": 77.17821782178218,
+            "p50_ns": 83,
+            "p95_ns": 84,
+            "p99_ns": 84
+          }
+        },
+        "parent-python-64": {
+          "max_abs": 0.0,
+          "clock": {
+            "n": 101,
+            "sum_ns": 7956,
+            "mean_ns": 78.77227722772277,
+            "p50_ns": 83,
+            "p95_ns": 84,
+            "p99_ns": 208
+          }
+        },
+        "parent-python-384": {
+          "max_abs": 0.0,
+          "clock": {
+            "n": 101,
+            "sum_ns": 7416,
+            "mean_ns": 73.42574257425743,
+            "p50_ns": 83,
+            "p95_ns": 84,
+            "p99_ns": 84
+          }
+        },
+        "parent-rust-4": {
+          "max_abs": 0.0,
+          "clock": {
+            "n": 101,
+            "sum_ns": 7372,
+            "mean_ns": 72.99009900990099,
+            "p50_ns": 83,
+            "p95_ns": 84,
+            "p99_ns": 84
+          }
+        },
+        "parent-rust-16": {
+          "max_abs": 0.0,
+          "clock": {
+            "n": 101,
+            "sum_ns": 8245,
+            "mean_ns": 81.63366336633663,
+            "p50_ns": 83,
+            "p95_ns": 84,
+            "p99_ns": 292
+          }
+        },
+        "parent-rust-64": {
+          "max_abs": 0.0,
+          "clock": {
+            "n": 101,
+            "sum_ns": 7748,
+            "mean_ns": 76.7128712871287,
+            "p50_ns": 83,
+            "p95_ns": 84,
+            "p99_ns": 84
+          }
+        },
+        "parent-rust-384": {
+          "max_abs": 0.0,
+          "clock": {
+            "n": 101,
+            "sum_ns": 7668,
+            "mean_ns": 75.92079207920793,
+            "p50_ns": 83,
+            "p95_ns": 84,
+            "p99_ns": 84
+          }
+        },
+        "python-python-4": {
+          "max_abs": 0.0,
+          "clock": {
+            "n": 101,
+            "sum_ns": 7497,
+            "mean_ns": 74.22772277227723,
+            "p50_ns": 83,
+            "p95_ns": 84,
+            "p99_ns": 84
+          }
+        },
+        "python-python-16": {
+          "max_abs": 0.0,
+          "clock": {
+            "n": 101,
+            "sum_ns": 7540,
+            "mean_ns": 74.65346534653466,
+            "p50_ns": 83,
+            "p95_ns": 84,
+            "p99_ns": 84
+          }
+        },
+        "python-python-64": {
+          "max_abs": 0.0,
+          "clock": {
+            "n": 101,
+            "sum_ns": 8161,
+            "mean_ns": 80.8019801980198,
+            "p50_ns": 83,
+            "p95_ns": 84,
+            "p99_ns": 125
+          }
+        },
+        "python-python-384": {
+          "max_abs": 0.0,
+          "clock": {
+            "n": 101,
+            "sum_ns": 7628,
+            "mean_ns": 75.52475247524752,
+            "p50_ns": 83,
+            "p95_ns": 84,
+            "p99_ns": 84
+          }
+        },
+        "python-rust-4": {
+          "max_abs": 0.0,
+          "clock": {
+            "n": 101,
+            "sum_ns": 8085,
+            "mean_ns": 80.04950495049505,
+            "p50_ns": 83,
+            "p95_ns": 84,
+            "p99_ns": 208
+          }
+        },
+        "python-rust-16": {
+          "max_abs": 0.0,
+          "clock": {
+            "n": 101,
+            "sum_ns": 7867,
+            "mean_ns": 77.89108910891089,
+            "p50_ns": 83,
+            "p95_ns": 84,
+            "p99_ns": 208
+          }
+        },
+        "python-rust-64": {
+          "max_abs": 0.0,
+          "clock": {
+            "n": 101,
+            "sum_ns": 7794,
+            "mean_ns": 77.16831683168317,
+            "p50_ns": 83,
+            "p95_ns": 84,
+            "p99_ns": 166
+          }
+        },
+        "python-rust-384": {
+          "max_abs": 0.0,
+          "clock": {
+            "n": 101,
+            "sum_ns": 7623,
+            "mean_ns": 75.47524752475248,
+            "p50_ns": 83,
+            "p95_ns": 84,
+            "p99_ns": 84
+          }
+        },
+        "rust-python-4": {
+          "max_abs": 0.0,
+          "clock": {
+            "n": 101,
+            "sum_ns": 7460,
+            "mean_ns": 73.86138613861387,
+            "p50_ns": 83,
+            "p95_ns": 84,
+            "p99_ns": 84
+          }
+        },
+        "rust-python-16": {
+          "max_abs": 0.0,
+          "clock": {
+            "n": 101,
+            "sum_ns": 7870,
+            "mean_ns": 77.92079207920793,
+            "p50_ns": 83,
+            "p95_ns": 84,
+            "p99_ns": 208
+          }
+        },
+        "rust-python-64": {
+          "max_abs": 0.0,
+          "clock": {
+            "n": 101,
+            "sum_ns": 7622,
+            "mean_ns": 75.46534653465346,
+            "p50_ns": 83,
+            "p95_ns": 84,
+            "p99_ns": 84
+          }
+        },
+        "rust-python-384": {
+          "max_abs": 0.0,
+          "clock": {
+            "n": 101,
+            "sum_ns": 8456,
+            "mean_ns": 83.72277227722772,
+            "p50_ns": 83,
+            "p95_ns": 84,
+            "p99_ns": 250
+          }
+        },
+        "rust-rust-4": {
+          "max_abs": 0.0,
+          "clock": {
+            "n": 101,
+            "sum_ns": 7500,
+            "mean_ns": 74.25742574257426,
+            "p50_ns": 83,
+            "p95_ns": 84,
+            "p99_ns": 84
+          }
+        },
+        "rust-rust-16": {
+          "max_abs": 0.0,
+          "clock": {
+            "n": 101,
+            "sum_ns": 8292,
+            "mean_ns": 82.0990099009901,
+            "p50_ns": 83,
+            "p95_ns": 84,
+            "p99_ns": 167
+          }
+        },
+        "rust-rust-64": {
+          "max_abs": 0.0,
+          "clock": {
+            "n": 101,
+            "sum_ns": 7835,
+            "mean_ns": 77.57425742574257,
+            "p50_ns": 83,
+            "p95_ns": 84,
+            "p99_ns": 209
+          }
+        },
+        "rust-rust-384": {
+          "max_abs": 0.0,
+          "clock": {
+            "n": 101,
+            "sum_ns": 7500,
+            "mean_ns": 74.25742574257426,
+            "p50_ns": 83,
+            "p95_ns": 84,
+            "p99_ns": 167
+          }
+        }
+      }
+    }
+  },
+  "worker_wall_s": 14.47500862396555,
+  "files": {
+    "efficiency.json": "5b362b0f11ac65491fc8116b7ca4ac0ca19fd472eedb90ad8b0f5e67db8e2bbc",
+    "scores.csv": "1b6ae531be9818f793be0898b7c18f28723d876a0ea3b99caa32e2a67456459a",
+    "timings.csv": "10b04c3b187a792916e81cf2820d6020a2cbe044aa9485dac7fb1410cd73f2da",
+    "timings.jsonl": "220c3ce935d72a831ad07e7333c98bb76fad10a9b0ee805ed0ae078a0e30ba59"
+  }
+}

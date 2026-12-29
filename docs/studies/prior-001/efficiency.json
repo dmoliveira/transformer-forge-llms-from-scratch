@@ -1,0 +1,686 @@
+{
+  "source_sha256": "e93ffd413291a92c60528c81f5a76af0a53bb1f484f97ddb48bda4ec0ca34d18",
+  "scope": "Cold reference setup charged once to the first response using the original batch sizes. Subsequent questions reuse that estimate. The score replay itself makes zero decoder calls.",
+  "checks": [
+    {
+      "setting": "parent-python",
+      "before": "neutral",
+      "after": "4",
+      "flags": [
+        {
+          "code": "accuracy_regression",
+          "message": "Candidate accuracy lost baseline coverage.",
+          "lost_task_count": 39
+        }
+      ],
+      "passed": false,
+      "additional_batches": 0,
+      "additional_inputs": 5,
+      "at_equal_or_better": false
+    },
+    {
+      "setting": "parent-python",
+      "before": "neutral",
+      "after": "16",
+      "flags": [
+        {
+          "code": "accuracy_regression",
+          "message": "Candidate accuracy lost baseline coverage.",
+          "lost_task_count": 116
+        }
+      ],
+      "passed": false,
+      "additional_batches": 1,
+      "additional_inputs": 13,
+      "at_equal_or_better": false
+    },
+    {
+      "setting": "parent-python",
+      "before": "neutral",
+      "after": "64",
+      "flags": [
+        {
+          "code": "accuracy_regression",
+          "message": "Candidate accuracy lost baseline coverage.",
+          "lost_task_count": 119
+        }
+      ],
+      "passed": false,
+      "additional_batches": 7,
+      "additional_inputs": 61,
+      "at_equal_or_better": true
+    },
+    {
+      "setting": "parent-python",
+      "before": "neutral",
+      "after": "384",
+      "flags": [
+        {
+          "code": "accuracy_regression",
+          "message": "Candidate accuracy lost baseline coverage.",
+          "lost_task_count": 119
+        }
+      ],
+      "passed": false,
+      "additional_batches": 47,
+      "additional_inputs": 381,
+      "at_equal_or_better": true
+    },
+    {
+      "setting": "parent-python",
+      "before": "4",
+      "after": "16",
+      "flags": [
+        {
+          "code": "accuracy_regression",
+          "message": "Candidate accuracy lost baseline coverage.",
+          "lost_task_count": 77
+        }
+      ],
+      "passed": false,
+      "additional_batches": 1,
+      "additional_inputs": 8,
+      "at_equal_or_better": false
+    },
+    {
+      "setting": "parent-python",
+      "before": "16",
+      "after": "64",
+      "flags": [
+        {
+          "code": "accuracy_regression",
+          "message": "Candidate accuracy lost baseline coverage.",
+          "lost_task_count": 3
+        }
+      ],
+      "passed": false,
+      "additional_batches": 6,
+      "additional_inputs": 48,
+      "at_equal_or_better": true
+    },
+    {
+      "setting": "parent-python",
+      "before": "64",
+      "after": "384",
+      "flags": [
+        {
+          "code": "turn_count_regression",
+          "message": "Candidate used more turns while maintaining or improving accuracy.",
+          "turn_delta": 40
+        },
+        {
+          "code": "token_regression",
+          "token_delta": 82240
+        }
+      ],
+      "passed": false,
+      "additional_batches": 40,
+      "additional_inputs": 320,
+      "at_equal_or_better": true
+    },
+    {
+      "setting": "parent-rust",
+      "before": "neutral",
+      "after": "4",
+      "flags": [
+        {
+          "code": "accuracy_regression",
+          "message": "Candidate accuracy lost baseline coverage.",
+          "lost_task_count": 39
+        }
+      ],
+      "passed": false,
+      "additional_batches": 0,
+      "additional_inputs": 5,
+      "at_equal_or_better": false
+    },
+    {
+      "setting": "parent-rust",
+      "before": "neutral",
+      "after": "16",
+      "flags": [
+        {
+          "code": "accuracy_regression",
+          "message": "Candidate accuracy lost baseline coverage.",
+          "lost_task_count": 116
+        }
+      ],
+      "passed": false,
+      "additional_batches": 1,
+      "additional_inputs": 13,
+      "at_equal_or_better": false
+    },
+    {
+      "setting": "parent-rust",
+      "before": "neutral",
+      "after": "64",
+      "flags": [
+        {
+          "code": "accuracy_regression",
+          "message": "Candidate accuracy lost baseline coverage.",
+          "lost_task_count": 119
+        }
+      ],
+      "passed": false,
+      "additional_batches": 7,
+      "additional_inputs": 61,
+      "at_equal_or_better": true
+    },
+    {
+      "setting": "parent-rust",
+      "before": "neutral",
+      "after": "384",
+      "flags": [
+        {
+          "code": "accuracy_regression",
+          "message": "Candidate accuracy lost baseline coverage.",
+          "lost_task_count": 119
+        }
+      ],
+      "passed": false,
+      "additional_batches": 47,
+      "additional_inputs": 381,
+      "at_equal_or_better": true
+    },
+    {
+      "setting": "parent-rust",
+      "before": "4",
+      "after": "16",
+      "flags": [
+        {
+          "code": "accuracy_regression",
+          "message": "Candidate accuracy lost baseline coverage.",
+          "lost_task_count": 77
+        }
+      ],
+      "passed": false,
+      "additional_batches": 1,
+      "additional_inputs": 8,
+      "at_equal_or_better": false
+    },
+    {
+      "setting": "parent-rust",
+      "before": "16",
+      "after": "64",
+      "flags": [
+        {
+          "code": "accuracy_regression",
+          "message": "Candidate accuracy lost baseline coverage.",
+          "lost_task_count": 3
+        }
+      ],
+      "passed": false,
+      "additional_batches": 6,
+      "additional_inputs": 48,
+      "at_equal_or_better": true
+    },
+    {
+      "setting": "parent-rust",
+      "before": "64",
+      "after": "384",
+      "flags": [
+        {
+          "code": "turn_count_regression",
+          "message": "Candidate used more turns while maintaining or improving accuracy.",
+          "turn_delta": 40
+        },
+        {
+          "code": "token_regression",
+          "token_delta": 82240
+        }
+      ],
+      "passed": false,
+      "additional_batches": 40,
+      "additional_inputs": 320,
+      "at_equal_or_better": true
+    },
+    {
+      "setting": "python-python",
+      "before": "neutral",
+      "after": "4",
+      "flags": [
+        {
+          "code": "accuracy_regression",
+          "message": "Candidate accuracy lost baseline coverage.",
+          "lost_task_count": 50
+        }
+      ],
+      "passed": false,
+      "additional_batches": 0,
+      "additional_inputs": 5,
+      "at_equal_or_better": false
+    },
+    {
+      "setting": "python-python",
+      "before": "neutral",
+      "after": "16",
+      "flags": [
+        {
+          "code": "accuracy_regression",
+          "message": "Candidate accuracy lost baseline coverage.",
+          "lost_task_count": 94
+        }
+      ],
+      "passed": false,
+      "additional_batches": 1,
+      "additional_inputs": 13,
+      "at_equal_or_better": true
+    },
+    {
+      "setting": "python-python",
+      "before": "neutral",
+      "after": "64",
+      "flags": [
+        {
+          "code": "accuracy_regression",
+          "message": "Candidate accuracy lost baseline coverage.",
+          "lost_task_count": 69
+        }
+      ],
+      "passed": false,
+      "additional_batches": 7,
+      "additional_inputs": 61,
+      "at_equal_or_better": true
+    },
+    {
+      "setting": "python-python",
+      "before": "neutral",
+      "after": "384",
+      "flags": [
+        {
+          "code": "accuracy_regression",
+          "message": "Candidate accuracy lost baseline coverage.",
+          "lost_task_count": 67
+        }
+      ],
+      "passed": false,
+      "additional_batches": 47,
+      "additional_inputs": 381,
+      "at_equal_or_better": true
+    },
+    {
+      "setting": "python-python",
+      "before": "4",
+      "after": "16",
+      "flags": [
+        {
+          "code": "accuracy_regression",
+          "message": "Candidate accuracy lost baseline coverage.",
+          "lost_task_count": 44
+        }
+      ],
+      "passed": false,
+      "additional_batches": 1,
+      "additional_inputs": 8,
+      "at_equal_or_better": false
+    },
+    {
+      "setting": "python-python",
+      "before": "16",
+      "after": "64",
+      "flags": [
+        {
+          "code": "accuracy_regression",
+          "message": "Candidate accuracy lost baseline coverage.",
+          "lost_task_count": 26
+        }
+      ],
+      "passed": false,
+      "additional_batches": 6,
+      "additional_inputs": 48,
+      "at_equal_or_better": false
+    },
+    {
+      "setting": "python-python",
+      "before": "64",
+      "after": "384",
+      "flags": [
+        {
+          "code": "accuracy_regression",
+          "message": "Candidate accuracy lost baseline coverage.",
+          "lost_task_count": 2
+        }
+      ],
+      "passed": false,
+      "additional_batches": 40,
+      "additional_inputs": 320,
+      "at_equal_or_better": true
+    },
+    {
+      "setting": "python-rust",
+      "before": "neutral",
+      "after": "4",
+      "flags": [
+        {
+          "code": "accuracy_regression",
+          "message": "Candidate accuracy lost baseline coverage.",
+          "lost_task_count": 50
+        }
+      ],
+      "passed": false,
+      "additional_batches": 0,
+      "additional_inputs": 5,
+      "at_equal_or_better": false
+    },
+    {
+      "setting": "python-rust",
+      "before": "neutral",
+      "after": "16",
+      "flags": [
+        {
+          "code": "accuracy_regression",
+          "message": "Candidate accuracy lost baseline coverage.",
+          "lost_task_count": 94
+        }
+      ],
+      "passed": false,
+      "additional_batches": 1,
+      "additional_inputs": 13,
+      "at_equal_or_better": true
+    },
+    {
+      "setting": "python-rust",
+      "before": "neutral",
+      "after": "64",
+      "flags": [
+        {
+          "code": "accuracy_regression",
+          "message": "Candidate accuracy lost baseline coverage.",
+          "lost_task_count": 69
+        }
+      ],
+      "passed": false,
+      "additional_batches": 7,
+      "additional_inputs": 61,
+      "at_equal_or_better": true
+    },
+    {
+      "setting": "python-rust",
+      "before": "neutral",
+      "after": "384",
+      "flags": [
+        {
+          "code": "accuracy_regression",
+          "message": "Candidate accuracy lost baseline coverage.",
+          "lost_task_count": 67
+        }
+      ],
+      "passed": false,
+      "additional_batches": 47,
+      "additional_inputs": 381,
+      "at_equal_or_better": true
+    },
+    {
+      "setting": "python-rust",
+      "before": "4",
+      "after": "16",
+      "flags": [
+        {
+          "code": "accuracy_regression",
+          "message": "Candidate accuracy lost baseline coverage.",
+          "lost_task_count": 44
+        }
+      ],
+      "passed": false,
+      "additional_batches": 1,
+      "additional_inputs": 8,
+      "at_equal_or_better": false
+    },
+    {
+      "setting": "python-rust",
+      "before": "16",
+      "after": "64",
+      "flags": [
+        {
+          "code": "accuracy_regression",
+          "message": "Candidate accuracy lost baseline coverage.",
+          "lost_task_count": 26
+        }
+      ],
+      "passed": false,
+      "additional_batches": 6,
+      "additional_inputs": 48,
+      "at_equal_or_better": false
+    },
+    {
+      "setting": "python-rust",
+      "before": "64",
+      "after": "384",
+      "flags": [
+        {
+          "code": "accuracy_regression",
+          "message": "Candidate accuracy lost baseline coverage.",
+          "lost_task_count": 2
+        }
+      ],
+      "passed": false,
+      "additional_batches": 40,
+      "additional_inputs": 320,
+      "at_equal_or_better": true
+    },
+    {
+      "setting": "rust-python",
+      "before": "neutral",
+      "after": "4",
+      "flags": [
+        {
+          "code": "accuracy_regression",
+          "message": "Candidate accuracy lost baseline coverage.",
+          "lost_task_count": 50
+        }
+      ],
+      "passed": false,
+      "additional_batches": 0,
+      "additional_inputs": 5,
+      "at_equal_or_better": false
+    },
+    {
+      "setting": "rust-python",
+      "before": "neutral",
+      "after": "16",
+      "flags": [
+        {
+          "code": "accuracy_regression",
+          "message": "Candidate accuracy lost baseline coverage.",
+          "lost_task_count": 94
+        }
+      ],
+      "passed": false,
+      "additional_batches": 1,
+      "additional_inputs": 13,
+      "at_equal_or_better": true
+    },
+    {
+      "setting": "rust-python",
+      "before": "neutral",
+      "after": "64",
+      "flags": [
+        {
+          "code": "accuracy_regression",
+          "message": "Candidate accuracy lost baseline coverage.",
+          "lost_task_count": 69
+        }
+      ],
+      "passed": false,
+      "additional_batches": 7,
+      "additional_inputs": 61,
+      "at_equal_or_better": true
+    },
+    {
+      "setting": "rust-python",
+      "before": "neutral",
+      "after": "384",
+      "flags": [
+        {
+          "code": "accuracy_regression",
+          "message": "Candidate accuracy lost baseline coverage.",
+          "lost_task_count": 67
+        }
+      ],
+      "passed": false,
+      "additional_batches": 47,
+      "additional_inputs": 381,
+      "at_equal_or_better": true
+    },
+    {
+      "setting": "rust-python",
+      "before": "4",
+      "after": "16",
+      "flags": [
+        {
+          "code": "accuracy_regression",
+          "message": "Candidate accuracy lost baseline coverage.",
+          "lost_task_count": 44
+        }
+      ],
+      "passed": false,
+      "additional_batches": 1,
+      "additional_inputs": 8,
+      "at_equal_or_better": false
+    },
+    {
+      "setting": "rust-python",
+      "before": "16",
+      "after": "64",
+      "flags": [
+        {
+          "code": "accuracy_regression",
+          "message": "Candidate accuracy lost baseline coverage.",
+          "lost_task_count": 26
+        }
+      ],
+      "passed": false,
+      "additional_batches": 6,
+      "additional_inputs": 48,
+      "at_equal_or_better": false
+    },
+    {
+      "setting": "rust-python",
+      "before": "64",
+      "after": "384",
+      "flags": [
+        {
+          "code": "accuracy_regression",
+          "message": "Candidate accuracy lost baseline coverage.",
+          "lost_task_count": 2
+        }
+      ],
+      "passed": false,
+      "additional_batches": 40,
+      "additional_inputs": 320,
+      "at_equal_or_better": true
+    },
+    {
+      "setting": "rust-rust",
+      "before": "neutral",
+      "after": "4",
+      "flags": [
+        {
+          "code": "accuracy_regression",
+          "message": "Candidate accuracy lost baseline coverage.",
+          "lost_task_count": 50
+        }
+      ],
+      "passed": false,
+      "additional_batches": 0,
+      "additional_inputs": 5,
+      "at_equal_or_better": false
+    },
+    {
+      "setting": "rust-rust",
+      "before": "neutral",
+      "after": "16",
+      "flags": [
+        {
+          "code": "accuracy_regression",
+          "message": "Candidate accuracy lost baseline coverage.",
+          "lost_task_count": 94
+        }
+      ],
+      "passed": false,
+      "additional_batches": 1,
+      "additional_inputs": 13,
+      "at_equal_or_better": true
+    },
+    {
+      "setting": "rust-rust",
+      "before": "neutral",
+      "after": "64",
+      "flags": [
+        {
+          "code": "accuracy_regression",
+          "message": "Candidate accuracy lost baseline coverage.",
+          "lost_task_count": 69
+        }
+      ],
+      "passed": false,
+      "additional_batches": 7,
+      "additional_inputs": 61,
+      "at_equal_or_better": true
+    },
+    {
+      "setting": "rust-rust",
+      "before": "neutral",
+      "after": "384",
+      "flags": [
+        {
+          "code": "accuracy_regression",
+          "message": "Candidate accuracy lost baseline coverage.",
+          "lost_task_count": 67
+        }
+      ],
+      "passed": false,
+      "additional_batches": 47,
+      "additional_inputs": 381,
+      "at_equal_or_better": true
+    },
+    {
+      "setting": "rust-rust",
+      "before": "4",
+      "after": "16",
+      "flags": [
+        {
+          "code": "accuracy_regression",
+          "message": "Candidate accuracy lost baseline coverage.",
+          "lost_task_count": 44
+        }
+      ],
+      "passed": false,
+      "additional_batches": 1,
+      "additional_inputs": 8,
+      "at_equal_or_better": false
+    },
+    {
+      "setting": "rust-rust",
+      "before": "16",
+      "after": "64",
+      "flags": [
+        {
+          "code": "accuracy_regression",
+          "message": "Candidate accuracy lost baseline coverage.",
+          "lost_task_count": 26
+        }
+      ],
+      "passed": false,
+      "additional_batches": 6,
+      "additional_inputs": 48,
+      "at_equal_or_better": false
+    },
+    {
+      "setting": "rust-rust",
+      "before": "64",
+      "after": "384",
+      "flags": [
+        {
+          "code": "accuracy_regression",
+          "message": "Candidate accuracy lost baseline coverage.",
+          "lost_task_count": 2
+        }
+      ],
+      "passed": false,
+      "additional_batches": 40,
+      "additional_inputs": 320,
+      "at_equal_or_better": true
+    }
+  ]
+}
