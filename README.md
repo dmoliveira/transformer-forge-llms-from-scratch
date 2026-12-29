@@ -6,7 +6,7 @@
 
 [🧭 Technique atlas](https://dmoliveira.github.io/transformer-forge-llms-from-scratch/techniques.html) · [🗂️ Data atlas](https://dmoliveira.github.io/transformer-forge-llms-from-scratch/corpora.html) · [Prioritized experiments](https://dmoliveira.github.io/transformer-forge-llms-from-scratch/techniques.html#queue) · [Research issues](https://github.com/dmoliveira/transformer-forge-llms-from-scratch/issues?q=is%3Aissue%20label%3Aresearch)
 
-**[▶ Try 23 published checkpoints in the browser](https://dmoliveira.github.io/transformer-forge-llms-from-scratch/playground.html)** · [🤗 GPT-1 weights](https://huggingface.co/dmztheone/transformer-forge-gpt1-2.7m) · [🤗 GPT-2 weights](https://huggingface.co/dmztheone/transformer-forge-gpt2-mini) · [GPT-1 card](MODEL_CARD.md) · [GPT-2 card](GPT2_MODEL_CARD.md)
+**[▶ Try 35 published checkpoints in the browser](https://dmoliveira.github.io/transformer-forge-llms-from-scratch/playground.html)** · [🤗 GPT-1 weights](https://huggingface.co/dmztheone/transformer-forge-gpt1-2.7m) · [🤗 GPT-2 weights](https://huggingface.co/dmztheone/transformer-forge-gpt2-mini) · [GPT-1 card](MODEL_CARD.md) · [GPT-2 card](GPT2_MODEL_CARD.md)
 
 <p align="center">
   <a href="https://dmoliveira.github.io/transformer-forge-llms-from-scratch/"><img alt="GitHub Pages" src="https://img.shields.io/badge/Pages-Explore-117f91?style=flat-square&amp;logo=githubpages&amp;logoColor=white"></a>
@@ -114,19 +114,17 @@ The browser runs a JavaScript decoder locally. Weights and prompts stay on the d
 
 [Explore the BPE-dropout report](https://dmoliveira.github.io/transformer-forge-llms-from-scratch/bpe.html). At **25,600 targets**, dropout raised equal-source mean test loss versus ordinary BPE by **0.1000 nats for GPT-1** and **0.0802 for GPT-2**, while the equal-source mean loss on rare-word targets fell by **0.0458** and **0.0989**. Rare-token top-1 remained at one of 1,021 for GPT-1 dropout and zero for GPT-2; both controls scored zero. Both segmentation seeds share one pretrained parent per family. On the same selected source text, ordinary BPE took **222 updates** and dropout took **271–272**. A later audit found historical overlaps in ten of 128 test windows; the report retains the original sample and adds a separate 118-window sensitivity view. The paper's translation results do not establish the outcome for this small language-model pilot. [Watch a tokenizer lesson](https://dmoliveira.github.io/transformer-forge-llms-from-scratch/references.html#watch-tokenizer).
 
-To try the locally trained, validation-selected checkpoints in the streaming playground:
+The [GPT‑1](https://huggingface.co/dmztheone/transformer-forge-gpt1-2.7m) and [GPT‑2](https://huggingface.co/dmztheone/transformer-forge-gpt2-mini) model cards include direct weight and configuration downloads for both trainers. The Python client verifies each file against the pinned Hub revision. After setup, run the selected BPE-dropout models side by side with either inference engine.
 
 ```sh
 source .venv-gpt/bin/activate
 source rust/env.sh
 python -m gpt.playground \
-  runs/bpe-001/gpt1-137-equal_targets-dropout-python \
-  runs/bpe-001/gpt1-137-equal_targets-dropout-rust \
-  runs/bpe-001/gpt2-137-equal_targets-dropout-python \
-  runs/bpe-001/gpt2-137-equal_targets-dropout-rust
+  hf:bpe-dropout-python hf:bpe-dropout-rust \
+  hf:gpt2-rotary-bpe-dropout-python hf:gpt2-rotary-bpe-dropout-rust
 ```
 
-Open [the local playground](http://127.0.0.1:8787/) to choose a trained checkpoint and a Python or Rust inference runtime. These local paths require the retained run; the new weights are not yet on Hugging Face.
+Open [the local playground](http://127.0.0.1:8787/) to switch engines. Try the other selections directly in the browser with [GPT‑1 curriculum](https://dmoliveira.github.io/transformer-forge-llms-from-scratch/playground.html?model=curriculum-adaptive-python) or [GPT‑2 importance resampling](https://dmoliveira.github.io/transformer-forge-llms-from-scratch/playground.html?model=gpt2-rotary-dsir-rust). The selection uses validation loss. Several experimental updates hurt held-out performance.
 
 ### 🪜 Did an automatic curriculum help?
 

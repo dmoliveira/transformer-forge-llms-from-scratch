@@ -6,7 +6,13 @@ from pathlib import Path
 from tempfile import TemporaryDirectory
 from unittest.mock import patch
 
-from gpt.checkpoints import SITE, STUDY_IMPORTS, catalog, study_imports
+from gpt.checkpoints import (
+    SITE,
+    STUDY_IMPORTS,
+    catalog,
+    published_selection,
+    study_imports,
+)
 from gpt.download import CHECKPOINTS, HASHES, download
 
 
@@ -14,14 +20,18 @@ class Checkpoints(unittest.TestCase):
     def test_browser_pins_match_the_native_clients(self):
         spec = catalog()
         self.assertEqual(spec, json.loads(SITE.read_text()))
-        self.assertEqual(len(spec["models"]), len(CHECKPOINTS))
+        aliases = [a for m in spec["models"] for a in m.get("aliases", [])]
+        self.assertEqual(len(spec["models"]) + len(aliases), len(CHECKPOINTS))
+        for row in aliases:
+            self.assertIn(row["name"], CHECKPOINTS)
+            self.assertIn(row["config"], HASHES)
         for entry in spec["models"]:
             self.assertTrue(re.fullmatch("[a-z0-9-]+", entry["name"]))
             self.assertEqual(entry["rotary"], "rotary" in entry["name"])
             self.assertIn(entry["config"], HASHES)
             section = (
                 "studies"
-                if entry["experiment"] in {"practice-001", "rehearsal-001"}
+                if not entry["experiment"].startswith("paired-")
                 else "experiments"
             )
             self.assertTrue(
@@ -29,7 +39,13 @@ class Checkpoints(unittest.TestCase):
             )
             if section == "studies":
                 self.assertIn("Experimental", entry["description"])
-                self.assertIn("language loss increased", entry["description"])
+                if entry["experiment"] in {"practice-001", "rehearsal-001"}:
+                    self.assertIn("language loss increased", entry["description"])
+                else:
+                    self.assertEqual(entry["run"].split("-")[1], str(entry["seed"]))
+                    self.assertEqual(
+                        entry["sha256"], HASHES[entry["name"] + ".safetensors"]
+                    )
             self.assertTrue(entry["hub"].startswith("https://huggingface.co/"))
 
     def test_imports_are_selected_by_digest_and_separate_from_downloads(self):
@@ -40,8 +56,22 @@ class Checkpoints(unittest.TestCase):
         self.assertEqual(len(local), len(spec["imports"]))
         self.assertTrue(all("hub" not in item for item in spec["imports"]))
         candidates = study_imports([])
-        self.assertEqual(len(candidates), 4 * len(STUDY_IMPORTS))
-        for entry in candidates:
+        identities = [
+            {**entry, **alias}
+            for entry in candidates
+            for alias in [{}, *entry.get("aliases", [])]
+        ]
+        self.assertEqual(
+            len({row["name"] for row in identities}), 4 * len(STUDY_IMPORTS)
+        )
+        self.assertEqual(len(identities), 4 * len(STUDY_IMPORTS))
+        self.assertEqual(len({row["sha256"] for row in candidates}), len(candidates))
+        for entry in identities:
+            if entry.get("aliases"):
+                self.assertIn(
+                    "Python and Rust saved identical weights", entry["description"]
+                )
+                self.assertIn("Python + Rust", entry["title"])
             self.assertIn(entry["sha256"], public | local)
             folder = SITE.parent / "studies" / entry["experiment"]
             study = json.loads((folder / "report.json").read_text())
@@ -58,6 +88,29 @@ class Checkpoints(unittest.TestCase):
                 study["metadata"]["models"][family]["config_sha256"],
             )
         self.assertEqual(study_imports(candidates), [])
+
+    def test_incomplete_selection_cannot_be_offered_for_download(self):
+        model = {
+            "architecture": "gpt1",
+            "experiment": "moment-001",
+            "name": "one",
+            "trainer": "python",
+            "config_sha256": "a" * 64,
+            "sha256": "b" * 64,
+            "aliases": [{"name": "two", "trainer": "rust"}],
+        }
+        file = "adam-factored-python"
+        self.assertIsNone(published_selection(model, {}))
+        hashes = {file + ".json": "a" * 64}
+        with self.assertRaisesRegex(ValueError, "Hub selection"):
+            published_selection(model, hashes)
+        hashes[file + ".safetensors"] = "b" * 64
+        with self.assertRaisesRegex(ValueError, "Incomplete trainer"):
+            published_selection(model, hashes)
+        hashes.update({k.replace("python", "rust"): v for k, v in hashes.items()})
+        record = published_selection(model, hashes)
+        self.assertEqual(record["aliases"][0]["run"], "two")
+        self.assertEqual(record["run"], "one")
 
     def test_unverified_study_config_cannot_be_imported(self):
         with TemporaryDirectory() as folder:

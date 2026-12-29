@@ -38,8 +38,11 @@ test("local file checks precede tensor decoding and never contact a model host",
 
 const registry = JSON.parse(fs.readFileSync("docs/checkpoints.json", "utf8"));
 const vocab = "datasets/tokenizer.json";
-for (const item of registry.imports ?? []) {
-  const file = "runs/" + item.experiment + "/" + item.name + "/weights.safetensors";
+const selections = [...registry.models.filter(m=>m.run), ...(registry.imports ?? [])].flatMap(item =>
+  [item, ...(item.aliases ?? []).map(alias=>({...item,...alias}))]
+);
+for (const item of selections) {
+  const file = "runs/" + item.experiment + "/" + (item.run||item.name) + "/weights.safetensors";
   test("offline import and streaming · " + item.name, {
     skip: !fs.existsSync(file) || !fs.existsSync(vocab)
   }, async () => {

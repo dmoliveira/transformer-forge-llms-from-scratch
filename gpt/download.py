@@ -6,8 +6,8 @@ from pathlib import Path
 
 import requests
 
-HUB = "https://huggingface.co/dmztheone/transformer-forge-gpt1-2.7m/resolve/427b5e8f83d758e6bb2fd1f928bcdaf28b72ddad/"
-GPT2_HUB = "https://huggingface.co/dmztheone/transformer-forge-gpt2-mini/resolve/154887c745c131f27b6893a5269ecb3033d2caae/"
+HUB = "https://huggingface.co/dmztheone/transformer-forge-gpt1-2.7m/resolve/ef31af1e89ae66a796bd90f97b714e2dbb2b4558/"
+GPT2_HUB = "https://huggingface.co/dmztheone/transformer-forge-gpt2-mini/resolve/147a2c9fa9eeb35cbbfe9260b654e26937d239ae/"
 HASHES = {name: digest for digest, name in
           (line.split() for line in Path(__file__).with_name("SHA256SUMS").read_text().splitlines())}
 

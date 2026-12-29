@@ -1,4 +1,4 @@
-"""Stage or publish only the validation selections from the three language studies."""
+"""Stage or publish only the validation selections from the reviewed language studies."""
 
 import argparse
 import hashlib
@@ -8,6 +8,7 @@ from pathlib import Path
 
 import requests
 
+from .checkpoints import SELECTION_PREFIXES, STUDY_IMPORTS, selection_filename
 from .download import GPT2_HUB, HASHES, HUB
 
 OWNER = "dmztheone"
@@ -16,11 +17,10 @@ MODELS = {
     "gpt2": ("transformer-forge-gpt2-mini", GPT2_HUB, "GPT2_MODEL_CARD.md"),
 }
 STUDIES = {
-    "curriculum-001": ("adaptive", "curriculum-adaptive", "Adaptive curriculum"),
-    "bpe-001": ("equal_targets-dropout", "bpe-dropout", "BPE-dropout"),
-    "dsir-001": ("dsir", "dsir", "Importance resampling"),
+    study: (arm, SELECTION_PREFIXES[study], label)
+    for study, arm, label in STUDY_IMPORTS
 }
-STAGING = Path("runs/selection-release-001")
+STAGING = Path("runs/selection-release-002")
 CODE = "https://github.com/dmoliveira/transformer-forge-llms-from-scratch"
 SITE = "https://dmoliveira.github.io/transformer-forge-llms-from-scratch/"
 ROOT = "https://huggingface.co/"
@@ -84,8 +84,7 @@ def safe_load(path):
 
 
 def filename(family, study, trainer):
-    prefix = "gpt2-rotary-" if family == "gpt2" else ""
-    return prefix + STUDIES[study][1] + "-" + trainer
+    return selection_filename(family, study, trainer)
 
 
 def card(family, picks, weights):
@@ -98,15 +97,13 @@ def card(family, picks, weights):
         .replace("docs/assets/gpt2.svg", "./gpt2.png")
     )
     for old in (
-        "These experimental weights are retained locally and are not yet released on the Hub.",
-        "The adaptive checkpoints are locally retained experimental artifacts and are not yet released on the Hub.",
-        "These four experimental checkpoints are available locally pending Hub publication.",
+        "The factored Adam selections are available locally pending Hub publication.",
     ):
-        if text.count(old) != 1:
-            raise ValueError("Review release wording in the Git model card")
         text = text.replace(
             old, "Use the download table above for this experimental selection."
         )
+    if "pending Hub publication" in text or "not yet released on the Hub" in text:
+        raise ValueError("Unreviewed release wording")
     rows = [
         "## 🧪 Validation-selected experiments",
         "",
@@ -117,11 +114,12 @@ def card(family, picks, weights):
     ]
     for study in reversed(STUDIES):
         slug = study.split("-")[0]
+        section = "answers" if study == "curriculum-001" else "quality"
         for trainer in ("python", "rust"):
             name = filename(family, study, trainer)
             size = len(weights[name + ".safetensors"]) / 1_000_000
             rows.append(
-                f"| [{STUDIES[study][2]}]({SITE}{slug}.html#quality) | {picks[study]} | {trainer.title()} | [{size:.2f} MB]({url}{name}.safetensors?download=true) | [JSON]({url}{name}.json?download=true) |"
+                f"| [{STUDIES[study][2]}]({SITE}{slug}.html#{section}) | {picks[study]} | {trainer.title()} | [{size:.2f} MB]({url}{name}.safetensors?download=true) | [JSON]({url}{name}.json?download=true) |"
             )
     rows.extend(
         [
@@ -158,6 +156,13 @@ def card(family, picks, weights):
         )
     rows.extend(
         [
+            *(
+                [
+                    f"- **Optimizer diagnostics** · [Training]({url}moment-training.csv) · [Source losses]({url}moment-source-training.csv) · [Matched comparisons]({url}moment-contrasts.csv) · [Vocabulary agreement]({url}moment-logits.json)"
+                ]
+                if "moment-001" in STUDIES
+                else []
+            ),
             f"- **Selection diagnostics** · [Training]({url}dsir-training.csv) · [Vocabulary agreement]({url}dsir-logits.json)",
             "",
             "",
@@ -172,7 +177,17 @@ def payload(family):
     result = {}
     picks = {}
     registry = json.loads(safe_load(Path("docs/checkpoints.json")))
-    imports = {row["name"]: row for row in registry["imports"]}
+    imports = {
+        alias.get("run") or alias.get("name") or row.get("run") or row["name"]: {
+            **row,
+            **alias,
+        }
+        for row in [*registry["imports"], *registry["models"]]
+        if "seed" in row
+        for alias in [{}, *row.get("aliases", [])]
+    }
+    old = manifest(base)
+    unchanged = set()
     for study, (arm, _, _) in STUDIES.items():
         site = Path("docs/studies") / study
         slug = study.split("-")[0]
@@ -181,10 +196,22 @@ def payload(family):
             "runs.csv": study + ".csv",
             "datasets.csv": slug + "-datasets.csv",
         }
-        if study == "dsir-001":
+        if study in ("dsir-001", "moment-001"):
             files.update(
-                {"training.csv": "dsir-training.csv", "logits.json": "dsir-logits.json"}
+                {
+                    "training.csv": slug + "-training.csv",
+                    "logits.json": slug + "-logits.json",
+                }
             )
+        if study == "moment-001":
+            files.update(
+                {
+                    "source-training.csv": slug + "-source-training.csv",
+                    "contrasts.csv": slug + "-contrasts.csv",
+                }
+            )
+        related = set(files.values())
+        checkpoint_files = set()
         for source, name in files.items():
             result[name] = safe_load(site / source)
         data = json.loads(result[study + ".json"])
@@ -201,6 +228,8 @@ def payload(family):
             weights = safe_load(Path("runs") / study / key / "weights.safetensors")
             if (
                 entry["experiment"] != study
+                or entry["trainer"] != trainer
+                or entry["seed"] != seed
                 or len(weights) != entry["size"]
                 or sha(weights) != entry["sha256"]
                 or sha(weights) != row["weights_sha256"]
@@ -212,21 +241,35 @@ def payload(family):
             name = filename(family, study, trainer)
             result[name + ".json"] = config
             result[name + ".safetensors"] = weights
+            checkpoint_files.update((name + ".json", name + ".safetensors"))
+        if checkpoint_files.intersection(old):
+            if not checkpoint_files.issubset(old) or not (
+                checkpoint_files | related
+            ).issubset(remote_files):
+                raise ValueError("Incomplete previous study on the pinned Hub revision")
+            if any(sha(result[k]) != old[k] for k in checkpoint_files):
+                raise ValueError(
+                    "A previous Hub checkpoint differs from this selection"
+                )
+            unchanged.update(related | checkpoint_files)
     for name in ("lessons.csv", "lessons.json"):
         result[name] = safe_load(Path("docs/studies") / name)
+    rendered = card(family, picks, result)
+    for name in unchanged:
+        del result[name]
     additions = {
         k: sha(v)
         for k, v in result.items()
         if k.endswith(".safetensors") or k[:-5] + ".safetensors" in result
     }
-    if len(additions) != 12 or set(additions) & set(manifest(base)):
+    if len(additions) % 4 or set(additions) & set(old):
         raise ValueError("Missing or existing checkpoints")
     result["SHA256SUMS"] = (
         base.rstrip(b"\n")
         + b"\n"
         + "".join(f"{digest}  {name}\n" for name, digest in additions.items()).encode()
     )
-    result["README.md"] = card(family, picks, result)
+    result["README.md"] = rendered
     allowed_overwrites = {"README.md", "SHA256SUMS", "lessons.csv", "lessons.json"}
     if set(result) & remote_files - allowed_overwrites:
         raise ValueError("A new release file would replace an unreviewed Hub file")
@@ -289,6 +332,8 @@ def process(family, action):
     compare_local(folder, items, record)
     print("Checked", record["model"], len(items), "files", record["seeds"], flush=True)
     if action == "upload":
+        if not any(k.endswith(".safetensors") for k in items):
+            raise SystemExit("These study checkpoints are already published.")
         from huggingface_hub import CommitOperationAdd, HfApi, get_token
 
         token = get_token()
@@ -301,7 +346,7 @@ def process(family, action):
             repo_id=record["model"],
             repo_type="model",
             parent_commit=record["base_revision"],
-            commit_message="Publish matched Python and Rust curriculum, BPE and selection checkpoints",
+            commit_message="Publish validation-selected Python and Rust language studies with matched measurements",
             operations=[
                 CommitOperationAdd(path_in_repo=name, path_or_fileobj=content)
                 for name, content in items.items()

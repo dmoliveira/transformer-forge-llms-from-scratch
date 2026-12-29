@@ -175,10 +175,11 @@
       <p>For each family we kept the raw DSIR seed with the lowest 12-source validation loss, averaged over both trainers and both inference engines. Test scores were still hidden. This rule preserves the experimental model even when another approach performs better.</p>
       <div id="selection-table" class="scroll" tabindex="0" role="region" aria-label="Validation selection by family and seed"></div>
       <p id="network"></p>
-      <p><a class="cta" href="playground.html#local-files">Open weights from disk →</a></p>
+      <p class="jump-links"><a class="cta" href="playground.html?model=dsir-python">GPT-1 · Python →</a> <a class="cta" href="playground.html?model=dsir-rust">GPT-1 · Rust →</a> <a class="cta" href="playground.html?model=gpt2-rotary-dsir-python">GPT-2 · Python →</a> <a class="cta" href="playground.html?model=gpt2-rotary-dsir-rust">GPT-2 · Rust →</a></p>
+      <p><a href="playground.html#local-files">Open weights from disk →</a></p>
       <p class="fine">Have a selected Mini file already? The browser identifies its study and trainer by checksum. Weights stay on your device. Choose the pinned tokenizer file too to run without any model downloads.</p>
       <details><summary>Stream the selected models locally</summary>
-        <p id="release-status">The selected checkpoints are retained locally. With the study files present, run the command below from the project root and open the <a href="http://127.0.0.1:8787/">local playground</a>.</p>
+        <p id="release-status">The client downloads the selected checkpoints from pinned Hugging Face revisions and checks their SHA-256 hashes. After setup, run the command below from the project root and open the <a href="http://127.0.0.1:8787/">local playground</a>.</p>
         <pre id="command" tabindex="0"></pre>
         <p>Choose Python or Rust inference. The page shows model size, input and output tokens, elapsed time and generation speed. The <a href="playground.html">public playground</a> lists verified downloads.</p>
       </details>

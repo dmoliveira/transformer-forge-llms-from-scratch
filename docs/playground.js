@@ -3,7 +3,8 @@ const local = document.body.hasAttribute("data-local");
 let models, worker, controller, tokenizer, registry;
 const studyPages = {
   "practice-001":"practice.html#answers", "rehearsal-001":"rehearsal.html#answers",
-  "curriculum-001":"curriculum.html#answers", "bpe-001":"bpe.html#quality", "dsir-001":"dsir.html#quality"
+  "curriculum-001":"curriculum.html#answers", "bpe-001":"bpe.html#quality", "dsir-001":"dsir.html#quality",
+  "moment-001":"moment.html#memory"
 };
 async function fileDigest(file) {
   const bytes = await file.arrayBuffer();
@@ -75,18 +76,35 @@ function discardWorker() {
   worker = undefined;
 }
 function linkStudy() {
-  const {experiment,architecture,trainer,seed}=models[el("model").selectedIndex];
+  const {experiment,architecture,trainer,seed,aliases}=models[el("model").selectedIndex];
+  const paired=el("study-paired");
+  paired.hidden=true;
+  paired.removeAttribute("href");
+  el("study").textContent="View this training run →";
   el("study").hidden=!experiment;
   if(!experiment)return;
   const base=local?"https://dmoliveira.github.io/transformer-forge-llms-from-scratch/":location.href;
   const url=new URL(studyPages[experiment] || "benchmarks.html?experiment="+experiment,base);
   if(trainer && seed !== undefined) {
     const isSelection=experiment==="dsir-001";
-    url.searchParams.set(isSelection?"family":"model",architecture);
+    const update={"moment-001":"factored"}[experiment];
+    url.searchParams.set(isSelection||update?"family":"model",architecture);
+    if(update)url.searchParams.set("arm",update);
     url.searchParams.set("trainer",trainer);
     url.searchParams.set("seed",seed);
     if(local)url.searchParams.set("engine",el("backend").value);
     if(isSelection)url.hash="runs";
+    if(aliases?.length) {
+      // A renamed local file can match two byte-identical training runs.
+      const other=trainer==="python"?"rust":"python";
+      const companion=new URL(url);
+      companion.searchParams.set("trainer",other);
+      const title=lang=>lang==="rust"?"Rust run →":"Python run →";
+      el("study").textContent=title(trainer);
+      paired.hidden=false;
+      paired.textContent=title(other);
+      paired.href=companion.href;
+    }
   }
   el("study").href=url.href;
 }
@@ -145,7 +163,8 @@ async function init() {
       const known=[...registry.models,...registry.imports].find(m=>
         m.sha256===item.sha256 && m.config_sha256===item.config_sha256 && m.context===item.context &&
         m.size===item.size && m.architecture===item.architecture);
-      return {...known,...item};
+      const alias=known?.aliases?.find(m=>m.name===item.name || m.run===item.name);
+      return {...known,...alias,...item};
     });
     el("backend").add(new Option("Python · PyTorch","python"));
     if(list.rust) el("backend").add(new Option("Rust · LibTorch","rust"));
@@ -157,13 +176,15 @@ async function init() {
     el("weights-file").onchange=openFile;
     el("tokenizer-file").onchange=openFile;
     el("clear-file").onclick=clearFiles;
-    el("file-hint").textContent="Choose one of "+models.length+" published Mini checkpoints or "+registry.imports.length+" validation-selected study files. Your weights and prompt stay in this tab. Provide tokenizer.json first to skip the tokenizer download.";
+    const extra=registry.imports.length?" or "+registry.imports.length+" additional validation-selected study files":"";
+    el("file-hint").textContent="Choose one of "+models.length+" published Mini checkpoints"+extra+". Your weights and prompt stay in this tab. Provide tokenizer.json first to skip the tokenizer download.";
     if(location.hash==="#local-files")el("local-files").open=true;
     el("backend").add(new Option("Browser · JavaScript","browser"));
   }
   for(const model of models) el("model").add(new Option(model.title||model.name,model.name));
   const requested = new URLSearchParams(location.search).get("model");
-  if (models.some(m => m.name === requested)) el("model").value = requested;
+  const chosen=models.find(m=>m.name===requested) || models.find(m=>m.aliases?.some(a=>a.name===requested));
+  if(chosen) el("model").value=chosen.name;
   selectModel();
   el("controls").disabled=false;
   el("status").textContent=local ? "Local CPU ready" : "First run downloads weights and tokenizer. Your prompt stays in this browser.";

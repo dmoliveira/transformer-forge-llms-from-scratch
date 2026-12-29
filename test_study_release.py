@@ -19,7 +19,7 @@ class ReviewedRelease(unittest.TestCase):
                     name = hub.filename(family, study, language)
                     self.assertEqual(name.startswith("gpt2-rotary-"), family == "gpt2")
                     picks.add(name)
-        self.assertEqual(len(picks), 12)
+        self.assertEqual(len(picks), 4 * len(hub.STUDIES))
 
     def test_manifest_rejects_unreviewed_paths_and_duplicate_keys(self):
         valid = (b"e" * 64) + b"  test.json\n"

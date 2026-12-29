@@ -215,7 +215,7 @@
       }),
     );
     const dirs = familyKeys.flatMap((k) =>
-      engines.map((tr) => "runs/dsir-001/" + k + "-" + data.selection.selected[k].seed + "-dsir-" + tr),
+      engines.map((tr) => "hf:" + (k === "gpt2" ? "gpt2-rotary-" : "") + "dsir-" + tr),
     );
     text(
       "command",

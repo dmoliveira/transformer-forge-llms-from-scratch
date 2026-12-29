@@ -1,5 +1,10 @@
 # Release notes
 
+## Unreleased · Twelve more downloadable models
+
+- Access six [GPT‑1 Mini files](https://huggingface.co/dmztheone/transformer-forge-gpt1-2.7m/tree/ef31af1e89ae66a796bd90f97b714e2dbb2b4558) and six [GPT‑2 Mini files](https://huggingface.co/dmztheone/transformer-forge-gpt2-mini/tree/147a2c9fa9eeb35cbbfe9260b654e26937d239ae) from the adaptive curriculum, BPE-dropout and importance resampling studies. The cards pair each set of weights with the exact network configuration and the selection evidence.
+- Run the same files in the [browser](https://dmoliveira.github.io/transformer-forge-llms-from-scratch/playground.html?model=dsir-python), Python or Rust. Both revisions and all added file hashes were verified after download. Preserve each trainer’s measurements when two checkpoints have identical weights.
+
 ## Unreleased · Selection across twelve sources
 
 - Compare [uniform sampling, DSIR and softened weights](https://dmoliveira.github.io/transformer-forge-llms-from-scratch/dsir.html#quality) at fixed source quotas. DSIR changed average test loss by +0.0475 nats/token for GPT-1 Mini and +0.0502 for GPT-2 Mini. Both increases persisted across four data draws.
