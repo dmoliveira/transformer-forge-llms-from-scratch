@@ -95,3 +95,9 @@ The original preparation compared its zero-dropout output with the local tokeniz
 ### Exploratory replay
 
 The [reference-bank follow-up](PRIOR_PLAN.md) was designed after the no-example workers ran. It replaces the estimate from placeholders with a preference computed from existing calibration questions, discarding their labels. The full reference improved 71 answers and broke 67. That modest difference is uncertain, and a new model needs additional reference calls. Retain the small-prefix results and do not choose the best test count.
+
+## Technique 85 · Factored Adam
+
+Read the [preregistered protocol](MOMENT_PLAN.md) and [tested configuration](configs/moment-001.json). The earlier uniform run used 192 updates on Metal. Its numbers give historical context. Use the 48-update CPU control to measure the effect of factoring.
+
+[The completed pilot](https://dmoliveira.github.io/transformer-forge-llms-from-scratch/moment.html) saved 10,200,200 optimizer bytes in each model. Factored Adam changed mean validation loss by +0.00043 on GPT-1 and -0.00085 on GPT-2. Test changes were +0.00023 and +0.00013 nats per token. Check on longer, independently initialized runs before changing the default.

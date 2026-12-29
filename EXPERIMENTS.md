@@ -243,3 +243,18 @@ Reuse the same adapted GPT-2 Mini and parent checkpoints in both engines. Both s
 | [Earlier questions as reference](https://dmoliveira.github.io/transformer-forge-llms-from-scratch/contextual.html#bank) | Same 384, no examples | The full reference moved 192 correct answers to 196 and 0 complete pairs to 19. It gained 71 and lost 67. The paired accuracy interval includes zero. |
 
 The reference replay was exploratory. It assumes a balanced reference sample and costs 48 source batches when starting without prior scores. Compare the previous temperature and unadjusted no-example predictions on identical claims in the [same-input table](https://dmoliveira.github.io/transformer-forge-llms-from-scratch/contextual.html#compare). Comparing different banks directly would confound the method and the sample. See the [reproduction steps](BENCHMARKS.md#frozen-confidence-calibration).
+
+## 13 · Factoring Adam’s second moment
+
+[Explore the report](https://dmoliveira.github.io/transformer-forge-llms-from-scratch/moment.html#quality) · [Memory](https://dmoliveira.github.io/transformer-forge-llms-from-scratch/moment.html#memory) · [Dataset losses](https://dmoliveira.github.io/transformer-forge-llms-from-scratch/moment.html#learning) · [Python and Rust](https://dmoliveira.github.io/transformer-forge-llms-from-scratch/moment.html#compare) · [Timing](https://dmoliveira.github.io/transformer-forge-llms-from-scratch/moment.html#timing) · [Design](MOMENT_PLAN.md)
+
+| Family | Optimizer bytes | Dense validation | Factored validation | Dense test | Factored test | Test Δ |
+|---|---:|---:|---:|---:|---:|---:|
+| GPT-1 Mini | 21,540,864 → 11,340,664 | 5.70836 | 5.70879 | 5.76923 | 5.76946 | +0.00023 |
+| GPT-2 Mini | 21,525,504 → 11,325,304 | 6.14382 | 6.14297 | 6.20675 | 6.20688 | +0.00013 |
+
+Factored Adam changed mean validation loss by +0.00043 on GPT-1 and -0.00085 on GPT-2. Test changes were +0.00023 and +0.00013 nats per token. The earlier uniform run used 192 updates on Metal. Its numbers give historical context. Use the 48-update CPU control to measure the effect of factoring. Each seed chooses 32 windows per source in a fixed order. Use one thread for both CPU trainers, checkpoint only by final validation and test every file under both engines. The two inference engines compared 442,368 target losses per matched set of files with a maximum difference of 0 nats. They disagreed on 0 of 13,824 greedy continuations.
+
+- **Across sources.** Sources with lower mean test loss · GPT-1 4/12 · GPT-2 2/12. Largest increases were edu (+0.00275) in GPT-1 and tinystories (+0.00537) in GPT-2.
+- **Storage.** Saved 10,200,200 optimizer bytes in each family. The mean sampled training RSS changed by -6.73 MiB and -9.43 MiB respectively. The highest sampled peak across all workers was 418.61 MiB.
+- **Cost.** Training 15m 40s · Scoring 48m 37s · Generation 59m 32s. Combined worker time was 2h 03m 49s. Process CPU totaled 10m 40s. The independent first-update checks and vocabulary probe are outside these totals. Compare [all paired outcomes](docs/studies/moment-001/contrasts.csv), including lost and gained correct predictions.

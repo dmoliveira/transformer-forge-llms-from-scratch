@@ -37,6 +37,21 @@ The [confidence report](https://dmoliveira.github.io/transformer-forge-llms-from
 
 The [two-example check](https://dmoliveira.github.io/transformer-forge-llms-from-scratch/contextual.html) used another 384 claims. Both orders left the adapted classifiers at 50% accuracy and zero complete pairs. When the label meanings were reversed, they still chose the token “no” on every claim. All 384 interpreted answers changed. A separate [real-question reference](https://dmoliveira.github.io/transformer-forge-llms-from-scratch/contextual.html#bank) with no demonstrations gained 71 and lost 67 answers. Its net improvement of four answers remains uncertain. The downloaded decoders were never fine-tuned by these score transformations.
 
+## 🧮 Factored Adam · GPT-2 Mini
+
+The [optimizer study](https://dmoliveira.github.io/transformer-forge-llms-from-scratch/moment.html?family=gpt2&seed=73&arm=factored#memory) uses the same architecture and 32-token context. One 40,478 × 64 token matrix needs 2,590,592 values to remember its squared gradients. We replaced those values with 40,478 row means and 64 column means. The first moment stays dense.
+
+**Selected seed 73.** Mean validation loss 6.13906 across trainers. Selection used 192 validation windows. The held-out results below cover 576 windows, 18,432 targets and 12 sources per scoring pass. Each fit used 48 updates of eight 32-token windows. The token IDs and parent were identical across trainers.
+
+| Trainer | Train loss | Test loss | Perplexity | Top 1 | Top 5 | Weight bytes |
+|---|---:|---:|---:|---:|---:|---:|
+| [Python](https://dmoliveira.github.io/transformer-forge-llms-from-scratch/moment.html?family=gpt2&seed=73&arm=factored&trainer=python&engine=python#compare) | 6.37686 | 6.20265 | 494.06 | 12.80% | 29.33% | 10,773,320 |
+| [Rust](https://dmoliveira.github.io/transformer-forge-llms-from-scratch/moment.html?family=gpt2&seed=73&arm=factored&trainer=rust&engine=rust#compare) | 6.37686 | 6.20265 | 494.06 | 12.80% | 29.33% | 10,773,320 |
+
+Across all three draws, mean test loss changed by +0.00013 nats/token vs dense Adam. Training stores 10,200,200 fewer optimizer bytes. The optimizer stays out of the inference file. Python and Rust produced identical selected weights.
+
+The factored Adam selections are available locally pending Hub publication. [Configuration and evidence](https://dmoliveira.github.io/transformer-forge-llms-from-scratch/moment.html#records) · [Playground](https://dmoliveira.github.io/transformer-forge-llms-from-scratch/playground.html#local-files)
+
 ## 📚 Which documents should fill the training batch?
 
 The [GPT-2 Mini selection study](https://dmoliveira.github.io/transformer-forge-llms-from-scratch/dsir.html#quality) keeps 128 documents per source across twelve sources. One 33-token window per document gives 32 targets. The model has 2,692,736 parameters, two pre-normalized blocks, rotary positions and a final normalization, four heads, width 64, a tied 40,478-token table and a context of 32. Each trainer starts from the same twelve-source parent and takes **192 Adam updates** on 49,152 targets. The model predicts the next token. It has no chat template or instruction tuning.

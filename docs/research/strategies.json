@@ -18,8 +18,8 @@
     "example": "85",
     "counterpoint": "lora-svd",
     "challenge": "Shuttleworth and colleagues found different changes in the weights after low-rank and full fine-tuning. Check how much of the original language ability each adaptation retains.",
-    "related": "devices.html#rates",
-    "link": "See measured update rates"
+    "related": "moment.html#memory",
+    "link": "Compare dense and factored optimizer state"
   },
   "context": {
     "name": "Long context",

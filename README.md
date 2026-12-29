@@ -28,7 +28,7 @@ Build a Transformer language model from scratch in **Python and Rust**. Start wi
 
 [Inside one prediction](https://dmoliveira.github.io/transformer-forge-llms-from-scratch/workshop.html) follows a single word through masking, attention, loss and cache reuse. Watch the [48-second animation](docs/lessons/one-prediction.mp4), try the four exercises, then [check the benchmark](https://dmoliveira.github.io/transformer-forge-llms-from-scratch/workshop.html#evidence) where better average loss hides a regression on stories.
 
-[17 video lessons](https://dmoliveira.github.io/transformer-forge-llms-from-scratch/references.html#watch) · [Search 153 sources and export BibTeX](https://dmoliveira.github.io/transformer-forge-llms-from-scratch/references.html#bibliography) · [Animation source](media/README.md)
+[18 video lessons](https://dmoliveira.github.io/transformer-forge-llms-from-scratch/references.html#watch) · [Search 153 sources and export BibTeX](https://dmoliveira.github.io/transformer-forge-llms-from-scratch/references.html#bibliography) · [Animation source](media/README.md)
 
 ## 📚 Books, math and reasoning
 
@@ -78,6 +78,22 @@ Moving 39 starts raised complete task coverage from 45/84 to 84/84. With the sam
 We tested the same 64 generated sums with an answer-only, worked or unrelated example. The six early 256-position checkpoints produced no digits in 2,304 continuations. On the more extensively trained 32-position GPT-2 checkpoint, the answer-only prompt produced 29 parseable numbers out of 64 and none was correct. The worked example changed all 64 continuations but produced no parseable answers. Python and Rust matched on all 1,536 paired sequences across both studies.
 
 The early checkpoints had only 56 training updates. The 32-position models used a four-token output budget, which can cut off a derivation. These generated sums have not been individually screened against pretraining. [Inspect both tests and their raw numeric logs](https://dmoliveira.github.io/transformer-forge-llms-from-scratch/prompting.html) · [Read the failure notes](https://dmoliveira.github.io/transformer-forge-llms-from-scratch/lessons.html#note-prompt-collapse)
+
+### 🧮 Factoring Adam’s second moment
+
+[Explore the report](https://dmoliveira.github.io/transformer-forge-llms-from-scratch/moment.html#quality) · [Memory](https://dmoliveira.github.io/transformer-forge-llms-from-scratch/moment.html#memory) · [Dataset losses](https://dmoliveira.github.io/transformer-forge-llms-from-scratch/moment.html#learning) · [Python and Rust](https://dmoliveira.github.io/transformer-forge-llms-from-scratch/moment.html#compare) · [Timing](https://dmoliveira.github.io/transformer-forge-llms-from-scratch/moment.html#timing) · [Design](MOMENT_PLAN.md)
+
+One 40,478 × 64 token matrix needs 2,590,592 values to remember its squared gradients. We replaced those values with 40,478 row means and 64 column means. The first moment stays dense. The change saved **10,200,200 bytes of optimizer state** in each model. The measured process peaks include the rest of training as well.
+
+| Family | Optimizer bytes | Dense validation | Factored validation | Dense test | Factored test | Test Δ |
+|---|---:|---:|---:|---:|---:|---:|
+| GPT-1 Mini | 21,540,864 → 11,340,664 | 5.70836 | 5.70879 | 5.76923 | 5.76946 | +0.00023 |
+| GPT-2 Mini | 21,525,504 → 11,325,304 | 6.14382 | 6.14297 | 6.20675 | 6.20688 | +0.00013 |
+
+- **Budget.** 24 runs × 48 updates. Each sees 12,288 targets from the same 12 sources. The table averages three draws. Lower loss is better.
+- **Source sensitivity.** GPT-2 improved on both ARC sets. Test loss rose on all ten other sources. [Change the scoring weights](https://dmoliveira.github.io/transformer-forge-llms-from-scratch/moment.html#sensitivity) without retraining.
+- **Implementation check.** 12/12 matched pairs ended with identical parameters. All update losses agreed exactly in 12/12 pairs.
+- **Time.** Training 15m 40s · Scoring 48m 37s · Generation 59m 32s. The 120 workers took 2h 03m 49s in total on a shared host. Their process CPU time totaled 10m 40s. Avoid speed rankings from this run.
 
 ### 📚 Does matching educational text help?
 
@@ -395,7 +411,7 @@ Read [Attention Is All You Need](https://arxiv.org/abs/1706.03762), [Improving L
 
 Follow [rotary position embeddings](https://dmoliveira.github.io/transformer-forge-llms-from-scratch/techniques.html#position-check) from [RoFormer §3.2](https://arxiv.org/abs/2104.09864) to the [Python and Rust code](https://dmoliveira.github.io/transformer-forge-llms-from-scratch/techniques.html#t-B06). With 400 updates in each run, the switch raised test loss by 0.0154 nats/token in the GPT-1 continuation and lowered it by 0.0407 in GPT-2 training from scratch. Both runtimes agreed to four decimals. The two suites use the same test inputs, but their starting points and training pools differ. The result cannot establish which family benefits more.
 
-The [atlas](https://dmoliveira.github.io/transformer-forge-llms-from-scratch/techniques.html#catalog) separates 37 measured entries, 15 other components in code and 100 planned experiments, including 17 with pilots. Open any row for the source, control and limitations. The linked source snapshot documents the implementation at review time. Use the [revision audit](BENCHMARKS.md#study-source-revisions) for historical reruns. The [bibliography](https://dmoliveira.github.io/transformer-forge-llms-from-scratch/references.html#bibliography) distinguishes method papers, background readings and API guides. Download the filtered list in BibTeX or CSV.
+The [atlas](https://dmoliveira.github.io/transformer-forge-llms-from-scratch/techniques.html#catalog) separates 38 measured entries, 15 other components in code and 100 planned experiments, including 18 with pilots. Open any row for the source, control and limitations. The linked source snapshot documents the implementation at review time. Use the [revision audit](BENCHMARKS.md#study-source-revisions) for historical reruns. The [bibliography](https://dmoliveira.github.io/transformer-forge-llms-from-scratch/references.html#bibliography) distinguishes method papers, background readings and API guides. Download the filtered list in BibTeX or CSV.
 
 ### 🧭 Choose an experiment
 

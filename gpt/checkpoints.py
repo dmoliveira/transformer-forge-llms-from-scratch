@@ -90,6 +90,7 @@ STUDY_IMPORTS = (
     ("curriculum-001", "adaptive", "Adaptive curriculum"),
     ("bpe-001", "equal_targets-dropout", "BPE-dropout"),
     ("dsir-001", "dsir", "Importance resampling"),
+    ("moment-001", "factored", "Factored Adam"),
 )
 
 

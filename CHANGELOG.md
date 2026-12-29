@@ -16,6 +16,12 @@
 - Access six [GPT‑1 Mini files](https://huggingface.co/dmztheone/transformer-forge-gpt1-2.7m/tree/ef31af1e89ae66a796bd90f97b714e2dbb2b4558) and six [GPT‑2 Mini files](https://huggingface.co/dmztheone/transformer-forge-gpt2-mini/tree/147a2c9fa9eeb35cbbfe9260b654e26937d239ae) from the adaptive curriculum, BPE-dropout and importance resampling studies. The cards pair each set of weights with the exact network configuration and the selection evidence.
 - Run the same files in the [browser](https://dmoliveira.github.io/transformer-forge-llms-from-scratch/playground.html?model=dsir-python), Python or Rust. Both revisions and all added file hashes were verified after download. Preserve each trainer’s measurements when two checkpoints have identical weights.
 
+## Unreleased · Factoring Adam’s second moment
+
+- Measure **10,200,200 fewer optimizer bytes** per model across 1,152 matched updates. Compare [optimizer storage and process RSS](https://dmoliveira.github.io/transformer-forge-llms-from-scratch/moment.html#memory).
+- Factored Adam changed mean validation loss by +0.00043 on GPT-1 and -0.00085 on GPT-2. Test changes were +0.00023 and +0.00013 nats per token. [Inspect source-level changes](https://dmoliveira.github.io/transformer-forge-llms-from-scratch/moment.html#learning).
+- Verify [Python and Rust](https://dmoliveira.github.io/transformer-forge-llms-from-scratch/moment.html#compare) on matched inputs. 12/12 matched pairs ended with identical parameters. All update losses agreed exactly in 12/12 pairs. The browser recognizes either trainer’s validation-selected file by checksum and links identical weights to both runs.
+
 ## Unreleased · Selection across twelve sources
 
 - Compare [uniform sampling, DSIR and softened weights](https://dmoliveira.github.io/transformer-forge-llms-from-scratch/dsir.html#quality) at fixed source quotas. DSIR changed average test loss by +0.0475 nats/token for GPT-1 Mini and +0.0502 for GPT-2 Mini. Both increases persisted across four data draws.

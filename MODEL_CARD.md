@@ -32,6 +32,21 @@ Start with **stories-10k** for a story, or try **blend12** to explore what chang
 
 [⬇ Download](https://github.com/dmoliveira/transformer-forge-llms-from-scratch/blob/main/gpt/download.py) · [🐍 Python inference](https://github.com/dmoliveira/transformer-forge-llms-from-scratch/blob/main/gpt/generate.py) · [🦀 Rust inference](https://github.com/dmoliveira/transformer-forge-llms-from-scratch/blob/main/rust/src/main.rs) · [Streaming server](https://github.com/dmoliveira/transformer-forge-llms-from-scratch/blob/main/gpt/playground.py)
 
+## 🧮 Factored Adam · GPT-1 Mini
+
+The [optimizer study](https://dmoliveira.github.io/transformer-forge-llms-from-scratch/moment.html?family=gpt1&seed=137&arm=factored#memory) uses the same architecture and 32-token context. One 40,478 × 64 token matrix needs 2,590,592 values to remember its squared gradients. We replaced those values with 40,478 row means and 64 column means. The first moment stays dense.
+
+**Selected seed 137.** Mean validation loss 5.70679 across trainers. Selection used 192 validation windows. The held-out results below cover 576 windows, 18,432 targets and 12 sources per scoring pass. Each fit used 48 updates of eight 32-token windows. The token IDs and parent were identical across trainers.
+
+| Trainer | Train loss | Test loss | Perplexity | Top 1 | Top 5 | Weight bytes |
+|---|---:|---:|---:|---:|---:|---:|
+| [Python](https://dmoliveira.github.io/transformer-forge-llms-from-scratch/moment.html?family=gpt1&seed=137&arm=factored&trainer=python&engine=python#compare) | 5.94883 | 5.77121 | 320.93 | 19.35% | 35.16% | 10,772,648 |
+| [Rust](https://dmoliveira.github.io/transformer-forge-llms-from-scratch/moment.html?family=gpt1&seed=137&arm=factored&trainer=rust&engine=rust#compare) | 5.94883 | 5.77121 | 320.93 | 19.35% | 35.16% | 10,772,648 |
+
+Across all three draws, mean test loss changed by +0.00023 nats/token vs dense Adam. Training stores 10,200,200 fewer optimizer bytes. The optimizer stays out of the inference file. Python and Rust produced identical selected weights.
+
+The factored Adam selections are available locally pending Hub publication. [Configuration and evidence](https://dmoliveira.github.io/transformer-forge-llms-from-scratch/moment.html#records) · [Playground](https://dmoliveira.github.io/transformer-forge-llms-from-scratch/playground.html#local-files)
+
 ## 📚 Which documents should fill the training batch?
 
 The [GPT-1 Mini selection study](https://dmoliveira.github.io/transformer-forge-llms-from-scratch/dsir.html#quality) keeps 128 documents per source across twelve sources. One 33-token window per document gives 32 targets. The model has 2,692,608 parameters, two post-normalized blocks and learned positions, four heads, width 64, a tied 40,478-token table and a context of 32. Each trainer starts from the same twelve-source parent and takes **192 Adam updates** on 49,152 targets. The model predicts the next token. It has no chat template or instruction tuning.

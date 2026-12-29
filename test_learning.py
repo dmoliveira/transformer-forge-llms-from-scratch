@@ -72,7 +72,7 @@ class LearningMaterial(unittest.TestCase):
         self.assertEqual(visits, Counter({k: 1 for k in planned}))
         for k in planned:
             item = self.methods[k]
-            self.assertEqual(item["status"], "pilot" if k in {"81", "82", "83", "84", "97"} else "proposed")
+            self.assertEqual(item["status"], "pilot" if k in {"81", "82", "83", "84", "85", "97"} else "proposed")
             self.assertIn(item["basis"], self.methods)
             if item["status"] == "pilot":
                 self.assertTrue(item["measured_methods"], k)

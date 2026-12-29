@@ -47,3 +47,9 @@ Read [BENCHMARKS.md](BENCHMARKS.md) before changing the model, training loop or 
 - Recompute the released evidence with `python3 -S -m gpt.calibration_audit`. Report a constant probability reference, accuracy, paired outcomes, calibration error, bin counts and proper probability scores. A lower log loss alone does not establish better reasoning.
 - Charge for neutral inputs even if their outputs are shared. State how often they are recomputed. Separate the model, the probability transformation and end-to-end worker clocks. Preserve the physical token order and test the meaning of each label when mappings change.
 - Verify the ordinary and flipped mappings with `python3 -S -m gpt.contextual_audit`. The separate real-question analysis at `python3 -S -m gpt.prior_report` can be recomputed directly from released margins. Test inputs must never enter a reference estimate. A cached estimate still has an acquisition cost.
+
+## Optimizer experiments
+
+- Give both trainers the exact same saved batches and parent bytes. Change one optimizer component per comparison. Keep an ordinary dense control on the current device and budget. Track active first and second moments, any persistent basis, gradient temporaries and sampled process RSS separately.
+- Require a first-update comparison before longer runs. Retain every attempted configuration. Report both training and validation losses by source and stage. Use the final validation draw across trainers for selection and report all test scores. Technical copies of a model do not add independent seeds.
+- Verify the released state counts and matched losses with `python -S -m gpt.moment_audit`. If two trainer files are identical, preserve both measurements. Register one unique file by digest with both trainer aliases. Test the report links for both and check both native engines and offline generation.

@@ -485,7 +485,7 @@ Run `python -m gpt.audit_sources` from a full Git clone. It reads file contents 
 | contextual-001 | `d9f8eeb` | Neutral estimates, demonstrations and both label mappings |
 | prior-001 | `cebc523` | Earlier-question estimates and matched replay |
 
-All 335 source entries across 26 studies and the two scripts for screening and coverage match the recorded revisions. For paired-005, all 30 files match `831765b`. For paired-006, 31 of 39 match `68b879f`, including the Python and Rust model, trainer, measurement code and benchmark runner. Eight reporting, diagnostic and other experiment modules were in progress outside that base revision. The audit lists each one. The original hashes remain in the report. Reproduce the language model with the recorded settings and use this release for the additional reports. Do not assume that a checkout of the paired-006 base reproduces the entire analysis directory.
+All 369 source entries across 27 studies and the two scripts for screening and coverage match the recorded revisions. For paired-005, all 30 files match `831765b`. For paired-006, 31 of 39 match `68b879f`, including the Python and Rust model, trainer, measurement code and benchmark runner. Eight reporting, diagnostic and other experiment modules were in progress outside that base revision. The audit lists each one. The original hashes remain in the report. Reproduce the language model with the recorded settings and use this release for the additional reports. Do not assume that a checkout of the paired-006 base reproduces the entire analysis directory.
 
 When comparing methods, count each model query, including the second question in joint scoring. The matched efficiency check flagged examples where individual successes regressed despite higher aggregate accuracy in the arithmetic and ordering studies. Optimizer alignment is a numerical reproducibility result. A two-question score can consume two calls for one decision. The active-table change kept the call count and all outputs fixed.
 
@@ -757,3 +757,38 @@ done
 python -m gpt.prior_report --export --site "$review" --raw "$root" --tool "$EFFICIENCY_TOOL"
 python -m gpt.prior_report --site "$review" --raw "$root" --tool "$EFFICIENCY_TOOL"
 ~~~
+
+## Factored optimizer state
+
+Study 85 isolates the second moment of the one tied token table in the Mini GPT models. Start with the [design and decision rule](MOMENT_PLAN.md), [configuration](configs/moment-001.json), [Python implementation](gpt/table_moment.py) and [Rust implementation](rust/src/optim/table_moment.rs). Compare the [interactive report](https://dmoliveira.github.io/transformer-forge-llms-from-scratch/moment.html), [source-level losses](docs/studies/moment-001/source-training.csv) and [120 contrasts](docs/studies/moment-001/contrasts.csv).
+
+**The short version.** For a matrix of shape 40,478 × 64, the dense second moment stores 2,590,592 floats. Retaining one mean per row and column takes 40,542 floats. The difference is 10,200,200 bytes in FP32. Both arms keep a dense first moment and update at most 1,024 rows per tile. The full squared-gradient temporary still exists. The count excludes activations, gradients and model weights. The active parameter count excludes unused learned position tensors on GPT-2 Mini with rotary positions.
+
+**Review without a dataset.** Use a full Git clone. The offline check reads each public trace, checks file and code digests, recomputes the paired scores against study 82 and verifies the validation choice. The Rust example runs one update without any model weights.
+
+~~~sh
+python -S -m gpt.moment_audit
+source rust/env.sh
+cargo run --locked --manifest-path rust/Cargo.toml --example table_memory
+~~~
+
+**Repeat the measurement.** The measured source revision is `baa6d8d`. Rebuild in a separate checkout to preserve the original measurements. Recreate the private uniform draws using [the study 82 recipe](#twelve-source-importance-resampling). Keep the original metadata, model parents, plans, evaluation inputs and logs together. A fresh experiment uses a fresh output folder. The preparation step checks the parent and input hashes. It retains the first 32 windows per source without changing their relative order. Limit each trainer to one CPU thread. The full cost includes initial evaluation, three checkpoints for validation, training and file writes. The one-step controls and later full-logit diagnostics are separate.
+
+~~~sh
+source rust/env.sh
+export OMP_NUM_THREADS=1
+cargo build --locked --manifest-path rust/Cargo.toml --bin transformer-forge
+for phase in prepare preflight train evaluate
+do
+  python -m gpt.moment_study --mode "$phase" || exit 1
+done
+python -m gpt.dsir_logits --input runs/moment-001 --output runs/moment-001-logits
+python -m gpt.moment_report --output runs/moment-review --tool "$EFFICIENCY_TOOL"
+python -m gpt.moment_audit --site runs/moment-review --raw runs/moment-001 --tool "$EFFICIENCY_TOOL"
+~~~
+
+Each run sees 12,288 training targets. Evaluation uses 6,144 validation and 18,432 test targets per complete pass. The 192-step MPS uniform models from study 82 use identical test inputs, a longer schedule and four times as many training targets. Their measurements provide context. Use the new 48-step dense runs to isolate the intervention. Keep test performance out of the seed choice, and count ties by the declared rule.
+
+For the private replay, set `EFFICIENCY_TOOL` to the matching `evaluate_efficiency.py`. Check the SHA-256 in [efficiency.json](docs/studies/moment-001/efficiency.json). The utility compares final-position correctness at one forward pass per window. A zero change in the number of passes can still mask lost correct answers. Review the paired losses and full greedy continuation hashes as well. The report never exports raw windows or completions.
+
+The two trainers wrote identical weights for each of the 12 pairs. An offline file identifies its contents. It cannot establish which executable wrote it. The registry lists both trainers for an identical selection, with separate links for their training and timing records. Verify both paths before any Hub release.

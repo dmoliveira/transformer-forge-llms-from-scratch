@@ -35,7 +35,7 @@
         <p class="label">Learning library / GPT-1 to research</p>
         <h1>Watch, read and experiment</h1>
         <p>Choose a visual explanation, follow the source, then try a small change. Check the <a href="lessons.html">lessons and failures</a> against the evidence in each experiment.</p>
-        <div class="shortcuts"><a class="cta" href="#watch">17 video lessons ↓</a><a href="#bibliography">Search the sources</a><a href="#notes">Reading notes</a><a href="strategies.html">Experiment planner →</a></div>
+        <div class="shortcuts"><a class="cta" href="#watch">18 video lessons ↓</a><a href="#bibliography">Search the sources</a><a href="#notes">Reading notes</a><a href="strategies.html">Experiment planner →</a></div>
       </div>
       <a class="feature-film" href="workshop.html">
         <img src="lessons/one-prediction.jpg" width="1280" height="720" alt="A shifted sequence shows how the token cat predicts sat.">
@@ -118,7 +118,7 @@
           <h3><a href="https://www.youtube.com/watch?v=kuYAsz7zspQ" class="watch-title"><span aria-hidden="true">▶</span>Tensor shapes and compute</a></h3>
           <small>Stanford CS336 · 02</small>
           <p>Count the elements in a batch of activations. Predict which tensors shrink with a smaller microbatch and check peak process memory.</p>
-          <div class="links"><a href="https://cs336.stanford.edu/">Course notes ↗</a><a href="devices.html#rates">Compare update rates →</a></div>
+          <div class="links"><a href="https://cs336.stanford.edu/">Course notes ↗</a><a href="devices.html#rates">Compare update rates →</a><a href="moment.html#memory">Count optimizer bytes →</a></div>
         </article>
         <article id="watch-blocks" data-track="Build" class="watch-card">
           <div class="line"><span class="stamp">08 / Build</span><a class="permalink" aria-label="Link to Decoder architectures" href="#watch-blocks">#</a></div>
@@ -189,6 +189,13 @@
           <small>Maziar Raissi · Applied Deep Learning · 24.1</small>
           <p>Pick a confidence band with many predictions. Compare its average confidence with the fraction of correct answers before and after scaling.</p>
           <div class="links"><a href="https://proceedings.mlr.press/v70/guo17a.html">Read the paper ↗</a><a href="calibration.html#reliability">Inspect reliability →</a></div>
+        </article>
+        <article id="watch-projection" data-track="Systems" class="watch-card">
+          <div class="line"><span class="stamp">18 / Systems</span><a class="permalink" aria-label="Link to Project a gradient" href="#watch-projection">#</a></div>
+          <h3><a href="https://www.youtube.com/watch?v=VC9NbOir7q0" class="watch-title"><span aria-hidden="true">▶</span>Project a gradient with GaLore</a></h3>
+          <small>AI Coffee Break with Letitia</small>
+          <p>Start with a 40,478 × 64 gradient. At rank eight, count two reduced Adam moments and a 64 × 8 basis. Compare their size with the row and column estimates in study 85.</p>
+          <div class="links"><a href="https://proceedings.mlr.press/v235/zhao24s.html">Read the paper ↗</a><a href="moment.html#memory">Inspect factored Adam →</a><a href="strategies.html#plan-86">Plan the comparison →</a></div>
         </article>
       </div>
     </section>

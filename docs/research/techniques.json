@@ -3145,7 +3145,7 @@
       "1412.6980"
     ],
     "area": "training",
-    "status": "proposed",
+    "status": "pilot",
     "work": "optimizer",
     "basis": "B29",
     "lesson": "systems",
@@ -3154,12 +3154,17 @@
       "adafactor"
     ],
     "plan": {
-      "read": "§3, Algorithms 4–5 and Table 2",
+      "read": "§3, Algorithm 2 for factorization, then Algorithms 4–5 for the full optimizer",
       "finding": "Shazeer and Stern studied factored statistics in Transformer translation. Their full optimizer also changes momentum, clipping, scaling and the update schedule.",
       "control": "Start with aligned Adam. Factor only its second moment for matrices. Keep the first moment, learning rate and all vector updates unchanged. Test full Adafactor separately.",
       "parity": "Match axis order, normalization, epsilon placement and zero rows. Count the tied matrix once and compare its first update before longer runs.",
       "metric": "Optimizer bytes, peak resident memory and validation loss at fixed targets"
-    }
+    },
+    "evidence": "moment.html#quality",
+    "pilot_summary": "Saved 10,200,200 optimizer bytes per model. Factored Adam changed mean validation loss by +0.00043 on GPT-1 and -0.00085 on GPT-2. Test changes were +0.00023 and +0.00013 nats per token.",
+    "measured_methods": [
+      "B53"
+    ]
   },
   "86": {
     "name": "GaLore gradient projection",
@@ -3173,7 +3178,7 @@
     "status": "proposed",
     "work": "optimizer",
     "basis": "B29",
-    "lesson": "systems",
+    "lesson": "projection",
     "scope": "The full gradient may still exist. Decomposition and two extra projections can cost more than the saved memory is worth for 64-wide matrices.",
     "methodSources": [
       "galore"
@@ -3944,6 +3949,51 @@
     "revision": "69f726464e6da7595cbb5ae1112cb062c2093e29",
     "methodSources": [
       "cot"
+    ]
+  },
+  "B53": {
+    "name": "Factoring Adam’s second moment",
+    "explanation": "For each matrix, approximate the running average of squared gradients with row and column statistics. A matrix with m rows and n columns needs m + n values for that estimate instead of m × n.",
+    "check": "Saved 10,200,200 optimizer bytes per model. Factored Adam changed mean validation loss by +0.00043 on GPT-1 and -0.00085 on GPT-2. Test changes were +0.00023 and +0.00013 nats per token.",
+    "papers": [
+      "adafactor",
+      "1412.6980"
+    ],
+    "area": "training",
+    "status": "measured",
+    "evidence": "moment.html#quality",
+    "code": [
+      "gpt/table_moment.py",
+      "rust/src/optim/table_moment.rs",
+      "gpt/moment_study.py"
+    ],
+    "lesson": "systems",
+    "trace": [
+      {
+        "path": "gpt/table_moment.py",
+        "first": 9,
+        "last": 64
+      },
+      {
+        "path": "rust/src/optim/table_moment.rs",
+        "first": 11,
+        "last": 94
+      },
+      {
+        "path": "gpt/moment_study.py",
+        "first": 388,
+        "last": 450
+      }
+    ],
+    "records": [
+      "studies/moment-001/report.json",
+      "studies/dsir-001/report.json"
+    ],
+    "implementation": "One 40,478 × 64 token matrix needs 2,590,592 values to remember its squared gradients. We replaced those values with 40,478 row means and 64 column means. The first moment stays dense. Both CPU trainers replay the same 384 windows per run and calculate full-vocabulary loss in FP32.",
+    "scope": "The three draws share a parent checkpoint per architecture. RSS includes temporary allocations. The short pilot cannot settle a larger model’s quality or speed.",
+    "revision": "baa6d8d527ae477a41674eb02fc3656315119e24",
+    "methodSources": [
+      "adafactor"
     ]
   }
 }

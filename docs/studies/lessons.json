@@ -101,6 +101,11 @@
       "sha256": "19537b26a52974a16be978a133f8bdb107c436e68cfa61d82e101b4a74dfa447",
       "page": "dsir.html#quality"
     },
+    "moment-001": {
+      "report": "studies/moment-001/report.json",
+      "sha256": "37d769d18b06f61c07cd13526ab71249f69fdd87d836a7aaf24bf08ca0d88654",
+      "page": "moment.html#quality"
+    },
     "packing-001": {
       "report": "studies/packing-001/report.json",
       "sha256": "d3a0206c313cec3d42c69a4eaa75376187405e9a438563493db02fa3064d42ca",
@@ -959,6 +964,67 @@
         "whole-001",
         "scoring-001",
         "scoring-002"
+      ]
+    },
+    {
+      "id": "moment-state",
+      "topic": "Optimizer memory",
+      "status": "Tradeoff",
+      "title": "The moment buffers and the process peak moved differently",
+      "observed": "The optimizer saved 10,200,200 bytes in both models. Mean sampled peak training RSS changed by -6.73 MiB on GPT-1 and -9.43 MiB on GPT-2.",
+      "response": "Counted active FP32 storage on every update, including any saved projection. Kept the full gradient and tile estimates separate. Sampling can miss the highest allocation.",
+      "next": "Measure native allocator peaks on a larger table and include workspace at the most expensive step.",
+      "studies": [
+        "moment-001"
+      ]
+    },
+    {
+      "id": "moment-quality",
+      "topic": "Optimizer quality",
+      "status": "Tradeoff",
+      "title": "Factoring Adam’s second moment changed the two families by different amounts",
+      "observed": "Factored Adam changed mean validation loss by +0.00043 on GPT-1 and -0.00085 on GPT-2. Test changes were +0.00023 and +0.00013 nats per token. Lower mean test loss appeared on 4 of 12 sources for GPT-1 and 2 for GPT-2.",
+      "response": "Locked factored seeds 137 and 73 on validation before scoring. Compared all draws against the dense CPU control. The earlier uniform run used 192 updates on Metal. Its numbers give historical context. Use the 48-update CPU control to measure the effect of factoring.",
+      "next": "Repeat with more parent initializations and a longer fixed target budget. Keep per-source regressions visible.",
+      "studies": [
+        "moment-001",
+        "dsir-001"
+      ]
+    },
+    {
+      "id": "moment-timing",
+      "topic": "Training cost",
+      "status": "Open",
+      "title": "A busy machine makes wall time hard to interpret",
+      "observed": "The 120 workers accumulated 2h 03m 49s wall time and 10m 40s of process CPU time. The wall measurements include delays from concurrent work.",
+      "response": "Kept all timings, isolated gradient updates from validation and logged startup, training, test and inference separately. No backend is ranked.",
+      "next": "Repeat alternating backend order on an idle host. Report the range for each phase.",
+      "studies": [
+        "moment-001"
+      ]
+    },
+    {
+      "id": "moment-parity",
+      "topic": "Implementation parity",
+      "status": "Measured gain",
+      "title": "One set of model bytes can have two training histories",
+      "observed": "12/12 matched pairs ended with identical parameters. All update losses agreed exactly in 12/12 pairs. The two inference engines compared 442,368 target losses per matched set of files with a maximum difference of 0 nats. They disagreed on 0 of 13,824 greedy continuations.",
+      "response": "Kept each trainer’s loss and resource measurements. Linked each unique validation-selected digest to its matching runs in the browser.",
+      "next": "Check an independent projected update on the same windows. Compare both runtimes and retain changes in top-1 predictions.",
+      "studies": [
+        "moment-001"
+      ]
+    },
+    {
+      "id": "moment-mix",
+      "topic": "Source sensitivity",
+      "status": "Tradeoff",
+      "title": "A lower validation loss on all three draws did not carry over to GPT-2 test loss",
+      "observed": "GPT-2 improved on the two ARC sets. Its other ten sources averaged +0.00262 nats per target. Removing one source at a time changed the sign of the full result in eight of twelve checks.",
+      "response": "Kept the original equal-source score. Added a separate exploratory reweighting view and published all twelve omissions. No test-set reweighting influenced selection.",
+      "next": "Repeat on held-out documents with evaluation weights set in advance, with separate reporting for ARC and the other ten sources.",
+      "studies": [
+        "moment-001"
       ]
     }
   ]

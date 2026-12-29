@@ -566,5 +566,48 @@
     "url": "https://huggingface.co/openai-community/openai-gpt/resolve/1e0d4f3028acbffb47fe933cea64619c5ec1a002/tokenizer.json",
     "sha256": "ad8b2a00566d1cce8f64b3bb73243c716ddb130ef09ae073cecf217c84cc42d3"
   },
-  "imports": []
+  "imports": [
+    {
+      "name": "gpt1-137-factored-python",
+      "title": "GPT-1 · Python + Rust · Factored Adam",
+      "trainer": "python",
+      "seed": 137,
+      "description": "Experimental · Factored Adam · Python and Rust saved identical weights · validation-selected seed 137",
+      "architecture": "gpt1",
+      "rotary": false,
+      "context": 32,
+      "size": 10772648,
+      "parameters": 2692608,
+      "sha256": "2d08c71c232fd29b03c7af9808b1671f8a30fc688d5ab8f46c4679214e36d1af",
+      "config_sha256": "e1decb2e3886f3af8280015fbcf3a486652f3d9c828460e7ea35dd8c5fdfab24",
+      "experiment": "moment-001",
+      "aliases": [
+        {
+          "name": "gpt1-137-factored-rust",
+          "trainer": "rust"
+        }
+      ]
+    },
+    {
+      "name": "gpt2-73-factored-python",
+      "title": "GPT-2 · Python + Rust · Factored Adam",
+      "trainer": "python",
+      "seed": 73,
+      "description": "Experimental · Factored Adam · Python and Rust saved identical weights · validation-selected seed 73",
+      "architecture": "gpt2",
+      "rotary": true,
+      "context": 32,
+      "size": 10773320,
+      "parameters": 2692736,
+      "sha256": "e54703f39ebc5ede805aeca6a139fca831c8fc8a6998a17b19d801e8e5e33015",
+      "config_sha256": "fd273197bd48def0d2b6e7d35495816997add49185599dd80d8b337a961b2e82",
+      "experiment": "moment-001",
+      "aliases": [
+        {
+          "name": "gpt2-73-factored-rust",
+          "trainer": "rust"
+        }
+      ]
+    }
+  ]
 }

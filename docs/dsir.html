@@ -244,6 +244,12 @@
     <p>Retain the long observations and publish CPU and wall clocks separately. Rotate the trainer and inference order and report first-token latency in addition to complete batches. No GPU allocation peak was measured.</p>
     <p><strong>Next check</strong> · Repeat the same checkpoint and input on an idle host with several paired trials before ranking runtimes. <a href="lessons.html#note-dsir-clocks">Evidence ↗</a></p>
   </details>
+  <details>
+    <summary><span class="finding-kind f-trade">Tradeoff</span> Factoring Adam’s second moment changed the two families by different amounts</summary>
+    <p>Factored Adam changed mean validation loss by +0.00043 on GPT-1 and -0.00085 on GPT-2. Test changes were +0.00023 and +0.00013 nats per token. Lower mean test loss appeared on 4 of 12 sources for GPT-1 and 2 for GPT-2.</p>
+    <p>Locked factored seeds 137 and 73 on validation before scoring. Compared all draws against the dense CPU control. The earlier uniform run used 192 updates on Metal. Its numbers give historical context. Use the 48-update CPU control to measure the effect of factoring.</p>
+    <p><strong>Next check</strong> · Repeat with more parent initializations and a longer fixed target budget. Keep per-source regressions visible. <a href="lessons.html#note-moment-quality">Evidence ↗</a></p>
+  </details>
 </div>
 <!-- END REVIEWED LESSONS -->
 </main>
