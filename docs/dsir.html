@@ -1,0 +1,251 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <meta name="description" content="Compare uniform sampling and DSIR on 12 sources with matched Python and Rust GPT-1 and GPT-2 Mini runs. Explore selection, loss, validation, generation and resource use.">
+  <meta property="og:image" content="https://dmoliveira.github.io/transformer-forge-llms-from-scratch/assets/forge.png">
+  <title>Which documents should we train on? · Transformer Forge</title>
+  <link rel="icon" href="assets/mini.png">
+  <link rel="stylesheet" href="style.css">
+  <link rel="stylesheet" href="studies.css">
+  <link rel="stylesheet" href="evidence.css">
+  <link rel="stylesheet" href="lessons.css">
+  <link rel="stylesheet" href="experiment-lab.css">
+  <script defer src="assets/d3.v7.min.js"></script>
+  <script defer src="study-tools.js"></script>
+  <script defer src="dsir.js"></script>
+</head>
+<body>
+<a class="skip-reading" href="#main">Skip to main content</a>
+<nav aria-label="Main">
+  <a href="index.html">Transformer Forge</a><a href="bpe.html">BPE-dropout</a>
+  <a href="dsir.html" aria-current="page">Data selection</a><a href="calibration.html">Confidence</a><a href="lessons.html">Lessons and failures</a><a href="playground.html">Playground</a>
+</nav>
+<main id="main">
+  <header class="lab-hero">
+    <div>
+      <p class="label">Study 82 &nbsp; / &nbsp; Python × Rust</p>
+      <h1>Which documents should we train on?</h1>
+      <p>Every source gets 4,096 training targets. We change which documents fill those slots by giving more weight to excerpts that resemble educational web text.</p>
+      <div class="jump-links"><a href="#quality">Results ↓</a><a href="#sampler">Sampling ↓</a><a href="#runs">Compare runs ↓</a><a href="#timing">Speed &amp; memory ↓</a><a href="#records">Downloads ↓</a></div>
+    </div>
+    <div class="first-draw">
+      <div class="draw-label"><strong>Who gets picked first?</strong><label><span class="sr-only">Source for first-draw probabilities</span><select id="example" aria-label="Source for first-draw probabilities"></select></label></div>
+      <div id="chance" aria-live="polite"></div>
+      <p class="fine">Chance that the first draw picks one of the ten highest-weight documents out of 256. Each policy then fills all 128 places without replacement.</p>
+    </div>
+  </header>
+  <p id="progress" role="status">Loading the measured results…</p>
+  <noscript><p>See the <a href="studies/dsir-001/runs.csv">results table</a> or the <a href="studies/dsir-001/report.json">complete report</a> without JavaScript.</p></noscript>
+  <div id="ready" hidden>
+    <div class="figures" id="totals"></div>
+    <aside class="reading-context" id="interpretation">
+      <p>We adapt data selection with importance resampling (DSIR) to short GPT token sequences. We select documents within each source. DoReMi studies a related question about how much weight each domain should get. The two Mini models each start from one pretrained parent. Four seeds vary the draws and their order.</p>
+      <div><a href="https://proceedings.neurips.cc/paper_files/paper/2023/hash/6b9aa8f418bde2840d5f4ab7a02f663b-Abstract-Conference.html">DSIR paper ↗</a><a href="https://arxiv.org/abs/2305.10429">DoReMi paper ↗</a><a href="references.html#watch-data">Stanford CS336 on data ▶</a><a href="bpe.html#quality">Previous experiment →</a></div>
+    </aside>
+    <section id="quality">
+      <p class="label">01 / Test results</p>
+      <h2>Did the selection rule help?</h2>
+      <ul id="highlights" class="result-list"></ul>
+      <div class="filters">
+        <label>Compare two approaches<select id="contrast">
+          <option value="dsir_vs_uniform">DSIR vs uniform</option>
+          <option value="softened_vs_dsir">Softened vs DSIR</option>
+          <option value="softened_vs_uniform">Softened vs uniform</option>
+          <option value="dsir_vs_parent">DSIR vs parent</option>
+          <option value="dsir_vs_previous">DSIR vs BPE-dropout</option>
+        </select></label>
+        <p class="fine" id="contrast-note"></p>
+      </div>
+      <div class="quality-grid">
+        <div class="panel">
+          <h3>Change in test loss</h3>
+          <p class="fine">First method minus the second, in nats per token. A negative value favors the first method.</p>
+          <div id="heat" class="heat" aria-label="Test loss differences by dataset"></div>
+          <div class="scale-key"><span>− Lower</span><i></i><span>Higher +</span></div>
+        </div>
+        <div class="quality-side">
+          <div class="panel">
+            <h3>Did the seeds agree?</h3>
+            <div class="plot" id="seed-chart"></div>
+            <p class="fine">Each mark averages both trainers and both inference engines for one seed. The vertical line marks zero change.</p>
+          </div>
+          <div class="panel">
+            <h3>How broad was the effect?</h3>
+            <div id="breadth" aria-live="polite"></div>
+            <p class="fine">The original four are TinyStories, Wikipedia, English-PD and FineWeb-Edu. Worst loss takes each run’s highest source loss before averaging.</p>
+          </div>
+        </div>
+      </div>
+      <details><summary>Absolute losses and accuracy for all methods</summary>
+        <div class="scroll" id="means" tabindex="0" role="region" aria-label="Mean loss and top-k accuracy by method"></div>
+        <p class="fine">Every source contributes 48 test windows of 32 targets. Equal-source and pooled means coincide. Parent and BPE-dropout use fixed checkpoints. The latter trained on two sources for 100 updates with stochastic tokenization. The present runs use 12 sources, 192 updates and ordinary BPE.</p>
+      </details>
+    </section>
+    <section id="sampler">
+      <p class="label">02 / Inside the selector</p>
+      <h2>From 256 candidates to 128 documents</h2>
+      <div class="method-cards">
+        <div><strong class="uniform">Uniform</strong><p>Each eligible document has the same initial chance. Draw 128 without replacement from each of the 12 sources.</p></div>
+        <div><strong class="dsir">DSIR</strong><p>Count single tokens and adjacent pairs. Favor excerpts whose patterns are more frequent in FineWeb-Edu than in a separate sample of their own source.</p></div>
+        <div><strong class="softened">Softened</strong><p>Reduce the log weights until the first draw has at least 128 effective documents. This tests whether less concentrated weights change the result.</p></div>
+      </div>
+      <div class="panel">
+        <h3>How similar was the chosen text to the target?</h3>
+        <div class="filters"><label>Selection measure<select id="measure">
+          <option value="diagnostic_kl">Distance to educational text</option><option value="initial_ess">Effective document count</option>
+          <option value="unique_bigrams">Distinct token pairs</option><option value="repeated_bigram_share">Repeated pair share</option>
+        </select></label><div id="selector-legend" class="legend"></div></div>
+        <div id="selector-chart" class="plot"></div>
+        <p class="fine" id="selection-explainer"></p>
+      </div>
+      <details><summary>Document counts, exclusions and selection checks</summary>
+        <p>We hash token unigrams and bigrams into 10,000 buckets and add 0.5 to each count. Separate training samples provide 128 fitting documents per source, 1,024 FineWeb-Edu target documents and 512 more for the distance check. No fitting or diagnostic document enters the candidate pool.</p>
+        <p>Screening rejected 138 complete English-PD records. The first attempt left 262 eligible candidates after fitting, below the planned 320. Before training we reduced all pools to 256 and kept all 128 draws. No source lost training targets.</p>
+        <div class="scroll" id="pool" tabindex="0" role="region" aria-label="Private source inventory and screening counts"></div>
+        <p class="fine">All selected windows passed an exact 29-token screen across overlapping starts. We reused historical validation and test rows. Near duplicates and exposure during earlier training remain possible. <a href="holdouts.html#inspect">Inspect the earlier screen →</a></p>
+      </details>
+    </section>
+    <section id="runs">
+      <p class="label">03 / Inspect a run</p>
+      <h2>Follow a model from training to generation</h2>
+      <p>These controls apply to the run, training, agreement and timing sections. Select a dataset to inspect its test metrics and batch timings.</p>
+      <div class="filters focus-controls">
+        <label>Model<select id="family"><option value="gpt1">GPT-1 Mini</option><option value="gpt2">GPT-2 Mini</option></select></label>
+        <label>Seed<select id="seed"></select></label>
+        <label>Trainer<select id="trainer"><option value="python">Python</option><option value="rust">Rust</option></select></label>
+        <label>Inference<select id="engine"><option value="python">Python</option><option value="rust">Rust</option></select></label>
+        <label>Dataset<select id="source"><option value="all">All 12 sources</option></select></label>
+      </div>
+      <p class="signal" id="context" aria-live="polite"></p>
+      <div class="panel"><h3 id="metric-title">Test loss</h3>
+        <div class="filters"><label>Score<select id="metric"><option value="loss">Loss · nats/token</option><option value="perplexity">Perplexity</option><option value="top1">Top-1 accuracy</option><option value="top5">Top-5 accuracy</option><option value="bits_per_token">Bits per token</option></select></label></div>
+        <div id="metric-chart" class="plot"></div>
+        <div class="scroll" id="quality-table" tabindex="0" role="region" aria-label="Test quality and generation by method"></div>
+        <p class="fine">Top-k scores use the true preceding tokens. Greedy generation receives only the first eight tokens and continues for 16. The last two columns count positions that match the recorded continuation and whole continuations that match exactly. These are narrow reproduction checks.</p>
+      </div>
+      <div class="panel trace-panel" id="training"><h3>What changed over 192 updates?</h3>
+        <div class="filters"><label>Trace<select id="trace"><option value="validation">Validation loss</option><option value="training">Training loss</option></select></label><div class="legend" id="trace-legend"></div></div>
+        <div id="learning" class="plot"></div><p class="fine" id="trace-note"></p>
+        <div class="scroll" id="train-table" tabindex="0" role="region" aria-label="Training loss, validation and resources"></div>
+      </div>
+    </section>
+    <section id="agreement">
+      <p class="label">04 / Matched predictions</p>
+      <h2>Did Python and Rust agree?</h2>
+      <p id="parity-heading"></p>
+      <div class="filters"><label>What changes?<select id="pair">
+        <option value="runtimes">Python → Rust inference</option><option value="trainers">Python → Rust training</option>
+        <option value="previous">BPE-dropout → new run</option><option value="parent">Parent → new run</option>
+        <option value="uniform">Uniform → new selector</option>
+      </select></label></div>
+      <div class="scroll" id="pair-table" tabindex="0" role="region" aria-label="Matched gains, losses and generation differences"></div>
+      <p class="fine" id="direction"></p>
+      <details><summary>Training differences and inference checks</summary>
+        <div class="scroll" id="weights-table" tabindex="0" role="region" aria-label="Parameter and per-update loss differences"></div>
+        <h3>How close were the raw prediction scores?</h3>
+        <p id="logit-scope"></p>
+        <div class="scroll" id="logit-table" tabindex="0" role="region" aria-label="Full-vocabulary comparisons on one validation window"></div>
+        <p class="fine" id="logit-note"></p>
+        <p id="efficiency-note"></p>
+        <p class="fine">We compared the five highest-ranked token IDs at every position, individual target losses and greedy completions. Matching outputs on this sample cannot establish that every logit or every parameter is identical.</p>
+      </details>
+    </section>
+    <section id="timing">
+      <p class="label">05 / Runtime and memory</p>
+      <h2>Where did the time go?</h2>
+      <div class="time-grid">
+        <div class="panel"><h3>All workers</h3><div id="phase-donut" class="plot"></div><div id="phase-legend"></div></div>
+        <div class="panel">
+          <h3>Observed batch times</h3>
+          <div class="filters"><label>Phase<select id="phase"><option value="generation">Generate 16 tokens</option><option value="first">First generated token</option><option value="scoring">Test scoring</option><option value="validation">Validation scoring</option><option value="training">Training update</option></select></label></div>
+          <div id="latency" class="plot"></div>
+          <p class="fine"><span class="dot">●</span> Median &nbsp; <span class="p95">◆</span> 95th percentile &nbsp; <span class="p99">│</span> 99th percentile. All in milliseconds.</p>
+        </div>
+      </div>
+      <div class="scroll" id="speed-table" tabindex="0" role="region" aria-label="Percentiles, tokens per second and worker resources"></div>
+      <p class="fine" id="clock-note"></p>
+      <div class="scroll" id="both-table" tabindex="0" role="region" aria-label="Python and Rust side by side"></div>
+      <p class="fine">Training runs on the Apple GPU in FP32. Test and generation use one CPU thread, batches of eight and one or three warm-up batches respectively. Worker time includes setup. Sampled peak RSS covers the entire process and can miss short peaks. GPU peak allocation was unavailable. The shared machine limits speed comparisons.</p>
+    </section>
+    <section id="selection">
+      <p class="label">06 / Checkpoints</p>
+      <h2>Which seeds were selected?</h2>
+      <p>For each family we kept the raw DSIR seed with the lowest 12-source validation loss, averaged over both trainers and both inference engines. Test scores were still hidden. This rule preserves the experimental model even when another approach performs better.</p>
+      <div id="selection-table" class="scroll" tabindex="0" role="region" aria-label="Validation selection by family and seed"></div>
+      <p id="network"></p>
+      <p><a class="cta" href="playground.html#local-files">Open weights from disk →</a></p>
+      <p class="fine">Have a selected Mini file already? The browser identifies its study and trainer by checksum. Weights stay on your device. Choose the pinned tokenizer file too to run without any model downloads.</p>
+      <details><summary>Stream the selected models locally</summary>
+        <p id="release-status">The selected checkpoints are retained locally. With the study files present, run the command below from the project root and open the <a href="http://127.0.0.1:8787/">local playground</a>.</p>
+        <pre id="command" tabindex="0"></pre>
+        <p>Choose Python or Rust inference. The page shows model size, input and output tokens, elapsed time and generation speed. The <a href="playground.html">public playground</a> lists verified downloads.</p>
+      </details>
+    </section>
+    <section id="records">
+      <p class="label">07 / Data and reproduction</p>
+      <h2>Check the evidence</h2>
+      <div class="downloads">
+        <a href="studies/dsir-001/report.json">Full report <small>JSON</small></a><a href="studies/dsir-001/runs.csv">Runs <small>CSV</small></a>
+        <a href="studies/dsir-001/datasets.csv">Datasets <small>CSV</small></a><a href="studies/dsir-001/training.csv">Training <small>CSV</small></a>
+        <a href="studies/dsir-001/training.jsonl">All updates <small>JSONL</small></a><a href="studies/dsir-001/observations.jsonl">Batch timings <small>JSONL</small></a>
+        <a href="studies/dsir-001/scores.jsonl.gz" download>Target losses <small>JSONL.GZ</small></a><a href="studies/dsir-001/outcomes.jsonl">Generation hashes <small>JSONL</small></a>
+        <a href="studies/dsir-001/efficiency.json">Efficiency <small>JSON</small></a>
+        <a href="studies/dsir-001/logits.json">Logit checks <small>JSON</small></a>
+      </div>
+      <details><summary>View the settings and both network configurations</summary><pre id="configuration" tabindex="0"></pre></details>
+      <div class="jump-links"><a href="https://github.com/dmoliveira/transformer-forge-llms-from-scratch/blob/main/DSIR_PLAN.md">Study plan ↗</a><a href="https://github.com/dmoliveira/transformer-forge-llms-from-scratch/blob/main/BENCHMARKS.md#twelve-source-importance-resampling">Reproduce the results ↗</a><a href="https://github.com/dmoliveira/transformer-forge-llms-from-scratch/blob/main/gpt/dsir.py">Selector code ↗</a><a href="https://www.youtube.com/watch?v=5sxHosTLPF8">Watch the data lesson ▶</a></div>
+    </section>
+  </div>
+  <!-- BEGIN REVIEWED LESSONS -->
+<div class="report-notes">
+  <div class="notes-nav"><strong>Lessons and failures</strong><a href="lessons.html">Browse the log →</a></div>
+  <details>
+    <summary><span class="finding-kind f-open">Open</span> A closer match to educational text raised test loss</summary>
+    <p>Raw DSIR reduced average feature distance from 0.4929 to 0.4292. Test loss rose by 0.0475 nats per token on GPT-1 and 0.0502 on GPT-2. Uniform sampling won all four draws in both families.</p>
+    <p>Hold source quotas, starting weights, update counts and document order slots fixed. Compare the selection proxy on separate data and language quality on every source. Keep the raw DSIR validation selections for inspection.</p>
+    <p><strong>Next check</strong> · Try a target mixture fixed in advance using multiple sources. Compare against the same uniform policy on a fresh holdout. <a href="lessons.html#note-dsir-similarity">Evidence ↗</a></p>
+  </details>
+  <details>
+    <summary><span class="finding-kind f-trade">Tradeoff</span> Softening the weights reduced the regression</summary>
+    <p>Relative to uniform sampling, the softened policy still raised test loss by 0.0225 for GPT-1 and 0.0168 for GPT-2. Raw DSIR hurt SynLogic most, by 0.1380 and 0.2134.</p>
+    <p>Track the probability mass of the first ten candidates before drawing and the number of distinct documents afterward. A cap on concentration does not control what a short excerpt teaches.</p>
+    <p><strong>Next check</strong> · Repeat at fixed source quotas with longer excerpts, then check both prediction loss and success on a separate logic task. <a href="lessons.html#note-dsir-softening">Evidence ↗</a></p>
+  </details>
+  <details>
+    <summary><span class="finding-kind f-fixed">Corrected</span> A source could not supply 320 screened candidates</summary>
+    <p>English-PD yielded 528 complete records. Screening flagged 138. Reserving 128 for fitting left only 262 candidates. The first preflight could not supply the requested 320.</p>
+    <p>Before any training worker started, reduce all twelve pools to 256 candidates. All three policies drew 128 distinct records from each source. Keep the shortfall and the revised design visible.</p>
+    <p><strong>Next check</strong> · Check the pool size before training on another corpus snapshot. List unfinished, excluded, fitted and drawn records separately. <a href="lessons.html#note-dsir-books">Evidence ↗</a></p>
+  </details>
+  <details>
+    <summary><span class="finding-kind f-open">Open</span> Historical held-out spans appeared in training text</summary>
+    <p>Screening found 622 historical 29-token spans in packed training text. The retained 192 validation windows and 576 test windows passed the exact-match screen. Similar passages can remain.</p>
+    <p>Exclude overlapping documents and windows, then use the same evaluation rows for the previous BPE model, the parents and the three policies. Keep the earlier 100-step baseline separate from the 192-step comparison.</p>
+    <p><strong>Next check</strong> · Use document lineage and a near-duplicate screen on a fresh corpus before making a broader generalization claim. <a href="lessons.html#note-dsir-screen">Evidence ↗</a></p>
+  </details>
+  <details>
+    <summary><span class="finding-kind f-trade">Tradeoff</span> Inference matched more closely than training</summary>
+    <p>Switching trainers changed a weight by up to 0.0005817. In a separate validation check the largest logit gap across trainers was 0.00005627. No top choice changed there. Holding the file fixed, all 62,174,208 checked logits matched across runtimes.</p>
+    <p>Compare weights and per-update losses separately. On identical checkpoints, the engines also matched 995,328 test losses and 31,104 greedy continuations including the historical controls.</p>
+    <p><strong>Next check</strong> · Repeat the optimizer comparison on CPU with matched operation order. Check the first update and the last checkpoint before interpreting the loss curve. <a href="lessons.html#note-dsir-numerics">Evidence ↗</a></p>
+  </details>
+  <details>
+    <summary><span class="finding-kind f-fixed">Corrected</span> A lower-priority launch lost the native library path</summary>
+    <p>The first full-vocabulary diagnostic stopped before native inference. Starting through the system priority utility lost the dynamic library search path. This left the original training and selection untouched.</p>
+    <p>Keep the failed attempt. Restore the project’s Rust environment and set scheduling priority inside Python. The separate rerun completed all 96 forward passes. Its time is excluded from the main benchmark.</p>
+    <p><strong>Next check</strong> · Check a single native forward pass in the same child environment before the next full diagnostic. <a href="lessons.html#note-dsir-loader">Evidence ↗</a></p>
+  </details>
+  <details>
+    <summary><span class="finding-kind f-open">Open</span> Shared-machine timing cannot rank the engines</summary>
+    <p>The 360 workers recorded 2h 44m 23s of wall time and 0h 24m 58s of process CPU time. Peak sampled process memory reached 476.59 MiB. Other work competed for CPU time.</p>
+    <p>Retain the long observations and publish CPU and wall clocks separately. Rotate the trainer and inference order and report first-token latency in addition to complete batches. No GPU allocation peak was measured.</p>
+    <p><strong>Next check</strong> · Repeat the same checkpoint and input on an idle host with several paired trials before ranking runtimes. <a href="lessons.html#note-dsir-clocks">Evidence ↗</a></p>
+  </details>
+</div>
+<!-- END REVIEWED LESSONS -->
+</main>
+<footer><a href="index.html">Transformer Forge</a><a href="strategies.html">Experiment planner</a><a href="techniques.html#t-82">Technique 82</a><a href="lessons.html">Browse all lessons</a></footer>
+</body>
+</html>

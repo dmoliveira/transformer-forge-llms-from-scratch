@@ -31,6 +31,14 @@
 <fieldset id="controls" disabled>
 <aside>
 <label>Training checkpoint<select id="model"></select></label>
+<details id="local-files" hidden>
+  <summary>Open a checkpoint from disk</summary>
+  <p id="file-hint">Choose a verified Forge Mini file. Your weights and prompt stay in this tab. The browser downloads the pinned GPT-1 tokenizer unless you provide it below.</p>
+  <label class="file-picker"><input type="file" id="tokenizer-file" accept=".json" aria-describedby="file-hint"><span>Tokenizer <small>.json · optional</small></span><span id="tokenizer-label">Choose</span></label>
+  <label class="file-picker"><input type="file" id="weights-file" accept=".safetensors" aria-describedby="file-hint"><span>Weights <small>.safetensors</small></span><span id="weights-label">Choose</span></label>
+  <p id="file-result" role="status"></p>
+  <button type="button" id="clear-file" hidden>Remove local files</button>
+</details>
 <p id="description"></p>
 <a id="study" hidden>View this training run →</a>
 <label>Inference engine<select id="backend"></select></label>
@@ -40,7 +48,7 @@
 <label class="reuse"><input type="checkbox" id="kv"> Reuse attention (KV cache)</label>
 <div id="size"></div>
 <div id="parameters"></div>
-<a id="download" download>Download weights ↓</a> · <a id="config" download>Config</a>
+<span id="model-links"><a id="download" download>Download weights ↓</a> · <a id="config" download>Config</a></span>
 </aside>
 <div class="workspace">
 <label>Prompt<textarea required maxlength="1500" id="prompt" rows="3">Once upon a time</textarea></label>
@@ -48,10 +56,6 @@
 <button type="submit" id="run">Generate →</button>
 <div class="label">Continuation</div>
 <div id="output">Your generated text will appear here.</div>
-</div>
-</fieldset>
-<div class="state"><span id="status" role="status">Loading model list…</span><button type="button" id="stop" hidden>Stop</button></div>
-</form>
 <dl id="live">
 <div><dt>Input tokens</dt><dd id="inputs">—</dd></div>
 <div><dt>Output tokens</dt><dd id="count">—</dd></div>
@@ -62,8 +66,14 @@
 </dl>
 <p id="work" hidden></p>
 <p id="window"></p>
+</div>
+</fieldset>
+<div class="state"><span id="status" role="status">Loading model list…</span><button type="button" id="stop" hidden>Stop</button></div>
+</form>
 <p>Turn on the KV cache to reuse earlier keys and values. When the window slides, the model recomputes the whole window. Try the <a href="speed.html">generation calculator and measured comparisons</a>.</p>
-<p>The browser keeps one verified model in memory until you change checkpoints, stop a run or close the page. Each request starts with an empty attention cache. Generation time starts after loading. Speed divides output tokens by generation time. First token and total time include setup through the indicated token. All runs sample the top 40 candidates.</p>
+<details><summary>How timing and caching work</summary>
+<p>Generation time starts after loading. Speed divides output tokens by generation time. First token and total time include setup through the indicated token. All runs sample the top 40 candidates.</p>
+<p>Each request starts with an empty attention cache. The browser keeps one decoded model in memory until you change checkpoints, stop a run or close the page. Remove local files to clear the selected checkpoint and tokenizer.</p></details>
 <details><summary>Run Python or Rust locally</summary>
 <p>From the <a href="https://github.com/dmoliveira/transformer-forge-llms-from-scratch">project root</a> with the Python environment active, run these commands. Skip the two Rust lines for Python only.</p>
 <pre id="commands">python -m gpt.download stories-10k

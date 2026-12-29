@@ -30,6 +30,12 @@ STUDIES = {
     "prompt-002": "69f7264",
     "practice-001": "13c3ed7",
     "rehearsal-001": "f35a9ed",
+    "curriculum-001": "f10d523",
+    "bpe-001": "38df778",
+    "dsir-001": "0f424ff",
+    "calibration-001": "2fd2f49",
+    "contextual-001": "d9f8eeb",
+    "prior-001": "cebc523",
 }
 # paired-006 recorded the entire source tree. These edits were present during
 # collection, outside the model/training/runtime modules.
@@ -50,7 +56,11 @@ def check(revision, hashes):
         raise ValueError("Expected a Git commit and at least one source checksum")
     # Read from the object store without checking out or executing old code.
     keys = list(hashes)
-    if any(not re.fullmatch(r"(?:gpt|rust)/[-a-zA-Z0-9_./]+", k) or ".." in k for k in keys):
+    permitted = re.compile(
+        r"(?:gpt|rust)/[-a-zA-Z0-9_./]+|configs/(?:curriculum|bpe|dsir|calibration|contextual|prior)-001[.]json"
+        r"|(?:DSIR|CALIBRATION|CONTEXTUAL|PRIOR)_PLAN[.]md"
+    )
+    if any(not permitted.fullmatch(k) or ".." in k for k in keys):
         raise ValueError("Unexpected source path")
     req = "".join(f"{revision}:{k}\n" for k in keys)
     raw = subprocess.check_output(["git", "cat-file", "--batch"], input=req.encode("ascii"), cwd=ROOT)

@@ -85,3 +85,11 @@
 .planner #inputs {margin-top:.8rem;gap:.4rem .72rem}
 .planner #inputs .stamp {color:#b3c5d6}
 .planner .input-link {display:inline-block;padding:.18rem .65rem;border-radius:.45rem;background:#1c2b39;color:#cce5f9;font-size:.81rem}
+
+.planner #pilot-result {background:linear-gradient(115deg,#112e32,#132230);border:1px solid #286264;
+  padding:1.1rem 1.25rem;border-radius:.85rem;margin:1rem 0}
+.planner #pilot-result[hidden] {display:none}
+.planner #pilot-result p {margin:.35rem 0 .75rem;max-width:80ch}
+.planner #pilot-result .links {display:flex;flex-wrap:wrap;gap:.6rem 1rem}
+.planner .pilot-link {display:inline-block;color:#8cf2d7;border-radius:.35rem;margin-inline-start:.55rem;
+  font-size:.73rem;padding:.2rem .42rem;background:#1d4344;white-space:nowrap}

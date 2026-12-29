@@ -51,6 +51,16 @@
       "sha256": "dd7fc44908cdc197c88a53161c530fe8e7c881868548495179441c2a24247b28",
       "page": "bpe.html#quality"
     },
+    "calibration-001": {
+      "report": "studies/calibration-001/report.json",
+      "sha256": "e1124b8782dc59a278e7124a0a3ad38801472386572ac269d266cbc709dcf08c",
+      "page": "calibration.html#quality"
+    },
+    "contextual-001": {
+      "report": "studies/contextual-001/report.json",
+      "sha256": "f415f88535522c8afc910df902bfed3302289557c2c56cd9007b6f0831293d10",
+      "page": "contextual.html#quality"
+    },
     "coverage-001": {
       "report": "studies/coverage-001/report.json",
       "sha256": "dc15bd0dd2b615233070729fd683a78b4a377c9c83787c171d303446e86bb27a",
@@ -86,6 +96,11 @@
       "sha256": "eac728da99315482c6d77f678c03d6a05cd8d67581a7d739c3ab6f6a1c828c3b",
       "page": "devices.html"
     },
+    "dsir-001": {
+      "report": "studies/dsir-001/report.json",
+      "sha256": "19537b26a52974a16be978a133f8bdb107c436e68cfa61d82e101b4a74dfa447",
+      "page": "dsir.html#quality"
+    },
     "packing-001": {
       "report": "studies/packing-001/report.json",
       "sha256": "d3a0206c313cec3d42c69a4eaa75376187405e9a438563493db02fa3064d42ca",
@@ -95,6 +110,11 @@
       "report": "studies/practice-001/report.json",
       "sha256": "1f84d924aae2a7cd33220f005c4c2f09c62da13cce4891d187a26695393eb2d5",
       "page": "practice.html#answers"
+    },
+    "prior-001": {
+      "report": "studies/prior-001/report.json",
+      "sha256": "c014cc289bace69765c67b64fa4782c6ceea73123c4e73d5c6d0a1ac2d5e015d",
+      "page": "contextual.html#bank"
     },
     "prompt-001": {
       "report": "studies/prompt-001/report.json",
@@ -153,6 +173,212 @@
     }
   },
   "entries": [
+    {
+      "id": "dsir-similarity",
+      "topic": "Data",
+      "status": "Open",
+      "title": "A closer match to educational text raised test loss",
+      "observed": "Raw DSIR reduced average feature distance from 0.4929 to 0.4292. Test loss rose by 0.0475 nats per token on GPT-1 and 0.0502 on GPT-2. Uniform sampling won all four draws in both families.",
+      "response": "Hold source quotas, starting weights, update counts and document order slots fixed. Compare the selection proxy on separate data and language quality on every source. Keep the raw DSIR validation selections for inspection.",
+      "next": "Try a target mixture fixed in advance using multiple sources. Compare against the same uniform policy on a fresh holdout.",
+      "studies": [
+        "dsir-001"
+      ]
+    },
+    {
+      "id": "dsir-softening",
+      "topic": "Data",
+      "status": "Tradeoff",
+      "title": "Softening the weights reduced the regression",
+      "observed": "Relative to uniform sampling, the softened policy still raised test loss by 0.0225 for GPT-1 and 0.0168 for GPT-2. Raw DSIR hurt SynLogic most, by 0.1380 and 0.2134.",
+      "response": "Track the probability mass of the first ten candidates before drawing and the number of distinct documents afterward. A cap on concentration does not control what a short excerpt teaches.",
+      "next": "Repeat at fixed source quotas with longer excerpts, then check both prediction loss and success on a separate logic task.",
+      "studies": [
+        "dsir-001"
+      ]
+    },
+    {
+      "id": "dsir-books",
+      "topic": "Data",
+      "status": "Corrected",
+      "title": "A source could not supply 320 screened candidates",
+      "observed": "English-PD yielded 528 complete records. Screening flagged 138. Reserving 128 for fitting left only 262 candidates. The first preflight could not supply the requested 320.",
+      "response": "Before any training worker started, reduce all twelve pools to 256 candidates. All three policies drew 128 distinct records from each source. Keep the shortfall and the revised design visible.",
+      "next": "Check the pool size before training on another corpus snapshot. List unfinished, excluded, fitted and drawn records separately.",
+      "studies": [
+        "dsir-001"
+      ]
+    },
+    {
+      "id": "dsir-screen",
+      "topic": "Data",
+      "status": "Open",
+      "title": "Historical held-out spans appeared in training text",
+      "observed": "Screening found 622 historical 29-token spans in packed training text. The retained 192 validation windows and 576 test windows passed the exact-match screen. Similar passages can remain.",
+      "response": "Exclude overlapping documents and windows, then use the same evaluation rows for the previous BPE model, the parents and the three policies. Keep the earlier 100-step baseline separate from the 192-step comparison.",
+      "next": "Use document lineage and a near-duplicate screen on a fresh corpus before making a broader generalization claim.",
+      "studies": [
+        "dsir-001",
+        "bpe-001"
+      ]
+    },
+    {
+      "id": "dsir-numerics",
+      "topic": "Implementation",
+      "status": "Tradeoff",
+      "title": "Inference matched more closely than training",
+      "observed": "Switching trainers changed a weight by up to 0.0005817. In a separate validation check the largest logit gap across trainers was 0.00005627. No top choice changed there. Holding the file fixed, all 62,174,208 checked logits matched across runtimes.",
+      "response": "Compare weights and per-update losses separately. On identical checkpoints, the engines also matched 995,328 test losses and 31,104 greedy continuations including the historical controls.",
+      "next": "Repeat the optimizer comparison on CPU with matched operation order. Check the first update and the last checkpoint before interpreting the loss curve.",
+      "studies": [
+        "dsir-001",
+        "paired-005",
+        "paired-006"
+      ]
+    },
+    {
+      "id": "dsir-loader",
+      "topic": "Implementation",
+      "status": "Corrected",
+      "title": "A lower-priority launch lost the native library path",
+      "observed": "The first full-vocabulary diagnostic stopped before native inference. Starting through the system priority utility lost the dynamic library search path. This left the original training and selection untouched.",
+      "response": "Keep the failed attempt. Restore the project’s Rust environment and set scheduling priority inside Python. The separate rerun completed all 96 forward passes. Its time is excluded from the main benchmark.",
+      "next": "Check a single native forward pass in the same child environment before the next full diagnostic.",
+      "studies": [
+        "dsir-001"
+      ]
+    },
+    {
+      "id": "dsir-clocks",
+      "topic": "Performance",
+      "status": "Open",
+      "title": "Shared-machine timing cannot rank the engines",
+      "observed": "The 360 workers recorded 2h 44m 23s of wall time and 0h 24m 58s of process CPU time. Peak sampled process memory reached 476.59 MiB. Other work competed for CPU time.",
+      "response": "Retain the long observations and publish CPU and wall clocks separately. Rotate the trainer and inference order and report first-token latency in addition to complete batches. No GPU allocation peak was measured.",
+      "next": "Repeat the same checkpoint and input on an idle host with several paired trials before ranking runtimes.",
+      "studies": [
+        "dsir-001",
+        "paired-005",
+        "paired-006"
+      ]
+    },
+    {
+      "id": "contextual-order",
+      "topic": "Reasoning",
+      "status": "Open",
+      "title": "Two examples did not break the constant answer",
+      "observed": "All 384 questions fit in 256 positions. The trained Python and Rust classifiers still answered no throughout. Neither order solved both claims on any of the 192 theories. Correcting for three neutral prompts changed no trained answers.",
+      "response": "Hold each claim fixed across the two orders. Show the weaker accuracy and the spread separately. With exactly the same outcomes, the paired interval collapses to zero. It cannot describe uncertainty across unseen prompts or training seeds.",
+      "next": "Repeat with multiple independently drawn demonstration pairs and a held-out pool of theories.",
+      "studies": [
+        "contextual-001",
+        "calibration-001",
+        "rules-001"
+      ]
+    },
+    {
+      "id": "contextual-swap",
+      "topic": "Reasoning",
+      "status": "Open",
+      "title": "Reversing label meanings changed every decision",
+      "observed": "The adapted models chose the token “no” on every example, even when it meant true. Switching the interpretation flipped all 384 decisions in both demonstration orders. Each switch gained 192 correct answers and lost 192.",
+      "response": "Apply the neutral correction to the physical token scores first. Map those scores to truth only after the correction. Compare a confusion matrix with the complete-pair count and the number of claims marked true.",
+      "next": "Check a balanced task adaptation that varies the label mapping during training. Keep the same examples across mappings and measure transfer to new labels.",
+      "studies": [
+        "contextual-001",
+        "rules-001"
+      ]
+    },
+    {
+      "id": "contextual-parent",
+      "topic": "Reasoning",
+      "status": "Tradeoff",
+      "title": "The unadapted model reversed its bias",
+      "observed": "With ordinary labels, the parent went from 384 no predictions to 384 yes predictions. The correction fixed all 192 positives and broke all 192 negatives. The trained models never switched. All three stayed at 50% in both inference engines.",
+      "response": "Compare the original and adjusted answer for every claim. The three individual placeholders produced the same decisions as their average in this check. Each combined estimate cost one extra batch of 768 input positions.",
+      "next": "Compare a reference estimated from earlier task inputs and charge for obtaining those scores. Check the gain and loss counts on the same claims.",
+      "studies": [
+        "contextual-001",
+        "prior-001"
+      ]
+    },
+    {
+      "id": "prior-reference",
+      "topic": "Reasoning",
+      "status": "Open",
+      "title": "Four extra correct answers leave the gain uncertain",
+      "observed": "Using all 384 earlier questions as a reference, each trained model moved from 192 to 196 correct answers. It gained 71 and lost 67. Both claims were correct on 19 of 192 theories, up from zero. The paired 95% accuracy interval ran from −1.82 to +4.17 percentage points.",
+      "response": "Keep this no-example comparison exploratory. Freeze the reference estimates before applying them, exclude all test theories and remove the labels from the calculation. The reference sample was balanced by construction.",
+      "next": "Predeclare a replication with independent theories and training seeds. Check true and false recall under a change in class frequency.",
+      "studies": [
+        "prior-001",
+        "contextual-001",
+        "calibration-001"
+      ]
+    },
+    {
+      "id": "prior-cost",
+      "topic": "Performance",
+      "status": "Tradeoff",
+      "title": "More reference examples did not steadily improve accuracy",
+      "observed": "With 4, 16, 64 and 384 reference scores, the trained models got 200, 197, 196 and 196 answers right. Complete pairs were 16, 29, 20 and 19. Python and Rust agreed. Acquiring the full bank from scratch requires 48 batches of eight.",
+      "response": "Reuse cached predictions from the confidence study. Record zero new decoder calls and show the separate acquisition cost. Keep the full bank as the planned estimate. The smaller banks are sensitivity checks.",
+      "next": "Vary the reference draw at each fixed size on validation data, then evaluate a single frozen choice on untouched questions.",
+      "studies": [
+        "prior-001",
+        "calibration-001"
+      ]
+    },
+    {
+      "id": "calibration-constant",
+      "topic": "Reasoning",
+      "status": "Open",
+      "title": "Every prediction stayed at no",
+      "observed": "All 18 settings predicted no on all 512 fresh RuleTaker questions. Each got 256 answers right and both claims right on 0 of 256 theories. At 256 positions the complete facts were visible. At 32, just 6 prompts fit.",
+      "response": "Keep the answer counts next to the probability metrics. The adjusted temperature is positive, so it preserves the sign of every yes-minus-no margin. No model weights changed.",
+      "next": "Measure a label-bias correction on unused theories, with fixed demonstrations, reversed answer labels and explicit accounting for calibration calls.",
+      "studies": [
+        "calibration-001",
+        "rules-001"
+      ]
+    },
+    {
+      "id": "calibration-even",
+      "topic": "Evaluation",
+      "status": "Tradeoff",
+      "title": "Lower log loss came mostly from moving closer to 50%",
+      "observed": "At full context, scaling reduced mean log loss from 0.69620 to 0.69307 and the weighted confidence gap from 4.52 to 0.61 percentage points. A constant 50/50 forecast scores 0.69315 on this task. All three unchanged parents reached the maximum allowed temperature of 100.",
+      "response": "Report the paired test interval and the boundary fits. For the Python-trained full-context model the follow-up difference from a 50/50 forecast was −0.000075 nats. The interval from −0.000147 to +0.000003 includes zero.",
+      "next": "Compare a predeclared constant forecast and the fitted model on another task with a different label balance. Reserve a new fitting split.",
+      "studies": [
+        "calibration-001"
+      ]
+    },
+    {
+      "id": "calibration-pairs",
+      "topic": "Evaluation",
+      "status": "Open",
+      "title": "A higher score for a true claim did not make it a yes",
+      "observed": "In a follow-up check the adapted 256-position models ranked the true claim higher in 155 of 256 pairs. Every margin stayed negative. Python and Rust agreed on all 4,608 matched test decisions when switching inference engines.",
+      "response": "Mark this comparison as exploratory. It reuses two existing predictions and the knowledge that each theory has one positive claim. It cannot replace independent question accuracy.",
+      "next": "Freeze the direction check before the next study. Test whether a rule that works on one question at a time improves both-correct coverage without knowing the other label.",
+      "studies": [
+        "calibration-001",
+        "rules-001"
+      ]
+    },
+    {
+      "id": "calibration-cost",
+      "topic": "Compute",
+      "status": "Tradeoff",
+      "title": "More input tokens brought no new correct answers",
+      "observed": "The matched efficiency audit flagged all 12 adjacent context comparisons for higher input-token counts with unchanged answers. None of the 57 comparisons required extra turns at preserved accuracy.",
+      "response": "Keep the full 256-position result as the primary evidence because all prompts fit. Display the inference cost and the separate probability transformation cost. Both temperatures reuse the same score.",
+      "next": "Test shorter prompts that retain all relevant facts and check paired accuracy, completeness and processed tokens together.",
+      "studies": [
+        "calibration-001"
+      ]
+    },
     {
       "id": "bpe-tokenizer-pin",
       "topic": "Data",

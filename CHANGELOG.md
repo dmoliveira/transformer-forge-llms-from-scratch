@@ -1,5 +1,18 @@
 # Release notes
 
+## Unreleased · Selection across twelve sources
+
+- Compare [uniform sampling, DSIR and softened weights](https://dmoliveira.github.io/transformer-forge-llms-from-scratch/dsir.html#quality) at fixed source quotas. DSIR changed average test loss by +0.0475 nats/token for GPT-1 Mini and +0.0502 for GPT-2 Mini. Both increases persisted across four data draws.
+- Inspect **9,216 updates** in 48 runs, validation choices made before testing, first-draw probabilities and [per-source loss changes](https://dmoliveira.github.io/transformer-forge-llms-from-scratch/dsir.html#runs). Both engines matched every greedy continuation on identical weights. Retain historical comparisons separately from the matched controls.
+- Recompute the [numeric evidence](BENCHMARKS.md#twelve-source-importance-resampling) from the saved traces. The [experiment log](https://dmoliveira.github.io/transformer-forge-llms-from-scratch/lessons.html#note-dsir-similarity) records the data shortfall, held-out overlap, measured regressions, machine load and runtime setup failure.
+
+## Unreleased · Confidence, label bias and browser imports
+
+- Explore [temperature scaling](https://dmoliveira.github.io/transformer-forge-llms-from-scratch/calibration.html) on 512 questions. Confidence improved on this sample while every answer stayed at “no.”
+- [Flip label meanings](https://dmoliveira.github.io/transformer-forge-llms-from-scratch/contextual.html#orders) and inspect the confusion matrix for 384 new claims. The adapted classifiers lost 192 previously correct answers and gained 192. See why an [earlier reference bank](https://dmoliveira.github.io/transformer-forge-llms-from-scratch/contextual.html#bank) still leaves the effect uncertain.
+- Recompute scores and timing summaries from [reviewed measurements](BENCHMARKS.md#frozen-confidence-calibration). Separate cold reference acquisition, cached corrections and model inference. All runs retain their original measurements.
+- Open a recognized [local checkpoint](https://dmoliveira.github.io/transformer-forge-llms-from-scratch/playground.html#local-files) in the browser, verify its digest and stream a completion. Use the local server to compare Python and Rust on the same weights.
+
 ## Unreleased · Seeded BPE-dropout pilot
 
 - [Compare equal-target and equal-text BPE runs](https://dmoliveira.github.io/transformer-forge-llms-from-scratch/bpe.html) across Python and Rust. At equal targets, total language loss rose while rare-word target loss fell for both families on the two-source sample.

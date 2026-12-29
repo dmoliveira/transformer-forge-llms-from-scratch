@@ -6,7 +6,7 @@
 
 [🧭 Technique atlas](https://dmoliveira.github.io/transformer-forge-llms-from-scratch/techniques.html) · [🗂️ Data atlas](https://dmoliveira.github.io/transformer-forge-llms-from-scratch/corpora.html) · [Prioritized experiments](https://dmoliveira.github.io/transformer-forge-llms-from-scratch/techniques.html#queue) · [Research issues](https://github.com/dmoliveira/transformer-forge-llms-from-scratch/issues?q=is%3Aissue%20label%3Aresearch)
 
-**[▶ Try all 15 checkpoints in the browser](https://dmoliveira.github.io/transformer-forge-llms-from-scratch/playground.html)** · [🤗 GPT-1 weights](https://huggingface.co/dmztheone/transformer-forge-gpt1-2.7m) · [🤗 GPT-2 weights](https://huggingface.co/dmztheone/transformer-forge-gpt2-mini) · [GPT-1 card](MODEL_CARD.md) · [GPT-2 card](GPT2_MODEL_CARD.md)
+**[▶ Try 23 published checkpoints in the browser](https://dmoliveira.github.io/transformer-forge-llms-from-scratch/playground.html)** · [🤗 GPT-1 weights](https://huggingface.co/dmztheone/transformer-forge-gpt1-2.7m) · [🤗 GPT-2 weights](https://huggingface.co/dmztheone/transformer-forge-gpt2-mini) · [GPT-1 card](MODEL_CARD.md) · [GPT-2 card](GPT2_MODEL_CARD.md)
 
 <p align="center">
   <a href="https://dmoliveira.github.io/transformer-forge-llms-from-scratch/"><img alt="GitHub Pages" src="https://img.shields.io/badge/Pages-Explore-117f91?style=flat-square&amp;logo=githubpages&amp;logoColor=white"></a>
@@ -28,7 +28,7 @@ Build a Transformer language model from scratch in **Python and Rust**. Start wi
 
 [Inside one prediction](https://dmoliveira.github.io/transformer-forge-llms-from-scratch/workshop.html) follows a single word through masking, attention, loss and cache reuse. Watch the [48-second animation](docs/lessons/one-prediction.mp4), try the four exercises, then [check the benchmark](https://dmoliveira.github.io/transformer-forge-llms-from-scratch/workshop.html#evidence) where better average loss hides a regression on stories.
 
-[16 video lessons](https://dmoliveira.github.io/transformer-forge-llms-from-scratch/references.html#watch) · [Search 152 sources and export BibTeX](https://dmoliveira.github.io/transformer-forge-llms-from-scratch/references.html#bibliography) · [Animation source](media/README.md)
+[17 video lessons](https://dmoliveira.github.io/transformer-forge-llms-from-scratch/references.html#watch) · [Search 153 sources and export BibTeX](https://dmoliveira.github.io/transformer-forge-llms-from-scratch/references.html#bibliography) · [Animation source](media/README.md)
 
 ## 📚 Books, math and reasoning
 
@@ -78,6 +78,37 @@ Moving 39 starts raised complete task coverage from 45/84 to 84/84. With the sam
 We tested the same 64 generated sums with an answer-only, worked or unrelated example. The six early 256-position checkpoints produced no digits in 2,304 continuations. On the more extensively trained 32-position GPT-2 checkpoint, the answer-only prompt produced 29 parseable numbers out of 64 and none was correct. The worked example changed all 64 continuations but produced no parseable answers. Python and Rust matched on all 1,536 paired sequences across both studies.
 
 The early checkpoints had only 56 training updates. The 32-position models used a four-token output budget, which can cut off a derivation. These generated sums have not been individually screened against pretraining. [Inspect both tests and their raw numeric logs](https://dmoliveira.github.io/transformer-forge-llms-from-scratch/prompting.html) · [Read the failure notes](https://dmoliveira.github.io/transformer-forge-llms-from-scratch/lessons.html#note-prompt-collapse)
+
+### 📚 Does matching educational text help?
+
+[Compare the 48 runs](https://dmoliveira.github.io/transformer-forge-llms-from-scratch/dsir.html#quality) · [Training data](https://dmoliveira.github.io/transformer-forge-llms-from-scratch/dsir.html#sampler) · [Python and Rust](https://dmoliveira.github.io/transformer-forge-llms-from-scratch/dsir.html#runs) · [Timing](https://dmoliveira.github.io/transformer-forge-llms-from-scratch/dsir.html#timing) · [Download CSV](docs/studies/dsir-001/runs.csv)
+
+We gave all 12 sources the same number of places in a training run. Uniform sampling filled them at random. DSIR favored documents that looked like FineWeb-Edu. Softening the weights made that preference less extreme. Each run used **192 updates and 49,152 targets**. Lower test loss is better.
+
+| Mean test loss | Uniform | DSIR | Softened | DSIR − uniform |
+|---|---:|---:|---:|---:|
+| GPT-1 · Python | 5.69249 | 5.73999 | 5.71503 | +0.04750 |
+| GPT-1 · Rust | 5.69249 | 5.73999 | 5.71503 | +0.04750 |
+| GPT-2 · Python | 6.13735 | 6.18751 | 6.15420 | +0.05016 |
+| GPT-2 · Rust | 6.13735 | 6.18751 | 6.15420 | +0.05016 |
+
+- **Closer text, higher loss.** DSIR lowered the average feature distance to a separate education sample from 0.4929 to 0.4292. Uniform sampling beat raw DSIR on all four draws in both families. FineWeb-Edu loss fell by 0.0013 and 0.0132, while SynLogic loss rose by 0.1380 and 0.2134 respectively.
+- **Same files, same results.** On identical weights, Python and Rust matched all 995,328 target losses and 31,104 greedy continuations, including the parent and earlier checkpoints. The two trainers produced slightly different weights.
+- **Time and scope.** 9,216 updates took 11m 12s in training workers. All 360 workers took 2h 44m 23s in total, including setup, validation, test scoring and generation. The host was busy. Each cell averages four draws and both inference engines on the same 18,432 test targets. [See the limits](BENCHMARKS.md#twelve-source-importance-resampling).
+
+### 🎯 Did calibration improve reasoning?
+
+- [Temperature scaling](https://dmoliveira.github.io/transformer-forge-llms-from-scratch/calibration.html#quality) reduced binary log loss from **0.69620 to 0.69307** on 512 questions. The 256-position GPT-2 Mini classifiers kept saying “no.” A constant 50/50 forecast scored 0.69315.
+- [Two labeled examples](https://dmoliveira.github.io/transformer-forge-llms-from-scratch/contextual.html#orders) left accuracy at **50%** on 384 new claims. The Python and Rust models picked the same token after we reversed the label meanings. All 384 interpreted answers changed. Neither model got both claims right on any theory.
+- [A separate reference bank](https://dmoliveira.github.io/transformer-forge-llms-from-scratch/contextual.html#bank) moved the no-example result from **192 to 196 correct** and **0 to 19 complete pairs**. It gained 71 answers and lost 67. The paired 95% interval includes zero. This exploratory result needs replication.
+
+All three checks use fixed weights. The reports separate confidence, independent answers, paired outcomes and the cost of extra predictions. [Watch a calibration lesson](https://dmoliveira.github.io/transformer-forge-llms-from-scratch/references.html#watch-calibration) or [recompute the results](BENCHMARKS.md#frozen-confidence-calibration).
+
+### 📂 Open a trained model from disk
+
+[Open the browser playground](https://dmoliveira.github.io/transformer-forge-llms-from-scratch/playground.html#local-files). Choose a published Forge Mini `.safetensors` file or a validation-selected checkpoint from the curriculum, BPE-dropout or DSIR study. The page checks the file’s SHA-256 digest and identifies the architecture, trainer and study even if the file has been renamed. You can also choose the pinned `datasets/tokenizer.json` to avoid downloading model assets. The page and inference worker still need to load.
+
+The browser runs a JavaScript decoder locally. Weights and prompts stay on the device. For native inference with the same files, place `weights.safetensors` and its matching `config.json` in a run directory and start `python -m gpt.playground runs/my-checkpoint` after building Rust and sourcing `rust/env.sh`. [Open the local page](http://127.0.0.1:8787/) to select Python or Rust. Both views stream completions and display model size, input and output tokens, first-token time, generation speed and total elapsed time.
 
 ### 🧩 What did BPE-dropout change?
 
@@ -362,11 +393,11 @@ Read [Attention Is All You Need](https://arxiv.org/abs/1706.03762), [Improving L
 
 Follow [rotary position embeddings](https://dmoliveira.github.io/transformer-forge-llms-from-scratch/techniques.html#position-check) from [RoFormer §3.2](https://arxiv.org/abs/2104.09864) to the [Python and Rust code](https://dmoliveira.github.io/transformer-forge-llms-from-scratch/techniques.html#t-B06). With 400 updates in each run, the switch raised test loss by 0.0154 nats/token in the GPT-1 continuation and lowered it by 0.0407 in GPT-2 training from scratch. Both runtimes agreed to four decimals. The two suites use the same test inputs, but their starting points and training pools differ. The result cannot establish which family benefits more.
 
-The [atlas](https://dmoliveira.github.io/transformer-forge-llms-from-scratch/techniques.html#catalog) separates 32 measured entries, 15 other components in code and 100 planned experiments, including 14 with pilots. Open any row for the source, control and limitations. The linked source snapshot documents the implementation at review time. Use the [revision audit](BENCHMARKS.md#study-source-revisions) for historical reruns. The [bibliography](https://dmoliveira.github.io/transformer-forge-llms-from-scratch/references.html#bibliography) distinguishes method papers, background readings and API guides. Download the filtered list in BibTeX or CSV.
+The [atlas](https://dmoliveira.github.io/transformer-forge-llms-from-scratch/techniques.html#catalog) separates 37 measured entries, 15 other components in code and 100 planned experiments, including 17 with pilots. Open any row for the source, control and limitations. The linked source snapshot documents the implementation at review time. Use the [revision audit](BENCHMARKS.md#study-source-revisions) for historical reruns. The [bibliography](https://dmoliveira.github.io/transformer-forge-llms-from-scratch/references.html#bibliography) distinguishes method papers, background readings and API guides. Download the filtered list in BibTeX or CSV.
 
 ### 🧭 Choose an experiment
 
-Use the [experiment planner](https://dmoliveira.github.io/transformer-forge-llms-from-scratch/strategies.html) to start with a question. Each of the [20 new proposals](https://dmoliveira.github.io/transformer-forge-llms-from-scratch/techniques.html#studies) connects a conference paper to a Forge baseline, a controlled comparison and a Python–Rust consistency check. Download a plan as JSON or collect the [25 papers](https://dmoliveira.github.io/transformer-forge-llms-from-scratch/references.html#study-sources) as BibTeX.
+Use the [experiment planner](https://dmoliveira.github.io/transformer-forge-llms-from-scratch/strategies.html) to start with a question. Each of the [20 research plans](https://dmoliveira.github.io/transformer-forge-llms-from-scratch/techniques.html#studies) connects a conference paper to a Forge baseline, a controlled comparison and a Python–Rust consistency check. Download a plan as JSON or collect the [25 papers](https://dmoliveira.github.io/transformer-forge-llms-from-scratch/references.html#study-sources) as BibTeX.
 
 | Question | First comparison | What to check |
 |---|---|---|
@@ -376,7 +407,7 @@ Use the [experiment planner](https://dmoliveira.github.io/transformer-forge-llms
 | [Can we shrink the cache?](https://dmoliveira.github.io/transformer-forge-llms-from-scratch/strategies.html#plan-94) | KIVI with a full-precision residual region | Count packed slots, metadata and output drift. |
 | [Do extra steps help?](https://dmoliveira.github.io/transformer-forge-llms-from-scratch/strategies.html#plan-98) | Least-to-most decomposition | Count every call and require all subproblems to pass. |
 
-One reason to check multiple outcomes comes from [balanced sampling](https://dmoliveira.github.io/transformer-forge-llms-from-scratch/sampling.html#quality). Across three seeds, the 56-update comparison lowered equal-source test loss in both language families while top-1 accuracy fell. The [DSIR proposal](https://dmoliveira.github.io/transformer-forge-llms-from-scratch/strategies.html#plan-82) holds the source allocation fixed to isolate document selection within each stream.
+One reason to check multiple outcomes comes from [balanced sampling](https://dmoliveira.github.io/transformer-forge-llms-from-scratch/sampling.html#quality). Across three seeds, the 56-update comparison lowered equal-source test loss in both language families while top-1 accuracy fell. The [DSIR experiment](https://dmoliveira.github.io/transformer-forge-llms-from-scratch/dsir.html) holds the source allocation fixed to isolate document selection within each stream.
 
 ### 🎥 Video walkthroughs
 

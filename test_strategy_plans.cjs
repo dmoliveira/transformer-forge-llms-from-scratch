@@ -6,12 +6,23 @@ const {compileFunction} = require("node:vm");
 const read = file => readFileSync("docs/research/" + file, "utf8");
 const routes = JSON.parse(read("strategies.json"));
 const atlas = Object.fromEntries(["techniques","work","references","sources"].map(k=>[k,JSON.parse(read(k+".json"))]));
-const {examples,entry} = compileFunction(
-  read("shared.js")+"\nObject.assign(atlas, data);\n"+read("strategies.js")+"\nreturn {examples,entry};",
+const {examples,entry,studyPlan,plannerPapers} = compileFunction(
+  read("shared.js")+"\nObject.assign(atlas, data);\n"+read("strategies.js")+"\nreturn {examples,entry,studyPlan,plannerPapers};",
   ["data","d3","window","location"]
 )(atlas,{format:()=>String},{matchMedia:()=>({matches:true})},{href:"https://example.org/forge/strategies.html"});
 
-test("Every path exports four distinct proposals with sources and a real baseline",()=>{
+test("The planner list contains only the method papers and one counterpoint per route",()=>{
+  const keys=plannerPapers(routes);
+  assert.equal(keys.size,25);
+  for(const route of Object.values(routes)){
+    assert.ok(keys.has(route.counterpoint));
+    for(const id of route.steps) assert.ok(keys.has(atlas.techniques[id].methodSources[0]));
+  }
+  assert.ok(atlas.references["2309.17249"].venue);
+  assert.ok(!keys.has("2309.17249"));
+});
+
+test("Every path exports four distinct plans with sources and a real baseline",()=>{
   assert.deepEqual(Object.keys(examples),Object.keys(routes));
   const seen=new Set();
   for(const route of Object.values(routes)){
@@ -20,7 +31,7 @@ test("Every path exports four distinct proposals with sources and a real baselin
       const plan=entry(id);
       assert(!seen.has(id));
       seen.add(id);
-      assert.equal(plan.status,["81","97"].includes(id)?"pilot":"proposed");
+      assert.equal(plan.status,["81","82","83","84","97"].includes(id)?"pilot":"proposed");
       assert.equal(plan.study_url,"https://example.org/forge/strategies.html#plan-"+id);
       assert.match(plan.related_issue,/\/issues\/\d+$/);
       assert.match(plan.baseline_url,/techniques\.html#t-B\d+$/);
@@ -69,4 +80,29 @@ test("The uncompressed tail can fill the entire KV cache",()=>{
 test("A complete four-step chain requires all four steps to pass",()=>{
   assert.deepEqual(values("reasoning",1),[.9,.9]);
   assert(Math.abs(values("reasoning",4)[1]-.6561)<1e-10);
+});
+
+test("Single and combined plan downloads retain the real pilot status and results",()=>{
+  for(const route of Object.values(routes)) {
+    const plan=studyPlan(route,route.steps);
+    const states=new Set(plan.experiments.map(e=>e.status));
+    assert.equal(plan.status,states.size===1?plan.experiments[0].status:"mixed");
+    for(const row of plan.experiments) {
+      assert.equal(studyPlan(route,[row.id]).status,row.status);
+      if(row.status==="pilot") {
+        assert.ok(row.pilot.summary);
+        assert.match(row.pilot.url,/^https:\/\/example[.]org\/forge\/.+[.]html/);
+        assert.ok(row.pilot.methods.length && row.pilot.reports.length,row.id);
+        assert.equal(new Set(row.pilot.reports).size,row.pilot.reports.length);
+        assert.ok(!row.pilot.methods.includes(row.baseline_url));
+        const methods=atlas.techniques[row.id].measured_methods;
+        for (const id of methods) {
+          assert.ok(row.pilot.methods.some(url=>url.endsWith("#t-"+id)));
+          for (const path of atlas.techniques[id].records) {
+            assert.ok(row.pilot.reports.some(url=>url.endsWith("/"+path)));
+          }
+        }
+      } else assert.equal(row.pilot,null);
+    }
+  }
 });

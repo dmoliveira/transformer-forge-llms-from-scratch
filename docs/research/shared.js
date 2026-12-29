@@ -155,3 +155,10 @@ function sourceRole(method, id) {
   if (atlas.references[id].kind === "Guide") return "API guide";
   return method.methodSources.includes(id) ? "Method" : "Background";
 }
+
+// The planner is a reading list, independent of which papers have a recorded venue.
+function plannerPapers(routes) {
+  return new Set(Object.values(routes).flatMap(({steps,counterpoint})=>[
+    counterpoint, ...steps.flatMap(id=>atlas.techniques[id].methodSources)
+  ]));
+}

@@ -210,3 +210,36 @@ Each of 24 Python and Rust workers begins from the same family-specific twelve-s
 The language figures are equal-source mean loss changes in nats per target on 96 screened windows, using the Python-trained checkpoint and Python inference; matched Rust results are recorded separately. The 50/50 mix improved that mean against arithmetic-only practice for both seeds and families, although GPT-1 TinyStories loss rose by 0.0405 nats at seed 73. On the repeated bank, unchanged GPT-1 totals hid one correct answer lost and one gained at seed 73, and two lost and two gained at seed 137. A training-pool constant scored 2/64 repeated and 0/64 fresh as a post-hoc diagnostic. Neither synthetic bank was screened against pretraining.
 
 One of 96 language-validation windows shared an exact 29-token span with the selected language test and was removed. Before reviewing test results, the lower equal-source validation-loss rule selected seed 73 for both mixed checkpoints. Exact-span checks do not guarantee document-level independence.
+
+## 10 · Automatic curriculum and BPE-dropout
+
+The [curriculum comparison](https://dmoliveira.github.io/transformer-forge-llms-from-scratch/curriculum.html) started with 800 updates and a fixed validation rule. Neither model crossed the first gate. Harder arithmetic did not enter the adaptive plan. All tested checkpoints got zero of 64 fresh answers right.
+
+In the [BPE-dropout pilot](https://dmoliveira.github.io/transformer-forge-llms-from-scratch/bpe.html), stochastic training segmentation raised equal-source loss by 0.1000 nats for GPT-1 and 0.0802 for GPT-2 at equal target counts. Rare-word loss fell by 0.0458 and 0.0989. Inspect both the full and screened populations. Ten windows overlapped historical holdouts. Different tokenization also changes the amount of text covered by a fixed number of training targets.
+
+## 11 · Document selection at fixed source quotas
+
+[DSIR design](DSIR_PLAN.md) · [Report](https://dmoliveira.github.io/transformer-forge-llms-from-scratch/dsir.html) · [Reproduction](BENCHMARKS.md#twelve-source-importance-resampling)
+
+| Mean test loss | Uniform | DSIR | Softened | DSIR − uniform |
+|---|---:|---:|---:|---:|
+| GPT-1 · Python | 5.69249 | 5.73999 | 5.71503 | +0.04750 |
+| GPT-1 · Rust | 5.69249 | 5.73999 | 5.71503 | +0.04750 |
+| GPT-2 · Python | 6.13735 | 6.18751 | 6.15420 | +0.05016 |
+| GPT-2 · Rust | 6.13735 | 6.18751 | 6.15420 | +0.05016 |
+
+Each cell averages four orders and two inference engines. Each source contributes 128 training windows per draw, 16 validation windows and 48 test windows. The two inference engines scored the same 18,432 test targets on each file. Both trainers show the same regression. The largest loss increase came on SynLogic, +0.1380 for GPT-1 and +0.2134 for GPT-2.
+
+The earlier two-source BPE-dropout selections scored 6.0453 and 6.4285 on this test. They used 100 updates. The current 192-update runs change both the data and the budget, so they give a historical comparison only. A separate validation rule identified raw DSIR seed 211 for GPT-1 and 137 for GPT-2 before test scoring. Those checkpoints make the intervention reproducible. The uniform control was better on this test.
+
+## 12 · Confidence and independent answers
+
+Reuse the same adapted GPT-2 Mini and parent checkpoints in both engines. Both studies score two possible next tokens. Neither trains a new language model.
+
+| Comparison | Questions | Result |
+|---|---:|---|
+| [Temperature scaling](https://dmoliveira.github.io/transformer-forge-llms-from-scratch/calibration.html#quality) | 512 | Full-context log loss fell from 0.69620 to 0.69307. Every answer stayed at no. |
+| [Two examples, ordinary labels](https://dmoliveira.github.io/transformer-forge-llms-from-scratch/contextual.html#quality) | 384 fresh | Both orders stayed at 192 correct, with 0/192 complete pairs for both trained models. The parent flipped every decision while staying at 50%. |
+| [Earlier questions as reference](https://dmoliveira.github.io/transformer-forge-llms-from-scratch/contextual.html#bank) | Same 384, no examples | The full reference moved 192 correct answers to 196 and 0 complete pairs to 19. It gained 71 and lost 67. The paired accuracy interval includes zero. |
+
+The reference replay was exploratory. It assumes a balanced reference sample and costs 48 source batches when starting without prior scores. Compare the previous temperature and unadjusted no-example predictions on identical claims in the [same-input table](https://dmoliveira.github.io/transformer-forge-llms-from-scratch/contextual.html#compare). Comparing different banks directly would confound the method and the sample. See the [reproduction steps](BENCHMARKS.md#frozen-confidence-calibration).

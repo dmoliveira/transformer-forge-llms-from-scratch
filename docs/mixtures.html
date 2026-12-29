@@ -39,6 +39,18 @@
 <div class="report-notes">
   <div class="notes-nav"><strong>Lessons and failures</strong><a href="lessons.html">Browse the log →</a></div>
   <details>
+    <summary><span class="finding-kind f-trade">Tradeoff</span> Inference matched more closely than training</summary>
+    <p>Switching trainers changed a weight by up to 0.0005817. In a separate validation check the largest logit gap across trainers was 0.00005627. No top choice changed there. Holding the file fixed, all 62,174,208 checked logits matched across runtimes.</p>
+    <p>Compare weights and per-update losses separately. On identical checkpoints, the engines also matched 995,328 test losses and 31,104 greedy continuations including the historical controls.</p>
+    <p><strong>Next check</strong> · Repeat the optimizer comparison on CPU with matched operation order. Check the first update and the last checkpoint before interpreting the loss curve. <a href="lessons.html#note-dsir-numerics">Evidence ↗</a></p>
+  </details>
+  <details>
+    <summary><span class="finding-kind f-open">Open</span> Shared-machine timing cannot rank the engines</summary>
+    <p>The 360 workers recorded 2h 44m 23s of wall time and 0h 24m 58s of process CPU time. Peak sampled process memory reached 476.59 MiB. Other work competed for CPU time.</p>
+    <p>Retain the long observations and publish CPU and wall clocks separately. Rotate the trainer and inference order and report first-token latency in addition to complete batches. No GPU allocation peak was measured.</p>
+    <p><strong>Next check</strong> · Repeat the same checkpoint and input on an idle host with several paired trials before ranking runtimes. <a href="lessons.html#note-dsir-clocks">Evidence ↗</a></p>
+  </details>
+  <details>
     <summary><span class="finding-kind f-fixed">Corrected</span> One validation window matched 28 test rows</summary>
     <p>The original test had 1,536 rows. A scan found 114 full matches in training material, 48 in validation and 38 later repetitions. The groups overlapped. None of the 25,600 sampled continuation windows matched an entire test row.</p>
     <p>Exclude the union of 115 rows for every model. Re-evaluate the same weights on 45,472 targets. Keep the original 49,152-target results for comparison.</p>

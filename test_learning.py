@@ -72,14 +72,21 @@ class LearningMaterial(unittest.TestCase):
         self.assertEqual(visits, Counter({k: 1 for k in planned}))
         for k in planned:
             item = self.methods[k]
-            self.assertEqual(item["status"], "pilot" if k in {"81", "97"} else "proposed")
+            self.assertEqual(item["status"], "pilot" if k in {"81", "82", "83", "84", "97"} else "proposed")
             self.assertIn(item["basis"], self.methods)
+            if item["status"] == "pilot":
+                self.assertTrue(item["measured_methods"], k)
+                for method_id in item["measured_methods"]:
+                    measured = self.methods[method_id]
+                    self.assertEqual(measured["status"], "measured")
+                    self.assertTrue(measured["records"])
+                    self.assertNotEqual(item["basis"], method_id, k)
             self.assertEqual(len(item["methodSources"]), 1)
             required.update(item["methodSources"])
             for key in ["read", "finding", "control", "metric", "parity"]:
                 self.assertTrue(item["plan"][key].strip(), (k, key))
-        self.assertEqual(papers, required)
-        self.assertEqual(len(papers), len(planned) + len(self.paths))
+        self.assertLessEqual(required, papers)
+        self.assertEqual(len(required), len(planned) + len(self.paths))
         for key in required:
             ref = self.refs[key]
             self.assertEqual(ref["kind"], "Paper")
@@ -105,7 +112,7 @@ class LearningMaterial(unittest.TestCase):
         self.assertIn(f"{n} planned experiments", readme)
         planner = (SITE / "strategies.html").read_text()
         plans = sum(len(item["steps"]) for item in self.paths.values())
-        self.assertIn(f"All {plans} experiments are proposals", planner)
+        self.assertIn(f"The {plans} plans include proposals and early pilots", planner)
         self.assertIn(f"Read the {plans + len(self.paths)} papers", planner)
 
     def test_balanced_sampling_claim_uses_each_seed_and_runtime(self):

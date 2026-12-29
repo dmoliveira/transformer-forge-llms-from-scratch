@@ -79,3 +79,19 @@ After training began, an additional exact 29-token audit found that three of the
 ### Post-run tokenizer provenance correction
 
 The original preparation compared its zero-dropout output with the local tokenizer but did not separately record the tokenizer-file hash. A later check found the local file matched the pinned GPT-1 checksum; a second replay with that verified file reproduced all eight plans, held-out windows and rare-word labels. The first export and replay are retained locally. Future `SeededBPE` initializations reject a mismatched tokenizer before preparing data. This does not retroactively provide a contemporaneous file hash for the original run.
+
+## Importance resampling · dsir-001
+
+[Technique 82](https://dmoliveira.github.io/transformer-forge-llms-from-scratch/techniques.html#t-82) changes document selection within each of the twelve sources while holding the source sequence and number of training targets fixed. The [pre-training plan](DSIR_PLAN.md) records how the first books quota failed, why the same change applied to every source, and how we froze the validation rule before any test observations. See [reproduction instructions](BENCHMARKS.md#twelve-source-importance-resampling) and the [interactive results](https://dmoliveira.github.io/transformer-forge-llms-from-scratch/dsir.html).
+
+[All four draws](https://dmoliveira.github.io/transformer-forge-llms-from-scratch/dsir.html#quality) favored uniform sampling on equal-source test loss. Raw DSIR changed the average by +0.0475 for GPT-1 and +0.0502 for GPT-2. Preserve the negative result when testing new selectors. Keep the same source quotas and monitor SynLogic, where the largest regression occurred in both models.
+
+## Confidence and label choice
+
+[Technique 83](CALIBRATION_PLAN.md) used a disjoint calibration bank and a fixed test bank. A lower log loss left all answers at no. Preserve that failure and compare against a 50/50 forecast.
+
+[Technique 84](CONTEXTUAL_PLAN.md) used 192 new theories, two demonstration orders and a reversed label mapping. The trained models stayed at 50% in the weaker order and solved zero complete pairs, with one extra neutral batch per setting. [Swapping the labels](https://dmoliveira.github.io/transformer-forge-llms-from-scratch/contextual.html#orders) reversed every interpreted answer while the models kept choosing the token “no.”
+
+### Exploratory replay
+
+The [reference-bank follow-up](PRIOR_PLAN.md) was designed after the no-example workers ran. It replaces the estimate from placeholders with a preference computed from existing calibration questions, discarding their labels. The full reference improved 71 answers and broke 67. That modest difference is uncertain, and a new model needs additional reference calls. Retain the small-prefix results and do not choose the best test count.

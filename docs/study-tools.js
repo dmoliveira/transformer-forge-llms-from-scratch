@@ -30,3 +30,21 @@ function plot(id,height,title){
     .attr("viewBox",[0,0,width,height]);
   return {width,svg};
 }
+
+// Accept only known options from shared links, including links from the playground.
+function connectStudyControls(ids, render) {
+  const params=new URLSearchParams(location.search);
+  for(const id of ids) {
+    const select=el(id), value=params.get(id);
+    if([...select.options].some(choice=>choice.value===value))select.value=value;
+    select.addEventListener("change",()=>{
+      const url=new URL(location.href);
+      for(const key of ids)url.searchParams.set(key,el(key).value);
+      history.replaceState(null,"",url);
+      render();
+    });
+  }
+  render();
+  const jump=document.getElementById(location.hash.slice(1));
+  if(jump)requestAnimationFrame(()=>jump.scrollIntoView());
+}

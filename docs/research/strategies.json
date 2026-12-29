@@ -7,8 +7,8 @@
     "example": "83",
     "counterpoint": "numeric-cal",
     "challenge": "Lovering and colleagues found that word choice and order shifted probabilities even when the stated odds stayed fixed. Repeat the test with answer labels swapped.",
-    "related": "sampling.html#quality",
-    "link": "See the sampling trade-offs"
+    "related": "contextual.html#orders",
+    "link": "Compare ordinary and swapped labels"
   },
   "training": {
     "name": "Training cost",

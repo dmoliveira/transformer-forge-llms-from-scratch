@@ -1,35 +1,120 @@
 const el = id => document.getElementById(id);
 const local = document.body.hasAttribute("data-local");
-let models, worker, controller, tokenizer;
+let models, worker, controller, tokenizer, registry;
+const studyPages = {
+  "practice-001":"practice.html#answers", "rehearsal-001":"rehearsal.html#answers",
+  "curriculum-001":"curriculum.html#answers", "bpe-001":"bpe.html#quality", "dsir-001":"dsir.html#quality"
+};
+async function fileDigest(file) {
+  const bytes = await file.arrayBuffer();
+  const sha = new Uint8Array(await crypto.subtle.digest("SHA-256",bytes));
+  return Array.from(sha,n=>n.toString(16).padStart(2,"0")).join("");
+}
+function updateFileLabels() {
+  for (const [id,active] of [["tokenizer-label",tokenizer.file],["weights-label",models.at(-1)?.file]]) {
+    el(id).textContent=active?"✓ Change":"Choose";
+    el(id).toggleAttribute("data-ok",!!active);
+  }
+}
+function fileMessage(message,error=false) {
+  el("file-result").textContent=message;
+  el("file-result").toggleAttribute("data-error",error);
+}
+function removeImport() {
+  if (models.at(-1)?.file) {
+    models.pop();
+    el("model").remove(models.length);
+  }
+}
+function clearFiles() {
+  const prior = models[el("model").selectedIndex];
+  removeImport();
+  delete tokenizer.file;
+  el("weights-file").value=el("tokenizer-file").value="";
+  el("model").value=prior.file ? models[0].name : prior.name;
+  el("clear-file").hidden=true;
+  updateFileLabels();
+  fileMessage("Local files removed.");
+  selectModel();
+}
+async function openFile(event) {
+  const node=event.target,file=node.files[0];
+  if (!file) return;
+  node.value="";
+  el("controls").disabled=true;
+  fileMessage("Checking the file…");
+  try {
+    if (node.id==="tokenizer-file") {
+      if (file.size>2_000_000 || await fileDigest(file)!==tokenizer.sha256)
+        throw Error("This is not the pinned GPT-1 tokenizer.json. The current tokenizer is unchanged.");
+      tokenizer.file=file;
+      discardWorker();
+      fileMessage("Tokenizer verified. Choose weights or use a published model.");
+    } else {
+      const choices=[...registry.models,...registry.imports].filter(m=>m.size===file.size);
+      const sha=choices.length ? await fileDigest(file) : null;
+      const match=choices.find(m=>m.sha256===sha);
+      if (!match) throw Error("Unknown checkpoint. Choose published Forge Mini weights or a validation-selected study file. The current model is unchanged.");
+      removeImport();
+      const entry={...match,file,name:"file-"+match.name,title:"From disk · "+match.title};
+      models.push(entry);
+      el("model").add(new Option(entry.title,entry.name));
+      el("model").value=entry.name;
+      selectModel();
+      fileMessage("Verified "+match.title+" · SHA-256 "+sha.slice(0,12)+"…");
+    }
+    updateFileLabels();
+    el("clear-file").hidden=false;
+  } catch (e) { fileMessage(e.message,true); }
+  finally { el("controls").disabled=false; }
+}
 function discardWorker() {
   if (!worker) return;
   worker.onmessage = worker.onerror = null;
   worker.terminate();
   worker = undefined;
 }
+function linkStudy() {
+  const {experiment,architecture,trainer,seed}=models[el("model").selectedIndex];
+  el("study").hidden=!experiment;
+  if(!experiment)return;
+  const base=local?"https://dmoliveira.github.io/transformer-forge-llms-from-scratch/":location.href;
+  const url=new URL(studyPages[experiment] || "benchmarks.html?experiment="+experiment,base);
+  if(trainer && seed !== undefined) {
+    const isSelection=experiment==="dsir-001";
+    url.searchParams.set(isSelection?"family":"model",architecture);
+    url.searchParams.set("trainer",trainer);
+    url.searchParams.set("seed",seed);
+    if(local)url.searchParams.set("engine",el("backend").value);
+    if(isSelection)url.hash="runs";
+  }
+  el("study").href=url.href;
+}
 function selectModel() {
   discardWorker();
   const model = models[el("model").selectedIndex];
-  const {name,context,size,architecture,hub,experiment,parameters} = model;
+  const {name,context,size,architecture,hub,parameters} = model;
   const second = architecture === "gpt2";
   const card = hub ? hub.split("/resolve/")[0] :
     "https://huggingface.co/dmztheone/transformer-forge-" + (second ? "gpt2-mini" : "gpt1-2.7m");
   document.querySelector("footer a").href = card;
   document.querySelector('a[href$="/tree/main"]').href = card + "/tree/main";
-  el("study").hidden=!experiment;
-  if (experiment) el("study").href=(local?"https://dmoliveira.github.io/transformer-forge-llms-from-scratch/":"")+
-    (experiment==="practice-001"?"practice.html#answers":experiment==="rehearsal-001"?"rehearsal.html#answers":"benchmarks.html?experiment="+experiment);
+  linkStudy();
   el("parameters").textContent=parameters?parameters.toLocaleString("en-US")+" parameters":"";
   el("work").hidden=true;
   document.querySelectorAll("dd").forEach(n=>n.textContent="—");
   el("output").textContent="Your generated text will appear here.";
-  el("status").textContent=local?"Local CPU ready":"First run downloads weights and tokenizer. Your prompt stays in this browser.";
+  el("status").textContent=local?"Local CPU ready":model.file?
+    "Verified weights from disk. Generation stays in this browser.":"Model ready to download. Your prompt stays in this browser.";
   el("family").textContent = second ? "GPT-2 Mini" : "GPT-1 Mini";
   if (!local) {
     const url = new URL(location.href);
-    url.searchParams.set("model", name);
+    if (model.file) url.searchParams.delete("model");
+    else url.searchParams.set("model", name);
     history.replaceState(null, "", url);
-    el("commands").textContent = `python -m gpt.download ${name}
+    el("commands").textContent = model.file ?
+      "source rust/env.sh\npython -m gpt.playground runs/my-checkpoint\n# Use a folder containing config.json and weights.safetensors." :
+      `python -m gpt.download ${name}
 python -m gpt.generate hf:${name} "Once upon a time"
 source rust/env.sh
 cargo build --locked --manifest-path rust/Cargo.toml
@@ -37,8 +122,14 @@ python -m gpt.playground hf:${name}`;
   }
   el("description").textContent=model.description||"Local checkpoint";
   el("size").textContent = (size/1e6).toFixed(2)+" MB · "+context+" token context";
-  el("download").href = local ? "/download/"+encodeURIComponent(name)+"/weights.safetensors" : hub+name+".safetensors?download=true";
-  el("config").href = local ? "/download/"+encodeURIComponent(name)+"/config.json" : hub+model.config+"?download=true";
+  el("model-links").hidden=!!model.file;
+  if (model.file) {
+    el("download").removeAttribute("href");
+    el("config").removeAttribute("href");
+  } else {
+    el("download").href = local ? "/download/"+encodeURIComponent(name)+"/weights.safetensors" : hub+name+".safetensors?download=true";
+    el("config").href = local ? "/download/"+encodeURIComponent(name)+"/config.json" : hub+model.config+"?download=true";
+  }
   el("window").textContent = "Only the last "+context+" tokens fit in the model’s sliding window. "+(local ?
     "The selected engine runs locally on CPU." : "The browser uses JavaScript, English BPE normalization and its own random sampler. Results can differ from Python and Rust.");
 }
@@ -46,11 +137,13 @@ async function init() {
   const response=await fetch("checkpoints.json");
   if(!response.ok)throw Error("Checkpoint registry unavailable");
   const catalog=await response.json();
-  tokenizer=catalog.tokenizer;
+  registry={models:catalog.models,imports:catalog.imports || []};
+  tokenizer={...catalog.tokenizer};
   if(local) {
     const list=await (await fetch("/models")).json();
     models=list.models.map(item=>{
-      const known=catalog.models.find(m=>m.name===item.name && m.context===item.context &&
+      const known=[...registry.models,...registry.imports].find(m=>
+        m.sha256===item.sha256 && m.config_sha256===item.config_sha256 && m.context===item.context &&
         m.size===item.size && m.architecture===item.architecture);
       return {...known,...item};
     });
@@ -59,7 +152,13 @@ async function init() {
     for(const a of document.querySelectorAll('a[href$=".html"]:not([aria-current])'))
       a.href=new URL(a.getAttribute("href"),"https://dmoliveira.github.io/transformer-forge-llms-from-scratch/");
   } else {
-    models=catalog.models;
+    models=[...catalog.models];
+    el("local-files").hidden=false;
+    el("weights-file").onchange=openFile;
+    el("tokenizer-file").onchange=openFile;
+    el("clear-file").onclick=clearFiles;
+    el("file-hint").textContent="Choose one of "+models.length+" published Mini checkpoints or "+registry.imports.length+" validation-selected study files. Your weights and prompt stay in this tab. Provide tokenizer.json first to skip the tokenizer download.";
+    if(location.hash==="#local-files")el("local-files").open=true;
     el("backend").add(new Option("Browser · JavaScript","browser"));
   }
   for(const model of models) el("model").add(new Option(model.title||model.name,model.name));
@@ -79,7 +178,7 @@ function finish(message,keepWorker=false) {
 }
 function update(d) {
   if(d.error) return finish(d.error);
-  if(d.done) return finish("Complete · "+el("model").value+" / "+el("backend").value+
+  if(d.done) return finish("Complete · "+el("model").selectedOptions[0].textContent+" · inference with "+el("backend").selectedOptions[0].textContent+
     (local?"":d.warm?" · weights reused":" · weights loaded"),!local);
   if(d.inputs) { el("inputs").textContent=d.inputs; return; }
   el("status").textContent="Generating…";
@@ -139,5 +238,6 @@ document.querySelector("form").onsubmit=async event=>{
 el("stop").onclick=()=>finish("Stopped");
 el("temp").oninput=e=>el("temperature").textContent=e.target.value;
 el("model").onchange=selectModel;
+el("backend").onchange=linkStudy;
 document.querySelectorAll(".controls button").forEach(b=>b.onclick=()=>el("prompt").value=b.textContent);
 init().catch(()=>finish("Unable to load models. Check the checkpoint registry or local server."));

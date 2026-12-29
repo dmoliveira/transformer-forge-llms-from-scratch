@@ -1,11 +1,16 @@
-// CPU inference for the published two-block Mini checkpoints only.
+// CPU inference for verified two-block Mini checkpoints.
 // Run outside the UI thread. No prompts are sent to the model host.
 // Cache only immutable model assets. Each request creates its own token and KV histories.
 let loaded;
-async function verified(url, expected) {
-  const response = await fetch(url);
-  if (!response.ok) throw Error("Download failed");
-  const bytes = await response.arrayBuffer();
+async function verified(source, expected) {
+  let bytes;
+  if (source instanceof Blob) {
+    bytes = await source.arrayBuffer();
+  } else {
+    const response = await fetch(source);
+    if (!response.ok) throw Error("Download failed");
+    bytes = await response.arrayBuffer();
+  }
   const digest = new Uint8Array(await crypto.subtle.digest("SHA-256", bytes));
   if (Array.from(digest, n => n.toString(16).padStart(2,"0")).join("") !== expected)
     throw Error("Checksum mismatch");
@@ -140,8 +145,8 @@ self.onmessage=async ({data})=>{
     const warm=loaded?.hash===checkpoint.sha256 && loaded?.tokenizer===tokenizer.sha256;
     if(!warm){
       const [raw,tokenBytes]=await Promise.all([
-        verified(checkpoint.hub+checkpoint.name+".safetensors",checkpoint.sha256),
-        verified(tokenizer.url,tokenizer.sha256)
+        verified(checkpoint.file ?? (checkpoint.hub+checkpoint.name+".safetensors"),checkpoint.sha256),
+        verified(tokenizer.file ?? tokenizer.url,tokenizer.sha256)
       ]);
       if(raw.byteLength!==checkpoint.size)throw Error("Checkpoint size mismatch");
       const weights=tensors(raw);
@@ -166,5 +171,8 @@ self.onmessage=async ({data})=>{
       postMessage({text,count,seconds:(now-ready)/1000,total:(now-start)/1000});
     }
     postMessage({done:true,warm});
-  } catch(e) { postMessage({error:e.message+". Check access to Hugging Face or use local mode."}); }
+  } catch(e) {
+    const hint=data.checkpoint?.file ? "Check the selected weights and tokenizer." : "Check access to Hugging Face or use local mode.";
+    postMessage({error:e.message+". "+hint});
+  }
 };

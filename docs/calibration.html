@@ -1,0 +1,224 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <meta name="description" content="Check temperature scaling on frozen GPT-2 Mini yes/no classifiers. Compare reliability, log loss, Brier score, latency and memory on new RuleTaker theories in Python and Rust.">
+  <meta property="og:image" content="https://dmoliveira.github.io/transformer-forge-llms-from-scratch/assets/forge.png">
+  <title>Can we trust a 90% prediction? · Transformer Forge</title>
+  <link rel="icon" href="assets/mini.png">
+  <link rel="stylesheet" href="style.css">
+  <link rel="stylesheet" href="studies.css">
+  <link rel="stylesheet" href="evidence.css">
+  <link rel="stylesheet" href="lessons.css">
+  <link rel="stylesheet" href="experiment-lab.css">
+  <link rel="stylesheet" href="calibration.css">
+  <script defer src="assets/d3.v7.min.js"></script>
+  <script defer src="study-tools.js"></script>
+  <script defer src="calibration.js"></script>
+</head>
+<body>
+<a class="skip-reading" href="#main">Skip to main content</a>
+<nav aria-label="Main">
+  <a href="index.html">Transformer Forge</a><a href="rules.html">RuleTaker</a>
+  <a href="dsir.html">Data selection</a><a href="calibration.html" aria-current="page">Confidence</a><a href="contextual.html">Label bias</a><a href="lessons.html">Lessons and failures</a>
+</nav>
+<main id="main">
+  <header class="lab-hero">
+    <div>
+      <p class="label">Study 83 &nbsp; / &nbsp; Python × Rust</p>
+      <h1>Can we trust a 90% prediction?</h1>
+      <p>If a classifier says it is 90% confident on a hundred questions, we would expect about ninety right answers. We tested whether changing the strength of its scores brings these numbers closer.</p>
+      <div class="jump-links"><a href="#quality">Findings ↓</a><a href="#reliability">Reliability ↓</a><a href="#compare">Python × Rust ↓</a><a href="#timing">Cost ↓</a><a href="#records">Downloads ↓</a></div>
+    </div>
+    <div class="first-draw demonstration">
+      <p class="label">Interactive example · illustrative</p>
+      <div class="demo-tally"><span>Model’s answer <strong>Yes</strong></span><output id="probability" for="temperature">90.0%</output></div>
+      <div class="probability-band" aria-hidden="true"><i id="probability-bar"></i></div>
+      <div class="demo-ends"><span>Yes</span><span>No</span></div>
+      <label class="demo-temperature" for="temperature">Temperature <output id="value" for="temperature">1.00</output></label>
+      <input id="temperature" type="range" min="0.25" max="4" value="1" step="0.05">
+      <div class="demo-ends"><span>More certain</span><button type="button" id="reset">Reset</button><span>Less certain</span></div>
+      <p class="fine">Try a larger temperature. The gap between scores shrinks while the leading answer stays the same. The measured results below use frozen values.</p>
+    </div>
+  </header>
+  <p id="progress" role="status">Loading measured results…</p>
+  <noscript><p>Download the <a href="studies/calibration-001/scores.csv">score table</a> or the <a href="studies/calibration-001/report.json">complete report</a> without JavaScript.</p></noscript>
+  <div id="ready" hidden>
+    <div class="figures" id="totals"></div>
+    <aside class="reading-context" id="interpretation">
+      <p>We adapted Guo and colleagues’ temperature scaling to the yes/no scores of a small decoder. These probabilities are conditional on just two legal answers. The same calibration can behave differently on other tasks, including numeric questions.</p>
+      <div><a href="https://proceedings.mlr.press/v70/guo17a.html">Temperature scaling paper ↗</a><a href="https://aclanthology.org/2025.acl-long.1417/">Numeric contexts paper ↗</a><a href="references.html#watch-calibration">Watch the lesson ▶</a><a href="rules.html">Original study →</a><a href="contextual.html#quality">Can we change the answer? →</a></div>
+    </aside>
+    <section id="quality">
+      <p class="label">01 / Fresh test theories</p>
+      <h2>Every answer was “no”</h2>
+      <ul id="highlights" class="result-list"></ul>
+      <div class="panel">
+        <div class="filters">
+          <label>Change after scaling<select id="measure"><option value="nll">Log loss</option><option value="brier">Brier score</option></select></label>
+          <label>Show checkpoints<select id="focus"><option value="adapted">Trained only</option><option value="parent">Parents only</option><option value="all">All checkpoints</option></select></label>
+          <label>Inference engine<select id="engine"><option value="python">Python</option><option value="rust">Rust</option></select></label>
+        </div>
+        <h3 id="forest-title">Change in log loss</h3>
+        <p class="fine">Each dot compares the same frozen weights at temperature one and at the fitted value. Left of zero means lower loss. Lines show paired 95% intervals from 2,000 resamples of the test theories.</p>
+        <div class="plot" id="forest"></div>
+        <p class="fine" id="forest-note"></p>
+        <div class="scroll" id="forest-table" tabindex="0" role="region" aria-label="Before and after scores with intervals, by context and trainer"></div>
+      </div>
+      <div class="method-cards">
+        <div><strong class="uniform">Log loss</strong><p>How surprising was the correct answer? Giving it just 1% probability costs about 4.61 nats. Confident mistakes are expensive.</p></div>
+        <div><strong class="dsir">Binary Brier score</strong><p>Square the error between the probability of yes and the 0 or 1 label. A 90% yes prediction costs 0.01 if correct and 0.81 if wrong.</p></div>
+        <div><strong class="softened">Calibration gap</strong><p>Group predictions by confidence. Average the absolute gap between accuracy and confidence, weighted by group size. This estimate depends on the bins.</p></div>
+      </div>
+    </section>
+    <section id="reliability">
+      <p class="label">02 / Inspect a checkpoint</p>
+      <h2>When the model sounds certain</h2>
+      <div class="filters focus-controls">
+        <label>Context<select id="width"><option value="256">256 tokens</option><option value="128">128 tokens</option><option value="32">32 tokens</option></select></label>
+        <label>Checkpoint<select id="trainer"><option value="python">Python trained</option><option value="rust">Rust trained</option><option value="parent">Original parent</option></select></label>
+        <label>Data<select id="split"><option value="test">Test</option><option value="calibration">Calibration</option></select></label>
+        <label>Prompt coverage<select id="subset"><option value="all">All questions</option><option value="complete">Complete prompts</option><option value="cropped">Truncated prompts</option></select></label>
+      </div>
+      <p class="signal" id="scope" aria-live="polite"></p>
+      <div class="scroll" id="score-table" tabindex="0" role="region" aria-label="Selected confidence and accuracy results"></div>
+      <div class="quality-grid">
+        <div class="panel">
+          <h3>Confidence vs accuracy</h3>
+          <div class="legend"><span class="uniform">Raw</span><span class="dsir">Scaled</span><small>Dashed line · perfect agreement</small></div>
+          <div id="reliability-chart" class="plot"></div>
+          <p class="fine">Each point represents a nonempty bin. Below the diagonal, the model was more confident than its accuracy justified. Larger markers represent more questions.</p>
+        </div>
+        <div class="panel">
+          <h3>Where the predictions landed</h3>
+          <div class="legend"><span class="uniform">Raw</span><span class="dsir">Scaled</span><small>Number of questions</small></div>
+          <div id="histogram" class="plot"></div>
+          <p class="fine">We group top-answer confidence in five-point steps. The final group includes 100%. A nearly empty group gives little evidence about reliability.</p>
+        </div>
+      </div>
+      <details><summary>All ten confidence bins, including empty ones</summary><div class="scroll" id="bin-table" tabindex="0" role="region" aria-label="All calibration bins"></div></details>
+      <p id="scope-note" class="fine"></p>
+      <div class="panel rank-panel" id="ranking">
+        <div class="quality-grid">
+          <div>
+            <p class="label">Follow-up after seeing the test results</p>
+            <h3>Did the model give a true claim a higher score?</h3>
+            <p id="rank-context"></p>
+            <div class="rank-stat"><strong id="rank-value"></strong><span>theories ranked correctly</span></div>
+            <p id="rank-interval" class="fine"></p>
+            <p>Each dot represents one theory with two claims. The horizontal axis shows the yes-minus-no score for the true claim. The vertical axis shows it for the false claim. Green dots below the diagonal mean the true claim scored higher.</p>
+          </div>
+          <div><div class="plot" id="rank-chart"></div>
+            <div class="legend"><span class="positive">True claim higher</span><span class="negative">False claim higher</span></div>
+          </div>
+        </div>
+        <p class="fine">This diagnostic reuses two scores per theory and the knowledge that exactly one claim is true. It made no new model calls. It cannot be substituted for single-question accuracy. It always uses all 256 test theories at the selected context, trainer and engine.</p>
+      </div>
+    </section>
+    <section id="compare">
+      <p class="label">03 / Controlled comparisons</p>
+      <h2>Did the implementations agree?</h2>
+      <p id="parity"></p>
+      <div class="scroll" id="pair-table" tabindex="0" role="region" aria-label="Python and Rust inference and training decisions, paired changes and coverage"></div>
+      <p class="fine">Each comparison covers all 512 test questions at the selected context. Each theory has a positive and a negative claim. Both-correct counts theories where the model answered both independently. We never force the answers to be opposites.</p>
+      <details><summary>Temperature values, fitting steps and numerical checks</summary>
+        <div class="scroll" id="fitting-table" tabindex="0" role="region" aria-label="Independent fits from the same calibration margins"></div>
+        <p id="fit-note"></p>
+        <p class="fine">Compute the yes score minus the no score. Divide by a positive temperature before taking the sigmoid. A tie goes to yes. Python and Rust fit the inverse temperature independently on the same Python inference margins. We lock one value per checkpoint for both engines.</p>
+      </details>
+      <details><summary>How do these questions compare with the earlier study?</summary>
+        <div class="scroll" id="history-table" tabindex="0" role="region" aria-label="Old and new unscaled test results"></div>
+        <p class="fine">The earlier bank and this bank use different theories. The original adapted runs tested each trainer with its own inference backend. These historical values describe a change of sample. Use the paired temperature comparison above to isolate the effect of scaling.</p>
+      </details>
+    </section>
+    <section id="timing">
+      <p class="label">04 / Cost and latency</p>
+      <h2>One model pass, two ways to score it</h2>
+      <p id="time-summary"></p>
+      <div id="phases"></div>
+      <div class="scroll" id="cost-table" tabindex="0" role="region" aria-label="Model scoring, fitting, and probability transform worker times and memory"></div>
+      <div class="filters">
+        <label>Timed operation<select id="phase"><option value="test">Test inference · batch of 8</option><option value="calibration">Calibration inference · batch of 8</option><option value="raw">Raw transform · 512 scores</option><option value="scaled">Fitted transform · 512 scores</option></select></label>
+      </div>
+      <p id="clock-scope" class="fine"></p>
+      <div class="scroll" id="time-table" tabindex="0" role="region" aria-label="Matched batch percentiles, throughput and resource use"></div>
+      <p class="fine">Percentiles use nearest ranks after three model warm-ups or five transform warm-ups. Wall time and CPU time include process startup. RSS is the process high-water mark. Jobs ran on a shared host at reduced scheduling priority, alongside the data-selection study. These timings cannot establish a speed ranking.</p>
+    </section>
+    <section id="records">
+      <p class="label">05 / Audit and reproduce</p>
+      <h2>How the questions were held out</h2>
+      <p>We reserved unused theories from the validation and test partitions of the same upstream RuleTaker training file. A theory stays together even when its facts are reordered. We also screened every new 32-token suffix against 17,152 earlier prompts and other retained questions. Repeated templates remain possible.</p>
+      <div class="scroll" id="input-table" tabindex="0" role="region" aria-label="Theory exclusions, rows and complete prompt counts"></div>
+      <p>Each model has two pre-norm blocks, four heads, width 64 and rotary positions. We reused the frozen parents and the original GPT-2 Mini classifiers trained for 600 steps. The earlier study had no matching adapted GPT-1. This study adds zero network updates. It measures confidence on a balanced, closed-choice task.</p>
+      <div class="downloads">
+        <a href="studies/calibration-001/report.json">Full report <small>JSON</small></a>
+        <a href="studies/calibration-001/scores.csv">Scores <small>CSV</small></a>
+        <a href="studies/calibration-001/bins.csv">Confidence bins <small>CSV</small></a>
+        <a href="studies/calibration-001/resources.csv">Time and memory <small>CSV</small></a>
+        <a href="studies/calibration-001/margins.jsonl">Frozen scores <small>JSONL</small></a>
+        <a href="studies/calibration-001/timings.jsonl">All timings <small>JSONL</small></a>
+        <a href="studies/calibration-001/efficiency.json">Matched checks <small>JSON</small></a>
+        <a href="https://github.com/dmoliveira/transformer-forge-llms-from-scratch/blob/main/configs/calibration-001.json">Study settings <small>JSON</small></a>
+      </div>
+      <details><summary>Full model settings, runtime versions and weights used</summary><pre id="configuration" tabindex="0"></pre></details>
+      <div class="jump-links">
+        <a href="https://github.com/dmoliveira/transformer-forge-llms-from-scratch/blob/main/CALIBRATION_PLAN.md">Study plan ↗</a>
+        <a href="https://github.com/dmoliveira/transformer-forge-llms-from-scratch/blob/main/BENCHMARKS.md#frozen-confidence-calibration">Reproduce ↗</a>
+        <a href="https://github.com/dmoliveira/transformer-forge-llms-from-scratch/blob/main/gpt/calibration.py">Python code ↗</a>
+        <a href="https://github.com/dmoliveira/transformer-forge-llms-from-scratch/blob/main/rust/src/bin/calibration.rs">Rust code ↗</a>
+        <a href="https://www.youtube.com/watch?v=I0I5wCx3UF0">Watch the lesson ▶</a>
+      </div>
+    </section>
+  </div>
+  <!-- BEGIN REVIEWED LESSONS -->
+<div class="report-notes">
+  <div class="notes-nav"><strong>Lessons and failures</strong><a href="lessons.html">Browse the log →</a></div>
+  <details>
+    <summary><span class="finding-kind f-open">Open</span> Two examples did not break the constant answer</summary>
+    <p>All 384 questions fit in 256 positions. The trained Python and Rust classifiers still answered no throughout. Neither order solved both claims on any of the 192 theories. Correcting for three neutral prompts changed no trained answers.</p>
+    <p>Hold each claim fixed across the two orders. Show the weaker accuracy and the spread separately. With exactly the same outcomes, the paired interval collapses to zero. It cannot describe uncertainty across unseen prompts or training seeds.</p>
+    <p><strong>Next check</strong> · Repeat with multiple independently drawn demonstration pairs and a held-out pool of theories. <a href="lessons.html#note-contextual-order">Evidence ↗</a></p>
+  </details>
+  <details>
+    <summary><span class="finding-kind f-open">Open</span> Four extra correct answers leave the gain uncertain</summary>
+    <p>Using all 384 earlier questions as a reference, each trained model moved from 192 to 196 correct answers. It gained 71 and lost 67. Both claims were correct on 19 of 192 theories, up from zero. The paired 95% accuracy interval ran from −1.82 to +4.17 percentage points.</p>
+    <p>Keep this no-example comparison exploratory. Freeze the reference estimates before applying them, exclude all test theories and remove the labels from the calculation. The reference sample was balanced by construction.</p>
+    <p><strong>Next check</strong> · Predeclare a replication with independent theories and training seeds. Check true and false recall under a change in class frequency. <a href="lessons.html#note-prior-reference">Evidence ↗</a></p>
+  </details>
+  <details>
+    <summary><span class="finding-kind f-trade">Tradeoff</span> More reference examples did not steadily improve accuracy</summary>
+    <p>With 4, 16, 64 and 384 reference scores, the trained models got 200, 197, 196 and 196 answers right. Complete pairs were 16, 29, 20 and 19. Python and Rust agreed. Acquiring the full bank from scratch requires 48 batches of eight.</p>
+    <p>Reuse cached predictions from the confidence study. Record zero new decoder calls and show the separate acquisition cost. Keep the full bank as the planned estimate. The smaller banks are sensitivity checks.</p>
+    <p><strong>Next check</strong> · Vary the reference draw at each fixed size on validation data, then evaluate a single frozen choice on untouched questions. <a href="lessons.html#note-prior-cost">Evidence ↗</a></p>
+  </details>
+  <details>
+    <summary><span class="finding-kind f-open">Open</span> Every prediction stayed at no</summary>
+    <p>All 18 settings predicted no on all 512 fresh RuleTaker questions. Each got 256 answers right and both claims right on 0 of 256 theories. At 256 positions the complete facts were visible. At 32, just 6 prompts fit.</p>
+    <p>Keep the answer counts next to the probability metrics. The adjusted temperature is positive, so it preserves the sign of every yes-minus-no margin. No model weights changed.</p>
+    <p><strong>Next check</strong> · Measure a label-bias correction on unused theories, with fixed demonstrations, reversed answer labels and explicit accounting for calibration calls. <a href="lessons.html#note-calibration-constant">Evidence ↗</a></p>
+  </details>
+  <details>
+    <summary><span class="finding-kind f-trade">Tradeoff</span> Lower log loss came mostly from moving closer to 50%</summary>
+    <p>At full context, scaling reduced mean log loss from 0.69620 to 0.69307 and the weighted confidence gap from 4.52 to 0.61 percentage points. A constant 50/50 forecast scores 0.69315 on this task. All three unchanged parents reached the maximum allowed temperature of 100.</p>
+    <p>Report the paired test interval and the boundary fits. For the Python-trained full-context model the follow-up difference from a 50/50 forecast was −0.000075 nats. The interval from −0.000147 to +0.000003 includes zero.</p>
+    <p><strong>Next check</strong> · Compare a predeclared constant forecast and the fitted model on another task with a different label balance. Reserve a new fitting split. <a href="lessons.html#note-calibration-even">Evidence ↗</a></p>
+  </details>
+  <details>
+    <summary><span class="finding-kind f-open">Open</span> A higher score for a true claim did not make it a yes</summary>
+    <p>In a follow-up check the adapted 256-position models ranked the true claim higher in 155 of 256 pairs. Every margin stayed negative. Python and Rust agreed on all 4,608 matched test decisions when switching inference engines.</p>
+    <p>Mark this comparison as exploratory. It reuses two existing predictions and the knowledge that each theory has one positive claim. It cannot replace independent question accuracy.</p>
+    <p><strong>Next check</strong> · Freeze the direction check before the next study. Test whether a rule that works on one question at a time improves both-correct coverage without knowing the other label. <a href="lessons.html#note-calibration-pairs">Evidence ↗</a></p>
+  </details>
+  <details>
+    <summary><span class="finding-kind f-trade">Tradeoff</span> More input tokens brought no new correct answers</summary>
+    <p>The matched efficiency audit flagged all 12 adjacent context comparisons for higher input-token counts with unchanged answers. None of the 57 comparisons required extra turns at preserved accuracy.</p>
+    <p>Keep the full 256-position result as the primary evidence because all prompts fit. Display the inference cost and the separate probability transformation cost. Both temperatures reuse the same score.</p>
+    <p><strong>Next check</strong> · Test shorter prompts that retain all relevant facts and check paired accuracy, completeness and processed tokens together. <a href="lessons.html#note-calibration-cost">Evidence ↗</a></p>
+  </details>
+</div>
+<!-- END REVIEWED LESSONS -->
+</main>
+<footer><a href="index.html">Transformer Forge</a><a href="strategies.html#plan-83">Experiment plan</a><a href="techniques.html#t-83">Technique 83</a><a href="lessons.html">Browse all lessons</a></footer>
+</body>
+</html>

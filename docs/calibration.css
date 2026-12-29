@@ -1,0 +1,196 @@
+.lab-hero {
+  background:
+    radial-gradient(ellipse at 76% 18%, #303663 0%, transparent 55%),
+    linear-gradient(132deg, #142b38, #0f1925 78%);
+}
+.demonstration {
+  display: grid;
+  gap: 0.85rem;
+}
+.demonstration .label,
+.demonstration .fine {
+  margin: 0;
+}
+.demo-tally,
+.demo-temperature,
+.demo-ends {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.42rem;
+  flex-wrap: wrap;
+}
+.demo-temperature,
+.demo-tally {
+  font-weight: 630;
+  font-size: 1rem;
+  color: #d6e4ef;
+}
+.demo-tally strong {
+  display: block;
+  color: var(--uniform);
+  font-size: 1.56rem;
+}
+#probability {
+  font: 700 clamp(1.9rem, 3vw, 2.65rem)/1.2 system-ui;
+  letter-spacing: -0.05em;
+  color: #eefbff;
+}
+.probability-band {
+  height: 1.2rem;
+  border-radius: 0.38rem;
+  overflow: hidden;
+  background: var(--soft);
+}
+.probability-band i {
+  display: block;
+  width: 90%;
+  height: 100%;
+  background: linear-gradient(90deg, #41bdc7, var(--uniform));
+  border-right: 3px solid #0a1824;
+}
+.demo-ends {
+  color: #b9cddd;
+  font-size: 0.82rem;
+  margin-top: -0.5rem;
+}
+.demo-ends button {
+  color: #e1edf3;
+  border: 1px solid #465c77;
+  background: #192f43;
+  font: inherit;
+  border-radius: 2rem;
+  padding: 0.3rem 0.75rem;
+  cursor: pointer;
+}
+#temperature {
+  accent-color: var(--dsir);
+  width: 100%;
+  margin: 0;
+  padding: 0.3rem 0;
+  cursor: pointer;
+}
+#value {
+  color: var(--dsir);
+  font-variant-numeric: tabular-nums;
+}
+#forest {
+  margin: 0.5rem 0;
+}
+#forest svg,
+#histogram svg,
+#reliability-chart svg {
+  display: block;
+  width: 100%;
+  font-size: 12px;
+}
+#ready .quality-grid,
+#ready .method-cards {
+  margin-top: 1rem;
+}
+#ready .quality-grid .legend {
+  margin: 0.5rem 0;
+}
+.legend small {
+  display: block;
+  font-size: 0.78rem;
+  color: #b3c5d5;
+}
+#ready .filters label {
+  min-width: 0;
+}
+#phases {
+  display: flex;
+  gap: 4px;
+  margin: 1rem 0;
+  border-radius: 0.5rem;
+  overflow: hidden;
+  height: 1.15rem;
+}
+#phases i {
+  display: block;
+  min-width: 2px;
+}
+.phase-dot {
+  display: inline-block;
+  margin-right: 0.45rem;
+  width: 0.66rem;
+  height: 0.66rem;
+  border-radius: 3px;
+}
+#reliability .signal {
+  font-variant-numeric: tabular-nums;
+}
+@media (prefers-reduced-motion: no-preference) {
+  .probability-band i {
+    transition: width 0.14s ease-out;
+  }
+  .point {
+    animation: appear 0.3s ease-out both;
+    animation-delay: var(--delay, 0ms);
+  }
+  @keyframes appear {
+    from {
+      opacity: 0;
+    }
+    to {
+      opacity: 1;
+    }
+  }
+}
+@media (max-width: 500px) {
+  #ready .filters label,
+  #ready .filters label:last-child {
+    flex: 1 1 100%;
+  }
+  #ready .filters select {
+    width: 100%;
+  }
+  #phase {
+    font-size: 0.8rem;
+  }
+  .demo-ends {
+    font-size: 0.75rem;
+  }
+  .demo-ends button {
+    padding: 0.25rem 0.45rem;
+  }
+  .demonstration {
+    gap: 0.75rem;
+  }
+  #probability {
+    font-size: 1.65rem;
+  }
+  .demo-tally {
+    font-size: 0.87rem;
+  }
+}
+.rank-panel {
+  margin-top: 1.2rem;
+}
+.rank-panel .label {
+  color: var(--soft);
+}
+.rank-stat {
+  display: flex;
+  align-items: baseline;
+  gap: 0.5rem 1rem;
+  flex-wrap: wrap;
+  color: #a7c3d0;
+}
+.rank-stat strong {
+  font-size: clamp(1.65rem, 4vw, 2.3rem);
+  letter-spacing: -0.04em;
+  color: var(--gain);
+}
+#rank-chart svg {
+  display: block;
+  width: 100%;
+  font-size: 12px;
+}
+.positive {
+  color: var(--gain);
+}
+.negative {
+  color: var(--cost);
+}

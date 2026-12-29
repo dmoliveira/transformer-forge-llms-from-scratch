@@ -17,7 +17,7 @@
   <nav aria-label="Main">
     <a href="index.html">Transformer Forge</a><a href="data.html#deduction">Data</a>
     <a href="benchmarks.html">Language benchmarks</a><a href="decisions.html">Decisions</a>
-    <a href="rules.html" aria-current="page">Deduction</a><a href="proofs.html">Proof steps</a>
+    <a href="rules.html" aria-current="page">Deduction</a><a href="proofs.html">Proof steps</a><a href="calibration.html">Confidence</a>
   </nav>
   <main id="main">
     <header class="lab-hero">
@@ -38,6 +38,30 @@
     <!-- BEGIN REVIEWED LESSONS -->
 <div class="report-notes">
   <div class="notes-nav"><strong>Lessons and failures</strong><a href="lessons.html">Browse the log →</a></div>
+  <details>
+    <summary><span class="finding-kind f-open">Open</span> Two examples did not break the constant answer</summary>
+    <p>All 384 questions fit in 256 positions. The trained Python and Rust classifiers still answered no throughout. Neither order solved both claims on any of the 192 theories. Correcting for three neutral prompts changed no trained answers.</p>
+    <p>Hold each claim fixed across the two orders. Show the weaker accuracy and the spread separately. With exactly the same outcomes, the paired interval collapses to zero. It cannot describe uncertainty across unseen prompts or training seeds.</p>
+    <p><strong>Next check</strong> · Repeat with multiple independently drawn demonstration pairs and a held-out pool of theories. <a href="lessons.html#note-contextual-order">Evidence ↗</a></p>
+  </details>
+  <details>
+    <summary><span class="finding-kind f-open">Open</span> Reversing label meanings changed every decision</summary>
+    <p>The adapted models chose the token “no” on every example, even when it meant true. Switching the interpretation flipped all 384 decisions in both demonstration orders. Each switch gained 192 correct answers and lost 192.</p>
+    <p>Apply the neutral correction to the physical token scores first. Map those scores to truth only after the correction. Compare a confusion matrix with the complete-pair count and the number of claims marked true.</p>
+    <p><strong>Next check</strong> · Check a balanced task adaptation that varies the label mapping during training. Keep the same examples across mappings and measure transfer to new labels. <a href="lessons.html#note-contextual-swap">Evidence ↗</a></p>
+  </details>
+  <details>
+    <summary><span class="finding-kind f-open">Open</span> Every prediction stayed at no</summary>
+    <p>All 18 settings predicted no on all 512 fresh RuleTaker questions. Each got 256 answers right and both claims right on 0 of 256 theories. At 256 positions the complete facts were visible. At 32, just 6 prompts fit.</p>
+    <p>Keep the answer counts next to the probability metrics. The adjusted temperature is positive, so it preserves the sign of every yes-minus-no margin. No model weights changed.</p>
+    <p><strong>Next check</strong> · Measure a label-bias correction on unused theories, with fixed demonstrations, reversed answer labels and explicit accounting for calibration calls. <a href="lessons.html#note-calibration-constant">Evidence ↗</a></p>
+  </details>
+  <details>
+    <summary><span class="finding-kind f-open">Open</span> A higher score for a true claim did not make it a yes</summary>
+    <p>In a follow-up check the adapted 256-position models ranked the true claim higher in 155 of 256 pairs. Every margin stayed negative. Python and Rust agreed on all 4,608 matched test decisions when switching inference engines.</p>
+    <p>Mark this comparison as exploratory. It reuses two existing predictions and the knowledge that each theory has one positive claim. It cannot replace independent question accuracy.</p>
+    <p><strong>Next check</strong> · Freeze the direction check before the next study. Test whether a rule that works on one question at a time improves both-correct coverage without knowing the other label. <a href="lessons.html#note-calibration-pairs">Evidence ↗</a></p>
+  </details>
   <details>
     <summary><span class="finding-kind f-open">Open</span> Visible facts did not lead to deductions</summary>
     <p>With 32 tokens, only 13 of 512 RuleTaker questions fit. At 256 tokens all 512 fit. Both trained models still got 256 correct and solved zero complete pairs. At 256 tokens they rejected every claim.</p>

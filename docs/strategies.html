@@ -25,7 +25,7 @@
     <header class="plan-heading">
       <p class="label">Research atlas / Python × Rust</p>
       <h1>What will you test next?</h1>
-      <p>Choose a goal and compare four approaches. Each plan starts from a published paper and an existing Forge baseline. All 20 experiments are proposals or early pilots.</p>
+      <p>Choose a goal and compare four approaches. Each plan starts from a published paper and an existing Forge baseline. The 20 plans include proposals and early pilots. <span id="plan-count"></span></p>
       <div class="shortcuts">
         <a href="techniques.html#studies">Browse all 20 methods →</a>
         <a href="references.html#study-sources">Read the 25 papers →</a>
@@ -40,7 +40,7 @@
         <div>
           <h2 id="question"></h2>
           <p id="start"></p>
-          <div id="paths" aria-label="Choose a proposed experiment"></div>
+          <div id="paths" aria-label="Choose an experiment"></div>
           <div class="links"><a id="path-file">Download four plans · JSON ↓</a><a id="prior"></a></div>
         </div>
         <aside class="instrument" id="lab" aria-labelledby="demo-title">
@@ -59,6 +59,7 @@
           <div class="line"><p class="label" id="plan-label"></p><a id="permanent">Link to this plan ↗</a></div>
           <h2 id="plan-title" tabindex="-1"></h2>
           <p id="mechanism"></p>
+          <aside id="pilot-result" hidden></aside>
           <div class="links"><a id="plan-file">Download this plan · JSON ↓</a><a id="baseline"></a><a id="catalog"></a></div>
           <div id="inputs" class="links"></div>
         </header>

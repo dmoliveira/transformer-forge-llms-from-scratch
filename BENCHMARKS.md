@@ -474,8 +474,18 @@ Run `python -m gpt.audit_sources` from a full Git clone. It reads file contents 
 | whole-001 | `4081292` | Whole-record runs using the original balanced controls |
 | scoring-001 | `45eb589` | 96 test windows, batched CPU and Apple GPU |
 | scoring-002 | `a89d6b5` | All 1,421 retained windows and the partial final batch |
+| prompt-001 | `6b8c51d` | Worked arithmetic examples |
+| prompt-002 | `69f7264` | Short-context prompt replay |
+| practice-001 | `13c3ed7` | Disjoint arithmetic training |
+| rehearsal-001 | `f35a9ed` | Language rehearsal |
+| curriculum-001 | `f10d523` | Validation-gated schedule |
+| bpe-001 | `38df778` | Seeded segmentation plans |
+| dsir-001 | `0f424ff` | Twelve-source selection and matched training |
+| calibration-001 | `2fd2f49` | Frozen margin inference and independent fits |
+| contextual-001 | `d9f8eeb` | Neutral estimates, demonstrations and both label mappings |
+| prior-001 | `cebc523` | Earlier-question estimates and matched replay |
 
-All 166 source entries across sixteen studies and the two scripts for screening and coverage match the recorded revisions. For paired-005, all 30 files match `831765b`. For paired-006, 31 of 39 match `68b879f`, including the Python and Rust model, trainer, measurement code and benchmark runner. Eight reporting, diagnostic and other experiment modules were in progress outside that base revision. The audit lists each one. The original hashes remain in the report. Reproduce the language model with the recorded settings and use this release for the additional reports. Do not assume that a checkout of the paired-006 base reproduces the entire analysis directory.
+All 335 source entries across 26 studies and the two scripts for screening and coverage match the recorded revisions. For paired-005, all 30 files match `831765b`. For paired-006, 31 of 39 match `68b879f`, including the Python and Rust model, trainer, measurement code and benchmark runner. Eight reporting, diagnostic and other experiment modules were in progress outside that base revision. The audit lists each one. The original hashes remain in the report. Reproduce the language model with the recorded settings and use this release for the additional reports. Do not assume that a checkout of the paired-006 base reproduces the entire analysis directory.
 
 When comparing methods, count each model query, including the second question in joint scoring. The matched efficiency check flagged examples where individual successes regressed despite higher aggregate accuracy in the arithmetic and ordering studies. Optimizer alignment is a numerical reproducibility result. A two-question score can consume two calls for one decision. The active-table change kept the call count and all outputs fixed.
 
@@ -589,3 +599,161 @@ python -m gpt.bpe_audit --site runs/bpe-review-replay-001 --raw runs/bpe-replay-
 ```
 
 The prepared data and training runner are pinned to revision `38df778`. Retain the pinned raw shards, previous local checkpoints and tokenizer, and choose a fresh run directory. Private document positions, hashes, input token IDs, raw predictions and model weights stay under `runs/`.
+
+## Twelve-source importance resampling
+
+[Open the selection report](https://dmoliveira.github.io/transformer-forge-llms-from-scratch/dsir.html) · [Read the protocol](DSIR_PLAN.md) · [Check the recipe](configs/dsir-001.json) · [Study the method](https://proceedings.neurips.cc/paper_files/paper/2023/hash/6b9aa8f418bde2840d5f4ab7a02f663b-Abstract-Conference.html).
+
+**Question.** At fixed exposure to every source, does drawing documents that resemble FineWeb-Edu help next-token prediction? The original DSIR paper uses word features. Our adaptation hashes GPT token unigrams and bigrams in 33-token excerpts. It fits one reference distribution on 1,024 training records and one denominator per source on 128 different records, with 0.5 added to each of 10,000 buckets. The KL check uses 512 more FineWeb-Edu records that enter neither the fitted distributions nor the training plans.
+
+**What stays fixed.** The 186,134,748 packed training tokens are an inventory. Each source supplies 256 eligible candidates for a single frozen pool. We sample 128 without replacement per source. One plan contains 1,536 windows, 49,152 targets and 192 batches of eight. Uniform, raw DSIR and softened DSIR share the same random noise, source at every batch slot, parent, FP32 Apple GPU settings and Adam schedule within each seed. The softened exponent targets an initial effective count of at least 128. This describes the distribution before the first draw. Each method still trains on 128 distinct documents per source. The failed 320-candidate preflight and the uniform amendment appear in the study plan and metadata.
+
+**Study unit.** Each family has one parent, four data-order seeds and two trainers. Average the two trainers and two CPU engines within each seed. Compare policies on four paired differences per family. Preserve each source, each seed, top-1 and top-5, worst source and the original four sources. Paired changes use candidate minus baseline. Negative loss deltas favor the candidate. Using the same test rows for the previous BPE-dropout weights controls evaluation, while the training mix, segmentation, budget and schedule differ.
+
+**Selection and overlap.** Screen exact spans of 29 tokens at every start. Keep one fixed set of 16 validation and 48 test windows per source. After all validation workers finish, freeze the best raw DSIR seed per family by mean validation loss across sources, trainers and inference engines. Never choose the policy from test results. Score all three policies and the two historical references on the same 18,432 targets. The reused historical banks leave near-duplicate and earlier exposure risks. The test measures token prediction. It cannot establish reasoning ability.
+
+**Clocks.** Training traces include every update and periodic validation. Scoring uses one warm-up batch, generation uses three, and nearest-rank percentiles include only timed batches. Each greedy request has eight prompt tokens and 16 generated tokens with a KV cache. Report six batches per source and 72 overall for each test or generation worker. The worker total adds the elapsed times of the 48 training, 96 validation, 108 scoring and 108 generation processes once. It includes setup within the workers. Preparation, export, audits, and the 96 diagnostic forward passes on one validation window are separate. Child CPU time includes user and system time. Sampled resident memory uses a 10 ms interval and excludes any claim about peak GPU allocation. Shared-host timings do not support ranking the implementations.
+
+**Run totals.** The 9,216 updates took 671.63 worker seconds including validation inside the training loop. All 360 workers took 2h 44m 23s of summed wall time and 24m 58s of process CPU time. The largest sampled RSS was 476.59 MiB. The [timing dashboard](https://dmoliveira.github.io/transformer-forge-llms-from-scratch/dsir.html#timing) includes 50th, 95th and 99th percentiles for updates, testing, generation and the first token. The public logs contain the unrounded samples.
+
+**Coverage.** The [efficiency check](https://dmoliveira.github.io/transformer-forge-llms-from-scratch/studies/dsir-001/efficiency.json) evaluated the last prediction in each of 576 contexts. Each method used one pass per context. Of 394 comparisons, 288 lost at least one correct answer and 232 of those gained as many or more elsewhere. A total tie hid changed answers in 24 comparisons. These are paired checks on reused examples, so they do not count independent experiments.
+
+**Implementation agreement.** Across 54 checkpoint comparisons, both inference engines agreed on 995,328 losses and 31,104 greedy outputs. For each new checkpoint, an additional full-vocabulary check covered one validation window. See [logit differences](https://dmoliveira.github.io/transformer-forge-llms-from-scratch/studies/dsir-001/logits.json) for every checkpoint. Repeating a trainer with another runtime and retraining with a different implementation answer separate questions.
+
+### Reproduction
+
+From a full clone, verify the public evidence with the standard library. The audit reads the original input source revision `0f424ff` from Git. It checks plan quotas and digests, training and scoring traces, paired changes, validation selection, numerical comparisons, time percentiles and CSV sizes.
+
+```sh
+python3 -S -m gpt.dsir_audit
+```
+
+A full replay requires the original private `paired-005` and `paired-006` parents, `paired-006` packed splits and test windows, the previous `bpe-001` plans, held-out inputs and selected weights, and the pinned tokenizer. Build the Rust binary, keep it unchanged throughout, use the project environment and choose fresh directories. Set `EFFICIENCY_TOOL` to the local copy of `scripts/evaluate_efficiency.py` from the host agent instructions. It compares the last target per row and records both individual gains and lost correct answers.
+
+```sh
+set -e
+source .venv-gpt/bin/activate
+source rust/env.sh
+cargo build --locked --manifest-path rust/Cargo.toml
+root=runs/dsir-replay-001
+numeric=runs/dsir-replay-001-logits
+review=runs/dsir-replay-001-reviewed
+for phase in prepare train validation evaluate
+do
+  python -m gpt.dsir_study --mode "$phase" --output "$root"
+done
+python -m gpt.dsir_logits --input "$root" --output "$numeric"
+python -m gpt.dsir_report --input "$root" --logits "$numeric" --output "$review"
+python -S -m gpt.dsir_efficiency --site "$review" --tool "$EFFICIENCY_TOOL"
+python -m gpt.dsir_audit --site "$review" --raw "$root" --logits "$numeric"
+```
+
+The raw audit reconstructs the selection plans and export and rechecks the saved logit tensors. Use a fresh run ID when changing any inputs. Keep raw model outputs, tensors, excerpts, prompt IDs and document selections local. Export only reviewed losses, counts, row positions, timing samples and digests. Keep these and the ten reviewed downloads in sync with the [experiment log](docs/studies/lessons.json).
+
+## Frozen confidence calibration
+
+[Explore the reliability plots](https://dmoliveira.github.io/transformer-forge-llms-from-scratch/calibration.html) · [Protocol](CALIBRATION_PLAN.md) · [Settings](configs/calibration-001.json) · [Guo et al.](https://proceedings.mlr.press/v70/guo17a.html)
+
+**What changed?** The temperature of a two-choice probability distribution. The 256-position GPT-2 Mini models came from the [RuleTaker context sweep](https://dmoliveira.github.io/transformer-forge-llms-from-scratch/rules.html) with one adaptation seed. Include their parents and the 32- and 128-position variants as checks. GPT-1 has no matched adaptation here. The nine checkpoints stayed frozen. No training loss belongs to this stage. See [the previous training record](docs/studies/rules-001/report.json) for the 600-update runs.
+
+**Keep pairs together.** Rebuild the original 8,576 theory keys and 17,152 visible 32-token suffixes before drawing any new claims. Retain disjoint groups of 192 calibration theories and 256 test theories. One claim in each pair is true. Score them independently, without the sibling claim or its label. These banks come from partitions of the same upstream training file. An exact screen can miss related questions.
+
+**Protect the test.** Fit positive inverse temperatures in Python and Rust on the identical Python-inference calibration margins. Require agreement to 1e−12 absolute or relative tolerance. Seal the nine values before test inference. Apply temperature one and the fitted temperature to the same FP32 margins in double precision. Preserve a tie as yes and compare decisions by margin sign. Positive scaling preserves the answer. It does not retrain a decoder or change the sampling controls in the playground.
+
+**Read three results together.**
+
+- Full-context binary log loss fell from 0.69620 to 0.69307 nats per question. The mean change was −0.00312 with a conditional 95% interval of −0.00365 to −0.00262 across 2,000 draws of whole theories. Brier score fell from 0.25152 to 0.24996. The ten-bin confidence gap fell from 4.52 to 0.61 percentage points. Only 6, 354 and 512 of the 512 test questions fit at 32, 128 and 256 positions, respectively.
+- Every setting answered no on every question, scoring 256/512 and 0/256 complete pairs. In a follow-up ranking check the trained full-context models assigned a higher score to the true claim in 155/256 pairs. All margins stayed below zero. That check uses the knowledge that a positive claim exists in each pair.
+- A constant 50/50 probability costs 0.69315 nats. The scaled Python-trained model differed by −0.000075 nats, with a paired interval from −0.000147 to +0.000003. Any advantage over this simple forecast remains uncertain. Both engines agreed on all 4,608 matched test margins. All three unadapted parents hit the upper temperature bound of 100.
+
+**Clock boundaries.** Across 126 workers the sum of wall times was 651.48 s and child CPU time was 96.50 s. The largest kernel RSS was 260.23 MiB. On this busy machine the run used reduced scheduling priority while the selection study was running. Use the [resource table](docs/studies/calibration-001/resources.csv) to distinguish 48 or 64 timed batches of eight per checkpoint and engine from 101 timings of a 512-score transform. Three model warm-ups and five transform warm-ups per worker are outside their percentiles. A probability transform consumes no extra model call. The matched efficiency comparison flags all 12 increases in input length at equal accuracy.
+
+### Verify or rerun
+
+The public check needs only a full Git clone and the Python standard library. Full replay additionally needs the original private rules-001 checkpoints, active vocabulary, input tensors, RuleTaker packed splits, tokenizer and local efficiency script. Set `EFFICIENCY_TOOL` as in the selection study. Use fresh run directories and leave existing receipts intact.
+
+```sh
+python3 -S -m gpt.calibration_audit
+
+set -e
+source .venv-gpt/bin/activate
+source rust/env.sh
+cargo build --locked --manifest-path rust/Cargo.toml --bin transformer-forge
+mkdir runs/calibration-replay-tools
+binary=runs/calibration-replay-tools/calibration
+rustc --edition=2021 -O rust/src/bin/calibration.rs -o "$binary"
+root=runs/calibration-replay-001
+review=runs/calibration-replay-reviewed
+for phase in prepare fit test
+do
+  python -m gpt.calibration_study --mode "$phase" --source runs/rules-stage --output "$root" --binary "$binary"
+done
+python -m gpt.calibration_report --input "$root" --output "$review" --tool "$EFFICIENCY_TOOL"
+python -m gpt.calibration_audit --site "$review" --raw "$root" --source runs/rules-stage --tool "$EFFICIENCY_TOOL"
+```
+
+The reviewed exports contain signed margins, binary labels, losses, per-bin counts, measurements, numerical comparisons and checksums. Retain raw text, positions, prompts and classification weights locally. The results describe a two-choice test on a single task and cannot measure open-ended answer quality.
+
+## Contextual calibration
+
+[Open the interactive comparison](https://dmoliveira.github.io/transformer-forge-llms-from-scratch/contextual.html) · [Read the design](CONTEXTUAL_PLAN.md) · [Inspect the fixed configuration](configs/contextual-001.json) · [Zhao et al.](https://proceedings.mlr.press/v139/zhao21c.html)
+
+Can we change a decision by subtracting a prompt’s preference for the word “yes”? Use the same 256-position GPT-2 Mini parent and the two adapted checkpoints from the previous study. No training takes place. After excluding earlier theory groups and filtering by length, 391 theories have both claim types. Select 192 from these. Every one of the 384 final claims fits, even after adding two demonstrations that occupy 43 positions.
+
+For each of five prompt variants, score three content-free inputs in one batch. Average their physical yes probabilities and subtract the log odds of this average from each yes-minus-no margin. Match the label semantics after this subtraction. Keep the last token at the same position, and preserve both orders, both label mappings and the no-example control. The averaged probability can differ from the probability of an averaged margin. Keep the main method and each single-input sensitivity check separate. Seal all 30 estimates before test inference.
+
+- The primary metric is the lower accuracy of the two ordinary demonstration orders, averaged over matching trainers and inference engines. Recompute the minimum inside each paired bootstrap draw. A zero interval with no changed answers describes these observations only. One pair of demonstrations cannot represent all prompt choices.
+- The trained checkpoints stayed at 192/384 correct with both ordinary orders, answering no throughout. The parent changed **all 384 answers** from no to yes, gaining 192 and losing 192. In both cases the total stayed at 50%. Retain the both-correct and class-frequency columns to expose this failure.
+- Reversing the labels changed the meaning of every trained answer. Both models kept choosing “no” even when it meant true. With a given checkpoint, both inference engines produced exactly the same 5,760 corrected margins across 15 comparisons. Switching the trainer changed individual margins by up to 0.00001347 and no decisions.
+- The 120 workers took 2,608.97 s in total and used 163.71 s of process CPU time. The largest process RSS was 254.86 MiB. The host was under load during collection. These clocks describe the observed run and cannot establish a speed ranking.
+- The efficiency result charges a shared setup batch to the first cold request. It costs three neutral predictions and 768 padded input positions. The 384 actual questions use 48 batches of eight. All model workers have three warm-ups. A single observed neutral batch has no useful tail distribution. The 101 timed transformations per implementation use already computed margins.
+
+Public verification uses Python 3.12 and Git. Activate the project environment if your default interpreter is older. A full model replay needs the original private RuleTaker inputs as in the previous study. Do not replace the original measurement directories.
+
+~~~sh
+python3 -S -m gpt.contextual_audit
+set -e
+source .venv-gpt/bin/activate
+source rust/env.sh
+cargo build --locked --manifest-path rust/Cargo.toml --bin transformer-forge
+mkdir runs/contextual-replay-tools
+binary=runs/contextual-replay-tools/contextual
+rustc --edition=2021 -O rust/src/bin/contextual.rs -o "$binary"
+root=runs/contextual-replay-001
+review=runs/contextual-replay-reviewed
+for phase in prepare calibrate test
+do
+  python -m gpt.contextual_study --mode "$phase" --source runs/rules-stage --output "$root" --binary "$binary"
+done
+python -m gpt.contextual_report --input "$root" --output "$review" --tool "$EFFICIENCY_TOOL"
+python -m gpt.contextual_audit --site "$review" --raw "$root" --source runs/rules-stage --tool "$EFFICIENCY_TOOL"
+~~~
+
+## Replaying earlier questions as a reference
+
+[Interactive follow-up](https://dmoliveira.github.io/transformer-forge-llms-from-scratch/contextual.html#bank) · [Design](PRIOR_PLAN.md) · [Settings](configs/prior-001.json) · [Batch calibration](https://arxiv.org/abs/2309.17249)
+
+This exploratory comparison was added after the no-example workers had run. Keep it separate from the primary demonstration-order result. The correction uses the same formula as contextual calibration. Instead of estimating the usual yes probability on three placeholders, estimate it on real questions from the previous calibration bank. Hold out **all new test inputs** from this estimate. Drop the labels before passing the scores to either implementation. The bank is balanced by construction.
+
+Use the first 4, 16, 64 and 384 earlier calibration items. Keep adjacent questions together. The full bank is the target comparison. It changed 138 answers in each trained model, gaining 71 and losing 67. Accuracy rose from 192/384 to 196/384 with a conditional interval for the change from −1.82 to +4.17 percentage points. Complete pairs rose from 0 to 19/192. The four-item bank happened to score 200/384. This pattern gives no evidence that enlarging this reference reliably improves accuracy.
+
+The [efficiency audit](docs/studies/prior-001/efficiency.json) checks two different outcomes. In 24 of 42 comparisons the setup needed additional batches at equal or higher aggregate accuracy. Twenty-two of those comparisons lost some previously correct answers. Only two retained all of them. The first audit incorrectly expected the per-question evaluator to flag a turn increase even when questions regressed. The updated check verifies the lost-answer count and independently records extra batches at equal or better total accuracy.
+
+The replay needs **zero new model calls**. A cold start with the full bank would need 48 batches of eight instead of one batch of three placeholders, before warm-ups. Account for this difference when comparing implementations. The report keeps the original workers’ costs separate from computing and applying each estimate in FP64. The public audit recomputes the estimates, transitions, paired intervals and clock summaries using only the released scores. To repeat the timed transforms, install the project environment and provide the efficiency script as above. No raw corpus or model checkpoint is needed.
+
+~~~sh
+python3 -S -m gpt.prior_report
+set -e
+source .venv-gpt/bin/activate
+mkdir runs/prior-replay-tools
+binary=runs/prior-replay-tools/prior
+rustc --edition=2021 -O rust/src/bin/prior.rs -o "$binary"
+root=runs/prior-replay-001
+review=runs/prior-replay-reviewed
+for phase in fit apply
+do
+  python -m gpt.prior_study --mode "$phase" --output "$root" --binary "$binary"
+done
+python -m gpt.prior_report --export --site "$review" --raw "$root" --tool "$EFFICIENCY_TOOL"
+python -m gpt.prior_report --site "$review" --raw "$root" --tool "$EFFICIENCY_TOOL"
+~~~

@@ -2559,5 +2559,24 @@
     "venue": "EMNLP",
     "doi": "10.18653/v1/2025.emnlp-main.1516",
     "pages": "29838--29853"
+  },
+  "2309.17249": {
+    "name": "Batch calibration",
+    "url": "https://arxiv.org/abs/2309.17249",
+    "title": "Batch Calibration: Rethinking Calibration for In-Context Learning and Prompt Engineering",
+    "kind": "Paper",
+    "year": 2023,
+    "authors": [
+      "Zhou, Han",
+      "Wan, Xingchen",
+      "Proleev, Lev",
+      "Mincu, Diana",
+      "Chen, Jilin",
+      "Heller, Katherine",
+      "Roy, Subhrajit"
+    ],
+    "publisher": "arXiv",
+    "fullText": "https://arxiv.org/pdf/2309.17249",
+    "venue": "ICLR 2024"
   }
 }

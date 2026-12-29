@@ -32,6 +32,21 @@ Start with **stories-10k** for a story, or try **blend12** to explore what chang
 
 [⬇ Download](https://github.com/dmoliveira/transformer-forge-llms-from-scratch/blob/main/gpt/download.py) · [🐍 Python inference](https://github.com/dmoliveira/transformer-forge-llms-from-scratch/blob/main/gpt/generate.py) · [🦀 Rust inference](https://github.com/dmoliveira/transformer-forge-llms-from-scratch/blob/main/rust/src/main.rs) · [Streaming server](https://github.com/dmoliveira/transformer-forge-llms-from-scratch/blob/main/gpt/playground.py)
 
+## 📚 Which documents should fill the training batch?
+
+The [GPT-1 Mini selection study](https://dmoliveira.github.io/transformer-forge-llms-from-scratch/dsir.html#quality) keeps 128 documents per source across twelve sources. One 33-token window per document gives 32 targets. The model has 2,692,608 parameters, two post-normalized blocks and learned positions, four heads, width 64, a tied 40,478-token table and a context of 32. Each trainer starts from the same twelve-source parent and takes **192 Adam updates** on 49,152 targets. The model predicts the next token. It has no chat template or instruction tuning.
+
+**Validation selection.** Seed 211 had the lowest raw DSIR validation loss of four draws, 5.68172 nats/token over 192 windows, averaged across trainers and inference engines. We locked the selection before the test. The table reports average update loss and the 18,432 test targets. Inference with the same file gave identical test losses in Python and Rust.
+
+| Trainer | Mean train | Test | Perplexity | Top 1 | Top 5 | Bytes |
+|---|---:|---:|---:|---:|---:|---:|
+| Python | 6.12503 | 5.74165 | 311.58 | 19.70% | 35.49% | 10,772,648 |
+| Rust | 6.12503 | 5.74165 | 311.58 | 19.70% | 35.49% | 10,772,648 |
+
+**How it compares.** Across all four draws, uniform selection scored 5.69249, raw DSIR 5.73999 and softened DSIR 5.71503. Lower is better. DSIR raised mean loss by 0.04750 versus uniform and improved 1/12 source averages. On the same test, the parent scored 5.80899 and the earlier BPE-dropout model 6.04530. Their training data or budgets differ. Historical data may contain similar passages. The study cannot establish an improvement in reasoning.
+
+These four experimental checkpoints are available locally pending Hub publication. The set spans both model families and both trainers. [Inspect training and generation times](https://dmoliveira.github.io/transformer-forge-llms-from-scratch/dsir.html#timing) · [Run your local copy](https://dmoliveira.github.io/transformer-forge-llms-from-scratch/dsir.html#records) · [Open the browser playground](https://dmoliveira.github.io/transformer-forge-llms-from-scratch/playground.html#local-files) · [Get the configuration and full results](https://dmoliveira.github.io/transformer-forge-llms-from-scratch/studies/dsir-001/report.json)
+
 ## 🧩 Seeded BPE-dropout pilot
 
 The [BPE-dropout comparison](https://dmoliveira.github.io/transformer-forge-llms-from-scratch/bpe.html) evaluates probability 0.1 with the existing vocabulary and deterministic test encoding. At equal targets, the equal-source mean test loss for GPT-1 rose by **0.1000 nats/token** versus ordinary BPE, while the equal-source mean loss on rare-word targets fell by **0.0458**. Averaged across both segmentation seeds and both trainers and inference runtimes, loss was **0.0651 nats lower** than the earlier mixed-replay checkpoint on the same two-source sample; the earlier checkpoint used different data and a different training objective. Ten of 128 test windows share exact spans with historical holdouts; the report includes a post-hoc 118-window sensitivity view. Pretraining exposure remains unknown.

@@ -31,6 +31,27 @@ tags:
 
 Compare the first 400 steps with a 1,600-step continuation on books, mathematics, science and logic. The newer models use rotary positions. All checkpoints use a small custom decoder and a 32-token context. Expect repetition and unreliable answers.
 
+## 🎯 What did the confidence test measure?
+
+The [confidence report](https://dmoliveira.github.io/transformer-forge-llms-from-scratch/calibration.html) covers **separate, task-adapted RuleTaker classifiers**. They use a 256-position context and choose between two labels. A temperature fitted on 384 fresh calibration questions lowered mean log loss from 0.69620 to 0.69307 on 512 held-out questions. Python and Rust both predicted no throughout. That gives 50% accuracy and zero complete pairs. A 50/50 forecast costs 0.69315 nats. This result provides no evidence of improved reasoning by the downloadable language models.
+
+The [two-example check](https://dmoliveira.github.io/transformer-forge-llms-from-scratch/contextual.html) used another 384 claims. Both orders left the adapted classifiers at 50% accuracy and zero complete pairs. When the label meanings were reversed, they still chose the token “no” on every claim. All 384 interpreted answers changed. A separate [real-question reference](https://dmoliveira.github.io/transformer-forge-llms-from-scratch/contextual.html#bank) with no demonstrations gained 71 and lost 67 answers. Its net improvement of four answers remains uncertain. The downloaded decoders were never fine-tuned by these score transformations.
+
+## 📚 Which documents should fill the training batch?
+
+The [GPT-2 Mini selection study](https://dmoliveira.github.io/transformer-forge-llms-from-scratch/dsir.html#quality) keeps 128 documents per source across twelve sources. One 33-token window per document gives 32 targets. The model has 2,692,736 parameters, two pre-normalized blocks, rotary positions and a final normalization, four heads, width 64, a tied 40,478-token table and a context of 32. Each trainer starts from the same twelve-source parent and takes **192 Adam updates** on 49,152 targets. The model predicts the next token. It has no chat template or instruction tuning.
+
+**Validation selection.** Seed 137 had the lowest raw DSIR validation loss of four draws, 6.12305 nats/token over 192 windows, averaged across trainers and inference engines. We locked the selection before the test. The table reports average update loss and the 18,432 test targets. Inference with the same file gave identical test losses in Python and Rust.
+
+| Trainer | Mean train | Test | Perplexity | Top 1 | Top 5 | Bytes |
+|---|---:|---:|---:|---:|---:|---:|
+| Python | 6.48998 | 6.18535 | 485.58 | 12.80% | 29.47% | 10,773,320 |
+| Rust | 6.48998 | 6.18535 | 485.58 | 12.80% | 29.47% | 10,773,320 |
+
+**How it compares.** Across all four draws, uniform selection scored 6.13735, raw DSIR 6.18751 and softened DSIR 6.15420. Lower is better. DSIR raised mean loss by 0.05016 versus uniform and improved 3/12 source averages. On the same test, the parent scored 6.24326 and the earlier BPE-dropout model 6.42846. Their training data or budgets differ. Historical data may contain similar passages. The study cannot establish an improvement in reasoning.
+
+These four experimental checkpoints are available locally pending Hub publication. The set spans both model families and both trainers. [Inspect training and generation times](https://dmoliveira.github.io/transformer-forge-llms-from-scratch/dsir.html#timing) · [Run your local copy](https://dmoliveira.github.io/transformer-forge-llms-from-scratch/dsir.html#records) · [Open the browser playground](https://dmoliveira.github.io/transformer-forge-llms-from-scratch/playground.html#local-files) · [Get the configuration and full results](https://dmoliveira.github.io/transformer-forge-llms-from-scratch/studies/dsir-001/report.json)
+
 ## 🧩 Seeded BPE-dropout pilot
 
 The [BPE-dropout comparison](https://dmoliveira.github.io/transformer-forge-llms-from-scratch/bpe.html) evaluates probability 0.1 with the existing vocabulary and deterministic test encoding. At equal targets, the equal-source mean test loss for GPT-2 rose by **0.0802 nats/token** versus ordinary BPE, while the equal-source mean loss on rare-word targets fell by **0.0989**. Averaged across both segmentation seeds and both trainers and inference runtimes, loss was **0.2713 nats lower** than the earlier mixed-replay checkpoint on the same two-source sample; the earlier checkpoint used different data and a different training objective. Ten of 128 test windows share exact spans with historical holdouts; the report includes a post-hoc 118-window sensitivity view. Pretraining exposure remains unknown.

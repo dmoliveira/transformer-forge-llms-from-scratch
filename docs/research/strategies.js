@@ -109,21 +109,37 @@ function suggestedInputs(id) {
   if (id==="90") inputs.push({name:"Controlled arithmetic",role:"Task",path:"arithmetic.html#encoding"});
   return inputs.map(({name,role,path})=>({name,role,url:new URL(path,location.href).href}));
 }
+function resultsFor(item) {
+  if (!item.evidence || item.status!=="pilot") return null;
+  const records=(item.measured_methods || []).map(id=>[id,atlas.techniques[id]]);
+  return {
+    summary:item.pilot_summary || "",
+    url:new URL(item.evidence,location.href).href,
+    methods:records.map(([id])=>new URL("techniques.html#t-"+id,location.href).href),
+    reports:[...new Set(records.flatMap(([,r])=>r.records || []))].map(path=>new URL(path,location.href).href),
+  };
+}
 function entry(id) {
   const item=atlas.techniques[id], pkg=atlas.work[item.work];
   return {id, method:item.name, status:item.status, mechanism:item.explanation,
-    suggested_inputs:suggestedInputs(id),
+    suggested_inputs:suggestedInputs(id), pilot:resultsFor(item),
     study_url:new URL("strategies.html#plan-"+id,location.href).href,
     baseline:atlas.techniques[item.basis].name,
     baseline_url:new URL("techniques.html#t-"+item.basis,location.href).href,
     related_issue:github+"/issues/"+pkg.issue, package_priority:pkg.priority, ...item.plan,
     test:item.check, limitation:item.scope, reading:item.papers.map(key=>({...atlas.references[key],role:sourceRole(item,key)}))};
 }
+function studyPlan(route,steps) {
+  const experiments=steps.map(entry);
+  const states=new Set(experiments.map(e=>e.status));
+  return {schema:"forge-study-plan-v1",status:states.size===1?experiments[0].status:"mixed",
+    goal:route.question,guardrails,experiments,
+    further_reading:{question:route.challenge,reference:atlas.references[route.counterpoint]}};
+}
 function download(id,filename,route,steps) {
   const anchor=get(id);
   if(anchor.href.startsWith("blob:"))URL.revokeObjectURL(anchor.href);
-  const plan={schema:"forge-study-plan-v1",status:"proposed",goal:route.question,guardrails,
-    experiments:steps.map(entry),further_reading:{question:route.challenge,reference:atlas.references[route.counterpoint]}};
+  const plan=studyPlan(route,steps);
   anchor.href=URL.createObjectURL(new Blob([JSON.stringify(plan,null,2)+"\n"],{type:"application/json"}));
   anchor.download="forge-plan-"+filename+".json";
 }
@@ -135,7 +151,23 @@ function studyText(id) {
   const item=atlas.techniques[id], group=atlas.work[item.work], study=item.plan, main=item.methodSources[0];
   const ref=atlas.references[main];
   const bundle=routes[selected];
-  get("plan-label").textContent="Plan "+id+" / Proposed · "+group.priority+" issue priority";
+  const pilot=resultsFor(item);
+  get("plan-label").textContent="Plan "+id+" / "+(pilot?"Pilot measured":"Proposed")+" · "+group.priority+" issue priority";
+  const result=get("pilot-result");
+  result.hidden=!pilot;
+  result.replaceChildren();
+  if (pilot) {
+    const links=tag("div","links",link(pilot.url,"Explore the report →"));
+    for (const url of pilot.methods) {
+      const number=new URL(url).hash.slice(3);
+      links.append(link(url,"Code & evidence · "+number));
+    }
+    for (const url of pilot.reports) {
+      const name=new URL(url).pathname.split("/").at(-2);
+      links.append(link(url,name+" · JSON ↗"));
+    }
+    result.append(tag("span","stamp","What happened in Forge"),tag("p","",pilot.summary),links);
+  }
   get("plan-title").textContent=item.name;
   get("mechanism").textContent=item.explanation;
   get("permanent").href="#plan-"+id;
@@ -155,8 +187,6 @@ function studyText(id) {
     tag("div","links",link(ref.fullText,"Read the paper ↗"),link("references.html#ref-"+main,authorYear(ref)+" →")));
   get("limit").replaceChildren(tag("h3","","What could mislead you?"),tag("p","",item.scope),
     tag("div","links",link("#selection","Other approaches ↑"),link("techniques.html#work-"+item.work,"Related issue #"+group.issue+" →")));
-  if(item.evidence) get("limit").append(tag("p","",item.pilot_summary||""),
-    tag("div","links",link(item.evidence,"Inspect the pilot →")));
   get("challenge").textContent=bundle.challenge;
   const companion=atlas.references[bundle.counterpoint];
   get("followup").replaceChildren(link(companion.url,companion.name+" ↗"),
@@ -178,7 +208,9 @@ function activate(key,id) {
     get("paths").replaceChildren(...route.steps.map(number=>{
       const item=atlas.techniques[number];
       const a=link("#plan-"+number,tag("span","mono",number));
-      a.append(tag("strong","",item.name),tag("span","arrow","↓"));
+      const label=tag("strong","",item.name);
+      if (item.status==="pilot" && item.evidence) label.append(tag("small","pilot-link","View pilot"));
+      a.append(label,tag("span","arrow","↓"));
       return a;
     }));
     renderExample(key,route);
@@ -203,6 +235,9 @@ function navigate() {
 }
 async function initPlanner() {
   [routes]=await Promise.all([json("research/strategies"),loadAtlas()]);
+  const ids=Object.values(routes).flatMap(route=>route.steps);
+  const pilots=ids.filter(id=>resultsFor(atlas.techniques[id])).length;
+  get("plan-count").textContent=pilots+" have results from a Forge pilot.";
   const goals=get("goals");
   for (const [key,route] of Object.entries(routes)) {
     const button=tag("button","",route.name);

@@ -34,3 +34,16 @@ Read [BENCHMARKS.md](BENCHMARKS.md) before changing the model, training loop or 
 - Every published experiment needs a reviewed entry in [the experiment log](docs/studies/lessons.json) and the corresponding report. Record the observed change or failure, the response and a specific next check. Preserve regressions, negative transfer, interrupted attempts and the original measurements. A proposed fix stays open until the matched rerun demonstrates what changed.
 - Link the relevant studies. Separate performance limits, data problems and implementation failures. Count correct items lost and gained when accuracy is unchanged. Record both runtimes and adjacent iterations, or explain which comparison is unavailable.
 - Run `python -S -m gpt.lessons --write`, `rust/target/debug/benchmark-report --pages`, then `python -S -m gpt.lessons`. Read [the publication checklist](BENCHMARKS.md#publishing-lessons-and-failures) before changing evidence. Check the published notes in the combined, Python, Rust and offline views.
+
+## Selection and browser imports
+
+- For a document-selection comparison, keep the source in every training slot matched across strategies. Publish the number of eligible, fitted, drawn and distinct documents. Preserve shortfalls and distinguish first-draw concentration from final coverage. Compare text similarity and held-out model quality separately.
+- Recheck the reviewed DSIR records with `python3 -S -m gpt.dsir_audit`. A full replay also checks local logit files and the timing of validation selection. Keep diagnostic calls outside the primary measurements.
+- Keep unreleased validation selections in the import-only registry. Pin their weight and configuration digests to reviewed studies. Verify the browser rejects altered files and works offline with a local tokenizer. Move a model into the download list only after checking its immutable Hub revision, files and native checksums.
+
+## Confidence and closed-choice work
+
+- Reserve whole theories, including reordered facts and previously visible short prompts, before fitting. Freeze all transformations and prompt choices before test scoring. Report truncated inputs and name the upstream partition. Keep any ranking that uses both claims separate from single-question accuracy.
+- Recompute the released evidence with `python3 -S -m gpt.calibration_audit`. Report a constant probability reference, accuracy, paired outcomes, calibration error, bin counts and proper probability scores. A lower log loss alone does not establish better reasoning.
+- Charge for neutral inputs even if their outputs are shared. State how often they are recomputed. Separate the model, the probability transformation and end-to-end worker clocks. Preserve the physical token order and test the meaning of each label when mappings change.
+- Verify the ordinary and flipped mappings with `python3 -S -m gpt.contextual_audit`. The separate real-question analysis at `python3 -S -m gpt.prior_report` can be recomputed directly from released margins. Test inputs must never enter a reference estimate. A cached estimate still has an acquisition cost.

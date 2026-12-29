@@ -3,7 +3,7 @@
 const statuses = {
   measured:["Measured","A report records this behavior. The result can be negative or inconclusive."],
   implemented:["In code","A working component with no isolated performance claim."],
-  pilot:["Partial","A related component exists. The proposed comparison is still open."],
+  pilot:["Partial","A component or a limited pilot exists. The full proposal needs further testing."],
   proposed:["Proposed","A research question with a test plan. A related baseline may exist."]
 };
 const tierNotes = {
@@ -114,11 +114,14 @@ function recordName(path) {
 function note(label,text,cls="") {
   return tag("div","method-note "+cls,tag("h3","",label),tag("p","",text));
 }
+function stage(item) {
+  return item.status==="pilot" && item.evidence ? "Pilot" : statuses[item.status][0];
+}
 function method([key,v]) {
   const g=groupOf(v);
   const row=tag("details");
   row.id="t-"+key;
-  const state=tag("span","badge "+v.status,tag("span","dot"),statuses[v.status][0]);
+  const state=tag("span","badge "+v.status,tag("span","dot"),stage(v));
   const topline=tag("summary","",tag("span","mono",key),tag("strong","",v.name),
     tag("span","subtle",titleCase(v.area)),state,tag("span",g?.priority||"mono",g?.priority||"—"));
   const detail=tag("div","detail method-body",tag("p","mechanism",v.explanation));
@@ -137,6 +140,7 @@ function method([key,v]) {
     if (v.plan) links.prepend(link("strategies.html#plan-"+key,"Open the Python and Rust plan →","watch-lesson"));
     if (v.basis) links.append(link("#t-"+v.basis,"Starting point · "+atlas.techniques[v.basis].name));
     if (v.evidence) links.append(link(v.evidence,"Inspect the pilot →"));
+    for (const id of v.measured_methods || []) links.append(link("#t-"+id,id+" · "+atlas.techniques[id].name));
     if (v.pilot_summary) plan.append(tag("p","",v.pilot_summary));
     plan.append(links);
     notes.append(plan,note("Watch for",v.scope,"caution"));
@@ -175,10 +179,12 @@ function showRows() {
   const start = activePage*perPage, n = matches.length;
   get("catalog-csv").hidden=!n;
   if (n) csv("catalog-csv","forge-techniques",matches.map(([id,item])=>({
-    id:id.startsWith("B")?id:"T"+id,name:item.name,stage:statuses[item.status][0],topic:item.area,
+    id:id.startsWith("B")?id:"T"+id,name:item.name,stage:stage(item),topic:item.area,
     priority:groupOf(item)?.priority || "",issue:item.work ? github+"/issues/"+groupOf(item).issue : "",
     explanation:item.explanation,check:item.check,reading:item.papers.map(p=>atlas.references[p].url).join(" "),
     video_guide:new URL("references.html#watch-"+item.lesson,location.href).href,limits:item.scope || "",
+    pilot_summary:item.pilot_summary||"",
+    measured_methods:(item.measured_methods||[]).join(" "),
     evidence:item.evidence ? new URL(item.evidence,location.href).href : "",
     implementation:item.implementation||"", revision:item.revision||"",
     lines:(item.trace||[]).map(s=>pinnedCode(item,s)).join(" "),

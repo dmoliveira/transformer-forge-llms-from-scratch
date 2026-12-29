@@ -1,5 +1,6 @@
 """Serve the local playground on loopback, with one active sampler at a time."""
 import argparse
+import hashlib
 import json
 import mimetypes
 import os
@@ -9,6 +10,7 @@ from http.server import BaseHTTPRequestHandler, ThreadingHTTPServer
 from pathlib import Path
 from threading import Lock
 from time import perf_counter
+from urllib.parse import unquote
 
 import torch
 from safetensors.torch import load_file
@@ -55,6 +57,22 @@ def tokens(run, backend, ids, length, temperature, seed, kv_cache=False):
                 process.terminate()
 
 
+def local_model(name, run):
+    """Describe a local model without sending a path or trusting its file name."""
+    config = Config.load(run / "config.json")
+    weights = run / "weights.safetensors"
+    with weights.open("rb") as stream:
+        sha = hashlib.file_digest(stream, "sha256").hexdigest()
+    return {
+        "name": name,
+        "architecture": config.architecture,
+        "context": config.context,
+        "size": weights.stat().st_size,
+        "sha256": sha,
+        "config_sha256": hashlib.sha256((run / "config.json").read_bytes()).hexdigest(),
+    }
+
+
 class Handler(BaseHTTPRequestHandler):
     def allowed(self):
         host = f"127.0.0.1:{self.server.server_port}"
@@ -72,16 +90,13 @@ class Handler(BaseHTTPRequestHandler):
         if not self.allowed():
             return self.send_error(403)
         if self.path == "/models":
-            models = []
-            for name, run in self.server.runs.items():
-                c = Config.load(run / "config.json")
-                models.append(dict(name=name, architecture=c.architecture, context=c.context,
-                                   size=(run / "weights.safetensors").stat().st_size))
-            return self.reply(json.dumps(dict(models=models, rust=RUST.is_file())).encode(), "application/json")
+            listing = {"models": self.server.models, "rust": RUST.is_file()}
+            return self.reply(json.dumps(listing).encode(), "application/json")
         parts = self.path.split("/")
-        if len(parts) == 4 and parts[1] == "download" and parts[2] in self.server.runs:
-            if parts[3] in ("weights.safetensors", "config.json"):
-                return self.reply((self.server.runs[parts[2]] / parts[3]).read_bytes(), "application/octet-stream")
+        if len(parts) == 4 and parts[1] == "download":
+            name = unquote(parts[2])
+            if name in self.server.runs and parts[3] in ("weights.safetensors", "config.json"):
+                return self.reply((self.server.runs[name] / parts[3]).read_bytes(), "application/octet-stream")
         name = self.path[1:] or "playground.html"
         if name not in {"playground.html", "style.css", "playground.css", "playground.js", "checkpoints.json", "assets/mini.png"}:
             return self.send_error(404)
@@ -160,6 +175,7 @@ def main():
     torch.set_num_threads(4)
     with ThreadingHTTPServer(("127.0.0.1", args.port), Handler) as server:
         server.runs = selected
+        server.models = [local_model(name, run) for name, run in selected.items()]
         server.tokenizer = load_tokenizer(Path(os.getenv("FORGE_DATA", "datasets")))
         print(f"Open http://127.0.0.1:{server.server_port}/", flush=True)
         server.serve_forever()

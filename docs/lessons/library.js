@@ -124,7 +124,7 @@ function shelf() {
 function filterSources(permalink) {
   const needle=clean(get("ref-query").value), kind=get("ref-kind").value, stage=get("ref-stage").value;
   const year=get("ref-year").value;
-  filtered=references.filter(ref=>(!year||String(ref.year)===year)&&(!kind||kind===ref.kind)&&(stage==="planner"?Boolean(ref.venue):!stage||ref.uses.some(u=>u.type===stage))&&ref.search.includes(needle));
+  filtered=references.filter(ref=>(!year||String(ref.year)===year)&&(!kind||kind===ref.kind)&&(stage==="planner"?planner.has(ref.key):!stage||ref.uses.some(u=>u.type===stage))&&ref.search.includes(needle));
   const index=filtered.findIndex(ref=>ref.key===permalink);
   pageNo=index<0?0:Math.floor(index/perShelf);
   get("reading-csv").hidden=!filtered.length;
@@ -157,8 +157,10 @@ function goToSource() {
   }
   scrollHere(get(id));
 }
+let planner = new Set();
 async function initLibrary() {
-  await loadAtlas();
+  const [routes]=await Promise.all([json("research/strategies"),loadAtlas()]);
+  planner=plannerPapers(routes);
   sourceIndex();
   const years=Array.from(new Set(references.map(r=>r.year).filter(Boolean))).sort((a,b)=>b-a);
   options("ref-year",[["","All years"],...years.map(y=>[String(y),String(y)])]);
