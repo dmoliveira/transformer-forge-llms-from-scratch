@@ -1,0 +1,21 @@
+{
+  "study": "prior-001",
+  "reference_study": "calibration-001",
+  "test_study": "contextual-001",
+  "reference_report_sha256": "e1124b8782dc59a278e7124a0a3ad38801472386572ac269d266cbc709dcf08c",
+  "reference_margins_sha256": "57380ff53792be9081ecc074dd2f3ebb9dd3cc9228264d185b22db5594de3b90",
+  "width": 256,
+  "models": ["parent", "python", "rust"],
+  "engines": ["python", "rust"],
+  "sizes": [4, 16, 64, 384],
+  "focus": 384,
+  "prompt": "none",
+  "test_theories": 192,
+  "batch": 8,
+  "warmup": 5,
+  "repetitions": 101,
+  "bootstrap_pairs": 2000,
+  "bootstrap_seed": 8451,
+  "training_updates": 0,
+  "new_model_calls": 0
+}
