@@ -484,8 +484,11 @@ Run `python -m gpt.audit_sources` from a full Git clone. It reads file contents 
 | calibration-001 | `2fd2f49` | Frozen margin inference and independent fits |
 | contextual-001 | `d9f8eeb` | Neutral estimates, demonstrations and both label mappings |
 | prior-001 | `cebc523` | Earlier-question estimates and matched replay |
+| moment-001 | `baa6d8d` | Factored Adam for the tied table |
+| projection-001 | `58fef24` | Rank-eight projection and native SVD checks |
+| adapter-001 | `0e5fd71` | Rank-four adaptation on grouped arithmetic and language retention |
 
-All 412 source entries across 28 studies and the two scripts for screening and coverage match the recorded revisions. For paired-005, all 30 files match `831765b`. For paired-006, 31 of 39 match `68b879f`, including the Python and Rust model, trainer, measurement code and benchmark runner. Eight reporting, diagnostic and other experiment modules were in progress outside that base revision. The audit lists each one. The original hashes remain in the report. Reproduce the language model with the recorded settings and use this release for the additional reports. Do not assume that a checkout of the paired-006 base reproduces the entire analysis directory.
+All 464 source entries across 29 studies and the two scripts for screening and coverage match the recorded revisions. For paired-005, all 30 files match `831765b`. For paired-006, 31 of 39 match `68b879f`, including the Python and Rust model, trainer, measurement code and benchmark runner. Eight reporting, diagnostic and other experiment modules were in progress outside that base revision. The audit lists each one. The original hashes remain in the report. Reproduce the language model with the recorded settings and use this release for the additional reports. Do not assume that a checkout of the paired-006 base reproduces the entire analysis directory.
 
 When comparing methods, count each model query, including the second question in joint scoring. The matched efficiency check flagged examples where individual successes regressed despite higher aggregate accuracy in the arithmetic and ordering studies. Optimizer alignment is a numerical reproducibility result. A two-question score can consume two calls for one decision. The active-table change kept the call count and all outputs fixed.
 
@@ -836,3 +839,39 @@ python -m gpt.dsir_logits --input runs/projection-001 --output runs/projection-0
 python -m gpt.moment_report --input runs/projection-001 --base runs/moment-001 --logits runs/projection-001-logits --output runs/projection-review --tool "$EFFICIENCY_TOOL"
 python -m gpt.moment_audit --site runs/projection-review --raw runs/projection-001 --base runs/moment-001 --draws runs/dsir-001 --logits runs/projection-001-logits --tool "$EFFICIENCY_TOOL"
 ~~~
+
+## Query and value adapters
+
+Start with the [run design](ADAPTER_PLAN.md), [settings](configs/adapter-001.json) and [interactive report](https://dmoliveira.github.io/transformer-forge-llms-from-scratch/adapter.html#quality). The [LoRA paper](https://openreview.net/forum?id=nZeVKeeFYf9) motivates a small additive update. The reference here trains the same Q/V slices without a rank constraint. A broader reference updates the transformer body. The token table stays frozen throughout.
+
+### What the scores mean
+
+Each bank has 32 operand groups, four comparison thresholds per group and two complementary questions per threshold. The model chooses between the same two output rows in every case. Getting all eight right contributes one group. A constant guess gives half the individual answers and zero pairs. No answer is inferred from its complement.
+
+We use three batch orders, the same 900 updates and 32 eight-token questions per update. Each fit sees 28,800 draws with replacement from 1,696 training rows. Whole unordered pairs stay within one split. Validation has 256 questions. The original and larger-addend test banks have 256 questions each. The rank-four factors start from one saved Gaussian draw and a zero matrix. The two trainers start from identical bytes.
+
+Report every final run. The validation choice is sealed before test scoring. Uncertainty is over operand groups conditional on the trained models. Each of 2,000 paired resamples retains all repeated observations of a group. Use the 576 windows from the optimizer studies for language retention, with 48 per source and 18,432 targets per pass. The previous optimization runs and the historical GPT-2 arithmetic parent answer different questions. Compare the fixed inputs while keeping their objectives and initialization explicit.
+
+### How to reproduce it
+
+With only the public results, check all training losses, binary margins, full-language observations, shared evaluation aliases, clocks and aggregate comparisons.
+
+~~~sh
+python -S -m gpt.adapter_audit
+~~~
+
+For a fresh fit use the recorded source revision, local arithmetic-002 and projection-001 inputs and the exact two parent files. Set EFFICIENCY_TOOL to the matched-task evaluator. Run in a new checkout or give the study a fresh output path and pass that same path to the exporter and private audit.
+
+~~~sh
+source rust/env.sh
+cargo build --locked --manifest-path rust/Cargo.toml --bin transformer-forge
+export OMP_NUM_THREADS=1 RAYON_NUM_THREADS=1
+for phase in prepare preflight train evaluate
+do
+  python -m gpt.adapter_study --mode "$phase" || exit 1
+done
+python -m gpt.adapter_report --output runs/adapter-review --tool "$EFFICIENCY_TOOL"
+python -m gpt.adapter_audit --site runs/adapter-review --raw runs/adapter-001 --tool "$EFFICIENCY_TOOL"
+~~~
+
+The training logs include ten validation passes, including the original model. The worker sums include validation, file writes, startup and time spent waiting for CPU. Validation, first-token and optimizer clocks are nested measurements. Do not add them to the worker totals. The [timing table](docs/studies/adapter-001/timing.csv) retains Python and Rust results. [Evaluation aliases](docs/studies/adapter-001/references.csv) identify measurements shared by identical files.

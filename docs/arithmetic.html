@@ -50,6 +50,12 @@
     <p>Align Adam operations, parameter order and gradient clipping. All twelve repeats matched on final parameters and decisions. The accuracy limits on larger values remained.</p>
     <p><strong>Next check</strong> · Check per-update losses before interpreting backend gaps. Repeat numerical checks on each new device. <a href="lessons.html#note-optimizer-order">Evidence ↗</a></p>
   </details>
+  <details>
+    <summary><span class="finding-kind f-open">Open</span> A smaller patch faces the same eight-question test</summary>
+    <p>No method solved all eight questions for any held-out operand group in either model family. LoRA used both answers on every question bank and still failed to solve a whole group.</p>
+    <p>Replayed individual decisions, both halves of each pair and full groups. Whole-group 95% intervals for LoRA minus dense are +0.00 pp [+0.00, +0.00] for GPT-1 and +0.00 pp [+0.00, +0.00] for GPT-2.</p>
+    <p><strong>Next check</strong> · With a new validation bank, try an intervention on number representation. Keep a separate larger-addend test and charge every forward pass. <a href="lessons.html#note-adapter-quality">Evidence ↗</a></p>
+  </details>
 </div>
 <!-- END REVIEWED LESSONS -->
     <section id="encoding">

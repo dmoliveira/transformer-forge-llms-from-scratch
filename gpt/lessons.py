@@ -48,6 +48,7 @@ REPORTS = {
     "context-screen-001": "context-screen.html#map",
     "moment-001": "moment.html#quality",
     "projection-001": "projection.html#quality",
+    "adapter-001": "adapter.html#quality",
 }
 
 

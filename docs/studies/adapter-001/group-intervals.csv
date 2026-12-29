@@ -1,0 +1,5 @@
+family,bank,groups,draws,seed,delta,lo,hi,improved,regressed,unchanged
+gpt1,in_range,32,2000,8719,0,0.0,0.0,0,0,32
+gpt1,larger,32,2000,8719,0,0.0,0.0,0,0,32
+gpt2,in_range,32,2000,8719,0,0.0,0.0,0,0,32
+gpt2,larger,32,2000,8719,0,0.0,0.0,0,0,32

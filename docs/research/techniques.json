@@ -3206,10 +3206,10 @@
       "galore"
     ],
     "area": "training",
-    "status": "proposed",
+    "status": "pilot",
     "work": "optimizer",
     "basis": "B17",
-    "lesson": "blocks",
+    "lesson": "adapter",
     "scope": "Low-rank tuning is a different intervention from projecting gradients during pretraining. Matching task accuracy can conceal different changes to the original model.",
     "methodSources": [
       "lora"
@@ -3220,7 +3220,12 @@
       "control": "Compare against a full update of the same selected projections and a frozen-base control. Keep any task head identical. Reserve full-model tuning as its own reference.",
       "parity": "Agree on the slice order, scaling and initial factors. Check untouched key weights, initial logits and merged versus unmerged outputs on the same prompt batch.",
       "metric": "Grouped task accuracy, retained language loss and trainable bytes"
-    }
+    },
+    "evidence": "adapter.html#quality",
+    "pilot_summary": "A rank-four update trained 2,048 values per decoder. No method solved all eight questions for any held-out operand group in either model family.",
+    "measured_methods": [
+      "B55"
+    ]
   },
   "88": {
     "name": "Schedule-free AdamW",
@@ -4044,6 +4049,59 @@
     "revision": "58fef246a255a6272acf586055e2abc223ce6192",
     "methodSources": [
       "galore"
+    ]
+  },
+  "B55": {
+    "name": "Rank-four query and value adapters",
+    "explanation": "Freeze a pretrained matrix W and add a learned update B × A with a narrow inner dimension. Initializing one factor to zero preserves the original output on the first forward pass.",
+    "check": "A rank-four update trained 2,048 values per decoder. No method solved all eight questions for any held-out operand group in either model family.",
+    "papers": [
+      "lora",
+      "lora-svd",
+      "galore"
+    ],
+    "area": "training",
+    "status": "measured",
+    "evidence": "adapter.html#quality",
+    "code": [
+      "gpt/qv.py",
+      "rust/src/adapt.rs",
+      "gpt/fit_adapter.py",
+      "gpt/adapter_study.py"
+    ],
+    "lesson": "adapter",
+    "trace": [
+      {
+        "path": "gpt/qv.py",
+        "first": 16,
+        "last": 113
+      },
+      {
+        "path": "rust/src/adapt.rs",
+        "first": 53,
+        "last": 96
+      },
+      {
+        "path": "gpt/fit_adapter.py",
+        "first": 69,
+        "last": 146
+      },
+      {
+        "path": "gpt/adapter_study.py",
+        "first": 179,
+        "last": 234
+      }
+    ],
+    "records": [
+      "studies/adapter-001/report.json",
+      "studies/arithmetic-002/report.json",
+      "studies/projection-001/report.json"
+    ],
+    "implementation": "Freeze the pretrained model. Add B × A to each query and value matrix in both transformer blocks. The two trainers use the same saved factors, batch indices and yes/no output rows.",
+    "scope": "The three training orders share a parent. Each comparison needs eight independent binary decisions to solve a group. Retention uses full-vocabulary next-token loss. These are separate tasks.",
+    "revision": "0e5fd710ff86f166a7f9d6e196c7bbf57ed11d98",
+    "methodSources": [
+      "lora"
     ]
   }
 }

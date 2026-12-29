@@ -1,5 +1,13 @@
 # Release notes
 
+## Unreleased · Rank-four adapters
+
+- [Practice eight linked questions](https://dmoliveira.github.io/transformer-forge-llms-from-scratch/adapter.html#practice) and compare the frozen, dense Q/V, LoRA and transformer-body results. No method solved all eight questions for any held-out operand group in either model family.
+- Compared with the frozen parents, LoRA changed held-out language loss by +0.00274 on GPT-1 and +0.00575 on GPT-2. Lower is better. [Inspect the changes by source.](https://dmoliveira.github.io/transformer-forge-llms-from-scratch/adapter.html#retention)
+- Python and Rust produced matching final weights in 18/18 pairs and identical losses through every step in 18/18. All 36 saved updates reconstructed their merged models exactly. Merging changed no binary decisions. The largest change in a logit was 1e-05, with 0 changes in the full-vocabulary top choice on the verification batches.
+- The 36 fits used 900 updates each. The 156 workers took 20m 7s of combined wall time and 10m 24s of process CPU time. Peak sampled memory reached 303.9 MiB. Worker totals exclude setup of the study, verification pilots and offline analysis. [Review every run, the validation rule and timing percentiles.](https://dmoliveira.github.io/transformer-forge-llms-from-scratch/adapter.html#records)
+- [Edward Hu explains how LoRA works](https://dmoliveira.github.io/transformer-forge-llms-from-scratch/references.html#watch-adapter). At 3:14, use a 64 × 4 matrix and a 4 × 64 matrix to work out the parameter savings.
+
 ## Unreleased · Rank-eight models in the playground
 
 - Open a validation-selected file. [GPT-1 Python](https://dmoliveira.github.io/transformer-forge-llms-from-scratch/playground.html?model=adam-projected-python) · [GPT-1 Rust](https://dmoliveira.github.io/transformer-forge-llms-from-scratch/playground.html?model=adam-projected-rust) · [GPT-2 Python](https://dmoliveira.github.io/transformer-forge-llms-from-scratch/playground.html?model=gpt2-rotary-adam-projected-python) · [GPT-2 Rust](https://dmoliveira.github.io/transformer-forge-llms-from-scratch/playground.html?model=gpt2-rotary-adam-projected-rust).

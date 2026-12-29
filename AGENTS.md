@@ -54,3 +54,10 @@ Read [BENCHMARKS.md](BENCHMARKS.md) before changing the model, training loop or 
 - Require a first-update comparison before longer runs. Retain every attempted configuration. Report both training and validation losses by source and stage. Use the final validation draw across trainers for selection and report all test scores. Technical copies of a model do not add independent seeds.
 - Verify the released state counts and matched losses with `python -S -m gpt.moment_audit`. If two trainer files are identical, preserve both measurements. Register one unique file by digest with both trainer aliases. Test the report links for both and check both native engines and offline generation.
 - For the rank-eight pilot, check both the shared and native bases, explain SVD output storage and separate refresh steps from ordinary steps. Keep optimizer, decomposition and whole-step clocks nested. Verify the historical controls with **python -S -m gpt.moment_audit --site docs/studies/projection-001** and the saved probe with the private replay command in BENCHMARKS.md.
+
+## Supervised adaptation
+
+- Compare rank-constrained updates with full updates to the same query and value slices. Keep the frozen parent and the broader transformer-body reference separate. Replay the exact saved batch orders and adapter factors.
+- Check the unchanged key rows and frozen tensors, the first update, patch restoration, pre-merge and post-merge logits and both kinds of decisions. Report unrestricted word predictions independently of the two selected output rows.
+- Give individual accuracy, complementary pairs, all-eight group success and per-source language retention. Keep every question in an operand group together when resampling. The earlier direct arithmetic comparison uses a different parent.
+- Recheck the released observations with **python -S -m gpt.adapter_audit**. Report both trainer timings and both inference engines even when two checkpoint files coincide. Keep these supervised patches and merged models local.

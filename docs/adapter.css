@@ -1,0 +1,345 @@
+.lab-hero .first-draw {
+  align-self: center;
+}
+#practice h2 {
+  margin: 0.2rem 0 0.6rem;
+  font-size: clamp(1.25rem, 2vw, 1.65rem);
+  line-height: 1.18;
+}
+#practice p:not(.label) {
+  font-size: 0.93rem;
+  line-height: 1.5;
+}
+.answer-grid {
+  display: grid;
+  grid-template-columns: 1.5fr repeat(4, minmax(0, 1fr));
+  align-items: center;
+  gap: 0.36rem;
+  text-align: center;
+  font-size: 0.86rem;
+}
+.answer-grid button,
+.toy-actions button,
+.tiles button,
+.source-button {
+  appearance: none;
+  font: inherit;
+  cursor: pointer;
+  border: 1px solid #416076;
+  background: #1b3345;
+  color: #eaf4ff;
+  border-radius: 7px;
+  padding: 0.55rem 0.35rem;
+}
+.answer-grid button[data-hit="true"] {
+  background: #164d47;
+  color: #9afce2;
+  border-color: #41aa99;
+}
+.answer-grid button[data-hit="false"] {
+  background: #513028;
+  color: #ffd3ac;
+  border-color: #c67b57;
+}
+.toy-actions {
+  display: flex;
+  gap: 0.6rem;
+  flex-wrap: wrap;
+}
+.toy-actions button {
+  padding: 0.58rem 0.82rem;
+  font-size: 0.88rem;
+}
+#toy-score {
+  font-weight: 650;
+  font-variant-numeric: tabular-nums;
+  color: #ffd7a8;
+}
+#practice button:hover,
+.tiles button:hover,
+.source-button:hover {
+  border-color: white;
+}
+#practice button:focus-visible,
+.tiles button:focus-visible,
+.source-button:focus-visible {
+  outline: 3px solid #ffdf9b;
+  outline-offset: 2px;
+  z-index: 2;
+}
+.focus-controls {
+  grid-template-columns: repeat(auto-fit, minmax(145px, 1fr));
+}
+.focus-controls label:last-child {
+  grid-column: auto;
+}
+#groups h2,
+#retention h2,
+#quality h2 {
+  max-width: 32ch;
+}
+.tiles {
+  margin: 0.95rem 0;
+  display: grid;
+  grid-template-columns: repeat(16, minmax(0, 1fr));
+  gap: 0.25rem;
+}
+.tiles button {
+  font-variant-numeric: tabular-nums;
+  min-height: 32px;
+  padding: 0.44rem 0;
+  min-width: 0;
+  font-size: 0.85rem;
+  line-height: 1.05;
+  font-weight: 750;
+  border-color: #4561724d;
+}
+.tiles button[aria-pressed="true"] {
+  outline: 2px solid #ffe3ad;
+  outline-offset: 1px;
+}
+#tiles > strong {
+  font-size: 0.86rem;
+  display: block;
+}
+.method-key {
+  display: flex;
+  gap: 1rem;
+  flex-wrap: wrap;
+  margin: 0.75rem 0;
+  font-size: 0.85rem;
+}
+.method-key span::before {
+  content: "";
+  display: inline-block;
+  width: 0.76rem;
+  height: 0.76rem;
+  border-radius: 3px;
+  background: var(--ink);
+  margin-right: 0.38rem;
+}
+#heat {
+  display: grid;
+  grid-template-columns: 1.34fr repeat(3, 1fr);
+  gap: 0.3rem;
+  align-items: stretch;
+  margin: 1rem 0 1.4rem;
+  font-size: 0.89rem;
+  font-variant-numeric: tabular-nums;
+}
+#heat b,
+#heat span {
+  display: grid;
+  place-items: center;
+  padding: 0.57rem 0.1rem;
+  text-align: center;
+  line-height: 1.2;
+}
+#heat span {
+  border-radius: 0.35rem;
+}
+#heat b:first-child {
+  text-align: left;
+  justify-content: start;
+}
+.source-button {
+  text-align: left;
+  background: #102332;
+  border-color: transparent;
+  color: #c2e1f4;
+  text-wrap: pretty;
+  line-height: 1.24;
+  padding: 0.48rem;
+}
+.source-button[aria-pressed="true"] {
+  border-color: var(--gain);
+  color: var(--gain);
+}
+.time-split {
+  display: grid;
+  grid-template-columns: minmax(170px, 1fr) minmax(0, 2.2fr);
+  gap: 1.35rem;
+  align-items: center;
+}
+#breakdown,
+#heat,
+.panel,
+.lab-hero > * {
+  min-width: 0;
+}
+#decisions td {
+  text-align: center;
+}
+.good-choice {
+  color: var(--gain);
+}
+.bad-choice {
+  color: var(--cost);
+}
+.cell-margin {
+  font-size: 0.79em;
+  display: block;
+  font-variant-numeric: tabular-nums;
+}
+#heat .source-button,
+#practice .toy-actions button {
+  height: auto;
+}
+#timing svg text,
+#quality svg text,
+#learning svg text {
+  font-family: inherit;
+  font-variant-numeric: tabular-nums;
+}
+.panel svg {
+  overflow: visible;
+  display: block;
+  max-width: 100%;
+  height: auto;
+}
+#progress {
+  color: var(--uniform);
+}
+@media (max-width: 845px) {
+  .time-split {
+    grid-template-columns: minmax(0, 1fr);
+  }
+  .tiles {
+    grid-template-columns: repeat(8, minmax(0, 1fr));
+    gap: 0.32rem;
+  }
+  .focus-controls {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+  .focus-controls label:last-child {
+    grid-column: 1/-1;
+  }
+}
+@media (max-width: 570px) {
+  .answer-grid {
+    gap: 0.22rem;
+    font-size: 0.74rem;
+  }
+  .answer-grid button {
+    padding: 0.52rem 0.12rem;
+  }
+  #heat {
+    font-size: clamp(0.65rem, 2.78vw, 0.84rem);
+    gap: 0.21rem;
+    grid-template-columns: 1.35fr repeat(3, 1fr);
+  }
+  #heat .source-button {
+    font: inherit;
+    padding: 0.55rem 0.12rem;
+  }
+  .tiles {
+    gap: 0.23rem;
+  }
+  .tiles button {
+    font-size: 0.76rem;
+  }
+}
+@media (prefers-reduced-motion: no-preference) {
+  .answer-grid button,
+  .source-button,
+  .tiles button {
+    transition:
+      color 0.16s,
+      background-color 0.16s,
+      border-color 0.16s;
+  }
+  #tiles .tiles,
+  #heat span {
+    animation: adapter-in 0.23s ease-out;
+  }
+  @keyframes adapter-in {
+    from {
+      opacity: 0.65;
+      transform: translateY(2px);
+    }
+    to {
+      opacity: 1;
+      transform: none;
+    }
+  }
+}
+
+.contrast-row {
+  display: grid;
+  grid-template-columns: 7rem 1fr;
+  gap: 0.45rem 1rem;
+  margin: 1.3rem 0;
+  align-items: center;
+}
+.contrast-row strong {
+  font-size: 0.92rem;
+}
+.contrast-band {
+  display: flex;
+  height: 1rem;
+  border-radius: 0.26rem;
+  overflow: hidden;
+  box-shadow: 0 0 0 1px #ffffff25;
+}
+.contrast-counts {
+  grid-column: 2;
+  display: flex;
+  gap: 0.25rem 1.3rem;
+  flex-wrap: wrap;
+  font-size: 0.84rem;
+  font-variant-numeric: tabular-nums;
+}
+.contrast-counts span::before {
+  content: "";
+  display: inline-block;
+  background: currentColor;
+  height: 0.55rem;
+  width: 0.55rem;
+  margin-right: 0.35rem;
+  border-radius: 2px;
+}
+.segment-right {
+  background: #59e3c2;
+}
+.segment-same {
+  background: #8fadd9;
+}
+.segment-inverted {
+  background: #ffac6b;
+}
+.label-right {
+  color: #77efd6;
+}
+.label-same {
+  color: #aac9f4;
+}
+.label-inverted {
+  color: #ffc28e;
+}
+@media (max-width: 620px) {
+  .contrast-row {
+    grid-template-columns: 1fr;
+    gap: 0.36rem;
+  }
+  .contrast-counts {
+    grid-column: 1;
+    gap: 0.22rem 0.85rem;
+    font-size: 0.79rem;
+  }
+}
+@media (prefers-reduced-motion: no-preference) {
+  .contrast-band {
+    transform-origin: left;
+    animation: enter-pairs 0.25s ease-out;
+  }
+  @keyframes enter-pairs {
+    from {
+      transform: scaleX(0.95);
+      opacity: 0.7;
+    }
+    to {
+      transform: scaleX(1);
+      opacity: 1;
+    }
+  }
+}

@@ -28,7 +28,7 @@ Build a Transformer language model from scratch in **Python and Rust**. Start wi
 
 [Inside one prediction](https://dmoliveira.github.io/transformer-forge-llms-from-scratch/workshop.html) follows a single word through masking, attention, loss and cache reuse. Watch the [48-second animation](docs/lessons/one-prediction.mp4), try the four exercises, then [check the benchmark](https://dmoliveira.github.io/transformer-forge-llms-from-scratch/workshop.html#evidence) where better average loss hides a regression on stories.
 
-[18 video lessons](https://dmoliveira.github.io/transformer-forge-llms-from-scratch/references.html#watch) · [Search 153 sources and export BibTeX](https://dmoliveira.github.io/transformer-forge-llms-from-scratch/references.html#bibliography) · [Animation source](media/README.md)
+[19 video lessons](https://dmoliveira.github.io/transformer-forge-llms-from-scratch/references.html#watch) · [Search 153 sources and export BibTeX](https://dmoliveira.github.io/transformer-forge-llms-from-scratch/references.html#bibliography) · [Animation source](media/README.md)
 
 ## 📚 Books, math and reasoning
 
@@ -106,6 +106,30 @@ One 40,478 × 64 token matrix needs 2,590,592 values to remember its squared gra
 - **Source sensitivity.** GPT-2 improved on both ARC sets. Test loss rose on all ten other sources. [Change the scoring weights](https://dmoliveira.github.io/transformer-forge-llms-from-scratch/moment.html#sensitivity) without retraining.
 - **Implementation check.** 12/12 matched pairs ended with identical parameters. All update losses agreed exactly in 12/12 pairs.
 - **Time.** Training 15m 40s · Scoring 48m 37s · Generation 59m 32s. The 120 workers took 2h 03m 49s in total on a shared host. Their process CPU time totaled 10m 40s. Avoid speed rankings from this run.
+
+### 🧩 Can a small adapter learn arithmetic?
+
+[Explore all eight answers](https://dmoliveira.github.io/transformer-forge-llms-from-scratch/adapter.html#groups) · [Compare 12 sources](https://dmoliveira.github.io/transformer-forge-llms-from-scratch/adapter.html#retention) · [Timings](https://dmoliveira.github.io/transformer-forge-llms-from-scratch/adapter.html#timing) · [Watch LoRA explained by Edward Hu](https://dmoliveira.github.io/transformer-forge-llms-from-scratch/references.html#watch-adapter)
+
+**No method solved all eight questions for any held-out operand group in either model family.** The task uses two output choices. Eight correct answers on the same operands count as one solved group. Each mean spans three orders of the same training rows. An always-yes answer earns 50% accuracy and solves zero groups. LoRA preserved language performance best among the three updates. It raised mean language loss by 0.00274 for GPT-1 and 0.00575 for GPT-2.
+
+[Why accuracy stayed near 50%](https://dmoliveira.github.io/transformer-forge-llms-from-scratch/adapter.html#opposite-answers) · When ‘more’ changed to ‘less’, LoRA kept the same answer on 346/384 GPT-1 and 329/384 GPT-2 in-range pairs. On larger addends the counts rose to 375 and 366. Counts pool three orders once each.
+
+| Decoder | Updated weights | In-range accuracy | All eight /32 | Larger addends /32 | Language loss |
+|---|---|---:|---:|---:|---:|
+| GPT-1 | Frozen | 50.0% | 0.00 | 0.00 | 5.80899 |
+| GPT-1 | Dense Q/V | 50.7% | 0.00 | 0.00 | 5.84795 |
+| GPT-1 | LoRA | 50.5% | 0.00 | 0.00 | 5.81173 |
+| GPT-1 | Transformer body | 49.9% | 0.00 | 0.00 | 6.06598 |
+| GPT-2 | Frozen | 49.2% | 0.00 | 0.00 | 6.24326 |
+| GPT-2 | Dense Q/V | 51.3% | 0.00 | 0.00 | 6.33285 |
+| GPT-2 | LoRA | 50.7% | 0.00 | 0.00 | 6.24901 |
+| GPT-2 | Transformer body | 50.4% | 0.00 | 0.00 | 6.81649 |
+
+- **Training cost.** Rank four updates 2,048 query and value parameters across both blocks. Updating the same slices directly takes 16,384. An adapter stores 8,192 bytes of FP32 values and needs the original model to run.
+- **Uncertainty.** Paired differences in the percentage of groups solved were +0.00 pp [+0.00, +0.00] for GPT-1 and +0.00 pp [+0.00, +0.00] for GPT-2. Brackets give 95% percentile intervals across operand groups.
+- **Reproducibility.** Python and Rust produced matching final weights in 18/18 pairs and identical losses through every step in 18/18. For the 20 distinct files, the engines disagreed on 0/10,240 answers and 0/11,520 greedy continuations. The largest absolute differences were 0 for answer margins and 0 for 368,640 per-token losses.
+- **Time.** The 36 fits used 900 updates each. The 156 workers took 20m 7s of combined wall time and 10m 24s of process CPU time. Peak sampled memory reached 303.9 MiB. Worker totals exclude setup of the study, verification pilots and offline analysis. The supervised files stay local. [Download the evidence](https://dmoliveira.github.io/transformer-forge-llms-from-scratch/adapter.html#records) or [reproduce the comparison](BENCHMARKS.md#query-and-value-adapters).
 
 ### 🧮 Projecting the tied token gradient
 
@@ -446,7 +470,7 @@ Read [Attention Is All You Need](https://arxiv.org/abs/1706.03762), [Improving L
 
 Follow [rotary position embeddings](https://dmoliveira.github.io/transformer-forge-llms-from-scratch/techniques.html#position-check) from [RoFormer §3.2](https://arxiv.org/abs/2104.09864) to the [Python and Rust code](https://dmoliveira.github.io/transformer-forge-llms-from-scratch/techniques.html#t-B06). With 400 updates in each run, the switch raised test loss by 0.0154 nats/token in the GPT-1 continuation and lowered it by 0.0407 in GPT-2 training from scratch. Both runtimes agreed to four decimals. The two suites use the same test inputs, but their starting points and training pools differ. The result cannot establish which family benefits more.
 
-The [atlas](https://dmoliveira.github.io/transformer-forge-llms-from-scratch/techniques.html#catalog) separates 39 measured entries, 15 other components in code and 100 planned experiments, including 19 with pilots. Open any row for the source, control and limitations. The linked source snapshot documents the implementation at review time. Use the [revision audit](BENCHMARKS.md#study-source-revisions) for historical reruns. The [bibliography](https://dmoliveira.github.io/transformer-forge-llms-from-scratch/references.html#bibliography) distinguishes method papers, background readings and API guides. Download the filtered list in BibTeX or CSV.
+The [atlas](https://dmoliveira.github.io/transformer-forge-llms-from-scratch/techniques.html#catalog) separates 40 measured entries, 15 other components in code and 100 planned experiments, including 20 with pilots. Open any row for the source, control and limitations. The linked source snapshot documents the implementation at review time. Use the [revision audit](BENCHMARKS.md#study-source-revisions) for historical reruns. The [bibliography](https://dmoliveira.github.io/transformer-forge-llms-from-scratch/references.html#bibliography) distinguishes method papers, background readings and API guides. Download the filtered list in BibTeX or CSV.
 
 ### 🧭 Choose an experiment
 

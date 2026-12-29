@@ -36,6 +36,11 @@
       "sha256": "8b0345bb88e43fdf595ccd56724e95412aec2d0fd325af48712ac58c30d79c71",
       "page": "decisions.html#active-cost"
     },
+    "adapter-001": {
+      "report": "studies/adapter-001/report.json",
+      "sha256": "47eee0535e3b4f197d5281c60ef7c02ec0353bfc9ecae79953daae680f3e2396",
+      "page": "adapter.html#quality"
+    },
     "arithmetic-001": {
       "report": "studies/arithmetic-001/report.json",
       "sha256": "ffde823f845aae98100366f2805ebd603dac0126854d2fc51562b3962a1fe12b",
@@ -1134,6 +1139,80 @@
       "studies": [
         "projection-001",
         "moment-001"
+      ]
+    },
+    {
+      "id": "adapter-cost",
+      "topic": "Parameter efficiency",
+      "status": "Tradeoff",
+      "title": "A smaller update still needs the full parent",
+      "observed": "LoRA trained 2,048 values instead of 16,384. Its two Adam moments needed 16,384 bytes. Mean peak worker memory was 208.8 MiB for LoRA and 209.0 MiB for dense Q/V.",
+      "response": "Kept the adapter payload, Adam state and full process memory separate. Both methods retain the 2.7M-parameter model.",
+      "next": "Repeat over several input lengths and larger models. Include peak activations and temporary buffers.",
+      "studies": [
+        "adapter-001"
+      ]
+    },
+    {
+      "id": "adapter-merge",
+      "topic": "Implementation",
+      "status": "Tradeoff",
+      "title": "The order of floating-point operations matters when merging",
+      "observed": "All 36 saved updates reconstructed their merged models exactly. Merging changed no binary decisions. The largest change in a logit was 1e-05, with 0 changes in the full-vocabulary top choice on the verification batches.",
+      "response": "Python and Rust produced matching final weights in 18/18 pairs and identical losses through every step in 18/18. We reloaded the patches and compared all 40,478 logits for each of 32 validation inputs per run before and after merging.",
+      "next": "Check a larger validation bank for changes in very small decision margins. Repeat before reducing precision.",
+      "studies": [
+        "adapter-001"
+      ]
+    },
+    {
+      "id": "adapter-opposites",
+      "topic": "Arithmetic",
+      "status": "Open",
+      "title": "The answer rarely changed with the comparison word",
+      "observed": "When ‘more’ changed to ‘less’, LoRA kept the same answer on 346/384 GPT-1 and 329/384 GPT-2 in-range pairs. On larger addends the counts rose to 375 and 366.",
+      "response": "Each same-answer pair contributes exactly one correct response. We now split the 128 pairs in each run into both right, same answer and both wrong. The chart checks all 256 possible answer patterns.",
+      "next": "Run a fresh validation probe on the comparison word alone, with the numerical relation supplied. Compare with the full addition task to separate word choice from calculation.",
+      "studies": [
+        "adapter-001"
+      ]
+    },
+    {
+      "id": "adapter-quality",
+      "topic": "Arithmetic",
+      "status": "Open",
+      "title": "A smaller patch faces the same eight-question test",
+      "observed": "No method solved all eight questions for any held-out operand group in either model family. LoRA used both answers on every question bank and still failed to solve a whole group.",
+      "response": "Replayed individual decisions, both halves of each pair and full groups. Whole-group 95% intervals for LoRA minus dense are +0.00 pp [+0.00, +0.00] for GPT-1 and +0.00 pp [+0.00, +0.00] for GPT-2.",
+      "next": "With a new validation bank, try an intervention on number representation. Keep a separate larger-addend test and charge every forward pass.",
+      "studies": [
+        "adapter-001",
+        "arithmetic-002"
+      ]
+    },
+    {
+      "id": "adapter-language",
+      "topic": "Retention",
+      "status": "Tradeoff",
+      "title": "Freezing the word table still changes the language model",
+      "observed": "Compared with the frozen parents, LoRA changed held-out language loss by +0.00274 on GPT-1 and +0.00575 on GPT-2. Lower is better.",
+      "response": "Reused exactly 18,432 language targets per evaluation. Measured all 12 sources and compared each fit to its own original parent before checking earlier optimizer runs.",
+      "next": "Compare runs at the same arithmetic accuracy and report the worst affected source. Recheck on newly reserved text.",
+      "studies": [
+        "adapter-001",
+        "projection-001"
+      ]
+    },
+    {
+      "id": "adapter-runtime",
+      "topic": "Reproducibility",
+      "status": "Tradeoff",
+      "title": "Shared files let us count actual inference work",
+      "observed": "For the 20 distinct files, the engines disagreed on 0/10,240 answers and 0/11,520 greedy continuations. The largest absolute differences were 0 for answer margins and 0 for 368,640 per-token losses.",
+      "response": "The 36 fits used 900 updates each. The 156 workers took 20m 7s of combined wall time and 10m 24s of process CPU time. Peak sampled memory reached 303.9 MiB. Worker totals exclude setup of the study, verification pilots and offline analysis. Identical trainer files share evaluation results within each engine, while each training worker retains its own record.",
+      "next": "Repeat latency trials on an idle machine before ranking the two runtimes.",
+      "studies": [
+        "adapter-001"
       ]
     }
   ]
