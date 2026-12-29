@@ -77,8 +77,12 @@ function discardWorker() {
   worker.terminate();
   worker = undefined;
 }
+function currentCheckpoint() {
+  const item=models[el("model").selectedIndex];
+  return local ? item : window.ForgeTools.trainingFile(item,el("trainer-file").value);
+}
 function linkStudy() {
-  const {experiment,architecture,trainer,seed,aliases}=models[el("model").selectedIndex];
+  const {experiment,architecture,trainer,seed,aliases}=currentCheckpoint();
   const paired=el("study-paired");
   paired.hidden=true;
   paired.removeAttribute("href");
@@ -110,11 +114,21 @@ function linkStudy() {
   }
   el("study").href=url.href;
 }
-function selectModel() {
+function selectModel(requested) {
   picker();
   timing.reset();
   discardWorker();
-  const model = models[el("model").selectedIndex];
+  const canonical=models[el("model").selectedIndex];
+  const versions=el("trainer-file");
+  versions.replaceChildren();
+  const paired=!local&&!canonical.file&&canonical.aliases?.length;
+  el("paired-files").hidden=!paired;
+  if(paired) {
+    for(const entry of [canonical,...canonical.aliases])
+      versions.add(new Option(entry.trainer==="python"?"Python · PyTorch":"Rust · LibTorch",entry.name));
+    versions.value=window.ForgeTools.trainingFile(canonical,requested).name;
+  }
+  const model=currentCheckpoint();
   const {name,context,size,architecture,hub,parameters} = model;
   const second = architecture === "gpt2";
   const card = hub ? hub.split("/resolve/")[0] :
@@ -189,7 +203,7 @@ async function init() {
   const requested = new URLSearchParams(location.search).get("model");
   const chosen=models.find(m=>m.name===requested) || models.find(m=>m.aliases?.some(a=>a.name===requested));
   if(chosen) el("model").value=chosen.name;
-  selectModel();
+  selectModel(requested);
   el("controls").disabled=false;
   el("status").textContent=local ? "Local CPU ready" : "First run downloads weights and tokenizer. Your prompt stays in this browser.";
 }
@@ -225,11 +239,12 @@ function update(d) {
 }
 document.querySelector("form").onsubmit=async event=>{
   event.preventDefault();
-  const data={name:el("model").value,backend:el("backend").value,prompt:el("prompt").value.trim(),
+  const checkpoint=currentCheckpoint();
+  const data={name:checkpoint.name,backend:el("backend").value,prompt:el("prompt").value.trim(),
     length:+el("length").value,temp:+el("temp").value,seed:+el("seed").value,kv_cache:el("kv").checked};
   if(!data.prompt) return finish("Please enter a prompt.");
   el("controls").disabled=true;
-  timing.start(models[el("model").selectedIndex],data);
+  timing.start(checkpoint,data);
   el("stop").hidden=false;
   el("status").textContent="Loading "+data.name+"…";
   el("output").textContent="";
@@ -239,7 +254,7 @@ document.querySelector("form").onsubmit=async event=>{
     worker??=new Worker("sampler.js");
     worker.onmessage=e=>update(e.data);
     worker.onerror=()=>finish("Browser inference unavailable. Try local mode.");
-    worker.postMessage({...data,checkpoint:models[el("model").selectedIndex],tokenizer});
+    worker.postMessage({...data,checkpoint,tokenizer});
     return;
   }
   controller=new AbortController();
@@ -264,7 +279,8 @@ document.querySelector("form").onsubmit=async event=>{
 };
 el("stop").onclick=()=>finish("Stopped");
 el("temp").oninput=e=>el("temperature").textContent=e.target.value;
-el("model").onchange=selectModel;
+el("model").onchange=event=>selectModel(event.detail);
+el("trainer-file").onchange=event=>selectModel(event.target.value);
 el("backend").onchange=linkStudy;
 document.querySelectorAll(".controls button").forEach(b=>b.onclick=()=>el("prompt").value=b.textContent);
 init().catch(()=>finish("Unable to load models. Check the checkpoint registry or local server."));

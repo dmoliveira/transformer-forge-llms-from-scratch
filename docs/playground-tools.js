@@ -13,6 +13,21 @@
       p99_ms: quantile(0.99),
     };
   }
+  // Only a pinned trainer alias may change the remote file. Local imports
+  // identify content, so they never claim a particular training executable.
+  function trainingFile(checkpoint, name) {
+    if (checkpoint.file || !checkpoint.hub || !checkpoint.aliases?.length) return checkpoint;
+    const alternate = checkpoint.aliases.find((a) => a.name === name || a.trainer === name);
+    const identity = alternate || checkpoint;
+    return {
+      ...checkpoint,
+      name: identity.name,
+      run: identity.run,
+      config: identity.config,
+      trainer: identity.trainer,
+      releaseTrainer: identity.trainer,
+    };
+  }
   function begin(checkpoint, settings) {
     const { backend, seed, length, temp, kv_cache } = settings;
     return {
@@ -28,6 +43,9 @@
         study: checkpoint.experiment ?? null,
         trainer: checkpoint.aliases?.length ? "python+rust" : (checkpoint.trainer ?? null),
         selection_seed: checkpoint.seed ?? null,
+        trainer_file: ["python", "rust"].includes(checkpoint.releaseTrainer)
+          ? checkpoint.releaseTrainer
+          : null,
       },
       settings: { seed, requested_tokens: length, temperature: temp, kv_cache, top_k: 40 },
       input_tokens: null,
@@ -79,6 +97,7 @@
         model.architecture,
         model.description,
         ...people,
+        ...(model.aliases || []).flatMap((entry) => [entry.name, entry.run]),
       ]
         .filter(Boolean)
         .join(" "),
@@ -100,7 +119,7 @@
     );
   }
   if (typeof module !== "undefined" && module.exports) {
-    module.exports = { begin, record, distribution, matches };
+    module.exports = { begin, record, distribution, matches, trainingFile };
     return;
   }
   const el = (k) => document.getElementById(k);
@@ -125,9 +144,13 @@
         );
     const choose = (i) => {
       dialog.close();
-      if (i !== position()) {
+      const trainer = el("trainer-choice").value;
+      const requested =
+        trainer ||
+        (/\brust\b/i.test(input.value) ? "rust" : /\bpython\b/i.test(input.value) ? "python" : "");
+      if (i !== position() || (requested && getModels()[i].aliases?.length)) {
         el("model").selectedIndex = i;
-        el("model").dispatchEvent(new Event("change"));
+        el("model").dispatchEvent(new CustomEvent("change", { detail: requested }));
       }
     };
     const paint = () => {
@@ -285,5 +308,5 @@
       },
     };
   }
-  window.ForgeTools = { catalog, timing };
+  window.ForgeTools = { catalog, timing, trainingFile };
 })();

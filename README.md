@@ -6,7 +6,7 @@
 
 [🧭 Technique atlas](https://dmoliveira.github.io/transformer-forge-llms-from-scratch/techniques.html) · [🗂️ Data atlas](https://dmoliveira.github.io/transformer-forge-llms-from-scratch/corpora.html) · [Prioritized experiments](https://dmoliveira.github.io/transformer-forge-llms-from-scratch/techniques.html#queue) · [Research issues](https://github.com/dmoliveira/transformer-forge-llms-from-scratch/issues?q=is%3Aissue%20label%3Aresearch)
 
-**[▶ Try 35 published checkpoints in the browser](https://dmoliveira.github.io/transformer-forge-llms-from-scratch/playground.html)** · [🤗 GPT-1 weights](https://huggingface.co/dmztheone/transformer-forge-gpt1-2.7m) · [🤗 GPT-2 weights](https://huggingface.co/dmztheone/transformer-forge-gpt2-mini) · [GPT-1 card](MODEL_CARD.md) · [GPT-2 card](GPT2_MODEL_CARD.md)
+**[▶ Try 37 published checkpoints in the browser](https://dmoliveira.github.io/transformer-forge-llms-from-scratch/playground.html)** · [🤗 GPT-1 weights](https://huggingface.co/dmztheone/transformer-forge-gpt1-2.7m) · [🤗 GPT-2 weights](https://huggingface.co/dmztheone/transformer-forge-gpt2-mini) · [GPT-1 card](MODEL_CARD.md) · [GPT-2 card](GPT2_MODEL_CARD.md)
 
 <p align="center">
   <a href="https://dmoliveira.github.io/transformer-forge-llms-from-scratch/"><img alt="GitHub Pages" src="https://img.shields.io/badge/Pages-Explore-117f91?style=flat-square&amp;logo=githubpages&amp;logoColor=white"></a>
@@ -80,6 +80,10 @@ We tested the same 64 generated sums with an answer-only, worked or unrelated ex
 The early checkpoints had only 56 training updates. The 32-position models used a four-token output budget, which can cut off a derivation. These generated sums have not been individually screened against pretraining. [Inspect both tests and their raw numeric logs](https://dmoliveira.github.io/transformer-forge-llms-from-scratch/prompting.html) · [Read the failure notes](https://dmoliveira.github.io/transformer-forge-llms-from-scratch/lessons.html#note-prompt-collapse)
 
 ### 🧮 Factoring Adam’s second moment
+
+**Run or download the selected file** · [GPT-1 Python](https://dmoliveira.github.io/transformer-forge-llms-from-scratch/playground.html?model=adam-factored-python) · [GPT-1 Rust](https://dmoliveira.github.io/transformer-forge-llms-from-scratch/playground.html?model=adam-factored-rust) · [GPT-2 Python](https://dmoliveira.github.io/transformer-forge-llms-from-scratch/playground.html?model=gpt2-rotary-adam-factored-python) · [GPT-2 Rust](https://dmoliveira.github.io/transformer-forge-llms-from-scratch/playground.html?model=gpt2-rotary-adam-factored-rust)
+
+Both trainers wrote identical weights within each family. The playground lists one checkpoint per family for this study. Choose the training file to open its download and experiment record. The browser can also [verify a renamed copy offline](https://dmoliveira.github.io/transformer-forge-llms-from-scratch/playground.html#local-files).
 
 [Explore the report](https://dmoliveira.github.io/transformer-forge-llms-from-scratch/moment.html#quality) · [Memory](https://dmoliveira.github.io/transformer-forge-llms-from-scratch/moment.html#memory) · [Dataset losses](https://dmoliveira.github.io/transformer-forge-llms-from-scratch/moment.html#learning) · [Python and Rust](https://dmoliveira.github.io/transformer-forge-llms-from-scratch/moment.html#compare) · [Timing](https://dmoliveira.github.io/transformer-forge-llms-from-scratch/moment.html#timing) · [Design](MOMENT_PLAN.md)
 

@@ -220,7 +220,7 @@
         cfg.families
           .flatMap((fam) =>
             engines.map(
-              (t) => "runs/moment-001/" + [fam, selection[fam].seed, "factored", t].join("-"),
+              (t) => "hf:" + (fam === "gpt2" ? "gpt2-rotary-" : "") + "adam-factored-" + t,
             ),
           )
           .join(" \\\n  "),

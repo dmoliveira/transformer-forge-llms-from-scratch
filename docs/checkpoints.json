@@ -9,7 +9,7 @@
       "context": 32,
       "size": 10772648,
       "parameters": 2692608,
-      "hub": "https://huggingface.co/dmztheone/transformer-forge-gpt1-2.7m/resolve/ef31af1e89ae66a796bd90f97b714e2dbb2b4558/",
+      "hub": "https://huggingface.co/dmztheone/transformer-forge-gpt1-2.7m/resolve/f64a8e9d19b2c43c45debe0af3e92665f0287dbd/",
       "sha256": "ac28378de5b7f717d22b57a716b68e1a7522d43fd8f3af6b3b11fbda79bbace9",
       "config": "config.json",
       "config_sha256": "49d655f0750169e0b7839199a2b27bd99bab5cd4e1a1197e105bf478e2486fde",
@@ -24,7 +24,7 @@
       "context": 32,
       "size": 10772648,
       "parameters": 2692608,
-      "hub": "https://huggingface.co/dmztheone/transformer-forge-gpt1-2.7m/resolve/ef31af1e89ae66a796bd90f97b714e2dbb2b4558/",
+      "hub": "https://huggingface.co/dmztheone/transformer-forge-gpt1-2.7m/resolve/f64a8e9d19b2c43c45debe0af3e92665f0287dbd/",
       "sha256": "ccda122471ef6f96c7308f18f0d9b2b48f99e1eb8d8391779c8c7cbb21d051ae",
       "config": "blend12-python.json",
       "config_sha256": "f5448bef3c34fa4f224f82a651d3c8a6a99179e6e115932c0374ce7034d05902",
@@ -39,7 +39,7 @@
       "context": 32,
       "size": 10772648,
       "parameters": 2692608,
-      "hub": "https://huggingface.co/dmztheone/transformer-forge-gpt1-2.7m/resolve/ef31af1e89ae66a796bd90f97b714e2dbb2b4558/",
+      "hub": "https://huggingface.co/dmztheone/transformer-forge-gpt1-2.7m/resolve/f64a8e9d19b2c43c45debe0af3e92665f0287dbd/",
       "sha256": "54173321ae81bc51943fa60dcfbd30d4fe1deed7006dc5cf1c9a34242a0859f8",
       "config": "blend12-rust.json",
       "config_sha256": "f5448bef3c34fa4f224f82a651d3c8a6a99179e6e115932c0374ce7034d05902",
@@ -54,7 +54,7 @@
       "context": 32,
       "size": 10772648,
       "parameters": 2692608,
-      "hub": "https://huggingface.co/dmztheone/transformer-forge-gpt1-2.7m/resolve/ef31af1e89ae66a796bd90f97b714e2dbb2b4558/",
+      "hub": "https://huggingface.co/dmztheone/transformer-forge-gpt1-2.7m/resolve/f64a8e9d19b2c43c45debe0af3e92665f0287dbd/",
       "sha256": "1489403ce4d306d5f00ba1ea14e178bd5ab6e1508dba88f40f9e2bd780fb65be",
       "config": "practice-arithmetic-python.json",
       "config_sha256": "e1decb2e3886f3af8280015fbcf3a486652f3d9c828460e7ea35dd8c5fdfab24",
@@ -69,7 +69,7 @@
       "context": 32,
       "size": 10772648,
       "parameters": 2692608,
-      "hub": "https://huggingface.co/dmztheone/transformer-forge-gpt1-2.7m/resolve/ef31af1e89ae66a796bd90f97b714e2dbb2b4558/",
+      "hub": "https://huggingface.co/dmztheone/transformer-forge-gpt1-2.7m/resolve/f64a8e9d19b2c43c45debe0af3e92665f0287dbd/",
       "sha256": "9e3141028ef28291268364e8b024e7b2fe36c9f41b7d55c37bd7c0a75a84cfa4",
       "config": "practice-arithmetic-rust.json",
       "config_sha256": "e1decb2e3886f3af8280015fbcf3a486652f3d9c828460e7ea35dd8c5fdfab24",
@@ -84,7 +84,7 @@
       "context": 32,
       "size": 10772648,
       "parameters": 2692608,
-      "hub": "https://huggingface.co/dmztheone/transformer-forge-gpt1-2.7m/resolve/ef31af1e89ae66a796bd90f97b714e2dbb2b4558/",
+      "hub": "https://huggingface.co/dmztheone/transformer-forge-gpt1-2.7m/resolve/f64a8e9d19b2c43c45debe0af3e92665f0287dbd/",
       "sha256": "18c394563f80d68511040ac069c2c90c1f19432f50a6a2a230e139229244d248",
       "config": "rehearsal-mixed-python.json",
       "config_sha256": "e1decb2e3886f3af8280015fbcf3a486652f3d9c828460e7ea35dd8c5fdfab24",
@@ -99,7 +99,7 @@
       "context": 32,
       "size": 10772648,
       "parameters": 2692608,
-      "hub": "https://huggingface.co/dmztheone/transformer-forge-gpt1-2.7m/resolve/ef31af1e89ae66a796bd90f97b714e2dbb2b4558/",
+      "hub": "https://huggingface.co/dmztheone/transformer-forge-gpt1-2.7m/resolve/f64a8e9d19b2c43c45debe0af3e92665f0287dbd/",
       "sha256": "7b70622d86fe672fcbbacc94b784efafa70bba2cb4a2cdfbcd4beade3b4b5eb4",
       "config": "rehearsal-mixed-rust.json",
       "config_sha256": "e1decb2e3886f3af8280015fbcf3a486652f3d9c828460e7ea35dd8c5fdfab24",
@@ -114,7 +114,7 @@
       "context": 32,
       "size": 10773320,
       "parameters": 2692736,
-      "hub": "https://huggingface.co/dmztheone/transformer-forge-gpt2-mini/resolve/147a2c9fa9eeb35cbbfe9260b654e26937d239ae/",
+      "hub": "https://huggingface.co/dmztheone/transformer-forge-gpt2-mini/resolve/a881b5176815e5ab37d73f33f04c1b0f2da597f1/",
       "sha256": "564da4d3731ad3db875416226c4bce379c1a876584763baf3b152258c7a53893",
       "config": "gpt2-rotary-rehearsal-mixed-python.json",
       "config_sha256": "fd273197bd48def0d2b6e7d35495816997add49185599dd80d8b337a961b2e82",
@@ -129,7 +129,7 @@
       "context": 32,
       "size": 10773320,
       "parameters": 2692736,
-      "hub": "https://huggingface.co/dmztheone/transformer-forge-gpt2-mini/resolve/147a2c9fa9eeb35cbbfe9260b654e26937d239ae/",
+      "hub": "https://huggingface.co/dmztheone/transformer-forge-gpt2-mini/resolve/a881b5176815e5ab37d73f33f04c1b0f2da597f1/",
       "sha256": "649e6f43d1548985c27c86b07a1b5ea2e13c6aca940c3c10ba836a58ea50f662",
       "config": "gpt2-rotary-rehearsal-mixed-rust.json",
       "config_sha256": "fd273197bd48def0d2b6e7d35495816997add49185599dd80d8b337a961b2e82",
@@ -144,7 +144,7 @@
       "context": 32,
       "size": 10773320,
       "parameters": 2692736,
-      "hub": "https://huggingface.co/dmztheone/transformer-forge-gpt2-mini/resolve/147a2c9fa9eeb35cbbfe9260b654e26937d239ae/",
+      "hub": "https://huggingface.co/dmztheone/transformer-forge-gpt2-mini/resolve/a881b5176815e5ab37d73f33f04c1b0f2da597f1/",
       "sha256": "19960054d2541ea60449005ceebc276bc0531b1ca998b094a6758230d58a2a69",
       "config": "gpt2-rotary-practice-arithmetic-python.json",
       "config_sha256": "fd273197bd48def0d2b6e7d35495816997add49185599dd80d8b337a961b2e82",
@@ -159,7 +159,7 @@
       "context": 32,
       "size": 10773320,
       "parameters": 2692736,
-      "hub": "https://huggingface.co/dmztheone/transformer-forge-gpt2-mini/resolve/147a2c9fa9eeb35cbbfe9260b654e26937d239ae/",
+      "hub": "https://huggingface.co/dmztheone/transformer-forge-gpt2-mini/resolve/a881b5176815e5ab37d73f33f04c1b0f2da597f1/",
       "sha256": "ace3a2c546c4d8d31d9a02460c4b1c1d53230f2f7148a7a0c4a9d43d3c16b325",
       "config": "gpt2-rotary-practice-arithmetic-rust.json",
       "config_sha256": "fd273197bd48def0d2b6e7d35495816997add49185599dd80d8b337a961b2e82",
@@ -174,7 +174,7 @@
       "context": 32,
       "size": 10773320,
       "parameters": 2692736,
-      "hub": "https://huggingface.co/dmztheone/transformer-forge-gpt2-mini/resolve/147a2c9fa9eeb35cbbfe9260b654e26937d239ae/",
+      "hub": "https://huggingface.co/dmztheone/transformer-forge-gpt2-mini/resolve/a881b5176815e5ab37d73f33f04c1b0f2da597f1/",
       "sha256": "f4448a7e45e948d5887cdab65461718ae16552ea41b3d53e1b051bc6c953d024",
       "config": "gpt2-rotary-blend12-python.json",
       "config_sha256": "c2704c39d140535362f5852d771009d49beb3c3adb661c667d7d63b9ed35593a",
@@ -189,7 +189,7 @@
       "context": 32,
       "size": 10773320,
       "parameters": 2692736,
-      "hub": "https://huggingface.co/dmztheone/transformer-forge-gpt2-mini/resolve/147a2c9fa9eeb35cbbfe9260b654e26937d239ae/",
+      "hub": "https://huggingface.co/dmztheone/transformer-forge-gpt2-mini/resolve/a881b5176815e5ab37d73f33f04c1b0f2da597f1/",
       "sha256": "3b0e81c6387be94fa4972ba0a500e8c2a706177db6e6a9b6b2424bf799e1cb80",
       "config": "gpt2-rotary-blend12-rust.json",
       "config_sha256": "c2704c39d140535362f5852d771009d49beb3c3adb661c667d7d63b9ed35593a",
@@ -204,7 +204,7 @@
       "context": 32,
       "size": 10773320,
       "parameters": 2692736,
-      "hub": "https://huggingface.co/dmztheone/transformer-forge-gpt2-mini/resolve/147a2c9fa9eeb35cbbfe9260b654e26937d239ae/",
+      "hub": "https://huggingface.co/dmztheone/transformer-forge-gpt2-mini/resolve/a881b5176815e5ab37d73f33f04c1b0f2da597f1/",
       "sha256": "a8568f36be02f720d98df09cfc615c4e43ae3501d40cb3469ed389653d5106db",
       "config": "gpt2-rotary-python.json",
       "config_sha256": "c2704c39d140535362f5852d771009d49beb3c3adb661c667d7d63b9ed35593a",
@@ -219,7 +219,7 @@
       "context": 32,
       "size": 10773320,
       "parameters": 2692736,
-      "hub": "https://huggingface.co/dmztheone/transformer-forge-gpt2-mini/resolve/147a2c9fa9eeb35cbbfe9260b654e26937d239ae/",
+      "hub": "https://huggingface.co/dmztheone/transformer-forge-gpt2-mini/resolve/a881b5176815e5ab37d73f33f04c1b0f2da597f1/",
       "sha256": "0e71fb7852d3024f2e0b10aff7c5d3a6bae7bf1f5bbb01782a30d6ce83bff317",
       "config": "gpt2-rotary-rust.json",
       "config_sha256": "c2704c39d140535362f5852d771009d49beb3c3adb661c667d7d63b9ed35593a",
@@ -234,7 +234,7 @@
       "context": 32,
       "size": 10773320,
       "parameters": 2692736,
-      "hub": "https://huggingface.co/dmztheone/transformer-forge-gpt2-mini/resolve/147a2c9fa9eeb35cbbfe9260b654e26937d239ae/",
+      "hub": "https://huggingface.co/dmztheone/transformer-forge-gpt2-mini/resolve/a881b5176815e5ab37d73f33f04c1b0f2da597f1/",
       "sha256": "87cfe6ab80b9ad8afef59bcd25573dd427ae7b97de2640a7aa7c8b377f6b266c",
       "config": "gpt2-python.json",
       "config_sha256": "32f5e79b1396a2107e65aa11fec12555f22af187aec0845572a748a783e1d1b2",
@@ -249,7 +249,7 @@
       "context": 32,
       "size": 10773320,
       "parameters": 2692736,
-      "hub": "https://huggingface.co/dmztheone/transformer-forge-gpt2-mini/resolve/147a2c9fa9eeb35cbbfe9260b654e26937d239ae/",
+      "hub": "https://huggingface.co/dmztheone/transformer-forge-gpt2-mini/resolve/a881b5176815e5ab37d73f33f04c1b0f2da597f1/",
       "sha256": "aeda59bf7a491562d29a7cb01f86dee3724a1157d10950a5e6cfb89b98eb88b4",
       "config": "gpt2-rust.json",
       "config_sha256": "32f5e79b1396a2107e65aa11fec12555f22af187aec0845572a748a783e1d1b2",
@@ -264,7 +264,7 @@
       "context": 32,
       "size": 10772648,
       "parameters": 2692608,
-      "hub": "https://huggingface.co/dmztheone/transformer-forge-gpt1-2.7m/resolve/ef31af1e89ae66a796bd90f97b714e2dbb2b4558/",
+      "hub": "https://huggingface.co/dmztheone/transformer-forge-gpt1-2.7m/resolve/f64a8e9d19b2c43c45debe0af3e92665f0287dbd/",
       "sha256": "bf9620522dac9092d5179da4ae68acbcc31c4d5802021a1e24aa5cbd685385e4",
       "config": "mixed-python.json",
       "config_sha256": "6e8f7e2fbfd34ad3c9c40a41d3e7a1854d927a21caf9659421fc00df67a99bfe",
@@ -279,7 +279,7 @@
       "context": 32,
       "size": 10772648,
       "parameters": 2692608,
-      "hub": "https://huggingface.co/dmztheone/transformer-forge-gpt1-2.7m/resolve/ef31af1e89ae66a796bd90f97b714e2dbb2b4558/",
+      "hub": "https://huggingface.co/dmztheone/transformer-forge-gpt1-2.7m/resolve/f64a8e9d19b2c43c45debe0af3e92665f0287dbd/",
       "sha256": "2b4e91423cf9bdc5fdd9c3727f36eb8ae615e4cd22ed75ffa58fac54484de9b4",
       "config": "mixed-rust.json",
       "config_sha256": "6e8f7e2fbfd34ad3c9c40a41d3e7a1854d927a21caf9659421fc00df67a99bfe",
@@ -294,7 +294,7 @@
       "context": 32,
       "size": 10772648,
       "parameters": 2692608,
-      "hub": "https://huggingface.co/dmztheone/transformer-forge-gpt1-2.7m/resolve/ef31af1e89ae66a796bd90f97b714e2dbb2b4558/",
+      "hub": "https://huggingface.co/dmztheone/transformer-forge-gpt1-2.7m/resolve/f64a8e9d19b2c43c45debe0af3e92665f0287dbd/",
       "sha256": "950a25bd9137f08c1971d4c1dcef3c577ab8942bfd63973a59bea455c6a79fca",
       "config": "config.json",
       "config_sha256": "49d655f0750169e0b7839199a2b27bd99bab5cd4e1a1197e105bf478e2486fde",
@@ -309,7 +309,7 @@
       "context": 32,
       "size": 10772648,
       "parameters": 2692608,
-      "hub": "https://huggingface.co/dmztheone/transformer-forge-gpt1-2.7m/resolve/ef31af1e89ae66a796bd90f97b714e2dbb2b4558/",
+      "hub": "https://huggingface.co/dmztheone/transformer-forge-gpt1-2.7m/resolve/f64a8e9d19b2c43c45debe0af3e92665f0287dbd/",
       "sha256": "af3e8c51d0a757c7288b14790bffdec7c12ba8f6c94b639f513034a04b8e561e",
       "config": "config.json",
       "config_sha256": "49d655f0750169e0b7839199a2b27bd99bab5cd4e1a1197e105bf478e2486fde",
@@ -324,7 +324,7 @@
       "context": 32,
       "size": 10772648,
       "parameters": 2692608,
-      "hub": "https://huggingface.co/dmztheone/transformer-forge-gpt1-2.7m/resolve/ef31af1e89ae66a796bd90f97b714e2dbb2b4558/",
+      "hub": "https://huggingface.co/dmztheone/transformer-forge-gpt1-2.7m/resolve/f64a8e9d19b2c43c45debe0af3e92665f0287dbd/",
       "sha256": "b2416740da64393c0d1be57c11dff719092f1e71a71f02c6c5be87f0ece09ea4",
       "config": "lower-lr.json",
       "config_sha256": "a9f68d64e0aa4e0ec2a27453a78cc44a2c1196b9e593cd0b82be075436d482e6",
@@ -339,7 +339,7 @@
       "context": 32,
       "size": 10772648,
       "parameters": 2692608,
-      "hub": "https://huggingface.co/dmztheone/transformer-forge-gpt1-2.7m/resolve/ef31af1e89ae66a796bd90f97b714e2dbb2b4558/",
+      "hub": "https://huggingface.co/dmztheone/transformer-forge-gpt1-2.7m/resolve/f64a8e9d19b2c43c45debe0af3e92665f0287dbd/",
       "sha256": "059865e1e8c819f1a1af42629547871825b504d84dbf90817d04b571dbd0c6e3",
       "config": "lower-lr.json",
       "config_sha256": "a9f68d64e0aa4e0ec2a27453a78cc44a2c1196b9e593cd0b82be075436d482e6",
@@ -361,7 +361,7 @@
       "experiment": "curriculum-001",
       "config": "curriculum-adaptive-python.json",
       "run": "gpt1-137-adaptive-python",
-      "hub": "https://huggingface.co/dmztheone/transformer-forge-gpt1-2.7m/resolve/ef31af1e89ae66a796bd90f97b714e2dbb2b4558/"
+      "hub": "https://huggingface.co/dmztheone/transformer-forge-gpt1-2.7m/resolve/f64a8e9d19b2c43c45debe0af3e92665f0287dbd/"
     },
     {
       "name": "curriculum-adaptive-rust",
@@ -379,7 +379,7 @@
       "experiment": "curriculum-001",
       "config": "curriculum-adaptive-rust.json",
       "run": "gpt1-137-adaptive-rust",
-      "hub": "https://huggingface.co/dmztheone/transformer-forge-gpt1-2.7m/resolve/ef31af1e89ae66a796bd90f97b714e2dbb2b4558/"
+      "hub": "https://huggingface.co/dmztheone/transformer-forge-gpt1-2.7m/resolve/f64a8e9d19b2c43c45debe0af3e92665f0287dbd/"
     },
     {
       "name": "gpt2-rotary-curriculum-adaptive-python",
@@ -397,7 +397,7 @@
       "experiment": "curriculum-001",
       "config": "gpt2-rotary-curriculum-adaptive-python.json",
       "run": "gpt2-73-adaptive-python",
-      "hub": "https://huggingface.co/dmztheone/transformer-forge-gpt2-mini/resolve/147a2c9fa9eeb35cbbfe9260b654e26937d239ae/"
+      "hub": "https://huggingface.co/dmztheone/transformer-forge-gpt2-mini/resolve/a881b5176815e5ab37d73f33f04c1b0f2da597f1/"
     },
     {
       "name": "gpt2-rotary-curriculum-adaptive-rust",
@@ -415,7 +415,7 @@
       "experiment": "curriculum-001",
       "config": "gpt2-rotary-curriculum-adaptive-rust.json",
       "run": "gpt2-73-adaptive-rust",
-      "hub": "https://huggingface.co/dmztheone/transformer-forge-gpt2-mini/resolve/147a2c9fa9eeb35cbbfe9260b654e26937d239ae/"
+      "hub": "https://huggingface.co/dmztheone/transformer-forge-gpt2-mini/resolve/a881b5176815e5ab37d73f33f04c1b0f2da597f1/"
     },
     {
       "name": "bpe-dropout-python",
@@ -433,7 +433,7 @@
       "experiment": "bpe-001",
       "config": "bpe-dropout-python.json",
       "run": "gpt1-137-equal_targets-dropout-python",
-      "hub": "https://huggingface.co/dmztheone/transformer-forge-gpt1-2.7m/resolve/ef31af1e89ae66a796bd90f97b714e2dbb2b4558/"
+      "hub": "https://huggingface.co/dmztheone/transformer-forge-gpt1-2.7m/resolve/f64a8e9d19b2c43c45debe0af3e92665f0287dbd/"
     },
     {
       "name": "bpe-dropout-rust",
@@ -451,7 +451,7 @@
       "experiment": "bpe-001",
       "config": "bpe-dropout-rust.json",
       "run": "gpt1-137-equal_targets-dropout-rust",
-      "hub": "https://huggingface.co/dmztheone/transformer-forge-gpt1-2.7m/resolve/ef31af1e89ae66a796bd90f97b714e2dbb2b4558/"
+      "hub": "https://huggingface.co/dmztheone/transformer-forge-gpt1-2.7m/resolve/f64a8e9d19b2c43c45debe0af3e92665f0287dbd/"
     },
     {
       "name": "gpt2-rotary-bpe-dropout-python",
@@ -469,7 +469,7 @@
       "experiment": "bpe-001",
       "config": "gpt2-rotary-bpe-dropout-python.json",
       "run": "gpt2-137-equal_targets-dropout-python",
-      "hub": "https://huggingface.co/dmztheone/transformer-forge-gpt2-mini/resolve/147a2c9fa9eeb35cbbfe9260b654e26937d239ae/"
+      "hub": "https://huggingface.co/dmztheone/transformer-forge-gpt2-mini/resolve/a881b5176815e5ab37d73f33f04c1b0f2da597f1/"
     },
     {
       "name": "gpt2-rotary-bpe-dropout-rust",
@@ -487,7 +487,7 @@
       "experiment": "bpe-001",
       "config": "gpt2-rotary-bpe-dropout-rust.json",
       "run": "gpt2-137-equal_targets-dropout-rust",
-      "hub": "https://huggingface.co/dmztheone/transformer-forge-gpt2-mini/resolve/147a2c9fa9eeb35cbbfe9260b654e26937d239ae/"
+      "hub": "https://huggingface.co/dmztheone/transformer-forge-gpt2-mini/resolve/a881b5176815e5ab37d73f33f04c1b0f2da597f1/"
     },
     {
       "name": "dsir-python",
@@ -505,7 +505,7 @@
       "experiment": "dsir-001",
       "config": "dsir-python.json",
       "run": "gpt1-211-dsir-python",
-      "hub": "https://huggingface.co/dmztheone/transformer-forge-gpt1-2.7m/resolve/ef31af1e89ae66a796bd90f97b714e2dbb2b4558/"
+      "hub": "https://huggingface.co/dmztheone/transformer-forge-gpt1-2.7m/resolve/f64a8e9d19b2c43c45debe0af3e92665f0287dbd/"
     },
     {
       "name": "dsir-rust",
@@ -523,7 +523,7 @@
       "experiment": "dsir-001",
       "config": "dsir-rust.json",
       "run": "gpt1-211-dsir-rust",
-      "hub": "https://huggingface.co/dmztheone/transformer-forge-gpt1-2.7m/resolve/ef31af1e89ae66a796bd90f97b714e2dbb2b4558/"
+      "hub": "https://huggingface.co/dmztheone/transformer-forge-gpt1-2.7m/resolve/f64a8e9d19b2c43c45debe0af3e92665f0287dbd/"
     },
     {
       "name": "gpt2-rotary-dsir-python",
@@ -541,7 +541,7 @@
       "experiment": "dsir-001",
       "config": "gpt2-rotary-dsir-python.json",
       "run": "gpt2-137-dsir-python",
-      "hub": "https://huggingface.co/dmztheone/transformer-forge-gpt2-mini/resolve/147a2c9fa9eeb35cbbfe9260b654e26937d239ae/"
+      "hub": "https://huggingface.co/dmztheone/transformer-forge-gpt2-mini/resolve/a881b5176815e5ab37d73f33f04c1b0f2da597f1/"
     },
     {
       "name": "gpt2-rotary-dsir-rust",
@@ -559,16 +559,10 @@
       "experiment": "dsir-001",
       "config": "gpt2-rotary-dsir-rust.json",
       "run": "gpt2-137-dsir-rust",
-      "hub": "https://huggingface.co/dmztheone/transformer-forge-gpt2-mini/resolve/147a2c9fa9eeb35cbbfe9260b654e26937d239ae/"
-    }
-  ],
-  "tokenizer": {
-    "url": "https://huggingface.co/openai-community/openai-gpt/resolve/1e0d4f3028acbffb47fe933cea64619c5ec1a002/tokenizer.json",
-    "sha256": "ad8b2a00566d1cce8f64b3bb73243c716ddb130ef09ae073cecf217c84cc42d3"
-  },
-  "imports": [
+      "hub": "https://huggingface.co/dmztheone/transformer-forge-gpt2-mini/resolve/a881b5176815e5ab37d73f33f04c1b0f2da597f1/"
+    },
     {
-      "name": "gpt1-137-factored-python",
+      "name": "adam-factored-python",
       "title": "GPT-1 · Python + Rust · Factored Adam",
       "trainer": "python",
       "seed": 137,
@@ -583,13 +577,18 @@
       "experiment": "moment-001",
       "aliases": [
         {
-          "name": "gpt1-137-factored-rust",
-          "trainer": "rust"
+          "name": "adam-factored-rust",
+          "config": "adam-factored-rust.json",
+          "trainer": "rust",
+          "run": "gpt1-137-factored-rust"
         }
-      ]
+      ],
+      "config": "adam-factored-python.json",
+      "run": "gpt1-137-factored-python",
+      "hub": "https://huggingface.co/dmztheone/transformer-forge-gpt1-2.7m/resolve/f64a8e9d19b2c43c45debe0af3e92665f0287dbd/"
     },
     {
-      "name": "gpt2-73-factored-python",
+      "name": "gpt2-rotary-adam-factored-python",
       "title": "GPT-2 · Python + Rust · Factored Adam",
       "trainer": "python",
       "seed": 73,
@@ -604,10 +603,20 @@
       "experiment": "moment-001",
       "aliases": [
         {
-          "name": "gpt2-73-factored-rust",
-          "trainer": "rust"
+          "name": "gpt2-rotary-adam-factored-rust",
+          "config": "gpt2-rotary-adam-factored-rust.json",
+          "trainer": "rust",
+          "run": "gpt2-73-factored-rust"
         }
-      ]
+      ],
+      "config": "gpt2-rotary-adam-factored-python.json",
+      "run": "gpt2-73-factored-python",
+      "hub": "https://huggingface.co/dmztheone/transformer-forge-gpt2-mini/resolve/a881b5176815e5ab37d73f33f04c1b0f2da597f1/"
     }
-  ]
+  ],
+  "tokenizer": {
+    "url": "https://huggingface.co/openai-community/openai-gpt/resolve/1e0d4f3028acbffb47fe933cea64619c5ec1a002/tokenizer.json",
+    "sha256": "ad8b2a00566d1cce8f64b3bb73243c716ddb130ef09ae073cecf217c84cc42d3"
+  },
+  "imports": []
 }

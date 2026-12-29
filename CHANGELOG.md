@@ -1,5 +1,10 @@
 # Release notes
 
+## Unreleased · Four Adam files, two distinct checkpoints
+
+- Stream the validation selections or download the paired configuration and weights. [GPT-1 Python](https://dmoliveira.github.io/transformer-forge-llms-from-scratch/playground.html?model=adam-factored-python) · [GPT-1 Rust](https://dmoliveira.github.io/transformer-forge-llms-from-scratch/playground.html?model=adam-factored-rust) · [GPT-2 Python](https://dmoliveira.github.io/transformer-forge-llms-from-scratch/playground.html?model=gpt2-rotary-adam-factored-python) · [GPT-2 Rust](https://dmoliveira.github.io/transformer-forge-llms-from-scratch/playground.html?model=gpt2-rotary-adam-factored-rust).
+- Select the training file separately from the inference engine. Share links, commands and training records follow that choice. A renamed local copy identifies matching contents only. The [playground](https://dmoliveira.github.io/transformer-forge-llms-from-scratch/playground.html) now offers 37 distinct checkpoints across 39 published training files.
+
 ## Unreleased · Checkpoint search and generation timing
 
 - Browse the [playground](https://dmoliveira.github.io/transformer-forge-llms-from-scratch/playground.html) by model family, trainer, experiment or seed. The full checkpoint identity stays visible on narrow screens.

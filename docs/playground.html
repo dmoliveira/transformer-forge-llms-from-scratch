@@ -47,6 +47,10 @@
 <p><strong id="selection-name"></strong><span id="description"></span></p>
 <a id="study" hidden>View this training run →</a>
 <a id="study-paired" hidden></a>
+<div id="paired-files" hidden>
+  <label>Training file<select id="trainer-file" aria-describedby="identical-explainer"></select></label>
+  <p id="identical-explainer">Both trainers saved identical weights. Pick the file to load, download and use in the commands below.</p>
+</div>
 <label>Inference engine<select id="backend"></select></label>
 <div class="pair"><label>New tokens<input type="number" id="length" min="1" max="256" value="48" required></label>
 <label>Seed<input type="number" id="seed" min="0" max="2147483647" value="42" required></label></div>

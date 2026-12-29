@@ -68,3 +68,31 @@ test("ties and one observation use the nearest rank", () => {
   assert.equal(run.weights_reused, null);
   assert.equal(run.tokens_per_second, null);
 });
+test("trainer links select a pinned file without giving a renamed import a false origin", () => {
+  const { trainingFile } = require("./docs/playground-tools.js");
+  const other = {
+    name: "adam-factored-rust",
+    trainer: "rust",
+    run: "gpt1-137-factored-rust",
+    config: "adam-factored-rust.json",
+  };
+  const model = {
+    ...base,
+    name: "adam-factored-python",
+    config: "adam-factored-python.json",
+    trainer: "python",
+    hub: "pinned/",
+    aliases: [other],
+  };
+  const selected = trainingFile(model, other.name);
+  for (const [k, v] of Object.entries(other)) assert.equal(selected[k], v);
+  assert.equal(selected.sha256, model.sha256);
+  assert.equal(trainingFile(model, "rust").name, other.name);
+  assert.equal(trainingFile(model, "unknown").name, model.name);
+  assert.ok(matches(model, "adam-factored-rust", "gpt1", "rust"));
+  assert.equal(begin(selected, { backend: "browser" }).model.trainer_file, "rust");
+  assert.equal(begin(selected, {}).model.trainer, "python+rust");
+  const imported = { ...model, file: {} };
+  assert.equal(trainingFile(imported, other.name), imported);
+  assert.equal(begin(imported, {}).model.trainer_file, null);
+});

@@ -117,3 +117,6 @@ html:has(#directory[open]) { overflow:hidden; }
 #directory .directory-item:is(:hover,:focus-visible,:active) { color:var(--ink); }
 #directory input:focus-visible { outline-offset:1px; }
 #browse:is(:hover,:focus-visible),#dismiss-directory:is(:hover,:focus-visible),#reset-directory:is(:hover,:focus-visible),#timing-json:is(:hover,:focus-visible) { color:#d4feff; }
+#paired-files:not([hidden]) {padding:.75rem;border-radius:12px;background:#0e1b28;border:1px solid #375469;margin:0 0 1rem}
+#paired-files select {margin-bottom:.5rem}
+#paired-files p {font-size:.81rem;font-weight:400;line-height:1.46;color:#bfd0de;margin:0}

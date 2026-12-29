@@ -50,7 +50,7 @@ The [optimizer study](https://dmoliveira.github.io/transformer-forge-llms-from-s
 
 Across all three draws, mean test loss changed by +0.00013 nats/token vs dense Adam. Training stores 10,200,200 fewer optimizer bytes. The optimizer stays out of the inference file. Python and Rust produced identical selected weights.
 
-The factored Adam selections are available locally pending Hub publication. [Configuration and evidence](https://dmoliveira.github.io/transformer-forge-llms-from-scratch/moment.html#records) · [Playground](https://dmoliveira.github.io/transformer-forge-llms-from-scratch/playground.html#local-files)
+Open the selected file in your browser or download it from the same page. [GPT-2 Python](https://dmoliveira.github.io/transformer-forge-llms-from-scratch/playground.html?model=gpt2-rotary-adam-factored-python) · [GPT-2 Rust](https://dmoliveira.github.io/transformer-forge-llms-from-scratch/playground.html?model=gpt2-rotary-adam-factored-rust) · [Configuration and evidence](https://dmoliveira.github.io/transformer-forge-llms-from-scratch/moment.html#records) · [Playground](https://dmoliveira.github.io/transformer-forge-llms-from-scratch/playground.html#local-files)
 
 ## 📚 Which documents should fill the training batch?
 
