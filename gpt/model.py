@@ -65,6 +65,7 @@ class Block(nn.Module):
         self.heads = config.heads
         self.dropout = config.dropout
         self.qkv = nn.Linear(width, 3 * width)
+        self.qv = None
         self.projection = nn.Linear(width, width)
         self.norm1 = nn.LayerNorm(width)
         self.expand = nn.Linear(width, 4 * width)
@@ -73,7 +74,11 @@ class Block(nn.Module):
 
     def forward(self, x, memory=None):
         batch, time, width = x.shape
-        qkv = self.qkv(self.norm1(x) if self.pre else x).view(batch, time, 3, self.heads, width // self.heads)
+        inputs = self.norm1(x) if self.pre else x
+        qkv = self.qkv(inputs)
+        if self.qv is not None:
+            qkv = self.qv(inputs, qkv)
+        qkv = qkv.view(batch, time, 3, self.heads, width // self.heads)
         q, k, v = qkv.permute(2, 0, 3, 1, 4).unbind(0)
         previous = memory[0].size(2) if memory else 0
         if self.rotary:

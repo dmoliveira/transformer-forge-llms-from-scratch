@@ -80,6 +80,7 @@ struct Block {
     pre: bool,
     rotary: bool,
     qkv: nn::Linear,
+    qv: Option<crate::adapt::Update>,
     projection: nn::Linear,
     norm1: nn::LayerNorm,
     expand: nn::Linear,
@@ -108,6 +109,7 @@ impl Block {
         Self {
             pre,
             rotary: config.rotary,
+            qv: None,
             qkv: nn::linear(&path / "qkv", width, 3 * width, linear),
             projection: nn::linear(&path / "projection", width, width, residual),
             norm1: nn::layer_norm(&path / "norm1", vec![width], Default::default()),
@@ -131,8 +133,12 @@ impl Block {
         } else {
             x.shallow_clone()
         };
-        let mut qkv = input
-            .apply(&self.qkv)
+        let packed = input.apply(&self.qkv);
+        let packed = match &self.qv {
+            None => packed,
+            Some(update) => update.project(&input, &packed),
+        };
+        let mut qkv = packed
             .view([batch, time, 3, self.heads, width / self.heads])
             .permute([2, 0, 3, 1, 4])
             .unbind(0);
@@ -211,6 +217,30 @@ impl Decoder {
             dropout: config.dropout,
             context: config.context,
         }
+    }
+
+    pub(crate) fn attach_qv(&mut self, updates: Vec<crate::adapt::Update>) -> Result<()> {
+        ensure!(
+            updates.len() == self.blocks.len() && self.blocks.iter().all(|b| b.qv.is_none()),
+            "Expected exactly one new Q/V update per block"
+        );
+        for (block, update) in self.blocks.iter_mut().zip(updates) {
+            block.qv = Some(update);
+        }
+        Ok(())
+    }
+
+    pub(crate) fn merge_qv(&mut self) -> Result<()> {
+        ensure!(
+            self.blocks.iter().all(|b| b.qv.is_some()),
+            "Expected attached Q/V updates"
+        );
+        tch::no_grad(|| {
+            for block in &mut self.blocks {
+                block.qv.take().unwrap().merge(&mut block.qkv.ws);
+            }
+        });
+        Ok(())
     }
 
     pub fn forward(&self, ids: &Tensor, train: bool, last_only: bool) -> Tensor {

@@ -148,16 +148,22 @@ impl Options {
             for (i, inputs) in x.split(self.batch, 0).iter().enumerate() {
                 let index = i as i64 * self.batch;
                 let start = Instant::now();
+                let cpu_start = self.cpu_clock.then(crate::bench::cpu_ms).transpose()?;
                 let scores = self.scores(model, inputs, &answers, false);
                 let ms = start.elapsed().as_secs_f64() * 1000.;
+                let cpu = cpu_start
+                    .map(|begin| crate::bench::cpu_ms().map(|end| end - begin))
+                    .transpose()?;
                 let margins = Vec::<f32>::try_from(scores.select(1, 0) - scores.select(1, 1))?;
                 let loss = scores
                     .cross_entropy_for_logits(&y.narrow(0, index, inputs.size()[0]))
                     .double_value(&[]);
-                println!(
-                    "{}",
-                    json!({"task":name,"index":index,"ms":ms,"margins":margins,"loss":loss})
-                );
+                let mut row =
+                    json!({"task":name,"index":index,"ms":ms,"margins":margins,"loss":loss});
+                if let Some(elapsed) = cpu {
+                    row["cpu_ms"] = json!(elapsed);
+                }
+                println!("{}", row);
             }
         }
         Ok(())

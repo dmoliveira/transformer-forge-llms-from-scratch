@@ -1,0 +1,70 @@
+{
+  "study": "adapter-001",
+  "source_study": "arithmetic-002",
+  "retention_study": "projection-001",
+  "families": [
+    "gpt1",
+    "gpt2"
+  ],
+  "arms": [
+    "dense",
+    "lora",
+    "body"
+  ],
+  "selection_seeds": [
+    73,
+    137,
+    211
+  ],
+  "factor_seed": 8700,
+  "steps": 900,
+  "eval_every": 100,
+  "warmup": 50,
+  "peak_lr": 0.001,
+  "task_batch": 32,
+  "question_tokens": 8,
+  "dropout": 0,
+  "rank": 4,
+  "alpha": 4,
+  "factor_std": 0.02,
+  "training_rows": 1696,
+  "validation_rows": 256,
+  "test_rows": 512,
+  "questions_per_group": 8,
+  "split_seed": 73,
+  "stress_seed": 913,
+  "bootstrap_seed": 8719,
+  "bootstrap_draws": 2000,
+  "batch": 8,
+  "context": 32,
+  "prompt_tokens": 8,
+  "generated_tokens": 16,
+  "threads": 1,
+  "device": "cpu",
+  "dtype": "float32",
+  "sources": [
+    "tinystories",
+    "wiki",
+    "books",
+    "edu",
+    "gsm8k",
+    "arc_easy",
+    "arc_hard",
+    "synlogic",
+    "finemath",
+    "pg19",
+    "openmath",
+    "openbooks"
+  ],
+  "test_per_source": 48,
+  "validation_per_source": 16,
+  "optimizer": {
+    "betas": [
+      0.9,
+      0.999
+    ],
+    "denominator_epsilon": 1e-8,
+    "clip_norm": 1,
+    "clip_epsilon": 0.000001
+  }
+}

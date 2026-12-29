@@ -1,3 +1,4 @@
+mod adapt;
 mod aligned_adam;
 mod bench;
 mod data;
@@ -51,6 +52,8 @@ enum Command {
     Score(score::Options),
     /// Train or score binary decisions with a tied output table.
     Decide(decide::Options),
+    /// Adapt on a saved, shared binary training plan.
+    Adapt(adapt::Options),
     /// Produce token IDs from a comma-separated prompt.
     Sample {
         /// Emit each generated ID on its own line as soon as it is sampled.
@@ -427,6 +430,13 @@ fn main() -> Result<()> {
                 tch::manual_seed(args.seed);
             }
             train(options, &model, &store, &config, &json)
+        }
+        Command::Adapt(options) => {
+            ensure!(
+                device == Device::Cpu && args.weights.is_some(),
+                "Adapt needs CPU and weights"
+            );
+            adapt::run(options, model, store, &config)
         }
         Command::Decide(options) => {
             ensure!(

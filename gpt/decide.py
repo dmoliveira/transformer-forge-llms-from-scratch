@@ -92,10 +92,12 @@ def evaluate(model, args):
         for i in range(0, len(x), args.batch):
             inputs = x[i:i+args.batch]
             start = time.perf_counter()
+            cpu_start = time.process_time_ns() if args.cpu_clock else None
             scores = choices(model, inputs, answers, args.shortlist)
             ms = (time.perf_counter() - start) * 1000
+            cpu = {} if cpu_start is None else {"cpu_ms": (time.process_time_ns() - cpu_start) / 1e6}
             margins = (scores[:, 0] - scores[:, 1]).tolist()
-            log(task=name, index=i, ms=ms, margins=margins,
+            log(task=name, index=i, ms=ms, margins=margins, **cpu,
                 loss=F.cross_entropy(scores, y[i:i+args.batch]).item())
 
 

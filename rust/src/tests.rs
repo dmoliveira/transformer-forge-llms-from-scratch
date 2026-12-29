@@ -167,3 +167,30 @@ fn projected_counts_only_live_estimates_and_refreshes() -> Result<()> {
     assert!(b.double_value(&[0]) < 0.);
     Ok(())
 }
+
+#[test]
+fn low_rank_qv_merges_without_changing_keys() -> Result<()> {
+    tch::set_num_threads(1);
+    let _guard = tch::no_grad_guard();
+    let store = nn::VarStore::new(Device::Cpu);
+    let d = 8;
+    let x = Tensor::randn([2, 5, d], (Kind::Float, Device::Cpu));
+    for low in [true, false] {
+        let branch =
+            super::adapt::Update::new(store.root() / if low { "low" } else { "dense" }, d, low);
+        let mut w = Tensor::randn([3 * d, d], (Kind::Float, Device::Cpu));
+        let orig = w.copy();
+        let packed = x.linear(&w, None::<&Tensor>);
+        assert!(branch.project(&x, &packed).equal(&packed));
+        for (_, mut p) in store.variables() {
+            let _ = p.normal_(0., 0.2);
+        }
+        let result = branch.project(&x, &packed);
+        assert!(result.narrow(2, d, d).equal(&packed.narrow(2, d, d)));
+        branch.merge(&mut w);
+        assert!(w.narrow(0, d, d).equal(&orig.narrow(0, d, d)));
+        assert!(!orig.equal(&w));
+        assert!(result.allclose(&x.linear(&w, None::<&Tensor>), 1e-5, 1e-5, false));
+    }
+    Ok(())
+}
