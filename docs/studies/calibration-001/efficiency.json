@@ -1,0 +1,579 @@
+{
+  "source_sha256": "e93ffd413291a92c60528c81f5a76af0a53bb1f484f97ddb48bda4ec0ca34d18",
+  "scope": "One independent yes/no evaluation per question. Prompt tokens include padding. Calibration reuses one vector of frozen margins. Each longer context comparison changes the number of input positions.",
+  "results": {
+    "32-parent-runtime": {
+      "passed": true,
+      "flags": [],
+      "n": 512,
+      "before": 256,
+      "after": 256,
+      "lost": 0,
+      "gained": 0
+    },
+    "32-parent-python-temperature": {
+      "passed": true,
+      "flags": [],
+      "n": 512,
+      "before": 256,
+      "after": 256,
+      "lost": 0,
+      "gained": 0
+    },
+    "32-parent-rust-temperature": {
+      "passed": true,
+      "flags": [],
+      "n": 512,
+      "before": 256,
+      "after": 256,
+      "lost": 0,
+      "gained": 0
+    },
+    "32-python-runtime": {
+      "passed": true,
+      "flags": [],
+      "n": 512,
+      "before": 256,
+      "after": 256,
+      "lost": 0,
+      "gained": 0
+    },
+    "32-python-python-temperature": {
+      "passed": true,
+      "flags": [],
+      "n": 512,
+      "before": 256,
+      "after": 256,
+      "lost": 0,
+      "gained": 0
+    },
+    "32-python-python-adaptation": {
+      "passed": true,
+      "flags": [],
+      "n": 512,
+      "before": 256,
+      "after": 256,
+      "lost": 0,
+      "gained": 0
+    },
+    "32-python-rust-temperature": {
+      "passed": true,
+      "flags": [],
+      "n": 512,
+      "before": 256,
+      "after": 256,
+      "lost": 0,
+      "gained": 0
+    },
+    "32-python-rust-adaptation": {
+      "passed": true,
+      "flags": [],
+      "n": 512,
+      "before": 256,
+      "after": 256,
+      "lost": 0,
+      "gained": 0
+    },
+    "32-rust-runtime": {
+      "passed": true,
+      "flags": [],
+      "n": 512,
+      "before": 256,
+      "after": 256,
+      "lost": 0,
+      "gained": 0
+    },
+    "32-rust-python-temperature": {
+      "passed": true,
+      "flags": [],
+      "n": 512,
+      "before": 256,
+      "after": 256,
+      "lost": 0,
+      "gained": 0
+    },
+    "32-rust-python-trainer": {
+      "passed": true,
+      "flags": [],
+      "n": 512,
+      "before": 256,
+      "after": 256,
+      "lost": 0,
+      "gained": 0
+    },
+    "32-rust-python-adaptation": {
+      "passed": true,
+      "flags": [],
+      "n": 512,
+      "before": 256,
+      "after": 256,
+      "lost": 0,
+      "gained": 0
+    },
+    "32-rust-rust-temperature": {
+      "passed": true,
+      "flags": [],
+      "n": 512,
+      "before": 256,
+      "after": 256,
+      "lost": 0,
+      "gained": 0
+    },
+    "32-rust-rust-trainer": {
+      "passed": true,
+      "flags": [],
+      "n": 512,
+      "before": 256,
+      "after": 256,
+      "lost": 0,
+      "gained": 0
+    },
+    "32-rust-rust-adaptation": {
+      "passed": true,
+      "flags": [],
+      "n": 512,
+      "before": 256,
+      "after": 256,
+      "lost": 0,
+      "gained": 0
+    },
+    "128-parent-runtime": {
+      "passed": true,
+      "flags": [],
+      "n": 512,
+      "before": 256,
+      "after": 256,
+      "lost": 0,
+      "gained": 0
+    },
+    "128-parent-python-temperature": {
+      "passed": true,
+      "flags": [],
+      "n": 512,
+      "before": 256,
+      "after": 256,
+      "lost": 0,
+      "gained": 0
+    },
+    "128-parent-python-context": {
+      "passed": false,
+      "flags": [
+        {
+          "code": "token_regression",
+          "token_delta": 49152
+        }
+      ],
+      "n": 512,
+      "before": 256,
+      "after": 256,
+      "lost": 0,
+      "gained": 0
+    },
+    "128-parent-rust-temperature": {
+      "passed": true,
+      "flags": [],
+      "n": 512,
+      "before": 256,
+      "after": 256,
+      "lost": 0,
+      "gained": 0
+    },
+    "128-parent-rust-context": {
+      "passed": false,
+      "flags": [
+        {
+          "code": "token_regression",
+          "token_delta": 49152
+        }
+      ],
+      "n": 512,
+      "before": 256,
+      "after": 256,
+      "lost": 0,
+      "gained": 0
+    },
+    "128-python-runtime": {
+      "passed": true,
+      "flags": [],
+      "n": 512,
+      "before": 256,
+      "after": 256,
+      "lost": 0,
+      "gained": 0
+    },
+    "128-python-python-temperature": {
+      "passed": true,
+      "flags": [],
+      "n": 512,
+      "before": 256,
+      "after": 256,
+      "lost": 0,
+      "gained": 0
+    },
+    "128-python-python-adaptation": {
+      "passed": true,
+      "flags": [],
+      "n": 512,
+      "before": 256,
+      "after": 256,
+      "lost": 0,
+      "gained": 0
+    },
+    "128-python-python-context": {
+      "passed": false,
+      "flags": [
+        {
+          "code": "token_regression",
+          "token_delta": 49152
+        }
+      ],
+      "n": 512,
+      "before": 256,
+      "after": 256,
+      "lost": 0,
+      "gained": 0
+    },
+    "128-python-rust-temperature": {
+      "passed": true,
+      "flags": [],
+      "n": 512,
+      "before": 256,
+      "after": 256,
+      "lost": 0,
+      "gained": 0
+    },
+    "128-python-rust-adaptation": {
+      "passed": true,
+      "flags": [],
+      "n": 512,
+      "before": 256,
+      "after": 256,
+      "lost": 0,
+      "gained": 0
+    },
+    "128-python-rust-context": {
+      "passed": false,
+      "flags": [
+        {
+          "code": "token_regression",
+          "token_delta": 49152
+        }
+      ],
+      "n": 512,
+      "before": 256,
+      "after": 256,
+      "lost": 0,
+      "gained": 0
+    },
+    "128-rust-runtime": {
+      "passed": true,
+      "flags": [],
+      "n": 512,
+      "before": 256,
+      "after": 256,
+      "lost": 0,
+      "gained": 0
+    },
+    "128-rust-python-temperature": {
+      "passed": true,
+      "flags": [],
+      "n": 512,
+      "before": 256,
+      "after": 256,
+      "lost": 0,
+      "gained": 0
+    },
+    "128-rust-python-trainer": {
+      "passed": true,
+      "flags": [],
+      "n": 512,
+      "before": 256,
+      "after": 256,
+      "lost": 0,
+      "gained": 0
+    },
+    "128-rust-python-adaptation": {
+      "passed": true,
+      "flags": [],
+      "n": 512,
+      "before": 256,
+      "after": 256,
+      "lost": 0,
+      "gained": 0
+    },
+    "128-rust-python-context": {
+      "passed": false,
+      "flags": [
+        {
+          "code": "token_regression",
+          "token_delta": 49152
+        }
+      ],
+      "n": 512,
+      "before": 256,
+      "after": 256,
+      "lost": 0,
+      "gained": 0
+    },
+    "128-rust-rust-temperature": {
+      "passed": true,
+      "flags": [],
+      "n": 512,
+      "before": 256,
+      "after": 256,
+      "lost": 0,
+      "gained": 0
+    },
+    "128-rust-rust-trainer": {
+      "passed": true,
+      "flags": [],
+      "n": 512,
+      "before": 256,
+      "after": 256,
+      "lost": 0,
+      "gained": 0
+    },
+    "128-rust-rust-adaptation": {
+      "passed": true,
+      "flags": [],
+      "n": 512,
+      "before": 256,
+      "after": 256,
+      "lost": 0,
+      "gained": 0
+    },
+    "128-rust-rust-context": {
+      "passed": false,
+      "flags": [
+        {
+          "code": "token_regression",
+          "token_delta": 49152
+        }
+      ],
+      "n": 512,
+      "before": 256,
+      "after": 256,
+      "lost": 0,
+      "gained": 0
+    },
+    "256-parent-runtime": {
+      "passed": true,
+      "flags": [],
+      "n": 512,
+      "before": 256,
+      "after": 256,
+      "lost": 0,
+      "gained": 0
+    },
+    "256-parent-python-temperature": {
+      "passed": true,
+      "flags": [],
+      "n": 512,
+      "before": 256,
+      "after": 256,
+      "lost": 0,
+      "gained": 0
+    },
+    "256-parent-python-context": {
+      "passed": false,
+      "flags": [
+        {
+          "code": "token_regression",
+          "token_delta": 65536
+        }
+      ],
+      "n": 512,
+      "before": 256,
+      "after": 256,
+      "lost": 0,
+      "gained": 0
+    },
+    "256-parent-rust-temperature": {
+      "passed": true,
+      "flags": [],
+      "n": 512,
+      "before": 256,
+      "after": 256,
+      "lost": 0,
+      "gained": 0
+    },
+    "256-parent-rust-context": {
+      "passed": false,
+      "flags": [
+        {
+          "code": "token_regression",
+          "token_delta": 65536
+        }
+      ],
+      "n": 512,
+      "before": 256,
+      "after": 256,
+      "lost": 0,
+      "gained": 0
+    },
+    "256-python-runtime": {
+      "passed": true,
+      "flags": [],
+      "n": 512,
+      "before": 256,
+      "after": 256,
+      "lost": 0,
+      "gained": 0
+    },
+    "256-python-python-temperature": {
+      "passed": true,
+      "flags": [],
+      "n": 512,
+      "before": 256,
+      "after": 256,
+      "lost": 0,
+      "gained": 0
+    },
+    "256-python-python-adaptation": {
+      "passed": true,
+      "flags": [],
+      "n": 512,
+      "before": 256,
+      "after": 256,
+      "lost": 0,
+      "gained": 0
+    },
+    "256-python-python-context": {
+      "passed": false,
+      "flags": [
+        {
+          "code": "token_regression",
+          "token_delta": 65536
+        }
+      ],
+      "n": 512,
+      "before": 256,
+      "after": 256,
+      "lost": 0,
+      "gained": 0
+    },
+    "256-python-rust-temperature": {
+      "passed": true,
+      "flags": [],
+      "n": 512,
+      "before": 256,
+      "after": 256,
+      "lost": 0,
+      "gained": 0
+    },
+    "256-python-rust-adaptation": {
+      "passed": true,
+      "flags": [],
+      "n": 512,
+      "before": 256,
+      "after": 256,
+      "lost": 0,
+      "gained": 0
+    },
+    "256-python-rust-context": {
+      "passed": false,
+      "flags": [
+        {
+          "code": "token_regression",
+          "token_delta": 65536
+        }
+      ],
+      "n": 512,
+      "before": 256,
+      "after": 256,
+      "lost": 0,
+      "gained": 0
+    },
+    "256-rust-runtime": {
+      "passed": true,
+      "flags": [],
+      "n": 512,
+      "before": 256,
+      "after": 256,
+      "lost": 0,
+      "gained": 0
+    },
+    "256-rust-python-temperature": {
+      "passed": true,
+      "flags": [],
+      "n": 512,
+      "before": 256,
+      "after": 256,
+      "lost": 0,
+      "gained": 0
+    },
+    "256-rust-python-trainer": {
+      "passed": true,
+      "flags": [],
+      "n": 512,
+      "before": 256,
+      "after": 256,
+      "lost": 0,
+      "gained": 0
+    },
+    "256-rust-python-adaptation": {
+      "passed": true,
+      "flags": [],
+      "n": 512,
+      "before": 256,
+      "after": 256,
+      "lost": 0,
+      "gained": 0
+    },
+    "256-rust-python-context": {
+      "passed": false,
+      "flags": [
+        {
+          "code": "token_regression",
+          "token_delta": 65536
+        }
+      ],
+      "n": 512,
+      "before": 256,
+      "after": 256,
+      "lost": 0,
+      "gained": 0
+    },
+    "256-rust-rust-temperature": {
+      "passed": true,
+      "flags": [],
+      "n": 512,
+      "before": 256,
+      "after": 256,
+      "lost": 0,
+      "gained": 0
+    },
+    "256-rust-rust-trainer": {
+      "passed": true,
+      "flags": [],
+      "n": 512,
+      "before": 256,
+      "after": 256,
+      "lost": 0,
+      "gained": 0
+    },
+    "256-rust-rust-adaptation": {
+      "passed": true,
+      "flags": [],
+      "n": 512,
+      "before": 256,
+      "after": 256,
+      "lost": 0,
+      "gained": 0
+    },
+    "256-rust-rust-context": {
+      "passed": false,
+      "flags": [
+        {
+          "code": "token_regression",
+          "token_delta": 65536
+        }
+      ],
+      "n": 512,
+      "before": 256,
+      "after": 256,
+      "lost": 0,
+      "gained": 0
+    }
+  }
+}
