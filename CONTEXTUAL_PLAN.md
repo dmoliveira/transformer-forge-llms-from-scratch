@@ -1,0 +1,26 @@
+# Does the decoder follow the labels in the examples?
+
+## Technique 84 · contextual calibration
+
+The [temperature study](CALIBRATION_PLAN.md) left every test answer unchanged. This time we will allow a decision boundary to move. Follow the probability correction in [Zhao et al.](https://proceedings.mlr.press/v139/zhao21c.html) with two labeled RuleTaker examples and three content-free inputs. Compare the same scores before and after correction. Do not choose a placeholder, example, prompt order or model using test accuracy.
+
+**Primary question.** Does correction improve the lower of the two demonstration-order accuracies with ordinary label meanings? For each trained checkpoint and inference engine, take the worse accuracy under each method, then subtract the uncorrected result. Report their mean and all four individual differences. Recompute the minima within each of 2,000 paired bootstrap resamples of whole theories, using shared indices across all implementations. Give a descriptive 95% nearest-rank percentile interval conditional on these examples, prompts, models and thresholds. The two trainers and inference engines share a seed and data.
+
+## Match the inputs
+
+- Reuse the 256-position GPT-2 Mini rotary parent and its Python and Rust RuleTaker adaptations, with 600 historical updates and zero new updates. Only this family has both task-trained classifiers. Score exactly the two tied rows for yes and no. Preserve the physical order of the rows and the last real token at position 256. Left padding is visible to attention.
+- Reproduce the earlier two experiments, exclude all 9,024 theories by sentence set and check the shortest 32-token question suffix against 18,048 prior suffixes. Select one positive and one negative demonstration from the first 16,384 packed training records, shortest unused prompt first, then lowest offset. Use distinct theories. Append the displayed answer and a period after each. The two demonstrations take 43 positions.
+- Among 402 unused test theories with both labels, 105 claims no longer fit with the examples. Exclude those claims and 11 theories that lose a label. Sample 192 theories from the remaining 391, with one positive and one negative claim per theory, in the fixed order specified by the [configuration](configs/contextual-001.json). All 384 claims fit every condition. Treat the two questions independently. Do not use the pair constraint at prediction time. The source partitions were built from one upstream training file. Templates and near duplicates may recur.
+- Use both orders, true example first or false example first. In the swapped-label stress test, change the two displayed labels and invert the interpretation of the final label. Keep the questions fixed. Retain a no-example control, including the prior study’s frozen temperature applied to that control on these same new rows. Absolute scores on earlier questions are historical context only.
+
+## Lock the offsets first
+
+For each checkpoint, engine, order and mapping, replace both facts and claim bodies with the same empty string, N/A or [MASK] placeholder, preserving the markers. These are ordinary tokenizer inputs. Score those three items as one batch and cache their predictions. The loader’s dummy targets serve only to check the score log. Ignore their loss for task metrics.
+
+With physical margin m = logit(yes) − logit(no), let q be the arithmetic mean of the three sigmoid(m) values. The corrected margin is m − log(q / (1 − q)). This divides each original probability by the corresponding neutral preference and renormalizes. Use double precision and a stable log-sum evaluation. Negate the resulting margin for swapped labels to express a true-claim score. Break exact canonical ties in favor of true. Save a checksum of the neutral margins and offsets before processing test rows.
+
+Check the same correction independently in Python and Rust. Verify individual margins to absolute or relative tolerance 1e−12, and compare final decisions. Show all three single-placeholder choices as sensitivity checks. They share scores with the primary correction. Report the worst and best order, spread, per-label accuracy, changes from correct to wrong and back, both-correct pairs, order and mapping disagreement, frequency of true predictions, ties, binary log loss and Brier score. Count theories where the true claim ranks higher, lower or equally under each order. Ranking uses two scores and the known balance. Report it separately from independent decisions. A shift away from a constant answer by itself does not demonstrate reasoning.
+
+## Charge the extra work
+
+Use one CPU thread, full 256-token inputs, three warm-up batches per model worker and batch size eight for the test. Each setting adds one timed, three-row neutral batch, with its own startup and three warm-up batches. Never count the neutral calls as correct predictions or free computation. Record batch clocks, process wall and CPU time, sampled and kernel peak RSS, token exposure, and the separate cost of applying the correction to 384 existing margins. Preserve both inference engines and alternate their order. Keep worker timings descriptive on this shared host. Leave input IDs, source text, demonstration positions, model files and unreviewed logs in private storage.

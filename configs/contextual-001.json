@@ -1,0 +1,23 @@
+{
+  "study": "contextual-001",
+  "source_study": "rules-001",
+  "prior_study": "calibration-001",
+  "architectures": ["gpt2"],
+  "widths": [256],
+  "models": ["parent", "python", "rust"],
+  "engines": ["python", "rust"],
+  "suffix": 32,
+  "seed": 8401,
+  "training_prefix_records": 16384,
+  "test_theories": 192,
+  "placeholders": ["N/A", "[MASK]", ""],
+  "test_positions_sha256": "f236696b770bc307704cc2b88d3121f4a94c55ed6a3abfc3d7f926366498d117",
+  "demo_positions_sha256": "e431aa2493acad93ed733c7fc6d9da9199d5f978043c999a60e0965d679129d6",
+  "batch": 8,
+  "threads": 1,
+  "model_warmup": 3,
+  "correction_warmup": 5,
+  "correction_repetitions": 101,
+  "bootstrap_pairs": 2000,
+  "bootstrap_seed": 8421
+}
