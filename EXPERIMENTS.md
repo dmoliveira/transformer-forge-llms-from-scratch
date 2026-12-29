@@ -258,3 +258,18 @@ Factored Adam changed mean validation loss by +0.00043 on GPT-1 and -0.00085 on 
 - **Across sources.** Sources with lower mean test loss · GPT-1 4/12 · GPT-2 2/12. Largest increases were edu (+0.00275) in GPT-1 and tinystories (+0.00537) in GPT-2.
 - **Storage.** Saved 10,200,200 optimizer bytes in each family. The mean sampled training RSS changed by -6.73 MiB and -9.43 MiB respectively. The highest sampled peak across all workers was 418.61 MiB.
 - **Cost.** Training 15m 40s · Scoring 48m 37s · Generation 59m 32s. Combined worker time was 2h 03m 49s. Process CPU totaled 10m 40s. The independent first-update checks and vocabulary probe are outside these totals. Compare [all paired outcomes](docs/studies/moment-001/contrasts.csv), including lost and gained correct predictions.
+
+## 14 · Projecting the tied token gradient
+
+[Explore the report](https://dmoliveira.github.io/transformer-forge-llms-from-scratch/projection.html#quality) · [Memory](https://dmoliveira.github.io/transformer-forge-llms-from-scratch/projection.html#memory) · [Dataset losses](https://dmoliveira.github.io/transformer-forge-llms-from-scratch/projection.html#learning) · [Python and Rust](https://dmoliveira.github.io/transformer-forge-llms-from-scratch/projection.html#compare) · [Timing](https://dmoliveira.github.io/transformer-forge-llms-from-scratch/projection.html#timing) · [Design](PROJECTION_PLAN.md)
+
+| Family | Optimizer bytes | Dense validation | Projected validation | Dense test | Projected test | Test Δ |
+|---|---:|---:|---:|---:|---:|---:|
+| GPT-1 Mini | 21,540,864 → 3,408,768 | 5.70836 | 5.71876 | 5.76923 | 5.77951 | +0.01029 |
+| GPT-2 Mini | 21,525,504 → 3,393,408 | 6.14382 | 6.16172 | 6.20675 | 6.22427 | +0.01752 |
+
+Rank-eight projection changed mean validation loss by +0.01040 on GPT-1 and +0.01790 on GPT-2. Test changes were +0.01029 and +0.01752 nats per token. Study 85 used identical 48-update CPU plans. We ran dense Adam again and kept both earlier optimizer arms as separate history. Each seed chooses 32 windows per source in a fixed order. Use one thread for both CPU trainers, checkpoint only by final validation and test every file under both engines. The two inference engines compared 442,368 target losses per matched set of files with a maximum difference of 0 nats. They disagreed on 0 of 13,824 greedy continuations.
+
+- **Across sources.** Sources with lower mean test loss · GPT-1 4/12 · GPT-2 4/12. Largest increases were arc_easy (+0.04853) in GPT-1 and arc_easy (+0.10352) in GPT-2.
+- **Storage.** Saved 18,132,096 optimizer bytes in each family. The mean sampled training RSS changed by -17.10 MiB and -13.93 MiB respectively. The highest sampled peak across all workers was 419.23 MiB.
+- **Cost.** Training 41m 27s · Scoring 04m 22s · Generation 03m 20s. Combined worker time was 49m 09s. Process CPU totaled 09m 04s. The independent first-update checks and vocabulary probe are outside these totals. Compare [all paired outcomes](docs/studies/projection-001/contrasts.csv), including lost and gained correct predictions.

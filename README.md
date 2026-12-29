@@ -107,6 +107,25 @@ One 40,478 × 64 token matrix needs 2,590,592 values to remember its squared gra
 - **Implementation check.** 12/12 matched pairs ended with identical parameters. All update losses agreed exactly in 12/12 pairs.
 - **Time.** Training 15m 40s · Scoring 48m 37s · Generation 59m 32s. The 120 workers took 2h 03m 49s in total on a shared host. Their process CPU time totaled 10m 40s. Avoid speed rankings from this run.
 
+### 🧮 Projecting the tied token gradient
+
+[Explore the report](https://dmoliveira.github.io/transformer-forge-llms-from-scratch/projection.html#quality) · [Memory](https://dmoliveira.github.io/transformer-forge-llms-from-scratch/projection.html#memory) · [Dataset losses](https://dmoliveira.github.io/transformer-forge-llms-from-scratch/projection.html#learning) · [Python and Rust](https://dmoliveira.github.io/transformer-forge-llms-from-scratch/projection.html#compare) · [Timing](https://dmoliveira.github.io/transformer-forge-llms-from-scratch/projection.html#timing) · [Design](PROJECTION_PLAN.md)
+
+**Keep dense Adam as the quality control.** The retained directions captured 79.0% of squared gradient energy in GPT-1 and 93.5% in GPT-2, averaged over all refreshes. Test loss rose in every draw for both families. The three decompositions per projected run accounted for 46.1% of GPT-1 optimizer CPU time and 45.4% of GPT-2 optimizer CPU time.
+
+Projecting the 40,478 × 64 gradient to eight dimensions shrinks both Adam moments. The byte count includes the saved basis. The timed SVD still sees the full gradient. The change saved **18,132,096 bytes of optimizer state** in each model. The measured process peaks include the rest of training as well.
+
+| Family | Optimizer bytes | Dense validation | Projected validation | Dense test | Projected test | Test Δ |
+|---|---:|---:|---:|---:|---:|---:|
+| GPT-1 Mini | 21,540,864 → 3,408,768 | 5.70836 | 5.71876 | 5.76923 | 5.77951 | +0.01029 |
+| GPT-2 Mini | 21,525,504 → 3,393,408 | 6.14382 | 6.16172 | 6.20675 | 6.22427 | +0.01752 |
+
+- **Source sensitivity.** The original four sources averaged -0.00344 nats per token for GPT-1 and -0.00247 for GPT-2. The eight additional sources averaged +0.01715 and +0.02752. The two ARC sets had the largest increases in both families.
+
+- **Budget.** 24 runs × 48 updates. Each sees 12,288 targets from the same 12 sources. The table averages three draws. Lower loss is better.
+- **Implementation check.** 12/12 matched pairs ended with identical parameters. All update losses agreed exactly in 12/12 pairs.
+- **Time.** Training 41m 27s · Scoring 04m 22s · Generation 03m 20s. The 120 workers took 49m 09s in total on a shared host. Their process CPU time totaled 09m 04s. Avoid speed rankings from this run.
+
 ### 📚 Does matching educational text help?
 
 [Compare the 48 runs](https://dmoliveira.github.io/transformer-forge-llms-from-scratch/dsir.html#quality) · [Training data](https://dmoliveira.github.io/transformer-forge-llms-from-scratch/dsir.html#sampler) · [Python and Rust](https://dmoliveira.github.io/transformer-forge-llms-from-scratch/dsir.html#runs) · [Timing](https://dmoliveira.github.io/transformer-forge-llms-from-scratch/dsir.html#timing) · [Download CSV](docs/studies/dsir-001/runs.csv)
@@ -423,7 +442,7 @@ Read [Attention Is All You Need](https://arxiv.org/abs/1706.03762), [Improving L
 
 Follow [rotary position embeddings](https://dmoliveira.github.io/transformer-forge-llms-from-scratch/techniques.html#position-check) from [RoFormer §3.2](https://arxiv.org/abs/2104.09864) to the [Python and Rust code](https://dmoliveira.github.io/transformer-forge-llms-from-scratch/techniques.html#t-B06). With 400 updates in each run, the switch raised test loss by 0.0154 nats/token in the GPT-1 continuation and lowered it by 0.0407 in GPT-2 training from scratch. Both runtimes agreed to four decimals. The two suites use the same test inputs, but their starting points and training pools differ. The result cannot establish which family benefits more.
 
-The [atlas](https://dmoliveira.github.io/transformer-forge-llms-from-scratch/techniques.html#catalog) separates 38 measured entries, 15 other components in code and 100 planned experiments, including 18 with pilots. Open any row for the source, control and limitations. The linked source snapshot documents the implementation at review time. Use the [revision audit](BENCHMARKS.md#study-source-revisions) for historical reruns. The [bibliography](https://dmoliveira.github.io/transformer-forge-llms-from-scratch/references.html#bibliography) distinguishes method papers, background readings and API guides. Download the filtered list in BibTeX or CSV.
+The [atlas](https://dmoliveira.github.io/transformer-forge-llms-from-scratch/techniques.html#catalog) separates 39 measured entries, 15 other components in code and 100 planned experiments, including 19 with pilots. Open any row for the source, control and limitations. The linked source snapshot documents the implementation at review time. Use the [revision audit](BENCHMARKS.md#study-source-revisions) for historical reruns. The [bibliography](https://dmoliveira.github.io/transformer-forge-llms-from-scratch/references.html#bibliography) distinguishes method papers, background readings and API guides. Download the filtered list in BibTeX or CSV.
 
 ### 🧭 Choose an experiment
 

@@ -3175,7 +3175,7 @@
       "1412.6980"
     ],
     "area": "training",
-    "status": "proposed",
+    "status": "pilot",
     "work": "optimizer",
     "basis": "B29",
     "lesson": "projection",
@@ -3189,7 +3189,12 @@
       "control": "Use dense Adam on exactly the same trainable matrices. Hold precision fixed and exclude quantization and layer-by-layer backward hooks from this first test.",
       "parity": "Replay a shared projection basis for the numerical check. Then time native decomposition in each runtime. Compare reconstructed updates because valid singular vectors can have opposite signs.",
       "metric": "Peak memory, refresh latency and validation loss at fixed wall time"
-    }
+    },
+    "evidence": "projection.html#quality",
+    "pilot_summary": "Saved 18,132,096 optimizer bytes per model. Rank-eight projection changed mean validation loss by +0.01040 on GPT-1 and +0.01790 on GPT-2. Test changes were +0.01029 and +0.01752 nats per token.",
+    "measured_methods": [
+      "B54"
+    ]
   },
   "87": {
     "name": "Low-rank adaptation · LoRA",
@@ -3994,6 +3999,51 @@
     "revision": "baa6d8d527ae477a41674eb02fc3656315119e24",
     "methodSources": [
       "adafactor"
+    ]
+  },
+  "B54": {
+    "name": "Projecting the tied token gradient",
+    "explanation": "Project a matrix gradient to a lower-dimensional basis, perform the adaptive update in that smaller space and project the update back. The full weight matrix remains trainable.",
+    "check": "Saved 18,132,096 optimizer bytes per model. Rank-eight projection changed mean validation loss by +0.01040 on GPT-1 and +0.01790 on GPT-2. Test changes were +0.01029 and +0.01752 nats per token.",
+    "papers": [
+      "galore",
+      "1412.6980"
+    ],
+    "area": "training",
+    "status": "measured",
+    "evidence": "projection.html#quality",
+    "code": [
+      "gpt/table_projection.py",
+      "rust/src/optim/table_projection.rs",
+      "gpt/projection_probe.py"
+    ],
+    "lesson": "projection",
+    "trace": [
+      {
+        "path": "gpt/table_projection.py",
+        "first": 12,
+        "last": 102
+      },
+      {
+        "path": "rust/src/optim/table_projection.rs",
+        "first": 23,
+        "last": 142
+      },
+      {
+        "path": "gpt/projection_probe.py",
+        "first": 16,
+        "last": 80
+      }
+    ],
+    "records": [
+      "studies/projection-001/report.json",
+      "studies/moment-001/report.json"
+    ],
+    "implementation": "Projecting the 40,478 × 64 gradient to eight dimensions shrinks both Adam moments. The byte count includes the saved basis. The timed SVD still sees the full gradient. Both CPU trainers replay the same 384 windows per run and calculate full-vocabulary loss in FP32.",
+    "scope": "The three draws share a parent checkpoint per architecture. RSS includes temporary allocations. The short pilot cannot settle a larger model’s quality or speed.",
+    "revision": "58fef246a255a6272acf586055e2abc223ce6192",
+    "methodSources": [
+      "galore"
     ]
   }
 }

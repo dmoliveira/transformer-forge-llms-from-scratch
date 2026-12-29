@@ -1,7 +1,11 @@
 "use strict";
 (() => {
-  const site = "studies/moment-001/",
-    old = "studies/dsir-001/";
+  const projection = document.body.dataset.study === "projection";
+  const study = projection ? "projection-001" : "moment-001";
+  const site = "studies/" + study + "/",
+    old = "studies/" + (projection ? "moment-001" : "dsir-001") + "/";
+  const method = projection ? "projected" : "factored";
+  const previousArms = projection ? ["prior_dense", "prior_factored"] : ["uniform"];
   const get = (id) => el(id).value,
     put = (id, v) => (el(id).textContent = v);
   const node = (name, text, cls = "") => {
@@ -11,12 +15,15 @@
     return tag;
   };
   const list = (id, items) => el(id).replaceChildren(...items.map((t) => node("li", t)));
-  const inks = ["#83cdfc", "#ffae70", "#bba1ff"],
+  const inks = ["#83cdfc", "#ffae70", "#bba1ff", "#54debf"],
     grid = "#334f63",
     white = "#deebf8";
   const title = {
     dense: "Dense",
     factored: "Factored",
+    projected: "Projected",
+    prior_dense: "Prior dense",
+    prior_factored: "Prior factored",
     gpt1: "GPT-1",
     gpt2: "GPT-2",
     training: "Training",
@@ -75,7 +82,7 @@
   const circle = (g, x, y, tone, size = 4) =>
     g.append("circle").attr("cx", x).attr("cy", y).attr("r", size).attr("fill", tone);
   const small = (v) => d3.format(".3~f")(v);
-  const arms = ["dense", "factored"];
+  const arms = ["dense", method];
   let data, prior, cfg, traces;
   function readable(color) {
     const c = d3.rgb(color);
@@ -128,9 +135,11 @@
             : "Row and column means match, but individual cells move."),
     );
   }
-  el("mix").oninput = example;
-  el("example").onchange = example;
-  example();
+  if (!projection) {
+    el("mix").oninput = example;
+    el("example").onchange = example;
+    example();
+  }
   function key(arm, trainer = get("trainer")) {
     return [get("family"), get("seed"), arm, trainer].join("-");
   }
@@ -138,13 +147,15 @@
     return key(arm, trainer) + "-" + engine;
   }
   const train = (a, t) => data.training[key(a, t)];
-  const test = (a, t, e) => (a === "uniform" ? prior : data).scoring[id(a, t, e)];
-  const gen = (a, t, e) => (a === "uniform" ? prior : data).generation[id(a, t, e)];
+  const phaseRun = (field, a, t, e) =>
+    (previousArms.includes(a) ? prior : data)[field][id(a.replace(/^prior_/, ""), t, e)];
+  const test = (a, t, e) => phaseRun("scoring", a, t, e);
+  const gen = (a, t, e) => phaseRun("generation", a, t, e);
   const act = (a) => traces.get(key(a)).filter((row) => row.train_loss !== undefined);
   function overview() {
     const sum = data.total_worker_s,
       ref = data.summary.gpt1.mean,
-      saving = ref.dense.state_bytes - ref.factored.state_bytes;
+      saving = ref.dense.state_bytes - ref[method].state_bytes;
     const totals = el("totals");
     for (const [k, value, note] of [
       ["Stored per optimizer", f(mb(saving)) + " MiB less", count(saving) + " bytes saved"],
@@ -178,8 +189,10 @@
         " validation loss went from " +
         fmt(m.dense.validation) +
         " to " +
-        fmt(m.factored.validation) +
-        ". Factoring lowered loss on " +
+        fmt(m[method].validation) +
+        ". " +
+        title[method] +
+        " Adam lowered loss on " +
         better +
         " of 3 draws. Mean test loss changed by " +
         sign(delta.loss) +
@@ -187,9 +200,10 @@
       );
     };
     list("highlights", [
-      "The table’s second moment shrank from 2,590,592 to 40,542 FP32 values. Both trainers recorded the same byte saving on every measured step.",
+      projection
+        ? "Both table moments have 323,824 values. A 512-value basis stays in memory between updates. Both trainers recorded the same byte saving on every measured step."
+        : "The table’s second moment shrank from 2,590,592 to 40,542 FP32 values. Both trainers recorded the same byte saving on every measured step.",
       ...cfg.families.map(bullet),
-      "GPT-2 improved only on ARC Easy and ARC Challenge. Across the other ten sources, test loss rose by 0.00262 nats per token. Explore the weighting below.",
       "Average sampled peak training RSS changed by " +
         sign(data.summary.gpt1.delta.peak_rss_mib, 2) +
         " MiB on GPT-1 and " +
@@ -220,7 +234,9 @@
         cfg.families
           .flatMap((fam) =>
             engines.map(
-              (t) => "hf:" + (fam === "gpt2" ? "gpt2-rotary-" : "") + "adam-factored-" + t,
+              (t) => projection
+                ? "runs/" + study + "/" + [fam, selection[fam].seed, method, t].join("-")
+                : "hf:" + (fam === "gpt2" ? "gpt2-rotary-" : "") + "adam-factored-" + t,
             ),
           )
           .join(" \\\n  "),
@@ -240,6 +256,13 @@
       "logits.json": "Logit checks",
       "efficiency.json": "Extra work",
     };
+    if (projection)
+      Object.assign(descriptions, {
+        "validation-change.csv": "Previous validation",
+        "time-budget.csv": "Time cutoffs",
+        "refresh.csv": "Captured energy",
+        "phase-timing.csv": "Refresh cost",
+      });
     for (const [file, label] of Object.entries(descriptions)) {
       const a = node("a", label + " ↓");
       a.href = site + file;
@@ -253,7 +276,7 @@
         sec(sum) +
         " of summed wall time and " +
         sec(data.total_cpu_s) +
-        " of process CPU time. Each training worker includes four validation passes and first and final checkpoint writes. Earlier 192-step workers never enter these totals.",
+        " of process CPU time. Each training worker includes four validation passes and first and final checkpoint writes. Earlier studies are excluded from these totals.",
       "For 24 matched runtime comparisons, " +
         count(checked) +
         " of " +
@@ -275,13 +298,13 @@
       Object.entries(data.summary[fam].seeds).map(([seed, r]) => ({
         name: title[fam] + " · " + seed,
         a: r.dense[field],
-        b: r.factored[field],
+        b: r[method][field],
       })),
     );
     const { width: w, svg: s } = plot(
       "paired",
       rows.length * 62 + 24,
-      "Dense and factored outcomes for each of the six data draws",
+      "Dense and " + method + " outcomes for each of the six data draws",
     );
     const x = d3
       .scaleLinear()
@@ -307,7 +330,9 @@
       "paired-note",
       memory
         ? "Shared horizontal scale in MiB. Each point averages the two trainers’ sampled peak RSS. Lower values are farther left."
-        : "Lower loss is farther left. Each family uses its own horizontal range so the three within-family differences remain visible. Numbers show dense → factored, in nats per token.",
+        : "Lower loss is farther left. Each family uses its own horizontal range so the three within-family differences remain visible. Numbers show dense → " +
+            method +
+            ", in nats per token.",
     );
   }
   function memory() {
@@ -319,8 +344,13 @@
       text(s, 2, top, title[arms[i]]);
       text(s, w - 2, top, f(mb(item.state_bytes)) + " MiB", "end");
       let left = 2;
-      for (const [j, k] of ["first_bytes", "table_second_bytes", "other_second_bytes"].entries()) {
-        const n = item[k];
+      for (const [j, k] of [
+        "first_bytes",
+        "table_second_bytes",
+        "other_second_bytes",
+        ...(projection ? ["basis_bytes"] : []),
+      ].entries()) {
+        const n = item[k] || 0;
         s.append("rect")
           .attr("x", left)
           .attr("y", top + 10)
@@ -347,15 +377,25 @@
     );
     table(
       "state-table",
-      ["Bytes", "Dense", "Factored"],
+      ["Bytes", "Dense", title[method]],
       [
         ["First moment", "first_bytes"],
         ["Token second moment", "table_second_bytes"],
         ["Other second moments", "other_second_bytes"],
+        ...(projection ? [["Saved basis", "basis_bytes"]] : []),
         ["Total stored", "state_bytes"],
+        ...(projection
+          ? [
+              ["Clipped gradient", "table_gradient_bytes"],
+              ["Thin SVD outputs", "svd_output_bytes"],
+            ]
+          : []),
         ["Temporary square", "table_square_bytes"],
         ["Reconstruction tile", "reconstruction_tile_bytes"],
-      ].map(([tag, k]) => [tag, ...duo.map((t) => count(t[k]))]),
+      ].map(([tag, k]) => [
+        tag,
+        ...duo.map((t) => count(t[k] ?? (k === "table_gradient_bytes" ? t.table_square_bytes : 0))),
+      ]),
     );
     const records = [duo, arms.map((a) => test(a)), arms.map((a) => gen(a))];
     const { width: b, svg: g } = plot(
@@ -382,7 +422,9 @@
     }
     put(
       "rss-note",
-      "Dense appears first in blue and factored second in orange. The training peak changed by " +
+      "Dense appears first in blue and " +
+        method +
+        " second in orange. The training peak changed by " +
         sign(duo[1].peak_rss_mib - duo[0].peak_rss_mib, 2) +
         " MiB in this pair. Test and generation load weights alone. Those processes do not allocate training moments.",
     );
@@ -545,7 +587,9 @@
           : "Showing " +
             series[0].length +
             " updates containing the selected data. Each point averages only the relevant windows in that update. The table averages all selected windows.") +
-        " The dashed line is the factored run.",
+        " The dashed line is the " +
+        method +
+        " run.",
     );
     table(
       "loss-table",
@@ -666,7 +710,7 @@
         sci(pair.max_update_loss_abs) +
         ". We checked every logit on the first 32-position validation window. The separate first-step control also compared the tiled dense update with the original aligned Adam.",
     );
-    const runs = ["uniform", ...arms];
+    const runs = [...previousArms, ...arms];
     table(
       "history",
       ["Run", "Updates", "Test", "Top 1", "Top 5", "Original four", "Worst source", "Loss"],
@@ -686,9 +730,8 @@
       }),
     );
     const rows = [
-      ["dense", "factored"],
-      ["uniform", "dense"],
-      ["uniform", "factored"],
+      ["dense", method],
+      ...previousArms.flatMap((key) => arms.map((a) => [key, a])),
     ].map(([first, second]) => {
       const r = data.comparisons[id(first) + "-to-" + id(second)];
       return [
@@ -873,6 +916,8 @@
     curves();
     compare();
     clocks();
+    if (projection)
+      window.renderProjection({ data, prior, get, key, train, act, line, fmt, sign, put, sci });
   }
   function render([report, previous, log]) {
     data = report;
@@ -889,6 +934,13 @@
       prior.metadata.prompts_sha256 !== data.metadata.prompts_sha256
     )
       throw Error("Incomplete or mismatched logs");
+    if (
+      cfg.study !== study ||
+      cfg.arms.join("/") !== arms.join("/") ||
+      prior.metadata.settings.study !== cfg.source_study
+    )
+      throw Error("Wrong optimizer study pairing");
+    if (projection) controls.push("projection-clock", "cutoff");
     for (const k of ["all", ...cfg.sources]) el("source").add(new Option(sources[k], k));
     const query = new URL(location.href);
     for (const k of controls) {
@@ -934,7 +986,8 @@
       );
       const a = node("a", " Browse records →");
       a.href =
-        "https://github.com/dmoliveira/transformer-forge-llms-from-scratch/tree/main/docs/studies/moment-001";
+        "https://github.com/dmoliveira/transformer-forge-llms-from-scratch/tree/main/docs/studies/" +
+        study;
       el("progress").append(a);
       console.error(error);
     });

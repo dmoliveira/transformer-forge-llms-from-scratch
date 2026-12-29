@@ -32,6 +32,12 @@
 - Factored Adam changed mean validation loss by +0.00043 on GPT-1 and -0.00085 on GPT-2. Test changes were +0.00023 and +0.00013 nats per token. [Inspect source-level changes](https://dmoliveira.github.io/transformer-forge-llms-from-scratch/moment.html#learning).
 - Verify [Python and Rust](https://dmoliveira.github.io/transformer-forge-llms-from-scratch/moment.html#compare) on matched inputs. 12/12 matched pairs ended with identical parameters. All update losses agreed exactly in 12/12 pairs. The browser recognizes either trainer’s validation-selected file by checksum and links identical weights to both runs.
 
+## Unreleased · Projecting the tied token gradient
+
+- Measure **18,132,096 fewer optimizer bytes** per model across 1,152 matched updates. Compare [optimizer storage and process RSS](https://dmoliveira.github.io/transformer-forge-llms-from-scratch/projection.html#memory).
+- Rank-eight projection changed mean validation loss by +0.01040 on GPT-1 and +0.01790 on GPT-2. Test changes were +0.01029 and +0.01752 nats per token. [Inspect source-level changes](https://dmoliveira.github.io/transformer-forge-llms-from-scratch/projection.html#learning).
+- Verify [Python and Rust](https://dmoliveira.github.io/transformer-forge-llms-from-scratch/projection.html#compare) on matched inputs. 12/12 matched pairs ended with identical parameters. All update losses agreed exactly in 12/12 pairs. The browser recognizes either trainer’s validation-selected file by checksum and links identical weights to both runs.
+
 ## Unreleased · Selection across twelve sources
 
 - Compare [uniform sampling, DSIR and softened weights](https://dmoliveira.github.io/transformer-forge-llms-from-scratch/dsir.html#quality) at fixed source quotas. DSIR changed average test loss by +0.0475 nats/token for GPT-1 Mini and +0.0502 for GPT-2 Mini. Both increases persisted across four data draws.

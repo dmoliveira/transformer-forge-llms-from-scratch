@@ -618,5 +618,48 @@
     "url": "https://huggingface.co/openai-community/openai-gpt/resolve/1e0d4f3028acbffb47fe933cea64619c5ec1a002/tokenizer.json",
     "sha256": "ad8b2a00566d1cce8f64b3bb73243c716ddb130ef09ae073cecf217c84cc42d3"
   },
-  "imports": []
+  "imports": [
+    {
+      "name": "gpt1-137-projected-python",
+      "title": "GPT-1 · Python + Rust · Projected Adam",
+      "trainer": "python",
+      "seed": 137,
+      "description": "Experimental · Projected Adam · Python and Rust saved identical weights · validation-selected seed 137",
+      "architecture": "gpt1",
+      "rotary": false,
+      "context": 32,
+      "size": 10772648,
+      "parameters": 2692608,
+      "sha256": "994f8922141c9aefae6bd14415abdf0ed691b416f71988130b71531adbc722ec",
+      "config_sha256": "e1decb2e3886f3af8280015fbcf3a486652f3d9c828460e7ea35dd8c5fdfab24",
+      "experiment": "projection-001",
+      "aliases": [
+        {
+          "name": "gpt1-137-projected-rust",
+          "trainer": "rust"
+        }
+      ]
+    },
+    {
+      "name": "gpt2-137-projected-python",
+      "title": "GPT-2 · Python + Rust · Projected Adam",
+      "trainer": "python",
+      "seed": 137,
+      "description": "Experimental · Projected Adam · Python and Rust saved identical weights · validation-selected seed 137",
+      "architecture": "gpt2",
+      "rotary": true,
+      "context": 32,
+      "size": 10773320,
+      "parameters": 2692736,
+      "sha256": "4c647484a4d49ffa7da03ee806979b8227deca3f17094ba6ffebf5cb655c0b7a",
+      "config_sha256": "fd273197bd48def0d2b6e7d35495816997add49185599dd80d8b337a961b2e82",
+      "experiment": "projection-001",
+      "aliases": [
+        {
+          "name": "gpt2-137-projected-rust",
+          "trainer": "rust"
+        }
+      ]
+    }
+  ]
 }

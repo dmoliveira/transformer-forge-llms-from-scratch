@@ -6,7 +6,7 @@ const timing = window.ForgeTools.timing();
 const studyPages = {
   "practice-001":"practice.html#answers", "rehearsal-001":"rehearsal.html#answers",
   "curriculum-001":"curriculum.html#answers", "bpe-001":"bpe.html#quality", "dsir-001":"dsir.html#quality",
-  "moment-001":"moment.html#memory"
+  "moment-001":"moment.html#memory", "projection-001":"projection.html#memory"
 };
 async function fileDigest(file) {
   const bytes = await file.arrayBuffer();
@@ -93,7 +93,7 @@ function linkStudy() {
   const url=new URL(studyPages[experiment] || "benchmarks.html?experiment="+experiment,base);
   if(trainer && seed !== undefined) {
     const isSelection=experiment==="dsir-001";
-    const update={"moment-001":"factored"}[experiment];
+    const update={"moment-001":"factored","projection-001":"projected"}[experiment];
     url.searchParams.set(isSelection||update?"family":"model",architecture);
     if(update)url.searchParams.set("arm",update);
     url.searchParams.set("trainer",trainer);

@@ -84,6 +84,7 @@ SELECTION_PREFIXES = {
     "bpe-001": "bpe-dropout",
     "dsir-001": "dsir",
     "moment-001": "adam-factored",
+    "projection-001": "adam-projected",
 }
 
 STUDY_IMPORTS = (
@@ -91,6 +92,7 @@ STUDY_IMPORTS = (
     ("bpe-001", "equal_targets-dropout", "BPE-dropout"),
     ("dsir-001", "dsir", "Importance resampling"),
     ("moment-001", "factored", "Factored Adam"),
+    ("projection-001", "projected", "Projected Adam"),
 )
 
 

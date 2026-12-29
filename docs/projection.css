@@ -1,0 +1,39 @@
+#toy-spectrum {
+  margin: 1rem 0 0.4rem;
+}
+#toy #rank-value {
+  color: var(--gain);
+  font-variant-numeric: tabular-nums;
+}
+#rank {
+  cursor: pointer;
+}
+#capture-bars {
+  margin: 1.2rem 0 0.5rem;
+}
+#capture-bars text {
+  fill: #e3effe;
+  font-size: 12px;
+  font-variant-numeric: tabular-nums;
+}
+.legend .basis::before {
+  background: #54debf;
+}
+#budget-cuts {
+  scroll-margin-top: 6rem;
+}
+#refresh .panel {
+  margin-top: 1.1rem;
+}
+#refresh .scroll,
+#old-validation {
+  margin-top: 1.15rem;
+}
+#old-validation {
+  margin-bottom: 1rem;
+}
+@media (max-width: 540px) {
+  #projection-clock {
+    max-width: 100%;
+  }
+}

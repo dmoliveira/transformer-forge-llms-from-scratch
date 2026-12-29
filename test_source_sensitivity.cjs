@@ -4,7 +4,7 @@ const { groups, estimate, crossing } = require("./docs/source-sensitivity.js");
 const { readFileSync } = require("node:fs");
 const close = (x, y) => assert.ok(Math.abs(x - y) < 1e-10, String(x) + " differs from " + y);
 test("The default weighting reproduces every matched test difference", () => {
-  for (const study of ["moment-001"]) {
+  for (const study of ["moment-001", "projection-001"]) {
     const report = JSON.parse(readFileSync("docs/studies/" + study + "/report.json"));
     for (const { delta } of Object.values(report.summary)) {
       const stats = groups(delta.sources);

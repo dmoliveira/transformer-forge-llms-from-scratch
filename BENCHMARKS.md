@@ -485,7 +485,7 @@ Run `python -m gpt.audit_sources` from a full Git clone. It reads file contents 
 | contextual-001 | `d9f8eeb` | Neutral estimates, demonstrations and both label mappings |
 | prior-001 | `cebc523` | Earlier-question estimates and matched replay |
 
-All 369 source entries across 27 studies and the two scripts for screening and coverage match the recorded revisions. For paired-005, all 30 files match `831765b`. For paired-006, 31 of 39 match `68b879f`, including the Python and Rust model, trainer, measurement code and benchmark runner. Eight reporting, diagnostic and other experiment modules were in progress outside that base revision. The audit lists each one. The original hashes remain in the report. Reproduce the language model with the recorded settings and use this release for the additional reports. Do not assume that a checkout of the paired-006 base reproduces the entire analysis directory.
+All 412 source entries across 28 studies and the two scripts for screening and coverage match the recorded revisions. For paired-005, all 30 files match `831765b`. For paired-006, 31 of 39 match `68b879f`, including the Python and Rust model, trainer, measurement code and benchmark runner. Eight reporting, diagnostic and other experiment modules were in progress outside that base revision. The audit lists each one. The original hashes remain in the report. Reproduce the language model with the recorded settings and use this release for the additional reports. Do not assume that a checkout of the paired-006 base reproduces the entire analysis directory.
 
 When comparing methods, count each model query, including the second question in joint scoring. The matched efficiency check flagged examples where individual successes regressed despite higher aggregate accuracy in the arithmetic and ordering studies. Optimizer alignment is a numerical reproducibility result. A two-question score can consume two calls for one decision. The active-table change kept the call count and all outputs fixed.
 
@@ -804,3 +804,35 @@ python -m gpt.context_report --site runs/context-screen-review --raw runs/contex
 ~~~
 
 The first command uses only released ranges, hashes and observations. The private replay also rebuilds the workload and checks the original logs. Each matched task is one source pass within one timed block. There are no prompt or completion tokens and no generation turns. Timing includes two warmups and twenty measured blocks per algorithm and language, reported separately.
+
+## Rank-eight gradient projection
+
+Read [the design and decision rule](PROJECTION_PLAN.md), the [locked configuration](configs/projection-001.json) and the [interactive report](https://dmoliveira.github.io/transformer-forge-llms-from-scratch/projection.html). The [Python](gpt/table_projection.py) and [Rust](rust/src/optim/table_projection.rs) versions project only the tied token matrix. Both other optimizers in the [previous study](#factored-optimizer-state) remain available.
+
+**What changes.** A thin singular value decomposition finds eight directions in the 64-dimensional gradient at steps 1, 17 and 33. The old moment coordinates persist across rotations. This pilot sets the scale to one, uses a right basis with deterministic column signs and stores two 40,478 × 8 FP32 matrices plus a 64 × 8 basis. Count each live tensor once. A refresh also produces a 40,478 × 64 temporary. The [refresh view](https://dmoliveira.github.io/transformer-forge-llms-from-scratch/projection.html#refresh) separates decomposition time, optimizer time and complete update time. These measurements nest. Adding the three would count some work twice.
+
+**Controls.** We ran 48 dense and projected updates in each of two families, three data orders and two trainers. Both families reuse exactly the parent bytes, training plans, validation batches and 576 held-out test windows from study 85. Each trajectory uses 12,288 targets. Keep the differences against the fresh dense control separate from the [192 historical validation contrasts](docs/studies/projection-001/validation-change.csv). A shared-basis check isolates the projection and Adam arithmetic before each runtime computes its own native basis. Technical repeats do not increase the number of independent data orders.
+
+**Two ways to read the results.** At fixed updates, compare step 48 first. At fixed time, compare the latest completed checkpoint at ten cutoffs from 1 to 512 seconds of update time. No values are interpolated. The curve starts at the parent and stays at the final checkpoint once training ends. This clock excludes validation, process startup, saved weights and the diagnostic probes. Full worker totals and process CPU time appear alongside it. Avoid speed rankings while the host is busy.
+
+**Check the published evidence.** Use a full clone for the source verification. The standard-library audit checks the configuration and historical plans, recomputes training and validation statistics and checks the paired test and inference observations.
+
+~~~sh
+python -S -m gpt.moment_audit --site docs/studies/projection-001
+python -S -m gpt.moment_audit
+~~~
+
+**Reproduce the run.** Use the measured revision 58fef24 in a separate checkout and the same local [study 82](#twelve-source-importance-resampling) draws and [study 85](#factored-optimizer-state) run files. The saved private folders must be available for historical comparisons. Choose new names for any repeats. Set EFFICIENCY_TOOL to the matched-turn evaluator. A separate folder holds the full-vocabulary diagnostics. Its times and the one-step probes stay outside the 120 primary workers.
+
+~~~sh
+source rust/env.sh
+export OMP_NUM_THREADS=1
+cargo build --locked --manifest-path rust/Cargo.toml --bin transformer-forge --example projection_probe
+for phase in prepare preflight train evaluate
+do
+  python -m gpt.moment_study --study projection-001 --mode "$phase" || exit 1
+done
+python -m gpt.dsir_logits --input runs/projection-001 --output runs/projection-001-logits
+python -m gpt.moment_report --input runs/projection-001 --base runs/moment-001 --logits runs/projection-001-logits --output runs/projection-review --tool "$EFFICIENCY_TOOL"
+python -m gpt.moment_audit --site runs/projection-review --raw runs/projection-001 --base runs/moment-001 --draws runs/dsir-001 --logits runs/projection-001-logits --tool "$EFFICIENCY_TOOL"
+~~~

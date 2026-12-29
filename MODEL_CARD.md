@@ -47,6 +47,23 @@ Across all three draws, mean test loss changed by +0.00023 nats/token vs dense A
 
 Open the selected file in your browser or download it from the same page. [GPT-1 Python](https://dmoliveira.github.io/transformer-forge-llms-from-scratch/playground.html?model=adam-factored-python) · [GPT-1 Rust](https://dmoliveira.github.io/transformer-forge-llms-from-scratch/playground.html?model=adam-factored-rust) · [Configuration and evidence](https://dmoliveira.github.io/transformer-forge-llms-from-scratch/moment.html#records) · [Playground](https://dmoliveira.github.io/transformer-forge-llms-from-scratch/playground.html#local-files)
 
+## 🧮 Rank-eight projection · GPT-1 Mini
+
+The [optimizer study](https://dmoliveira.github.io/transformer-forge-llms-from-scratch/projection.html?family=gpt1&seed=137&arm=projected#memory) uses the same architecture and 32-token context. Projecting the 40,478 × 64 gradient to eight dimensions shrinks both Adam moments. The byte count includes the saved basis. The timed SVD still sees the full gradient.
+
+**Selected seed 137.** Mean validation loss 5.71624 across trainers. Selection used 192 validation windows. The held-out results below cover 576 windows, 18,432 targets and 12 sources per scoring pass. Each fit used 48 updates of eight 32-token windows. The token IDs and parent were identical across trainers.
+
+| Trainer | Train loss | Test loss | Perplexity | Top 1 | Top 5 | Weight bytes |
+|---|---:|---:|---:|---:|---:|---:|
+| [Python](https://dmoliveira.github.io/transformer-forge-llms-from-scratch/projection.html?family=gpt1&seed=137&arm=projected&trainer=python&engine=python#compare) | 5.95518 | 5.77995 | 323.74 | 19.14% | 34.99% | 10,772,648 |
+| [Rust](https://dmoliveira.github.io/transformer-forge-llms-from-scratch/projection.html?family=gpt1&seed=137&arm=projected&trainer=rust&engine=rust#compare) | 5.95518 | 5.77995 | 323.74 | 19.14% | 34.99% | 10,772,648 |
+
+Across all three draws, mean test loss changed by +0.01029 nats/token vs dense Adam. Training stores 18,132,096 fewer optimizer bytes. The optimizer stays out of the inference file. Python and Rust produced identical selected weights.
+
+**Experimental memory trade-off.** The retained directions captured 79.0% of squared gradient energy in GPT-1 and 93.5% in GPT-2, averaged over all refreshes. Test loss rose in every draw for both families. Inference still uses a full-size token table.
+
+The projected Adam selections are available locally pending Hub publication. [Configuration and evidence](https://dmoliveira.github.io/transformer-forge-llms-from-scratch/projection.html#records) · [Playground](https://dmoliveira.github.io/transformer-forge-llms-from-scratch/playground.html#local-files)
+
 ## 📚 Which documents should fill the training batch?
 
 The [GPT-1 Mini selection study](https://dmoliveira.github.io/transformer-forge-llms-from-scratch/dsir.html#quality) keeps 128 documents per source across twelve sources. One 33-token window per document gives 32 targets. The model has 2,692,608 parameters, two post-normalized blocks and learned positions, four heads, width 64, a tied 40,478-token table and a context of 32. Each trainer starts from the same twelve-source parent and takes **192 Adam updates** on 49,152 targets. The model predicts the next token. It has no chat template or instruction tuning.

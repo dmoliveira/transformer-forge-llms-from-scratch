@@ -37,6 +37,7 @@ STUDIES = {
     "contextual-001": "d9f8eeb",
     "prior-001": "cebc523",
     "moment-001": "baa6d8d",
+    "projection-001": "58fef24",
 }
 # paired-006 recorded the entire source tree. These edits were present during
 # collection, outside the model/training/runtime modules.

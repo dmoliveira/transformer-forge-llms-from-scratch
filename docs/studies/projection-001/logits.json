@@ -1,0 +1,472 @@
+{
+  "scope": "Post-training diagnostic on the first validation window only. Independent of validation selection and test metrics.",
+  "source_sha256": "4aedaa7b3b55b2fbc8f3ace6513d34bcc8532f5f23b94281d44c0967e4236115",
+  "study_source": "58fef246a255a6272acf586055e2abc223ce6192",
+  "split_sha256": "9ff4a7390b730b1f5cfe0881b2bf8adc297eafccdaeef10eea9e3ea9ead6a95a",
+  "row": 0,
+  "source": "tinystories",
+  "context": 32,
+  "vocab_size": 40478,
+  "forward_calls": 48,
+  "wall_s": 6.246102583012544,
+  "files": {
+    "gpt1-73-dense-python": {
+      "python": "c4a3f4efc2a3e5ccf941c2f2abc969ff719688cf1c356be0c3708942664877a9",
+      "rust": "c4a3f4efc2a3e5ccf941c2f2abc969ff719688cf1c356be0c3708942664877a9",
+      "weights": "8b7afa55cead1e06cc1fa18cdbd8bd99a56132e42bc6e48d19b10a0e91505e33"
+    },
+    "gpt1-73-dense-rust": {
+      "python": "c4a3f4efc2a3e5ccf941c2f2abc969ff719688cf1c356be0c3708942664877a9",
+      "rust": "c4a3f4efc2a3e5ccf941c2f2abc969ff719688cf1c356be0c3708942664877a9",
+      "weights": "8b7afa55cead1e06cc1fa18cdbd8bd99a56132e42bc6e48d19b10a0e91505e33"
+    },
+    "gpt2-73-dense-rust": {
+      "python": "da2ff7301e0bef07cef3692d71c6ad046e6a9bacee0c861bd8fcd37df8bc67bd",
+      "rust": "da2ff7301e0bef07cef3692d71c6ad046e6a9bacee0c861bd8fcd37df8bc67bd",
+      "weights": "142ab287a77ad05613f48e0b8c199550c6b1938e8686b50a9303123988d28d8a"
+    },
+    "gpt2-73-dense-python": {
+      "python": "da2ff7301e0bef07cef3692d71c6ad046e6a9bacee0c861bd8fcd37df8bc67bd",
+      "rust": "da2ff7301e0bef07cef3692d71c6ad046e6a9bacee0c861bd8fcd37df8bc67bd",
+      "weights": "142ab287a77ad05613f48e0b8c199550c6b1938e8686b50a9303123988d28d8a"
+    },
+    "gpt2-73-projected-python": {
+      "python": "fb67f1c59dcf1a6d24fe2bc8db63c01433e800bb327408ce1e6c9a2ded3f8333",
+      "rust": "fb67f1c59dcf1a6d24fe2bc8db63c01433e800bb327408ce1e6c9a2ded3f8333",
+      "weights": "eebc9d6fc28e6bc92cb076b59ab8789d3ab3933fdb0ac7fb3bf161eb66d38a2b"
+    },
+    "gpt2-73-projected-rust": {
+      "python": "fb67f1c59dcf1a6d24fe2bc8db63c01433e800bb327408ce1e6c9a2ded3f8333",
+      "rust": "fb67f1c59dcf1a6d24fe2bc8db63c01433e800bb327408ce1e6c9a2ded3f8333",
+      "weights": "eebc9d6fc28e6bc92cb076b59ab8789d3ab3933fdb0ac7fb3bf161eb66d38a2b"
+    },
+    "gpt1-73-projected-rust": {
+      "python": "0b4b176510eabc341cddaa064dfca2d2ecc2f8d2ba8f1179d5f545db5a34bdfb",
+      "rust": "0b4b176510eabc341cddaa064dfca2d2ecc2f8d2ba8f1179d5f545db5a34bdfb",
+      "weights": "cef7b38b048b703360c87f2438fb65b91c9dd15f979aecf9e0b8888688f7800e"
+    },
+    "gpt1-73-projected-python": {
+      "python": "0b4b176510eabc341cddaa064dfca2d2ecc2f8d2ba8f1179d5f545db5a34bdfb",
+      "rust": "0b4b176510eabc341cddaa064dfca2d2ecc2f8d2ba8f1179d5f545db5a34bdfb",
+      "weights": "cef7b38b048b703360c87f2438fb65b91c9dd15f979aecf9e0b8888688f7800e"
+    },
+    "gpt2-137-projected-python": {
+      "python": "7249c457e23eb1f2966ce1847c08b30e4c0ebc77b94559bc7acdba59f6f32f46",
+      "rust": "7249c457e23eb1f2966ce1847c08b30e4c0ebc77b94559bc7acdba59f6f32f46",
+      "weights": "4c647484a4d49ffa7da03ee806979b8227deca3f17094ba6ffebf5cb655c0b7a"
+    },
+    "gpt2-137-projected-rust": {
+      "python": "7249c457e23eb1f2966ce1847c08b30e4c0ebc77b94559bc7acdba59f6f32f46",
+      "rust": "7249c457e23eb1f2966ce1847c08b30e4c0ebc77b94559bc7acdba59f6f32f46",
+      "weights": "4c647484a4d49ffa7da03ee806979b8227deca3f17094ba6ffebf5cb655c0b7a"
+    },
+    "gpt1-137-projected-rust": {
+      "python": "f74a9182cba2c123c38a534a7adcab649c65b64093599647d179615fee413316",
+      "rust": "f74a9182cba2c123c38a534a7adcab649c65b64093599647d179615fee413316",
+      "weights": "994f8922141c9aefae6bd14415abdf0ed691b416f71988130b71531adbc722ec"
+    },
+    "gpt1-137-projected-python": {
+      "python": "f74a9182cba2c123c38a534a7adcab649c65b64093599647d179615fee413316",
+      "rust": "f74a9182cba2c123c38a534a7adcab649c65b64093599647d179615fee413316",
+      "weights": "994f8922141c9aefae6bd14415abdf0ed691b416f71988130b71531adbc722ec"
+    },
+    "gpt1-137-dense-python": {
+      "python": "aa4e5f8fc5b864d7a5ce02471b6a73345d89e9f9810831b69b8905b2fcb617fd",
+      "rust": "aa4e5f8fc5b864d7a5ce02471b6a73345d89e9f9810831b69b8905b2fcb617fd",
+      "weights": "c972282e5d01888b45f7101f9c5de5d46aad0955d082f641845727b04780451e"
+    },
+    "gpt1-137-dense-rust": {
+      "python": "aa4e5f8fc5b864d7a5ce02471b6a73345d89e9f9810831b69b8905b2fcb617fd",
+      "rust": "aa4e5f8fc5b864d7a5ce02471b6a73345d89e9f9810831b69b8905b2fcb617fd",
+      "weights": "c972282e5d01888b45f7101f9c5de5d46aad0955d082f641845727b04780451e"
+    },
+    "gpt2-137-dense-rust": {
+      "python": "b6cd003cc6024255b1b30fcc1f4981d421d017a374762b6b9939d11b29a6be05",
+      "rust": "b6cd003cc6024255b1b30fcc1f4981d421d017a374762b6b9939d11b29a6be05",
+      "weights": "0bb6f40bb1d95afb3eccba9c9b818400230bbf23caab62a9d960b3b5543cb351"
+    },
+    "gpt2-137-dense-python": {
+      "python": "b6cd003cc6024255b1b30fcc1f4981d421d017a374762b6b9939d11b29a6be05",
+      "rust": "b6cd003cc6024255b1b30fcc1f4981d421d017a374762b6b9939d11b29a6be05",
+      "weights": "0bb6f40bb1d95afb3eccba9c9b818400230bbf23caab62a9d960b3b5543cb351"
+    },
+    "gpt1-211-dense-python": {
+      "python": "b041fdcaa8f684fef789dedc897cc82e09d3bda706c3c5c78bf6f72761f9bcc5",
+      "rust": "b041fdcaa8f684fef789dedc897cc82e09d3bda706c3c5c78bf6f72761f9bcc5",
+      "weights": "b11e4d032e718e2e85385861da6735c362bfcdfcef627f26ca7c759cece0fb40"
+    },
+    "gpt1-211-dense-rust": {
+      "python": "b041fdcaa8f684fef789dedc897cc82e09d3bda706c3c5c78bf6f72761f9bcc5",
+      "rust": "b041fdcaa8f684fef789dedc897cc82e09d3bda706c3c5c78bf6f72761f9bcc5",
+      "weights": "b11e4d032e718e2e85385861da6735c362bfcdfcef627f26ca7c759cece0fb40"
+    },
+    "gpt2-211-dense-rust": {
+      "python": "9fd85fde9f8d2696d5978eee53a90ca4113a65fd68627d303d78e5dbac9f5930",
+      "rust": "9fd85fde9f8d2696d5978eee53a90ca4113a65fd68627d303d78e5dbac9f5930",
+      "weights": "f5d9cac1fbaf2f6346ae533f36b73ab1dd7617f5ba07518f62590b9536fa801c"
+    },
+    "gpt2-211-dense-python": {
+      "python": "9fd85fde9f8d2696d5978eee53a90ca4113a65fd68627d303d78e5dbac9f5930",
+      "rust": "9fd85fde9f8d2696d5978eee53a90ca4113a65fd68627d303d78e5dbac9f5930",
+      "weights": "f5d9cac1fbaf2f6346ae533f36b73ab1dd7617f5ba07518f62590b9536fa801c"
+    },
+    "gpt2-211-projected-python": {
+      "python": "db9fa2919cb6e401938c4222a6d891c9124b25eb0aa5cdbb656f2585f276f56e",
+      "rust": "db9fa2919cb6e401938c4222a6d891c9124b25eb0aa5cdbb656f2585f276f56e",
+      "weights": "0e0369cc8de6f9287643f39b6b21bd8237a171b4ed27e7baa135f80ae8981333"
+    },
+    "gpt2-211-projected-rust": {
+      "python": "db9fa2919cb6e401938c4222a6d891c9124b25eb0aa5cdbb656f2585f276f56e",
+      "rust": "db9fa2919cb6e401938c4222a6d891c9124b25eb0aa5cdbb656f2585f276f56e",
+      "weights": "0e0369cc8de6f9287643f39b6b21bd8237a171b4ed27e7baa135f80ae8981333"
+    },
+    "gpt1-211-projected-rust": {
+      "python": "35a7ab936f3fe160bb24c8b7aa936cb9f86a87bb129e4d3591660175a435ee83",
+      "rust": "35a7ab936f3fe160bb24c8b7aa936cb9f86a87bb129e4d3591660175a435ee83",
+      "weights": "ae4d972ad5d607e93dda1c2e21e44569aaf7090f9bc33a6f4567e1c5305c381c"
+    },
+    "gpt1-211-projected-python": {
+      "python": "35a7ab936f3fe160bb24c8b7aa936cb9f86a87bb129e4d3591660175a435ee83",
+      "rust": "35a7ab936f3fe160bb24c8b7aa936cb9f86a87bb129e4d3591660175a435ee83",
+      "weights": "ae4d972ad5d607e93dda1c2e21e44569aaf7090f9bc33a6f4567e1c5305c381c"
+    }
+  },
+  "pairs": {
+    "gpt1-73-dense-python-runtimes": {
+      "count": 1295296,
+      "max_abs": 0.0,
+      "mean_abs": 0.0,
+      "nonidentical": 0,
+      "top1_changed": 0
+    },
+    "gpt1-73-dense-python-python-trainers": {
+      "count": 1295296,
+      "max_abs": 0.0,
+      "mean_abs": 0.0,
+      "nonidentical": 0,
+      "top1_changed": 0
+    },
+    "gpt1-73-dense-python-rust-trainers": {
+      "count": 1295296,
+      "max_abs": 0.0,
+      "mean_abs": 0.0,
+      "nonidentical": 0,
+      "top1_changed": 0
+    },
+    "gpt1-73-dense-rust-runtimes": {
+      "count": 1295296,
+      "max_abs": 0.0,
+      "mean_abs": 0.0,
+      "nonidentical": 0,
+      "top1_changed": 0
+    },
+    "gpt2-73-dense-rust-runtimes": {
+      "count": 1295296,
+      "max_abs": 0.0,
+      "mean_abs": 0.0,
+      "nonidentical": 0,
+      "top1_changed": 0
+    },
+    "gpt2-73-dense-python-runtimes": {
+      "count": 1295296,
+      "max_abs": 0.0,
+      "mean_abs": 0.0,
+      "nonidentical": 0,
+      "top1_changed": 0
+    },
+    "gpt2-73-dense-python-python-trainers": {
+      "count": 1295296,
+      "max_abs": 0.0,
+      "mean_abs": 0.0,
+      "nonidentical": 0,
+      "top1_changed": 0
+    },
+    "gpt2-73-dense-python-rust-trainers": {
+      "count": 1295296,
+      "max_abs": 0.0,
+      "mean_abs": 0.0,
+      "nonidentical": 0,
+      "top1_changed": 0
+    },
+    "gpt2-73-projected-python-runtimes": {
+      "count": 1295296,
+      "max_abs": 0.0,
+      "mean_abs": 0.0,
+      "nonidentical": 0,
+      "top1_changed": 0
+    },
+    "gpt2-73-projected-python-python-trainers": {
+      "count": 1295296,
+      "max_abs": 0.0,
+      "mean_abs": 0.0,
+      "nonidentical": 0,
+      "top1_changed": 0
+    },
+    "gpt2-73-projected-python-rust-trainers": {
+      "count": 1295296,
+      "max_abs": 0.0,
+      "mean_abs": 0.0,
+      "nonidentical": 0,
+      "top1_changed": 0
+    },
+    "gpt2-73-projected-rust-runtimes": {
+      "count": 1295296,
+      "max_abs": 0.0,
+      "mean_abs": 0.0,
+      "nonidentical": 0,
+      "top1_changed": 0
+    },
+    "gpt1-73-projected-rust-runtimes": {
+      "count": 1295296,
+      "max_abs": 0.0,
+      "mean_abs": 0.0,
+      "nonidentical": 0,
+      "top1_changed": 0
+    },
+    "gpt1-73-projected-python-runtimes": {
+      "count": 1295296,
+      "max_abs": 0.0,
+      "mean_abs": 0.0,
+      "nonidentical": 0,
+      "top1_changed": 0
+    },
+    "gpt1-73-projected-python-python-trainers": {
+      "count": 1295296,
+      "max_abs": 0.0,
+      "mean_abs": 0.0,
+      "nonidentical": 0,
+      "top1_changed": 0
+    },
+    "gpt1-73-projected-python-rust-trainers": {
+      "count": 1295296,
+      "max_abs": 0.0,
+      "mean_abs": 0.0,
+      "nonidentical": 0,
+      "top1_changed": 0
+    },
+    "gpt2-137-projected-python-runtimes": {
+      "count": 1295296,
+      "max_abs": 0.0,
+      "mean_abs": 0.0,
+      "nonidentical": 0,
+      "top1_changed": 0
+    },
+    "gpt2-137-projected-python-python-trainers": {
+      "count": 1295296,
+      "max_abs": 0.0,
+      "mean_abs": 0.0,
+      "nonidentical": 0,
+      "top1_changed": 0
+    },
+    "gpt2-137-projected-python-rust-trainers": {
+      "count": 1295296,
+      "max_abs": 0.0,
+      "mean_abs": 0.0,
+      "nonidentical": 0,
+      "top1_changed": 0
+    },
+    "gpt2-137-projected-rust-runtimes": {
+      "count": 1295296,
+      "max_abs": 0.0,
+      "mean_abs": 0.0,
+      "nonidentical": 0,
+      "top1_changed": 0
+    },
+    "gpt1-137-projected-rust-runtimes": {
+      "count": 1295296,
+      "max_abs": 0.0,
+      "mean_abs": 0.0,
+      "nonidentical": 0,
+      "top1_changed": 0
+    },
+    "gpt1-137-projected-python-runtimes": {
+      "count": 1295296,
+      "max_abs": 0.0,
+      "mean_abs": 0.0,
+      "nonidentical": 0,
+      "top1_changed": 0
+    },
+    "gpt1-137-projected-python-python-trainers": {
+      "count": 1295296,
+      "max_abs": 0.0,
+      "mean_abs": 0.0,
+      "nonidentical": 0,
+      "top1_changed": 0
+    },
+    "gpt1-137-projected-python-rust-trainers": {
+      "count": 1295296,
+      "max_abs": 0.0,
+      "mean_abs": 0.0,
+      "nonidentical": 0,
+      "top1_changed": 0
+    },
+    "gpt1-137-dense-python-runtimes": {
+      "count": 1295296,
+      "max_abs": 0.0,
+      "mean_abs": 0.0,
+      "nonidentical": 0,
+      "top1_changed": 0
+    },
+    "gpt1-137-dense-python-python-trainers": {
+      "count": 1295296,
+      "max_abs": 0.0,
+      "mean_abs": 0.0,
+      "nonidentical": 0,
+      "top1_changed": 0
+    },
+    "gpt1-137-dense-python-rust-trainers": {
+      "count": 1295296,
+      "max_abs": 0.0,
+      "mean_abs": 0.0,
+      "nonidentical": 0,
+      "top1_changed": 0
+    },
+    "gpt1-137-dense-rust-runtimes": {
+      "count": 1295296,
+      "max_abs": 0.0,
+      "mean_abs": 0.0,
+      "nonidentical": 0,
+      "top1_changed": 0
+    },
+    "gpt2-137-dense-rust-runtimes": {
+      "count": 1295296,
+      "max_abs": 0.0,
+      "mean_abs": 0.0,
+      "nonidentical": 0,
+      "top1_changed": 0
+    },
+    "gpt2-137-dense-python-runtimes": {
+      "count": 1295296,
+      "max_abs": 0.0,
+      "mean_abs": 0.0,
+      "nonidentical": 0,
+      "top1_changed": 0
+    },
+    "gpt2-137-dense-python-python-trainers": {
+      "count": 1295296,
+      "max_abs": 0.0,
+      "mean_abs": 0.0,
+      "nonidentical": 0,
+      "top1_changed": 0
+    },
+    "gpt2-137-dense-python-rust-trainers": {
+      "count": 1295296,
+      "max_abs": 0.0,
+      "mean_abs": 0.0,
+      "nonidentical": 0,
+      "top1_changed": 0
+    },
+    "gpt1-211-dense-python-runtimes": {
+      "count": 1295296,
+      "max_abs": 0.0,
+      "mean_abs": 0.0,
+      "nonidentical": 0,
+      "top1_changed": 0
+    },
+    "gpt1-211-dense-python-python-trainers": {
+      "count": 1295296,
+      "max_abs": 0.0,
+      "mean_abs": 0.0,
+      "nonidentical": 0,
+      "top1_changed": 0
+    },
+    "gpt1-211-dense-python-rust-trainers": {
+      "count": 1295296,
+      "max_abs": 0.0,
+      "mean_abs": 0.0,
+      "nonidentical": 0,
+      "top1_changed": 0
+    },
+    "gpt1-211-dense-rust-runtimes": {
+      "count": 1295296,
+      "max_abs": 0.0,
+      "mean_abs": 0.0,
+      "nonidentical": 0,
+      "top1_changed": 0
+    },
+    "gpt2-211-dense-rust-runtimes": {
+      "count": 1295296,
+      "max_abs": 0.0,
+      "mean_abs": 0.0,
+      "nonidentical": 0,
+      "top1_changed": 0
+    },
+    "gpt2-211-dense-python-runtimes": {
+      "count": 1295296,
+      "max_abs": 0.0,
+      "mean_abs": 0.0,
+      "nonidentical": 0,
+      "top1_changed": 0
+    },
+    "gpt2-211-dense-python-python-trainers": {
+      "count": 1295296,
+      "max_abs": 0.0,
+      "mean_abs": 0.0,
+      "nonidentical": 0,
+      "top1_changed": 0
+    },
+    "gpt2-211-dense-python-rust-trainers": {
+      "count": 1295296,
+      "max_abs": 0.0,
+      "mean_abs": 0.0,
+      "nonidentical": 0,
+      "top1_changed": 0
+    },
+    "gpt2-211-projected-python-runtimes": {
+      "count": 1295296,
+      "max_abs": 0.0,
+      "mean_abs": 0.0,
+      "nonidentical": 0,
+      "top1_changed": 0
+    },
+    "gpt2-211-projected-python-python-trainers": {
+      "count": 1295296,
+      "max_abs": 0.0,
+      "mean_abs": 0.0,
+      "nonidentical": 0,
+      "top1_changed": 0
+    },
+    "gpt2-211-projected-python-rust-trainers": {
+      "count": 1295296,
+      "max_abs": 0.0,
+      "mean_abs": 0.0,
+      "nonidentical": 0,
+      "top1_changed": 0
+    },
+    "gpt2-211-projected-rust-runtimes": {
+      "count": 1295296,
+      "max_abs": 0.0,
+      "mean_abs": 0.0,
+      "nonidentical": 0,
+      "top1_changed": 0
+    },
+    "gpt1-211-projected-rust-runtimes": {
+      "count": 1295296,
+      "max_abs": 0.0,
+      "mean_abs": 0.0,
+      "nonidentical": 0,
+      "top1_changed": 0
+    },
+    "gpt1-211-projected-python-runtimes": {
+      "count": 1295296,
+      "max_abs": 0.0,
+      "mean_abs": 0.0,
+      "nonidentical": 0,
+      "top1_changed": 0
+    },
+    "gpt1-211-projected-python-python-trainers": {
+      "count": 1295296,
+      "max_abs": 0.0,
+      "mean_abs": 0.0,
+      "nonidentical": 0,
+      "top1_changed": 0
+    },
+    "gpt1-211-projected-python-rust-trainers": {
+      "count": 1295296,
+      "max_abs": 0.0,
+      "mean_abs": 0.0,
+      "nonidentical": 0,
+      "top1_changed": 0
+    }
+  }
+}

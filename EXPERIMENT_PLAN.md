@@ -101,3 +101,9 @@ The [reference-bank follow-up](PRIOR_PLAN.md) was designed after the no-example 
 Read the [preregistered protocol](MOMENT_PLAN.md) and [tested configuration](configs/moment-001.json). The earlier uniform run used 192 updates on Metal. Its numbers give historical context. Use the 48-update CPU control to measure the effect of factoring.
 
 [The completed pilot](https://dmoliveira.github.io/transformer-forge-llms-from-scratch/moment.html) saved 10,200,200 optimizer bytes in each model. Factored Adam changed mean validation loss by +0.00043 on GPT-1 and -0.00085 on GPT-2. Test changes were +0.00023 and +0.00013 nats per token. Check on longer, independently initialized runs before changing the default.
+
+## Technique 86 · Rank-eight projection
+
+Read the [preregistered protocol](PROJECTION_PLAN.md) and [tested configuration](configs/projection-001.json). Study 85 used identical 48-update CPU plans. We ran dense Adam again and kept both earlier optimizer arms as separate history.
+
+[The completed pilot](https://dmoliveira.github.io/transformer-forge-llms-from-scratch/projection.html) saved 18,132,096 optimizer bytes in each model. Rank-eight projection changed mean validation loss by +0.01040 on GPT-1 and +0.01790 on GPT-2. Test changes were +0.01029 and +0.01752 nats per token. Check on longer, independently initialized runs before changing the default.

@@ -20,7 +20,7 @@ STUDIES = {
     study: (arm, SELECTION_PREFIXES[study], label)
     for study, arm, label in STUDY_IMPORTS
 }
-STAGING = Path("runs/selection-release-002")
+STAGING = Path("runs/selection-release-003")
 CODE = "https://github.com/dmoliveira/transformer-forge-llms-from-scratch"
 SITE = "https://dmoliveira.github.io/transformer-forge-llms-from-scratch/"
 ROOT = "https://huggingface.co/"
@@ -97,7 +97,7 @@ def card(family, picks, weights):
         .replace("docs/assets/gpt2.svg", "./gpt2.png")
     )
     for old in (
-        "The factored Adam selections are available locally pending Hub publication.",
+        "The projected Adam selections are available locally pending Hub publication.",
     ):
         text = text.replace(
             old, "Use the download table above for this experimental selection."
@@ -163,6 +163,11 @@ def card(family, picks, weights):
                 if "moment-001" in STUDIES
                 else []
             ),
+            *(
+                [
+                    f"- **Gradient projection** · [Training]({url}projection-training.csv) · [SVD refresh]({url}projection-refresh.csv) · [Phase costs]({url}projection-phase-timing.csv) · [Time budgets]({url}projection-time-budget.csv) · [Prior validation]({url}projection-validation-change.csv) · [Changes]({url}projection-contrasts.csv)"
+                ] if "projection-001" in STUDIES else []
+            ),
             f"- **Selection diagnostics** · [Training]({url}dsir-training.csv) · [Vocabulary agreement]({url}dsir-logits.json)",
             "",
             "",
@@ -196,20 +201,23 @@ def payload(family):
             "runs.csv": study + ".csv",
             "datasets.csv": slug + "-datasets.csv",
         }
-        if study in ("dsir-001", "moment-001"):
+        if study in ("dsir-001", "moment-001", "projection-001"):
             files.update(
                 {
                     "training.csv": slug + "-training.csv",
                     "logits.json": slug + "-logits.json",
                 }
             )
-        if study == "moment-001":
+        if study in ("moment-001","projection-001"):
             files.update(
                 {
                     "source-training.csv": slug + "-source-training.csv",
                     "contrasts.csv": slug + "-contrasts.csv",
                 }
             )
+        if study == "projection-001":
+            for name in ("refresh", "phase-timing", "validation-change", "time-budget"):
+                files[name+".csv"]=slug+"-"+name+".csv"
         related = set(files.values())
         checkpoint_files = set()
         for source, name in files.items():

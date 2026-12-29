@@ -126,6 +126,11 @@
       "sha256": "c014cc289bace69765c67b64fa4782c6ceea73123c4e73d5c6d0a1ac2d5e015d",
       "page": "contextual.html#bank"
     },
+    "projection-001": {
+      "report": "studies/projection-001/report.json",
+      "sha256": "0b3bf81416db32e2d43ce6da6f40eb0c9c5c179862f7ba13b9e10539901ce9d3",
+      "page": "projection.html#quality"
+    },
     "prompt-001": {
       "report": "studies/prompt-001/report.json",
       "sha256": "7dc46f375f716bc61b976745e24f1fc67f643d4c6864b7c09600392185d42c2f",
@@ -1054,6 +1059,81 @@
       "next": "Repeat on an idle host before ranking runtimes. The measured reduction concerns exact lookups and says nothing about model accuracy.",
       "studies": [
         "context-screen-001"
+      ]
+    },
+    {
+      "id": "projection-state",
+      "topic": "Optimizer memory",
+      "status": "Tradeoff",
+      "title": "The moment buffers and the process peak moved differently",
+      "observed": "The optimizer saved 18,132,096 bytes in both models. Mean sampled peak training RSS changed by -17.10 MiB on GPT-1 and -13.93 MiB on GPT-2.",
+      "response": "Counted active FP32 storage on every update, including any saved projection. Kept the full gradient and tile estimates separate. Sampling can miss the highest allocation.",
+      "next": "Measure native allocator peaks on a larger table and include workspace at the most expensive step.",
+      "studies": [
+        "projection-001"
+      ]
+    },
+    {
+      "id": "projection-quality",
+      "topic": "Optimizer quality",
+      "status": "Tradeoff",
+      "title": "Projecting the tied token gradient changed the two families by different amounts",
+      "observed": "Rank-eight projection changed mean validation loss by +0.01040 on GPT-1 and +0.01790 on GPT-2. Test changes were +0.01029 and +0.01752 nats per token. Lower mean test loss appeared on 4 of 12 sources for GPT-1 and 4 for GPT-2.",
+      "response": "Locked projected seeds 137 and 137 on validation before scoring. Compared all draws against the dense CPU control. Study 85 used identical 48-update CPU plans. We ran dense Adam again and kept both earlier optimizer arms as separate history.",
+      "next": "Repeat with more parent initializations and a longer fixed target budget. Keep per-source regressions visible.",
+      "studies": [
+        "projection-001",
+        "moment-001"
+      ]
+    },
+    {
+      "id": "projection-timing",
+      "topic": "Training cost",
+      "status": "Open",
+      "title": "A busy machine makes wall time hard to interpret",
+      "observed": "The 120 workers accumulated 49m 09s wall time and 09m 04s of process CPU time. The wall measurements include delays from concurrent work.",
+      "response": "Kept all timings, isolated gradient updates from validation and logged startup, training, test and inference separately. No backend is ranked.",
+      "next": "Repeat alternating backend order on an idle host. Report the range for each phase.",
+      "studies": [
+        "projection-001"
+      ]
+    },
+    {
+      "id": "projection-parity",
+      "topic": "Implementation parity",
+      "status": "Measured gain",
+      "title": "One set of model bytes can have two training histories",
+      "observed": "12/12 matched pairs ended with identical parameters. All update losses agreed exactly in 12/12 pairs. The two inference engines compared 442,368 target losses per matched set of files with a maximum difference of 0 nats. They disagreed on 0 of 13,824 greedy continuations.",
+      "response": "Kept each trainer’s loss and resource measurements. Linked each unique validation-selected digest to its matching runs in the browser.",
+      "next": "Verify first updates and test outputs on a second CPU implementation. Keep the shared basis replay separate from native decompositions.",
+      "studies": [
+        "projection-001"
+      ]
+    },
+    {
+      "id": "projection-energy",
+      "topic": "Training cost",
+      "status": "Tradeoff",
+      "title": "High captured energy did not protect held-out quality",
+      "observed": "The retained directions captured 79.0% of squared gradient energy in GPT-1 and 93.5% in GPT-2, averaged over all refreshes. Test loss rose in every draw for both families. The three decompositions per projected run accounted for 46.1% of GPT-1 optimizer CPU time and 45.4% of GPT-2 optimizer CPU time.",
+      "response": "Kept the dense and factored controls. Separated decomposition CPU time from the rest of the optimizer and left all three refresh points visible.",
+      "next": "Vary rank at a fixed refresh interval. Compare loss and optimizer bytes first. Test transporting the old moments to the new basis in a separate experiment.",
+      "studies": [
+        "projection-001",
+        "moment-001"
+      ]
+    },
+    {
+      "id": "projection-mix",
+      "topic": "Source sensitivity",
+      "status": "Tradeoff",
+      "title": "A four-source average would have reversed the conclusion",
+      "observed": "The original four sources averaged -0.00344 nats per token for GPT-1 and -0.00247 for GPT-2. The eight additional sources averaged +0.01715 and +0.02752. The two ARC sets had the largest increases in both families.",
+      "response": "Used all twelve equally weighted sources for the headline comparison. Kept the four-source slice and ARC controls as sensitivity checks.",
+      "next": "Repeat with fresh parents and a held-out set of documents. Check the two ARC sets separately from the other sources.",
+      "studies": [
+        "projection-001",
+        "moment-001"
       ]
     }
   ]

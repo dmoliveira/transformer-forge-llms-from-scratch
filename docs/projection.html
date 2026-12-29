@@ -1,0 +1,281 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <meta name="description" content="Project a gradient to eight dimensions. Inspect refresh cost and validation loss at fixed time budgets. Explore optimizer bytes, process memory, training, test and inference on 12 sources in Python and Rust.">
+  <meta property="og:image" content="https://dmoliveira.github.io/transformer-forge-llms-from-scratch/assets/forge.png">
+  <title>Can eight directions carry a gradient? · Transformer Forge</title>
+  <link rel="icon" href="assets/mini.png">
+  <link rel="stylesheet" href="style.css">
+  <link rel="stylesheet" href="studies.css">
+  <link rel="stylesheet" href="evidence.css">
+  <link rel="stylesheet" href="lessons.css">
+  <link rel="stylesheet" href="experiment-lab.css">
+  <link rel="stylesheet" href="moment.css">
+  <script defer src="assets/d3.v7.min.js"></script>
+  <script defer src="study-tools.js"></script>
+  <link rel="stylesheet" href="projection.css">
+  <script defer src="projection.js"></script>
+  <script defer src="source-sensitivity.js"></script>
+  <script defer src="moment.js"></script>
+</head>
+<body data-study="projection">
+<a class="skip-reading" href="#main">Skip to main content</a>
+<nav aria-label="Main">
+  <a href="index.html">Transformer Forge</a><a href="moment.html">Factored Adam</a>
+  <a href="projection.html" aria-current="page">Gradient projection</a><a href="devices.html">Devices</a>
+  <a href="lessons.html">Lessons and failures</a>
+</nav>
+<main id="main">
+  <header class="lab-hero">
+    <div>
+      <p class="label">Study 86 &nbsp; / &nbsp; Python × Rust</p>
+      <h1>Can eight directions carry a gradient?</h1>
+      <p>Adam remembers two numbers for every weight. How much can we save by learning a smaller set of directions for the token table? Explore the trade-off in two Mini language models.</p>
+      <div class="jump-links"><a href="#quality">Results ↓</a><a href="#memory">Memory ↓</a><a href="#refresh">SVD cost ↓</a><a href="#learning">Learning ↓</a><a href="#budget-cuts">Time budgets ↓</a><a href="#compare">Python × Rust ↓</a><a href="#timing">Timing ↓</a><a href="#records">Downloads ↓</a></div>
+    </div>
+    <div class="first-draw" id="toy">
+      <div class="spread"><label for="spectrum">Try a spectrum</label>
+        <select id="spectrum"><option value="falling">Fast decay</option><option value="flat">Equal energy</option><option value="four">Only four directions</option></select>
+      </div>
+      <div id="toy-spectrum"></div>
+      <label for="rank" class="spread">Directions retained <output id="rank-value" for="rank"></output></label>
+      <input type="range" min="1" max="64" id="rank" value="8">
+      <p id="toy-note" class="fine" aria-live="polite"></p>
+      <p class="fine">Illustration with simulated spectra. All measured runs use rank eight. <a href="#formula">See the update ↓</a></p>
+    </div>
+  </header>
+  <p role="status" id="progress">Reading the training traces…</p>
+  <noscript><p>Download <a href="studies/projection-001/training.csv">training</a> and <a href="studies/projection-001/runs.csv">test results</a> without JavaScript.</p></noscript>
+  <div id="ready" hidden>
+    <div class="figures" id="totals"></div>
+    <section id="quality">
+      <p class="label">01 / Main result</p>
+      <h2 id="headline"></h2>
+      <ul class="result-list" id="highlights"></ul>
+      <p><strong>Keep dense Adam as the quality control.</strong> The retained directions captured 79.0% of squared gradient energy in GPT-1 and 93.5% in GPT-2, averaged over all refreshes. Test loss rose in every draw for both families. The projection offers a storage trade-off when optimizer memory is the constraint.</p>
+      <p>Only the rule for updating the shared token matrix changes. Both arms start from identical weights and process the same windows in the same order. A lower loss means a better prediction of the next token.</p>
+      <div class="panel">
+        <div class="spread"><h3>Does the change hold across draws?</h3><label>Compare <select id="measure"><option value="validation">Final validation loss</option><option value="loss">Test loss</option><option value="peak_rss_mib">Peak RSS · MiB</option></select></label></div>
+        <div class="legend"><span class="uniform">Dense</span><span class="dsir">Projected</span></div>
+        <div id="paired"></div>
+        <p class="fine" id="paired-note"></p>
+      </div>
+      <p class="fine">The three seeds vary data order and the sampled documents. All draws within a family share one trained parent. Training implementation and inference engine are technical checks. We average them within a draw before comparing the two methods.</p>
+      <aside id="interpretation" class="reading-context">
+        <p>GaLore projects a gradient to a smaller space before applying an optimizer. This pilot changes one matrix in FP32. It keeps both moments in the old coordinates when the basis refreshes. We measure the trade-off and leave the original dense optimizer available.</p>
+        <div><a href="https://proceedings.mlr.press/v235/zhao24s.html">Zhao et al. · Algorithm 2 ↗</a><a href="https://github.com/jiaweizzhao/GaLore/blob/master/galore_torch/galore_projector.py">Reference projector ↗</a><a href="https://arxiv.org/abs/1412.6980">Adam ↗</a><a href="references.html#watch-projection">Watch AI Coffee Break →</a><a href="https://github.com/dmoliveira/transformer-forge-llms-from-scratch/blob/main/PROJECTION_PLAN.md">Study design ↗</a></div>
+      </aside>
+    </section>
+    <section id="memory">
+      <p class="label">02 / State and process memory</p>
+      <h2>Which bytes disappear?</h2>
+      <p>Choose a matched pair. This selection updates every chart and table below. The same matrix both embeds the prompt and reads out vocabulary scores, so we count it once.</p>
+      <div class="filters focus-controls">
+        <label>Model <select id="family"><option value="gpt1">GPT-1 Mini</option><option value="gpt2">GPT-2 Mini · rotary</option></select></label>
+        <label>Data seed <select id="seed"><option>73</option><option>137</option><option>211</option></select></label>
+        <label>Trainer <select id="trainer"><option value="python">Python</option><option value="rust">Rust</option></select></label>
+        <label>Inference <select id="engine"><option value="python">Python</option><option value="rust">Rust</option></select></label>
+      </div>
+      <div class="panel">
+        <h3>Live FP32 optimizer buffers</h3>
+        <div class="legend"><span class="uniform">First moment</span><span class="dsir">Token table · second moment</span><span class="softened">Other second moments</span><span class="basis">Basis</span></div>
+        <div id="memory-bars"></div>
+        <p class="fine" id="state-note"></p>
+        <div class="scroll" id="state-table" role="region" aria-label="Live optimizer state in bytes" tabindex="0"></div>
+      </div>
+      <details id="formula">
+        <summary>How can we update all 64 columns from just eight?</summary>
+        <p>On updates 1, 17 and 33 a thin singular value decomposition (SVD) finds the leading eight right singular vectors of the clipped table gradient G. We save them as the columns of a 64 × 8 matrix V.</p>
+        <p class="equation">Reduced gradient = G × V</p>
+        <p>Adam keeps two 40,478 × 8 averages for this reduced gradient. Multiplying the update by the transpose of V returns a 64-column update. We reconstruct at most 1,024 rows at once. The table stays trainable and the inference file stays the same size.</p>
+        <p class="equation">Table update = Adam(G × V) × Vᵀ</p>
+        <p>When V changes, old momentum coordinates can point in different directions. This run retains them. A fresh basis and two new matrix products also cost time. The full gradient, thin SVD outputs and library workspace can all affect the peak.</p>
+      </details>
+      <div class="panel">
+        <h3>What happened to the whole process?</h3>
+        <div id="rss-bars"></div>
+        <p class="fine" id="rss-note"></p>
+      </div>
+    </section>
+    <section id="refresh">
+      <p class="label">02a / Basis refresh</p>
+      <h2>How much of the gradient survived?</h2>
+      <p class="selection"></p>
+      <p>Each bar shows the fraction of squared gradient norm in the leading eight directions at a refresh. That fraction describes this step’s gradient. It cannot predict the next validation loss by itself.</p>
+      <div class="panel">
+        <div class="spread"><h3>Captured energy</h3><span class="fine" id="energy-mean"></span></div>
+        <div id="capture-bars"></div>
+        <p class="fine"><strong>Across the full study.</strong> The three decompositions per projected run accounted for 46.1% of GPT-1 optimizer CPU time and 45.4% of GPT-2 optimizer CPU time. These shares use summed process CPU time and exclude forward and backward passes.</p>
+        <p class="fine" id="probe-result"></p>
+        <div class="scroll" id="probe-table" tabindex="0" role="region" aria-label="Shared and native projection results"></div>
+      </div>
+      <div class="panel">
+        <div class="spread"><h3>Do the spikes line up?</h3><label>Clock <select id="projection-clock"><option value="optimizer_cpu_ms">Optimizer · CPU</option><option value="optimizer_ms">Optimizer · wall</option><option value="train_cpu_ms">Update · CPU</option><option value="train_ms">Update · wall</option></select></label></div>
+        <div class="legend"><span class="uniform">Dense</span><span class="dsir">Projected</span></div>
+        <div id="projection-steps"></div>
+        <p class="fine" id="svd-note"></p>
+        <div class="scroll" id="phase-table" tabindex="0" role="region" aria-label="Refresh, ordinary and decomposition cost"></div>
+      </div>
+      <div class="panel" id="budget-cuts">
+        <div class="spread"><h3>At the same update time</h3><label>Budget <select id="cutoff"></select></label></div>
+        <p class="fine" id="cut-note"></p>
+        <div class="scroll" id="budget-table" tabindex="0" role="region" aria-label="Last completed validations at matched time"></div>
+        <p class="fine">Each cell uses the latest completed check at update 0, 16, 32 or 48. The budget counts update wall time alone. Startup, evaluation and file writes are excluded. An earlier finish holds the final value. A busy host can move these cutoffs.</p>
+      </div>
+    </section>
+
+    <section id="learning">
+      <p class="label">03 / Training, validation and test</p>
+      <h2>Follow the loss by source</h2>
+      <p class="selection"></p>
+      <div class="panel">
+        <div class="filters">
+          <label>Dataset <select id="source" aria-label="Dataset for loss curves"></select></label>
+          <label>Trace <select id="trace"><option value="valid">Validation</option><option value="train">Training</option></select></label>
+        </div>
+        <div class="legend"><span class="uniform">Dense</span><span class="dsir">Projected</span></div>
+        <div id="curve"></div>
+        <p id="curve-note" class="fine"></p>
+        <div class="change-panel">
+          <div class="spread"><h4>When the lines overlap</h4><span class="fine">Change from dense Adam</span></div>
+          <div id="change-chart"></div>
+          <label for="step-delta">Inspect a point</label>
+          <input id="step-delta" type="range" min="0" step="1">
+          <p class="fine" id="change-caption" aria-live="polite"></p>
+          <p class="fine">Mint bars below zero indicate lower loss. Orange bars above zero show higher loss. The vertical scale adjusts to each selection.</p>
+        </div>
+        <div class="scroll" id="loss-table" role="region" aria-label="Selected training, validation and test losses" tabindex="0"></div>
+      </div>
+      <div class="panel">
+        <h3>Where does loss rise or fall?</h3>
+        <p class="fine">Projected minus dense, in nats per target. Select a dataset name to update the trace above. Each phase uses its own inputs.</p>
+        <div class="moment-scale"><span>Lower loss</span><i></i><span>Higher loss</span></div>
+        <div id="sources" class="source-map"></div>
+        <p id="source-note" class="fine"></p>
+      </div>
+      <div class="panel" id="sensitivity">
+        <p class="label">After the experiment · evaluation mix</p>
+        <h3>Does the average depend on ARC?</h3>
+        <p><strong>A smaller test would reverse the result.</strong> The original four sources averaged -0.00344 nats per token for GPT-1 and -0.00247 for GPT-2. The eight additional sources averaged +0.01715 and +0.02752. The two ARC sets had the largest increases in both families. These are descriptive checks on fixed predictions.</p>
+        <p>Give the two ARC sets a different share of the test score. They split that share equally. The other ten sources divide the rest. We keep every measured loss fixed and average across all three seeds and both implementations.</p>
+        <div class="spread"><label for="arc-share">ARC share <output id="arc-pct" for="arc-share"></output></label><button id="reset-arc" type="button">Reset to equal sources</button></div>
+        <input type="range" id="arc-share" min="0" max="600" step="1" value="100">
+        <div id="what-if-values" aria-live="polite"></div>
+        <div id="mix-graph"></div>
+        <p class="fine">Horizontal axis · ARC share. Vertical axis · test loss change in nats per target. Below zero favors the new optimizer. The original two of twelve sources carry 16.67% of the total. The slider leaves the main results and checkpoint selection unchanged.</p>
+        <div id="mix-reference" class="scroll" role="region" aria-label="Test score and sensitivity to ARC" tabindex="0"></div>
+        <details><summary>Omit one source at a time</summary>
+          <p>Each row averages the other eleven sets equally. The last column above counts how many of these twelve checks favor the new optimizer.</p>
+          <div id="omit-table" class="scroll" role="region" tabindex="0" aria-label="Test loss change without each source" ></div>
+        </details>
+        <p class="fine">This is an exploratory check on the same test windows. Reweighting cannot predict the effect of retraining with a different mixture. <a id="download-mix" download>Download sensitivity CSV ↓</a></p>
+      </div>
+    </section>
+    <section id="compare">
+      <p class="label">04 / Reproducibility</p>
+      <h2>Change the trainer or the engine</h2>
+      <p class="selection"></p>
+      <div class="panel">
+        <div class="spread"><h3>Do the implementations agree?</h3>
+          <label>Update rule <select id="arm"><option value="projected">Projected</option><option value="dense">Dense</option></select></label>
+        </div>
+        <div class="scroll" id="parity" role="region" aria-label="Python and Rust implementation comparison" tabindex="0"></div>
+        <p id="parity-note" class="fine"></p>
+        <div class="scroll" id="numeric" role="region" aria-label="Numeric checks on first and last weights and saved logits" tabindex="0"></div>
+        <p class="fine" id="numeric-note"></p>
+      </div>
+      <div class="panel">
+        <h3>What changed since the previous run?</h3>
+        <p>The prior dense and factored runs used the same parents, CPU settings, 48 updates and windows. We repeated the dense control. Compare projections against that new control and both previous rules.</p>
+        <div class="scroll" id="history" tabindex="0" role="region" aria-label="History with matched test inputs"></div>
+        <div class="scroll" id="decisions" tabindex="0" role="region" aria-label="Correct items gained and lost in matched comparisons"></div>
+        <p id="history-note" class="fine"></p>
+        <div class="scroll" id="old-validation" tabindex="0" role="region" aria-label="Current and previous validation curves"></div><a href="moment.html#quality">Open the previous optimizer study →</a>
+      </div>
+    </section>
+    <section id="timing">
+      <p class="label">05 / Elapsed time and throughput</p>
+      <h2>Where did the time go?</h2>
+      <div class="time-grid">
+        <div class="panel"><h3>All training and evaluation workers</h3><div id="phase-pie"></div><div id="phase-key"></div></div>
+        <div class="panel">
+          <h3>Time inside an optimizer update</h3>
+          <label>Clock <select id="clock"><option value="optimizer_cpu_ms">Process CPU</option><option value="optimizer_ms">Wall time</option></select></label>
+          <div class="legend"><span class="uniform">Dense</span><span class="dsir">Projected</span></div>
+          <div id="optimizer-series"></div>
+          <p id="optimizer-note" class="fine"></p>
+        </div>
+      </div>
+      <div class="panel">
+        <div class="spread">
+          <h3>Latency and throughput</h3>
+          <label>Phase <select id="phase"><option value="training">Training update</option><option value="optimizer">Optimizer only</option><option value="scoring">Test</option><option value="generation">Generation</option><option value="first">First token</option></select></label>
+        </div>
+        <p class="selection"></p>
+        <div id="percentiles"></div>
+        <div class="scroll" id="clock-table" tabindex="0" role="region" aria-label="Latency percentiles and throughput"></div>
+        <p class="fine" id="time-note"></p>
+      </div>
+      <ul class="result-list" id="clock-notes"></ul>
+    </section>
+    <section id="records">
+      <p class="label">06 / Reproduce the study</p>
+      <h2>What exactly ran?</h2>
+      <p id="architecture"></p>
+      <p>Both optimizers start with fresh state. We select one projected checkpoint per family using the lowest final validation loss averaged across trainers. Ties favor the smaller seed. Selection precedes the test. Every checkpoint appears in the results, including regressions.</p>
+      <div class="scroll" id="winners" role="region" aria-label="Validation selections" tabindex="0"></div>
+      <p id="release">The selected files can be opened in the <a href="playground.html#local-files">browser playground</a> by checksum. They remain local pending Hub publication.</p>
+      <details><summary>Stream completions in Python or Rust</summary><p>After reproducing the study, use the following command from the project root and open the <a href="http://127.0.0.1:8787/">local server</a>. It reports model size, input and output tokens, first token, generation time and tokens per second.</p><pre id="local-command" tabindex="0"></pre></details>
+      <details><summary>Full settings, runtime and input hashes</summary><pre id="settings" tabindex="0"></pre></details>
+      <p>The logs contain score traces, counts and hashes. Input token IDs, model weights and generated text stay out of Git. This experiment reuses historical screened inputs, so near duplicates and earlier exposure remain possible. It measures short-context token prediction.</p>
+      <div class="downloads" id="artifacts"></div>
+      <div class="jump-links"><a href="https://github.com/dmoliveira/transformer-forge-llms-from-scratch/blob/main/BENCHMARKS.md#rank-eight-gradient-projection">Reproduction guide ↗</a><a href="https://github.com/dmoliveira/transformer-forge-llms-from-scratch/blob/main/gpt/moment_audit.py">Source audit ↗</a><a href="techniques.html#t-86">Technique 86 →</a></div>
+    </section>
+  </div>
+  <!-- BEGIN REVIEWED LESSONS -->
+<div class="report-notes">
+  <div class="notes-nav"><strong>Lessons and failures</strong><a href="lessons.html">Browse the log →</a></div>
+  <details>
+    <summary><span class="finding-kind f-trade">Tradeoff</span> The moment buffers and the process peak moved differently</summary>
+    <p>The optimizer saved 18,132,096 bytes in both models. Mean sampled peak training RSS changed by -17.10 MiB on GPT-1 and -13.93 MiB on GPT-2.</p>
+    <p>Counted active FP32 storage on every update, including any saved projection. Kept the full gradient and tile estimates separate. Sampling can miss the highest allocation.</p>
+    <p><strong>Next check</strong> · Measure native allocator peaks on a larger table and include workspace at the most expensive step. <a href="lessons.html#note-projection-state">Evidence ↗</a></p>
+  </details>
+  <details>
+    <summary><span class="finding-kind f-trade">Tradeoff</span> Projecting the tied token gradient changed the two families by different amounts</summary>
+    <p>Rank-eight projection changed mean validation loss by +0.01040 on GPT-1 and +0.01790 on GPT-2. Test changes were +0.01029 and +0.01752 nats per token. Lower mean test loss appeared on 4 of 12 sources for GPT-1 and 4 for GPT-2.</p>
+    <p>Locked projected seeds 137 and 137 on validation before scoring. Compared all draws against the dense CPU control. Study 85 used identical 48-update CPU plans. We ran dense Adam again and kept both earlier optimizer arms as separate history.</p>
+    <p><strong>Next check</strong> · Repeat with more parent initializations and a longer fixed target budget. Keep per-source regressions visible. <a href="lessons.html#note-projection-quality">Evidence ↗</a></p>
+  </details>
+  <details>
+    <summary><span class="finding-kind f-open">Open</span> A busy machine makes wall time hard to interpret</summary>
+    <p>The 120 workers accumulated 49m 09s wall time and 09m 04s of process CPU time. The wall measurements include delays from concurrent work.</p>
+    <p>Kept all timings, isolated gradient updates from validation and logged startup, training, test and inference separately. No backend is ranked.</p>
+    <p><strong>Next check</strong> · Repeat alternating backend order on an idle host. Report the range for each phase. <a href="lessons.html#note-projection-timing">Evidence ↗</a></p>
+  </details>
+  <details>
+    <summary><span class="finding-kind f-gain">Measured gain</span> One set of model bytes can have two training histories</summary>
+    <p>12/12 matched pairs ended with identical parameters. All update losses agreed exactly in 12/12 pairs. The two inference engines compared 442,368 target losses per matched set of files with a maximum difference of 0 nats. They disagreed on 0 of 13,824 greedy continuations.</p>
+    <p>Kept each trainer’s loss and resource measurements. Linked each unique validation-selected digest to its matching runs in the browser.</p>
+    <p><strong>Next check</strong> · Verify first updates and test outputs on a second CPU implementation. Keep the shared basis replay separate from native decompositions. <a href="lessons.html#note-projection-parity">Evidence ↗</a></p>
+  </details>
+  <details>
+    <summary><span class="finding-kind f-trade">Tradeoff</span> High captured energy did not protect held-out quality</summary>
+    <p>The retained directions captured 79.0% of squared gradient energy in GPT-1 and 93.5% in GPT-2, averaged over all refreshes. Test loss rose in every draw for both families. The three decompositions per projected run accounted for 46.1% of GPT-1 optimizer CPU time and 45.4% of GPT-2 optimizer CPU time.</p>
+    <p>Kept the dense and factored controls. Separated decomposition CPU time from the rest of the optimizer and left all three refresh points visible.</p>
+    <p><strong>Next check</strong> · Vary rank at a fixed refresh interval. Compare loss and optimizer bytes first. Test transporting the old moments to the new basis in a separate experiment. <a href="lessons.html#note-projection-energy">Evidence ↗</a></p>
+  </details>
+  <details>
+    <summary><span class="finding-kind f-trade">Tradeoff</span> A four-source average would have reversed the conclusion</summary>
+    <p>The original four sources averaged -0.00344 nats per token for GPT-1 and -0.00247 for GPT-2. The eight additional sources averaged +0.01715 and +0.02752. The two ARC sets had the largest increases in both families.</p>
+    <p>Used all twelve equally weighted sources for the headline comparison. Kept the four-source slice and ARC controls as sensitivity checks.</p>
+    <p><strong>Next check</strong> · Repeat with fresh parents and a held-out set of documents. Check the two ARC sets separately from the other sources. <a href="lessons.html#note-projection-mix">Evidence ↗</a></p>
+  </details>
+</div>
+<!-- END REVIEWED LESSONS -->
+</main>
+<footer><a href="index.html">Transformer Forge</a><a href="references.html#watch-projection">Video · GaLore</a><a href="strategies.html">Experiment planner</a><a href="lessons.html">Lessons and failures</a></footer>
+</body>
+</html>
